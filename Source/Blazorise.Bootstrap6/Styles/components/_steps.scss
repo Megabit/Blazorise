@@ -1,0 +1,191 @@
+// Bootstrap owns the stepper grid, circles, and connector tracks.
+.stepper-tabs {
+    --bs-stepper-item-width: 7rem;
+    --bs-stepper-completed-bg: var(--bs-success-bg);
+    --bs-stepper-completed-color: var(--bs-success-contrast);
+    margin-block: 0;
+    padding-block: .5rem;
+
+    > .stepper-item {
+        min-width: 0;
+        cursor: pointer;
+
+        // Render Blazorise's marker in the native circle's grid cell.
+        &::before {
+            grid-area: 1 / 1;
+            content: "";
+        }
+
+        &:focus-visible {
+            outline: 0;
+
+            &::before {
+                outline: var(--bs-focus-ring-width) solid var(--bs-theme-focus-ring, var(--bs-focus-ring-color));
+                outline-offset: var(--bs-focus-ring-offset);
+
+                @media (forced-colors: active) {
+                    outline-color: Highlight;
+                }
+            }
+        }
+
+        &.completed:not(.active) {
+            &::before {
+                background-color: var(--bs-theme-bg, var(--bs-stepper-completed-bg));
+            }
+
+            .stepper-marker {
+                color: var(--bs-theme-contrast, var(--bs-stepper-completed-color));
+            }
+
+            .stepper-label {
+                color: var(--bs-theme-fg, var(--bs-stepper-completed-text-color, var(--bs-success-fg-emphasis)));
+            }
+
+            &:has(+ .stepper-item:is(.active, .completed))::after {
+                background-color: var(--bs-theme-bg, var(--bs-stepper-completed-bg));
+            }
+        }
+
+        &.active {
+            .stepper-marker {
+                color: var(--bs-theme-contrast, var(--bs-stepper-active-color));
+            }
+
+            .stepper-label {
+                color: var(--bs-theme-fg, var(--bs-stepper-active-text-color, var(--bs-primary-fg)));
+            }
+
+            &:has(+ .stepper-item.completed)::after {
+                background-color: var(--bs-theme-bg, var(--bs-stepper-active-bg));
+            }
+        }
+    }
+
+    .stepper-content {
+        display: grid;
+        grid-area: 1 / 1 / -1 / -1;
+        grid-template-columns: subgrid;
+        grid-template-rows: subgrid;
+        gap: inherit;
+        align-items: inherit;
+        justify-items: inherit;
+        align-self: stretch;
+        justify-self: stretch;
+        min-width: 0;
+    }
+
+    .stepper-marker {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        grid-area: 1 / 1;
+        align-items: center;
+        justify-content: center;
+        width: var(--bs-stepper-size);
+        height: var(--bs-stepper-size);
+        font-size: var(--bs-stepper-font-size);
+        font-weight: 600;
+        line-height: 1;
+        color: var(--bs-theme-fg, var(--bs-stepper-color, var(--bs-fg-body)));
+    }
+
+    .stepper-check {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .stepper-label {
+        grid-area: 1 / 2;
+        min-width: 0;
+        color: var(--bs-theme-fg, var(--bs-stepper-text-color, var(--bs-fg-body)));
+        font-size: var(--bs-stepper-font-size);
+        overflow-wrap: anywhere;
+    }
+
+    &.stepper-horizontal {
+        .stepper-label {
+            grid-area: 2 / 1;
+        }
+
+        &.stepper-alignment-start,
+        &.stepper-alignment-center,
+        &.stepper-alignment-end,
+        &.stepper-alignment-justified {
+            width: 100%;
+            grid-auto-columns: var(--bs-stepper-item-width);
+        }
+
+        &.stepper-alignment-start {
+            justify-content: start;
+        }
+
+        &.stepper-alignment-center {
+            justify-content: safe center;
+        }
+
+        &.stepper-alignment-end {
+            justify-content: safe end;
+        }
+
+        &.stepper-alignment-justified {
+            grid-auto-columns: minmax(var(--bs-stepper-item-width), 1fr);
+
+            .stepper-label {
+                max-width: var(--bs-stepper-item-width);
+            }
+        }
+
+        // Keep fixed-width captions at the ends while stretching the tracks between them.
+        &.stepper-alignment-space-between {
+            display: flex;
+            width: 100%;
+
+            > .stepper-item {
+                flex: 1 0 var(--bs-stepper-item-width);
+                grid-template-columns: var(--bs-stepper-item-width);
+
+                &::after {
+                    inset-inline-start: calc(var(--bs-stepper-item-width) / 2);
+                }
+
+                &:last-child {
+                    flex-grow: 0;
+                }
+            }
+        }
+    }
+
+    &.stepper-end {
+        > .stepper-item {
+            grid-template-columns: auto var(--bs-stepper-size);
+
+            &::before,
+            .stepper-marker {
+                grid-area: 1 / 2;
+            }
+
+            &::after {
+                inset-inline-start: auto;
+                inset-inline-end: calc((var(--bs-stepper-size) - var(--bs-stepper-track-size)) / 2);
+            }
+        }
+
+        .stepper-label {
+            grid-area: 1 / 1;
+            text-align: end;
+        }
+    }
+}
+
+.stepper-panels {
+    margin-block: 1rem;
+
+    > .stepper-panel {
+        display: none;
+
+        &.active {
+            display: block;
+        }
+    }
+}

@@ -1,0 +1,9 @@
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.b-file-picker {
+    > .input-group{
+        flex-wrap: nowrap;
+    }
+}

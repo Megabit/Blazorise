@@ -1,0 +1,70 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// Revert in the same layer as Bootstrap's child-margin reset so normal
+// content margins survive. The later custom and utility layers still win.
+@layer components {
+    .card-body > * {
+        margin-block: revert-layer;
+    }
+}
+
+@layer custom {
+    .card-body,
+    .card-header {
+        display: block;
+        flex-direction: row;
+    }
+
+    .card-body {
+        gap: normal;
+
+        > [class*="btn-"] {
+            align-self: auto;
+        }
+    }
+
+    .card-title {
+        margin-block-end: var(--bs-card-body-gap);
+    }
+
+    .card-subtitle {
+        margin-block-start: calc(var(--bs-card-body-gap) * -.5);
+        margin-block-end: 0;
+        color: var(--bs-card-subtitle-color);
+    }
+
+    .card-text {
+        margin-block-end: var(--bs-spacer-5);
+
+        &:last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    .card-link + .card-link {
+        margin-inline-start: var(--bs-card-spacer-x);
+    }
+
+    .card-deck {
+        .card {
+            height: 100%;
+            margin-bottom: $card-deck-margin;
+        }
+
+        @include media-breakpoint-up(sm) {
+            display: flex;
+            flex-flow: row wrap;
+            margin-right: -$card-deck-margin;
+            margin-left: -$card-deck-margin;
+
+            .card {
+                // Flexbugs #4: https://github.com/philipwalton/flexbugs#flexbug-4
+                flex: 1 0 0%;
+                margin-right: $card-deck-margin;
+                margin-bottom: 0; // Override the default
+                margin-left: $card-deck-margin;
+            }
+        }
+    }
+}

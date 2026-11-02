@@ -1,0 +1,73 @@
+@page "/docs/usage/bootstrap6"
+
+<Seo Canonical="/docs/usage/bootstrap6" Title="Blazorise Bootstrap 6 Preview" Description="Evaluate the experimental Bootstrap 6 provider with existing Blazorise components." />
+
+<DocsPageTitle Path="Usage/Bootstrap 6">Blazorise Bootstrap 6 Preview</DocsPageTitle>
+
+<DocsPageLead>
+    Evaluate Bootstrap 6 styling while keeping Blazorise component parameters, bindings, and events.
+</DocsPageLead>
+
+<Alert Color="Color.Warning" Visible>
+    <AlertDescription>
+        This provider is experimental and targets <Code>6.0.0-alpha.1</Code>. It requires Chrome or Edge 130+, Firefox 132+, or Safari 18+.
+        Review the <Anchor To="https://blog.getbootstrap.com/2026/10/08/bootstrap-6-alpha/" Target="Target.Blank">Bootstrap alpha announcement</Anchor>
+        before adopting it. Later alpha releases may require provider changes.
+    </AlertDescription>
+</Alert>
+
+<DocsPageSectionTitle>Install and register</DocsPageSectionTitle>
+<DocsPageSection>
+    <DocsPageSectionHeader>
+        Use <Code>Blazorise.Bootstrap6</Code> from the same Blazorise version as the core package.
+        For this source preview, reference <Code>Source/Blazorise.Bootstrap6/Blazorise.Bootstrap6.csproj</Code>.
+        Register one CSS provider per application and install the icon package used below.
+    </DocsPageSectionHeader>
+    <DocsPageSectionSource Code="Bootstrap6GuideRegistrationExample" />
+</DocsPageSection>
+
+<DocsPageSectionTitle>Add static files</DocsPageSectionTitle>
+<DocsPageSection>
+    <DocsPageSectionHeader>
+        Add these stylesheets to your application's head in this order, replacing its previous Bootstrap and provider styles.
+        Add <Code>@@using Blazorise</Code> to <Code>_Imports.razor</Code>.
+        Blazorise loads its own interop modules; Bootstrap's JavaScript bundle is not required.
+    </DocsPageSectionHeader>
+    <DocsPageSectionSource Code="Bootstrap6GuideSourceFilesExample" />
+</DocsPageSection>
+
+<DocsPageParagraph>
+    When working from this repository, generate the provider stylesheet manually from
+    <Code>Source/Blazorise.Bootstrap6/Styles/blazorise.bootstrap6.scss</Code> before running the demo.
+    The provider's <Code>compilerconfig.json</Code> targets <Code>wwwroot/blazorise.bootstrap6.css</Code>.
+    Required Bootstrap Sass dependencies are included in <Code>Styles/_vendors/bootstrap</Code>;
+    use a Dart Sass compiler supporting Bootstrap 6's Sass syntax.
+    The provider's SCSS is independent of the Bootstrap 4 and 5 providers, and Bootstrap's base CSS is loaded separately.
+    Custom application CSS should respect Bootstrap 6's cascade layers; unlayered rules override normal layered declarations.
+</DocsPageParagraph>
+
+<DocsPageSectionTitle>Compatibility</DocsPageSectionTitle>
+<DocsPageParagraph>
+    Continue using <Code>Modal</Code>, <Code>Offcanvas</Code>, and <Code>Dropdown</Code>.
+    The provider renders native dialogs for modals and drawers, and Bootstrap menus for dropdowns.
+    Blazorise continues to own visibility, binding, and cancellable closing events.
+    Accordions and carousels retain Blazorise's existing state and interaction model.
+</DocsPageParagraph>
+<DocsPageParagraph>
+    Bootstrap 6 uses different breakpoint widths: 576, 768, 1024, 1280, and 1536 pixels.
+    Blazorise spacing values retain their existing default distances through translated utility classes.
+    Theme colors populate Bootstrap's native semantic tokens. Native color modes use <Code>data-bs-theme</Code>;
+    explicitly configured Blazorise body, background, and text colors still take precedence.
+    Breakpoint changes require matching compiled Bootstrap and provider styles; runtime <Code>Theme.BreakpointOptions</Code>
+    cannot change compiled media or container conditions.
+</DocsPageParagraph>
+<DocsPageParagraph>
+    Native modal dialogs enter the browser top layer. Menus and pickers inside a dialog should remain descendants of that dialog.
+    Avoid portalling their content to the document body. With <Code>FocusTrap="false"</Code>, the modal uses a nonmodal dialog
+    so focus can leave it; dismiss it with Escape, a close button, or <Code>Hide()</Code>.
+</DocsPageParagraph>
+<DocsPageParagraph>
+    The repository demo is <Code>Demos/Blazorise.Demo.Bootstrap6</Code>. Its provider-agnostic shared component pages
+    provide examples for evaluating the alpha.
+    This preview still requires build and browser validation before release.
+</DocsPageParagraph>

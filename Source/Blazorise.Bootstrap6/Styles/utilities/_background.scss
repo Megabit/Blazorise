@@ -1,0 +1,6 @@
+@use "../variables" as *;
+
+@each $name, $color in $provider-extra-colors {
+    .bg-#{$name} { background-color: var(--bs-#{$name}-bg); }
+    .bg-subtle-#{$name} { background-color: var(--bs-#{$name}-bg-subtle); }
+}

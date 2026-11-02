@@ -1,0 +1,13 @@
+@use "sass:map";
+@use "../variables" as *;
+
+@each $size, $values in $provider-toggle-sizes {
+    .check-#{$size} {
+        --bs-check-size: #{map.get($values, size)};
+        --bs-check-margin-block: #{map.get($values, margin-block)};
+
+        + label {
+            font-size: map.get($values, font-size);
+        }
+    }
+}

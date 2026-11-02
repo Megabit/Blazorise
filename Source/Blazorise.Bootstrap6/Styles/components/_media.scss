@@ -1,0 +1,12 @@
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.media {
+    display: flex;
+    align-items: flex-start;
+
+    &-body {
+        flex: 1;
+    }
+}

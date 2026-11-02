@@ -9,6 +9,7 @@
     <Project Path="Demos/Blazorise.Demo.Bootstrap.Server/Blazorise.Demo.Bootstrap.Server.csproj" />
     <Project Path="Demos/Blazorise.Demo.Bootstrap/Blazorise.Demo.Bootstrap.csproj" />
     <Project Path="Demos/Blazorise.Demo.Bootstrap5/Blazorise.Demo.Bootstrap5.csproj" />
+    <Project Path="Demos/Blazorise.Demo.Bootstrap6/Blazorise.Demo.Bootstrap6.csproj" />
     <Project Path="Demos/Blazorise.Demo.Bulma/Blazorise.Demo.Bulma.csproj" />
     <Project Path="Demos/Blazorise.Demo.FluentUI2/Blazorise.Demo.FluentUI2.csproj" />
     <Project Path="Demos/Blazorise.Demo.Material/Blazorise.Demo.Material.csproj" />
@@ -52,6 +53,7 @@
     <Project Path="Source/Blazorise.AntDesign/Blazorise.AntDesign.csproj" />
     <Project Path="Source/Blazorise.Bootstrap/Blazorise.Bootstrap.csproj" />
     <Project Path="Source/Blazorise.Bootstrap5/Blazorise.Bootstrap5.csproj" />
+    <Project Path="Source/Blazorise.Bootstrap6/Blazorise.Bootstrap6.csproj" />
     <Project Path="Source/Blazorise.Bulma/Blazorise.Bulma.csproj" />
     <Project Path="Source/Blazorise.FluentUI2/Blazorise.FluentUI2.csproj" />
     <Project Path="Source/Blazorise.Material/Blazorise.Material.csproj" />

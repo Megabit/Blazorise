@@ -1,0 +1,18 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+@each $breakpoint, $width in $grid-breakpoints {
+    @include media-breakpoint-up($breakpoint) {
+        $prefix: "";
+        @if $width != 0 {
+            $prefix: if($breakpoint == 2xl, "\\32 xl\\:", "#{$breakpoint}\\:");
+        }
+
+        @for $i from 1 through 12 {
+            .grid.#{$prefix}g-rows-#{$i} { --bs-rows: #{$i}; }
+            .grid.#{$prefix}g-cols-#{$i} { --bs-columns: #{$i}; }
+        }
+    }
+}
+
+.g-col { grid-column: auto / span 1; }

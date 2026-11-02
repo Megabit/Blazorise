@@ -1,0 +1,15 @@
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+body::before {
+    display: none;
+}
+
+@each $breakpoint, $width in $grid-breakpoints {
+    @include media-breakpoint-up($breakpoint) {
+        body::before {
+            content: "#{map.get($provider-breakpoint-names, $breakpoint)}";
+        }
+    }
+}

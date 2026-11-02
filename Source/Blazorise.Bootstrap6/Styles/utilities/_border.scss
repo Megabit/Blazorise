@@ -1,0 +1,21 @@
+@use "../variables" as *;
+
+@layer custom {
+    @for $i from 1 through 5 {
+        .border-#{$i} { border: #{$i}px solid var(--bs-border-color); }
+
+        @each $side, $property in $provider-border-sides {
+            .border-#{$side}-#{$i} { border-#{$property}: #{$i}px solid var(--bs-border-color); }
+        }
+    }
+}
+
+@layer utilities {
+    @each $side, $property in $provider-border-sides {
+        .border-#{$side}-0 { border-#{$property}: 0; }
+    }
+
+    @each $name, $color in $provider-extra-colors {
+        .border-#{$name}, .border-subtle-#{$name} { border-color: var(--bs-#{$name}-border); }
+    }
+}

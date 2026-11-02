@@ -1,0 +1,44 @@
+// Bootstrap declares drawer dimensions outside its layers, so size overrides must match.
+.drawer {
+    &.drawer-size-sm {
+        --bs-drawer-width: 250px;
+        --bs-drawer-height: 200px;
+    }
+
+    &.drawer-size-lg {
+        --bs-drawer-width: 600px;
+        --bs-drawer-height: 400px;
+    }
+
+    &.drawer-size-xl {
+        --bs-drawer-width: 800px;
+        --bs-drawer-height: 600px;
+    }
+}
+
+@layer custom {
+    .drawer {
+        &-instant {
+            &, &::backdrop {
+                transition-duration: 0s;
+            }
+        }
+
+        &[data-backdrop="false"]::backdrop {
+            background: transparent;
+            backdrop-filter: none;
+        }
+
+        &.hiding {
+            opacity: 0;
+        }
+
+        .drawer-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: .5rem;
+            padding: var(--bs-drawer-padding-y, 1rem) var(--bs-drawer-padding-x, 1rem);
+            border-block-start: var(--bs-border-width) solid var(--bs-border-color);
+        }
+    }
+}

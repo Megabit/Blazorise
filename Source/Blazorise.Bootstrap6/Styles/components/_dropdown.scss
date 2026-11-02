@@ -1,0 +1,60 @@
+@use "../mixins" as *;
+
+.menu-wrapper {
+    position: relative;
+
+    &.dropdown-disabled {
+        pointer-events: none;
+    }
+}
+
+.menu {
+    .menu-item:not([href]):not(.disabled) {
+        cursor: pointer;
+    }
+
+    &.menu-position-strategy {
+        inset: 0 auto auto 0;
+        width: max-content;
+    }
+
+    &.menu-position-strategy-fixed {
+        position: fixed;
+    }
+
+    &.menu-position-strategy-absolute {
+        position: absolute;
+    }
+
+    &.menu-scrollable {
+        max-height: var(--bs-menu-max-height, 200px);
+        overflow-y: auto;
+    }
+
+    &.menu-end {
+        inset-inline: auto 0;
+    }
+}
+
+.menu-toggle {
+    &::after {
+        display: inline-block;
+        width: .4em;
+        height: .4em;
+        margin-inline-start: .5em;
+        vertical-align: .15em;
+        content: "";
+        border-inline-end: .1em solid currentcolor;
+        border-block-end: .1em solid currentcolor;
+        transform: rotate(45deg);
+    }
+
+    &.menu-toggle-hidden::after,
+    &.menu-toggle-no-caret::after {
+        display: none;
+    }
+}
+
+.menu-wrapper[data-animation-duration] > .menu {
+    @include component-animation-duration(var(--bs-menu-transition-duration));
+}

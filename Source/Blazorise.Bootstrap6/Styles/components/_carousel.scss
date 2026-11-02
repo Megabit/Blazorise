@@ -1,0 +1,107 @@
+// The shared carousel lifecycle uses active/previous/next classes, not scroll-snap.
+.carousel.slide {
+    position: relative;
+
+    > .carousel-inner {
+        display: block;
+        overflow: hidden;
+        scroll-snap-type: none;
+
+        &::after {
+            display: block;
+            clear: both;
+            content: "";
+        }
+
+        > .carousel-item {
+            position: relative;
+            display: none;
+            float: left;
+            width: 100%;
+            margin-inline-end: -100%;
+            backface-visibility: hidden;
+            transition: transform var(--bs-carousel-animation-duration, .6s) ease-in-out;
+
+            &.active,
+            &.carousel-item-next,
+            &.carousel-item-prev {
+                display: block;
+            }
+
+            &.carousel-item-next:not(.carousel-item-start),
+            &.active.carousel-item-end {
+                transform: translateX(100%);
+            }
+
+            &.carousel-item-prev:not(.carousel-item-end),
+            &.active.carousel-item-start {
+                transform: translateX(-100%);
+            }
+        }
+    }
+
+    &.carousel-fade > .carousel-inner > .carousel-item {
+        transform: none;
+        opacity: 0;
+        transition-property: opacity;
+
+        &.active,
+        &.carousel-item-next.carousel-item-start,
+        &.carousel-item-prev.carousel-item-end {
+            opacity: 1;
+        }
+
+        &.active.carousel-item-start,
+        &.active.carousel-item-end {
+            opacity: 0;
+        }
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        position: absolute;
+        inset-block: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 15%;
+        color: var(--bs-white);
+        cursor: pointer;
+    }
+
+    .carousel-control-prev {
+        inset-inline-start: 0;
+    }
+
+    .carousel-control-next {
+        inset-inline-end: 0;
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        width: 1rem;
+        height: 1rem;
+        border-block-start: .2rem solid currentcolor;
+        border-inline-end: .2rem solid currentcolor;
+        transform: rotate(45deg);
+    }
+
+    .carousel-control-prev-icon {
+        transform: rotate(-135deg);
+    }
+
+    .carousel-caption {
+        position: absolute;
+        inset-inline: 15%;
+        bottom: 1.25rem;
+        color: var(--bs-white);
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel.slide > .carousel-inner > .carousel-item {
+        transition-duration: 0s;
+    }
+}

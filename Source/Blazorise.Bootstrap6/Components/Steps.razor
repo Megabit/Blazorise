@@ -1,0 +1,71 @@
+@inherits Blazorise.Steps
+<CascadingValue TValue="Blazorise.Steps" Value="@this" IsFixed>
+    <CascadingValue Value="@State">
+        @if ( StepPosition == StepPosition.Start && Items is not null && Content is not null )
+        {
+            <Row>
+                <Column ColumnSize="ColumnSize.IsAuto">
+                    <ol @ref="@ElementRef" id="@ElementId" class="@ClassNames" style="@StyleNames" role="tablist" aria-label="@AriaLabel" aria-labelledby="@AriaLabelledBy" aria-orientation="@AriaOrientationString" @attributes="@Attributes">
+                        @Items
+                    </ol>
+                </Column>
+                <Column>
+                    <div class="@ContentClassNames" style="@Styles?.Content" @attributes="@Attributes">
+                        @Content
+                    </div>
+                </Column>
+            </Row>
+        }
+        else if ( StepPosition == StepPosition.End && Items is not null && Content is not null )
+        {
+            <Row>
+                <Column>
+                    <div class="@ContentClassNames" style="@Styles?.Content" @attributes="@Attributes">
+                        @Content
+                    </div>
+                </Column>
+                <Column ColumnSize="ColumnSize.IsAuto">
+                    <ol @ref="@ElementRef" id="@ElementId" class="@ClassNames" style="@StyleNames" role="tablist" aria-label="@AriaLabel" aria-labelledby="@AriaLabelledBy" aria-orientation="@AriaOrientationString" @attributes="@Attributes">
+                        @Items
+                    </ol>
+                </Column>
+            </Row>
+        }
+        else if ( StepPosition == StepPosition.Bottom && Items is not null && Content is not null )
+        {
+            <div class="@ContentClassNames" style="@Styles?.Content" @attributes="@Attributes">
+                @Content
+            </div>
+            <div class="stepper-overflow">
+                <ol @ref="@ElementRef" id="@ElementId" class="@ClassNames" style="@StyleNames" role="tablist" aria-label="@AriaLabel" aria-labelledby="@AriaLabelledBy" aria-orientation="@AriaOrientationString" @attributes="@Attributes">
+                    @Items
+                </ol>
+            </div>
+        }
+        else if ( Items is not null && Content is not null )
+        {
+            <div class="stepper-overflow">
+                <ol @ref="@ElementRef" id="@ElementId" class="@ClassNames" style="@StyleNames" role="tablist" aria-label="@AriaLabel" aria-labelledby="@AriaLabelledBy" aria-orientation="@AriaOrientationString" @attributes="@Attributes">
+                    @Items
+                </ol>
+            </div>
+            <div class="@ContentClassNames" style="@Styles?.Content" @attributes="@Attributes">
+                @Content
+            </div>
+        }
+        else if ( IsVertical )
+        {
+            <ol @ref="@ElementRef" id="@ElementId" class="@ClassNames" style="@StyleNames" role="tablist" aria-label="@AriaLabel" aria-labelledby="@AriaLabelledBy" aria-orientation="@AriaOrientationString" @attributes="@Attributes">
+                @( Items ?? ChildContent )
+            </ol>
+        }
+        else
+        {
+            <div class="stepper-overflow">
+                <ol @ref="@ElementRef" id="@ElementId" class="@ClassNames" style="@StyleNames" role="tablist" aria-label="@AriaLabel" aria-labelledby="@AriaLabelledBy" aria-orientation="@AriaOrientationString" @attributes="@Attributes">
+                    @( Items ?? ChildContent )
+                </ol>
+            </div>
+        }
+    </CascadingValue>
+</CascadingValue>

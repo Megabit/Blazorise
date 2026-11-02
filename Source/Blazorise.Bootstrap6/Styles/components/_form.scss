@@ -1,0 +1,117 @@
+@use "sass:map";
+@use "../variables" as *;
+
+.form-field > :is(.check, .radio, .switch) + .form-label {
+    grid-column: 2;
+}
+
+.form-check-inline, .custom-control-inline {
+    display: inline-block;
+    margin-inline-end: .5rem;
+}
+
+.form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+@each $size, $values in $provider-component-sizes {
+    .form-control-#{$size},
+    .input-group-#{$size} > .form-control {
+        @each $property, $value in $values {
+            @if $property != gap {
+                --bs-control-#{$property}: #{$value};
+            }
+        }
+    }
+
+    .input-group-#{$size} {
+        > :is(.btn, .btn-solid, .btn-outline, .btn-text) {
+            @each $property, $value in $values {
+                --bs-btn-#{$property}: #{$value};
+            }
+        }
+
+        > :is(.form-control, .input-group-text, .btn, .btn-solid, .btn-outline, .btn-text) {
+            min-height: map.get($values, min-height);
+            padding: map.get($values, padding-y) map.get($values, padding-x);
+            font-size: map.get($values, font-size);
+            line-height: map.get($values, line-height);
+        }
+    }
+}
+
+.form-field {
+    margin-block-end: 1rem;
+
+    &.form-field-horizontal {
+        display: flex;
+        gap: 0;
+    }
+
+    &.form-field-inline {
+        display: inline-grid;
+        margin-inline-end: 1rem;
+    }
+
+    > .form-field-content {
+        align-items: stretch;
+    }
+}
+
+.form-label-required::after {
+    margin-inline-start: .25rem;
+    color: var(--bs-danger-fg);
+    content: "*";
+}
+
+.input-group-validation-feedback {
+    width: 100%;
+
+    .valid-feedback,
+    .invalid-feedback,
+    .warning-feedback {
+        display: block;
+    }
+}
+
+.form-control-colored {
+    border-color: var(--bs-control-border-color);
+}
+
+.warning-feedback {
+    display: none;
+    width: 100%;
+    color: var(--bs-warning-fg);
+    font-size: var(--bs-font-size-sm);
+}
+
+.is-warning {
+    --bs-control-border-color: var(--bs-warning-border);
+
+    ~ .warning-feedback,
+    ~ .warning-tooltip {
+        display: block;
+    }
+}
+
+.form-control-plaintext {
+    width: 100%;
+    padding-block: var(--bs-btn-input-padding-y);
+    color: inherit;
+    background: transparent;
+    border: 0;
+}
+
+textarea.form-control[data-autosize="true"] {
+    min-block-size: var(--bs-textarea-min-block-size, 2lh);
+    field-sizing: content;
+}
+
+@each $name, $color in $theme-colors {
+    .form-control-#{$name} {
+        --bs-control-border-color: #{$color};
+    }
+}
