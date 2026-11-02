@@ -2739,9 +2739,15 @@ public class TailwindClassProvider : ClassProvider
 
     #region Divider
 
-    public override string Divider() => "divider";
+    public override string Divider() => "divider w-full my-4 text-[color:var(--b-divider-color,var(--color-gray-200))] dark:text-[color:var(--b-divider-color,var(--color-gray-700))]";
 
-    public override string DividerType( DividerType dividerType ) => $"{Divider()}-{ToDividerType( dividerType )}";
+    public override string DividerType( DividerType dividerType ) => dividerType switch
+    {
+        Blazorise.DividerType.Dashed => "border-0 border-t-[length:var(--tw-divider-thickness)] border-dashed border-current",
+        Blazorise.DividerType.Dotted => "border-0 border-t-[length:var(--tw-divider-thickness)] border-dotted border-current",
+        Blazorise.DividerType.TextContent => "flex items-center gap-3 border-0",
+        _ => "border-0 border-t-[length:var(--tw-divider-thickness)] border-solid border-current",
+    };
 
     #endregion
 

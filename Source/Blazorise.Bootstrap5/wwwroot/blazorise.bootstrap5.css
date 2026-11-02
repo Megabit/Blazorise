@@ -2226,11 +2226,43 @@ input[type=button].btn-block {
   cursor: not-allowed;
 }
 
-hr.divider.divider-text {
-  position: unset;
+hr.divider {
+  margin: 1rem 0;
+  border: 0;
+  border-block-start: var(--b-divider-thickness, var(--bs-border-width)) solid var(--b-divider-color, var(--bs-border-color));
+  height: auto;
+  background: transparent;
+  opacity: 1;
 }
-hr.divider.divider-text::before {
-  top: unset;
+hr.divider.divider-dashed {
+  border-block-start-style: dashed;
+}
+hr.divider.divider-dotted {
+  border-block-start-style: dotted;
+}
+hr.divider.divider-text[data-content]:not([data-content=""]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  overflow: visible;
+  color: var(--b-divider-color, var(--bs-secondary-color));
+  background-image: linear-gradient(var(--b-divider-color, var(--bs-border-color)), var(--b-divider-color, var(--bs-border-color)));
+  background-position: center;
+  background-size: 100% var(--b-divider-thickness, var(--bs-border-width));
+  background-repeat: no-repeat;
+}
+hr.divider.divider-text[data-content]:not([data-content=""])::before {
+  content: attr(data-content);
+  min-width: 0;
+  padding-inline: 0.5rem;
+  color: inherit;
+  font-size: var(--b-divider-font-size, 0.875rem);
+  font-weight: 400;
+  line-height: var(--bs-body-line-height);
+  text-align: center;
+  overflow-wrap: anywhere;
+  background-color: var(--bs-card-bg, var(--bs-body-bg));
 }
 
 .dock-layout {

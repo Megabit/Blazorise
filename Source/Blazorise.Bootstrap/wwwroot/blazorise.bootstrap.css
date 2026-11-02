@@ -1386,6 +1386,45 @@ label.btn.btn-custom:has(input:focus-visible) {
   cursor: not-allowed;
 }
 
+hr.divider {
+  margin: 1rem 0;
+  border: 0;
+  border-block-start: var(--b-divider-thickness, 1px) solid var(--b-divider-color, rgba(0, 0, 0, 0.1));
+  height: auto;
+  background: transparent;
+  opacity: 1;
+}
+hr.divider.divider-dashed {
+  border-block-start-style: dashed;
+}
+hr.divider.divider-dotted {
+  border-block-start-style: dotted;
+}
+hr.divider.divider-text[data-content]:not([data-content=""]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  overflow: visible;
+  color: var(--b-divider-color, #6c757d);
+  background-image: linear-gradient(var(--b-divider-color, rgba(0, 0, 0, 0.1)), var(--b-divider-color, rgba(0, 0, 0, 0.1)));
+  background-position: center;
+  background-size: 100% var(--b-divider-thickness, 1px);
+  background-repeat: no-repeat;
+}
+hr.divider.divider-text[data-content]:not([data-content=""])::before {
+  content: attr(data-content);
+  min-width: 0;
+  padding-inline: 0.5rem;
+  color: inherit;
+  font-size: var(--b-divider-font-size, 0.875rem);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background-color: #fff;
+}
+
 .timepicker {
   position: relative;
   display: inline-block;

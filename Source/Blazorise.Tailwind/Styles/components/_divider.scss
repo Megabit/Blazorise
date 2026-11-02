@@ -1,0 +1,5 @@
+// Layout, borders, colors, and dark mode use Tailwind utilities.
+.divider {
+    --tw-divider-thickness: var(--b-divider-thickness, 1px);
+    --tw-divider-text-size: var(--b-divider-font-size, var(--text-sm));
+}

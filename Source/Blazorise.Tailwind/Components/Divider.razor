@@ -1,0 +1,13 @@
+@inherits Blazorise.Divider
+@if ( ApplyDividerType == Blazorise.DividerType.TextContent && !string.IsNullOrEmpty( Text ) )
+{
+    <div @ref="@ElementRef" id="@ElementId" class="@ClassNames" style="@StyleNames" role="separator" aria-label="@Text" @attributes="@Attributes">
+        <span class="min-w-0 flex-1 border-t-[length:var(--tw-divider-thickness)] border-solid border-current" aria-hidden="true"></span>
+        <span class="min-w-0 text-center text-[length:var(--tw-divider-text-size)] font-medium leading-normal text-[color:var(--b-divider-color,var(--color-gray-900))] dark:text-[color:var(--b-divider-color,var(--color-white))] [overflow-wrap:anywhere]">@Text</span>
+        <span class="min-w-0 flex-1 border-t-[length:var(--tw-divider-thickness)] border-solid border-current" aria-hidden="true"></span>
+    </div>
+}
+else
+{
+    <hr @ref="@ElementRef" id="@ElementId" class="@ClassNames border-t-[length:var(--tw-divider-thickness)] border-current" style="@StyleNames" @attributes="@Attributes" />
+}

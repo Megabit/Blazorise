@@ -1,0 +1,42 @@
+hr.divider {
+    margin: #{$hr-margin-y} 0;
+    border: 0;
+    border-block-start: var(--b-divider-thickness, #{$hr-border-width}) solid var(--b-divider-color, #{$hr-border-color});
+    height: auto;
+    background: transparent;
+    opacity: 1;
+
+    &.divider-dashed {
+        border-block-start-style: dashed;
+    }
+
+    &.divider-dotted {
+        border-block-start-style: dotted;
+    }
+
+    &.divider-text[data-content]:not([data-content=""]) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        overflow: visible;
+        color: var(--b-divider-color, #{$text-muted});
+        background-image: linear-gradient(var(--b-divider-color, #{$hr-border-color}), var(--b-divider-color, #{$hr-border-color}));
+        background-position: center;
+        background-size: 100% var(--b-divider-thickness, #{$hr-border-width});
+        background-repeat: no-repeat;
+
+        &::before {
+            content: attr(data-content);
+            min-width: 0;
+            padding-inline: #{$spacer * .5};
+            color: inherit;
+            font-size: var(--b-divider-font-size, #{$font-size-sm});
+            font-weight: #{$font-weight-normal};
+            line-height: #{$line-height-base};
+            text-align: center;
+            overflow-wrap: anywhere;
+            background-color: #{$body-bg};
+        }
+    }
+}

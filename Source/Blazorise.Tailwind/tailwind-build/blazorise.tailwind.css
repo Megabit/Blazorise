@@ -1022,6 +1022,11 @@ body:before {
   color: var(--color-gray-600, var(--btw-color-gray-600));
 }
 
+.divider {
+  --tw-divider-thickness: var(--b-divider-thickness, 1px);
+  --tw-divider-text-size: var(--b-divider-font-size, var(--text-sm));
+}
+
 .tw-timepicker {
   position: relative;
   display: inline-block;
