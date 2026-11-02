@@ -10,12 +10,19 @@ public partial class FileInput
 
     public FileInput()
     {
+        BrowseButtonClassBuilder = new( BuildBrowseButtonClasses );
         SelectionClassBuilder = new( BuildSelectionClasses );
     }
 
     #endregion
 
     #region Methods
+
+    private void BuildBrowseButtonClasses( ClassBuilder builder )
+    {
+        builder.Append( ClassNames );
+        builder.Append( "form-file-button" );
+    }
 
     private void BuildSelectionClasses( ClassBuilder builder )
     {
@@ -26,6 +33,7 @@ public partial class FileInput
     /// <inheritdoc />
     protected override void DirtyClasses()
     {
+        BrowseButtonClassBuilder.Dirty();
         SelectionClassBuilder.Dirty();
 
         base.DirtyClasses();
@@ -34,6 +42,10 @@ public partial class FileInput
     #endregion
 
     #region Properties
+
+    protected ClassBuilder BrowseButtonClassBuilder { get; private set; }
+
+    protected string BrowseButtonClassNames => BrowseButtonClassBuilder.Class;
 
     protected ClassBuilder SelectionClassBuilder { get; private set; }
 

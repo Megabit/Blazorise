@@ -2928,6 +2928,83 @@
     height: 512px;
     width: 512px;
   }
+  .form-file {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .form-file > .form-file-button {
+    grid-area: 1/1;
+    z-index: 6;
+    width: auto;
+    min-height: var(--bs-control-min-height);
+    margin-block: var(--bs-control-border-width);
+    margin-inline: var(--bs-control-border-width) 0;
+    padding: var(--bs-control-padding-y) var(--bs-control-padding-x);
+    color: var(--bs-control-fg);
+    background-color: var(--bs-control-action-bg);
+    border: 0;
+    border-inline-end: var(--bs-control-border-width) solid var(--bs-control-border-color);
+    border-radius: 0;
+    border-start-start-radius: calc(var(--bs-control-border-radius) - var(--bs-control-border-width));
+    border-end-start-radius: calc(var(--bs-control-border-radius) - var(--bs-control-border-width));
+    box-shadow: none;
+  }
+  .form-file > input[type=file],
+  .form-file > .form-file-text {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .form-file > input[type=file] {
+    grid-area: 1/1/2/-1;
+    border-radius: var(--bs-control-border-radius);
+    color: transparent !important;
+  }
+  .form-file > input[type=file]::file-selector-button {
+    display: none;
+  }
+  .form-file > input[type=file]::-webkit-file-upload-button {
+    display: none;
+  }
+  .form-file > .form-file-text {
+    grid-area: 1/2;
+    align-self: center;
+    display: block;
+    z-index: 6;
+    min-height: 0;
+    padding-block: 0;
+    padding-inline-end: calc(var(--bs-control-padding-x) + var(--bs-control-border-width));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    border: 0;
+    background: none !important;
+    box-shadow: none;
+  }
+  .form-file:has(> input:not(:disabled, [readonly])) > .form-file-button {
+    cursor: pointer;
+  }
+  .form-file:has(> input:not(:disabled, [readonly])):hover > .form-file-button {
+    background-color: var(--bs-control-action-hover-bg);
+  }
+  .form-file:has(> input:disabled) > .form-file-button,
+  .form-file:has(> input:disabled) > .form-file-text {
+    color: var(--bs-control-disabled-color);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .form-file > .form-file-button {
+      transition-property: var(--bs-control-transition-property);
+      transition-duration: var(--bs-control-transition-duration);
+      transition-timing-function: var(--bs-control-transition-timing);
+    }
+  }
+  .form-file > .valid-feedback,
+  .form-file > .warning-feedback,
+  .form-file > .invalid-feedback,
+  .form-file > .none-feedback {
+    grid-column: 1/-1;
+  }
   .b-file-picker > .input-group {
     flex-wrap: nowrap;
   }

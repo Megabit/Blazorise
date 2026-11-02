@@ -1,9 +1,100 @@
-@use "sass:map";
-@use "../variables" as *;
-@use "../mixins" as *;
+.form-file {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+
+    > .form-file-button {
+        grid-area: 1 / 1;
+        z-index: 6;
+        width: auto;
+        min-height: var(--bs-control-min-height);
+        margin-block: var(--bs-control-border-width);
+        margin-inline: var(--bs-control-border-width) 0;
+        padding: var(--bs-control-padding-y) var(--bs-control-padding-x);
+        color: var(--bs-control-fg);
+        background-color: var(--bs-control-action-bg);
+        border: 0;
+        border-inline-end: var(--bs-control-border-width) solid var(--bs-control-border-color);
+        border-radius: 0;
+        border-start-start-radius: calc(var(--bs-control-border-radius) - var(--bs-control-border-width));
+        border-end-start-radius: calc(var(--bs-control-border-radius) - var(--bs-control-border-width));
+        box-shadow: none;
+    }
+
+    > input[type=file],
+    > .form-file-text {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    > input[type=file] {
+        grid-area: 1 / 1 / 2 / -1;
+        border-radius: var(--bs-control-border-radius);
+
+        // Keep the native input interactive beneath the localized selection text.
+        color: transparent !important;
+
+        &::file-selector-button {
+            display: none;
+        }
+
+        &::-webkit-file-upload-button {
+            display: none;
+        }
+    }
+
+    > .form-file-text {
+        grid-area: 1 / 2;
+        align-self: center;
+        display: block;
+        z-index: 6;
+        min-height: 0;
+        padding-block: 0;
+        padding-inline-end: calc(var(--bs-control-padding-x) + var(--bs-control-border-width));
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        pointer-events: none;
+        border: 0;
+        background: none !important;
+        box-shadow: none;
+    }
+
+    &:has(> input:not(:disabled, [readonly])) {
+        > .form-file-button {
+            cursor: pointer;
+        }
+
+        &:hover > .form-file-button {
+            background-color: var(--bs-control-action-hover-bg);
+        }
+    }
+
+    &:has(> input:disabled) {
+        > .form-file-button,
+        > .form-file-text {
+            color: var(--bs-control-disabled-color);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        > .form-file-button {
+            transition-property: var(--bs-control-transition-property);
+            transition-duration: var(--bs-control-transition-duration);
+            transition-timing-function: var(--bs-control-transition-timing);
+        }
+    }
+
+    > .valid-feedback,
+    > .warning-feedback,
+    > .invalid-feedback,
+    > .none-feedback {
+        grid-column: 1 / -1;
+    }
+}
 
 .b-file-picker {
-    > .input-group{
+    > .input-group {
         flex-wrap: nowrap;
     }
 }

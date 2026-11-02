@@ -1,9 +1,7 @@
 @inherits Blazorise.FileInput
 <Control Role="ControlRole.File" Class="@WrapperClassNames" Style="@WrapperStyleNames">
-    <Label Type="LabelType.File" For="@ElementId">
-        <Span TextColor="TextColor.Muted">
-            @BrowseButtonString
-        </Span>
+    <Label Type="LabelType.File" For="@ElementId" Class="@BrowseButtonClassNames">
+        @BrowseButtonString
         @ChildContent
     </Label>
     <Span Class="@SelectionClassNames" Style="@StyleNames" aria-hidden="true">@SelectionTextString</Span>
