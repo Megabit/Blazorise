@@ -18,7 +18,7 @@ body.modal-open {
     overflow-y: auto;
     visibility: hidden;
     pointer-events: none;
-    transition: visibility 0s linear var(--modal-animation-duration, var(--mui-duration-normal));
+    transition: motion-transition(visibility 0s linear var(--modal-animation-duration, var(--mui-duration-normal)));
 }
 
 .mui-modal:is(.mui-modal-visible, .mui-modal-showing, .mui-modal-hiding) {
@@ -42,7 +42,7 @@ body.modal-open {
 @supports (transition-behavior: allow-discrete) {
     .mui-modal {
         display: none;
-        transition: visibility 0s linear var(--modal-animation-duration, var(--mui-duration-normal)), display var(--modal-animation-duration, var(--mui-duration-normal)) allow-discrete;
+        transition: motion-transition(visibility 0s linear var(--modal-animation-duration, var(--mui-duration-normal)), display var(--modal-animation-duration, var(--mui-duration-normal)) allow-discrete);
         transition-behavior: allow-discrete;
     }
 
@@ -72,12 +72,12 @@ body.modal-open {
     }
 
     &-backdrop.mui-modal-backdrop-fade {
-        transition: opacity var(--modal-animation-duration, var(--mui-duration-normal)) linear;
+        transition: motion-transition(opacity var(--modal-animation-duration, var(--mui-duration-normal)) linear);
     }
 
     &-backdrop.mui-modal-backdrop-visible {
         opacity: 1;
-        animation: mui-modal-backdrop-fade-in var(--modal-animation-duration, var(--mui-duration-normal)) linear;
+        animation: motion-animation(mui-modal-backdrop-fade-in var(--modal-animation-duration, var(--mui-duration-normal)) linear);
     }
 }
 
@@ -107,7 +107,7 @@ body.modal-open {
         overflow: visible;
         opacity: 0;
         transform: translateY(1rem) scale(0.98);
-        transition: transform var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid), opacity var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid);
+        transition: motion-transition(transform var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid), opacity var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid));
     }
 
     &-content > .focus-trap {
@@ -122,7 +122,7 @@ body.modal-open {
 
 .mui-modal {
     &.mui-modal-showing > .mui-modal-content {
-        animation: mui-modal-content-enter var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid);
+        animation: motion-animation(mui-modal-content-enter var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid));
     }
 
     &.mui-modal-hiding > .mui-modal-content {
@@ -245,7 +245,7 @@ body.modal-open {
         color: var(--mui-on-surface-variant);
         background-color: transparent;
         cursor: pointer;
-        transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal));
     }
 
     &-header > .mui-button-close::before {

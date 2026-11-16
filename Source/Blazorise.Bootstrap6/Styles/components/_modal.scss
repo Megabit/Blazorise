@@ -1,5 +1,19 @@
 // Blazorise owns visibility and interaction; Bootstrap supplies visual tokens.
 .dialog {
+    @starting-style {
+        &:not(.dialog-instant)[open]:not(.hiding) {
+            opacity: 0;
+
+            &.dialog-slide-down {
+                transform: translateY(-3rem);
+            }
+
+            &.dialog-slide-up {
+                transform: translateY(3rem);
+            }
+        }
+    }
+
     &-instant {
         &, &::backdrop {
             transition-duration: 0s;

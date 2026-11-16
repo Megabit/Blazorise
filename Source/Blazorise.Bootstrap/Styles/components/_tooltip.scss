@@ -74,8 +74,8 @@
     visibility: var(--tooltip-state-visibility);
     pointer-events: none;
     transition-property: opacity, scale, translate, filter, visibility, display;
-    transition-duration: var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), 0ms, 0ms;
-    transition-delay: var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-visibility-delay), var(--tooltip-state-visibility-delay);
+    transition-duration: motion-duration(var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), 0ms, 0ms);
+    transition-delay: motion-duration(var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-visibility-delay), var(--tooltip-state-visibility-delay));
     transition-timing-function: linear, linear, linear, linear, linear, linear;
     transition-behavior: allow-discrete;
 
@@ -388,11 +388,5 @@
                 border-left-color: var(--tooltip-bg, #{$tooltip-arrow-color});
             }
         }
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tooltip {
-        transition-duration: 0ms;
     }
 }

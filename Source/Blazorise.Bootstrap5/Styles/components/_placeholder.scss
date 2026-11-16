@@ -1,0 +1,5 @@
+.placeholder-glow .placeholder,
+.placeholder-wave {
+    animation-duration: motion-duration(2s);
+    animation-iteration-count: var(--bs-reduced-motion-iterations, infinite);
+}

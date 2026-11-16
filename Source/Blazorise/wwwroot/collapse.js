@@ -1,4 +1,4 @@
-import { getRequiredElement } from "./utilities.js?v=__BLAZORISE_VERSION__";
+import { getRequiredElement, prefersReducedMotion } from "./utilities.js?v=__BLAZORISE_VERSION__";
 
 const instances = new Map();
 
@@ -35,7 +35,7 @@ export function initialize(element, elementId, options) {
     });
 
     instance.onReducedMotion = () => {
-        if (instance.reducedMotion.matches)
+        if (prefersReducedMotion())
             finish(instance);
     };
 
@@ -84,7 +84,7 @@ function transition(instance, visible) {
     const easings = style.transitionTimingFunction.match(/cubic-bezier\([^)]+\)|steps\([^)]+\)|[^,]+/g);
     const index = Math.max(0, properties.findIndex(property => property === "height" || property === "all"));
     const durationString = durations[index % durations.length].trim();
-    const duration = instance.reducedMotion.matches || !properties.some(property => property === "height" || property === "all")
+    const duration = prefersReducedMotion() || !properties.some(property => property === "height" || property === "all")
         ? 0
         : parseFloat(durationString) * (durationString.endsWith("ms") ? 1 : 1000);
 

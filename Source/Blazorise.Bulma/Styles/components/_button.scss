@@ -51,7 +51,6 @@
             }
         }
 
-
         &.is-loading {
             &::after {
                 border-color: transparent transparent #fff #fff !important;
@@ -364,4 +363,12 @@ label.button.is-custom:has(input:focus-visible) {
         opacity: var(--bulma-button-disabled-opacity, .5);
         text-decoration: none;
     }
+}
+
+.button {
+    --bulma-duration: var(--bulma-reduced-motion-duration, var(--bulma-duration-normal));
+}
+
+.button.is-loading::after {
+    animation-duration: motion-loading-duration(500ms);
 }

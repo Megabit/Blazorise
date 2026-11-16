@@ -1,5 +1,7 @@
+@use "../mixins" as *;
+
 .accordion-collapse.collapsing {
-    transition-duration: var(--bs-accordion-panel-transition-duration, .35s);
+    transition-duration: motion-duration(var(--bs-accordion-panel-transition-duration, .35s));
 }
 
 .accordion-item.active > .accordion-heading > .accordion-toggle::after {
@@ -22,11 +24,5 @@
 
 .accordion-collapse,
 .accordion-collapse > .accordion-body {
-    transition-duration: var(--bs-accordion-panel-transition-duration, .2s);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .accordion-collapse {
-        transition-duration: 0s;
-    }
+    transition-duration: motion-duration(var(--bs-accordion-panel-transition-duration, .2s));
 }

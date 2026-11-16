@@ -38,3 +38,7 @@
         }
     }
 }
+
+.ant-breadcrumb-item a {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}

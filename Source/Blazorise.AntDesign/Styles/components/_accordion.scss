@@ -4,12 +4,12 @@
         grid-template-rows: 1fr;
         overflow: hidden;
         opacity: 1;
-        transition: grid-template-rows var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), opacity var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+        transition: motion-transition(grid-template-rows var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), opacity var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
 
         > .ant-collapse-body {
             min-height: 0;
             overflow: hidden;
-            transition: padding-block var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+            transition: motion-transition(padding-block var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
         }
 
         &.ant-collapse-panel-hidden {
@@ -70,12 +70,8 @@
     > .ant-collapse-header .ant-accordion-toggle,
     > .ant-collapse-header .ant-accordion-toggle::after,
     > .ant-collapse-header .ant-collapse-arrow > svg {
-        transition-duration: var(--ant-accordion-animation-duration);
+        transition-duration: motion-duration(var(--ant-accordion-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }
 
@@ -84,11 +80,7 @@
     > .ant-collapse-panel > .ant-collapse-body,
     > .ant-collapse-header,
     > .ant-collapse-header .ant-collapse-arrow > svg {
-        transition-duration: var(--ant-collapse-animation-duration);
+        transition-duration: motion-duration(var(--ant-collapse-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }

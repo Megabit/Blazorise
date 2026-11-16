@@ -92,7 +92,7 @@
         background: var(--ant-segmented-thumb-bg);
         border-radius: var(--ant-border-radius-sm);
         box-shadow: var(--ant-segmented-thumb-box-shadow);
-        transition: transform var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), width var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), height var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), opacity var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+        transition: motion-transition(transform var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), width var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), height var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), opacity var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
     }
 
     .ant-segmented-item-input {
@@ -167,4 +167,13 @@
     &.ant-segmented-item-disabled {
         opacity: .5;
     }
+}
+
+.ant-radio,
+.ant-radio-button-wrapper {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}
+
+.ant-radio::after {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
 }

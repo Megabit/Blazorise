@@ -1,0 +1,77 @@
+// Native framework motion is scoped to the element that animates.
+.form-control {
+    transition: motion-transition($input-transition);
+}
+
+.btn {
+    transition: motion-transition($btn-transition);
+}
+
+.fade {
+    transition: motion-transition($transition-fade);
+}
+
+.collapsing {
+    transition: motion-transition($transition-collapse);
+}
+
+.modal.fade .modal-dialog {
+    transition: motion-transition($modal-transition);
+}
+
+.carousel-item {
+    transition: motion-transition($carousel-transition);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    transition: motion-transition($carousel-control-transition);
+}
+
+.progress-bar-animated {
+    animation: motion-animation($progress-bar-animation-timing progress-bar-stripes);
+}
+
+.custom-switch .custom-control-label::after {
+    transition: motion-transition(transform .15s ease-in-out, $custom-forms-transition);
+}
+
+.custom-control-label::before,
+.custom-file-label,
+.custom-select {
+    transition: motion-transition($custom-forms-transition);
+}
+
+.badge {
+    transition: motion-transition($badge-transition);
+}
+
+.progress-bar {
+    transition: motion-transition($progress-bar-transition);
+}
+
+.carousel-fade .active.carousel-item-left,
+.carousel-fade .active.carousel-item-right {
+    transition: motion-transition(opacity 0s $carousel-transition-duration);
+}
+
+.carousel-indicators li {
+    transition: motion-transition($carousel-indicator-transition);
+}
+
+.spinner-border,
+.spinner-grow {
+    animation-duration: motion-loading-duration(.75s);
+}
+
+.custom-range::-webkit-slider-thumb {
+    transition: motion-transition($custom-forms-transition);
+}
+
+.custom-range::-moz-range-thumb {
+    transition: motion-transition($custom-forms-transition);
+}
+
+.custom-range::-ms-thumb {
+    transition: motion-transition($custom-forms-transition);
+}

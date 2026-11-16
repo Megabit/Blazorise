@@ -59,18 +59,12 @@
             box-shadow: $custom-range-thumb-box-shadow;
             pointer-events: auto;
             cursor: pointer;
-            transition: background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+            transition: motion-transition(background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out);
             -webkit-appearance: none;
             appearance: none;
 
             &:active {
                 background-color: $custom-range-thumb-active-bg;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            &::-webkit-slider-thumb {
-                transition: none;
             }
         }
 
@@ -102,16 +96,10 @@
             box-shadow: $custom-range-thumb-box-shadow;
             pointer-events: auto;
             cursor: pointer;
-            transition: background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+            transition: motion-transition(background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out);
 
             &:active {
                 background-color: $custom-range-thumb-active-bg;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            &::-moz-range-thumb {
-                transition: none;
             }
         }
 

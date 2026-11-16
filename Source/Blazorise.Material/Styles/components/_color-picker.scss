@@ -45,7 +45,7 @@
 
         opacity: 1;
         transition-property: opacity;
-        transition-duration: var(--mui-duration-faster);
+        transition-duration: motion-duration(var(--mui-duration-faster));
         transition-timing-function: var(--mui-curve-decelerate-min);
 
         @starting-style {
@@ -53,11 +53,7 @@
         }
 
         &[data-animation-duration] {
-            @include component-animation-duration(var(--mui-dropdown-animation-duration));
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            transition: none;
+            @include component-transition-duration(var(--mui-dropdown-animation-duration));
         }
 
         @supports (position-anchor: --material-color-picker-anchor) and (anchor-scope: --material-color-picker-anchor) {

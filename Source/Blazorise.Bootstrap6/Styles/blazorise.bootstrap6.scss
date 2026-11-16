@@ -1,6 +1,9 @@
 // Keep provider corrections below application utilities in Bootstrap’s native layer order.
 @layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
 
+// Motion policy includes native transition declarations and reduced-motion overrides.
+@import "components/motion";
+
 // Card compatibility also restores margins from before Bootstrap's component layer.
 @import "components/card";
 

@@ -490,7 +490,7 @@
         font-size: .75rem;
         line-height: 1;
         cursor: pointer;
-        transition: $btn-transition;
+        transition: motion-transition($btn-transition);
 
         + .datepicker-time-button {
             border-block-start: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);

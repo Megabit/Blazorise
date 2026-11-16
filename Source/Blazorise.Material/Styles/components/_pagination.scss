@@ -46,7 +46,7 @@
             text-decoration: none;
             user-select: none;
             cursor: pointer;
-            transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal), opacity var(--mui-duration-normal);
+            transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal), opacity var(--mui-duration-normal));
         }
 
         > .mui-pagination-link:hover {

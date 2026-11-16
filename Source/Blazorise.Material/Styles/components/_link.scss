@@ -4,7 +4,7 @@ $mui-text-link-selector: 'a:not(.mui-button, .button, .mui-chip, .chip, .mui-bar
     color: var(--mui-primary);
     text-decoration: none;
     line-height: inherit;
-    transition: color var(--mui-duration-fast), opacity var(--mui-duration-fast);
+    transition: motion-transition(color var(--mui-duration-fast), opacity var(--mui-duration-fast));
 }
 
 #{$mui-text-link-selector}:hover {

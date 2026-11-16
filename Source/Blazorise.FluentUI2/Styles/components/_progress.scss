@@ -43,7 +43,7 @@
         background-color: var(--colorCompoundBrandBackground);
         transition-timing-function: ease;
         transition-property: width;
-        transition-duration: 0.3s;
+        transition-duration: motion-duration(0.3s);
         height: 100%;
         border-top-left-radius: inherit;
         border-top-right-radius: inherit;
@@ -68,14 +68,14 @@
         }
 
         &-animated {
-            animation: 1s linear infinite progress-bar-stripes;
+            animation: motion-animation(1s linear infinite progress-bar-stripes);
         }
 
         &-indeterminate {
             position: relative;
-            animation-iteration-count: infinite;
+            animation-iteration-count: var(--fui-reduced-motion-iterations, infinite);
             animation-timing-function: linear;
-            animation-duration: 3s;
+            animation-duration: motion-duration(3s);
             animation-name: progress-bar-indeterminate;
             background-image: linear-gradient( to right, var(--colorNeutralBackground6) 0%, var(--colorTransparentBackground) 50%, var(--colorNeutralBackground6) 100% );
             max-width: 33%;
@@ -120,11 +120,11 @@
         width: 0;
         height: 100%;
         background-color: var(--colorBrandBackground);
-        transition: width var(--durationSlow);
+        transition: motion-transition(width var(--durationSlow));
 
         &.fui-PageProgress__indicator--indeterminate {
             width: 30%;
-            animation: fui-page-progress 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            animation: motion-animation(fui-page-progress 2s cubic-bezier(0.4, 0, 0.2, 1) infinite);
         }
 
         @each $name, $value in $background-theme-colors {

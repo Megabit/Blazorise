@@ -252,7 +252,7 @@ export function scrollElementIntoView(elementId, smooth) {
         var scrollableParent = getScrollableParent(element);
 
         if (scrollableParent) {
-            var behavior = smooth ? "smooth" : "instant";
+            var behavior = smooth && !prefersReducedMotion() ? "smooth" : "instant";
             scrollableParent.scrollTo({ top: top, behavior: behavior });
         }
     }
@@ -297,7 +297,7 @@ export function scrollElementIntoViewForOnScreenKeyboard(elementId, keyboardElem
 
         const scrollableParent = getScrollableParentForOnScreenKeyboard(element);
         const adjustment = Math.ceil(keyboardRect.height + safeMargin);
-        const behavior = prefersReducedMotion() ? "auto" : "smooth";
+        const behavior = prefersReducedMotion() ? "instant" : "smooth";
 
         applyOnScreenKeyboardScrollAdjustment(scrollableParent, adjustment);
 
@@ -337,8 +337,22 @@ function isScrollableElement(element) {
     return /(auto|scroll|overlay)/.test(overflowY) && element.scrollHeight > element.clientHeight;
 }
 
-function prefersReducedMotion() {
-    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export function initializeAccessibility(reducedMotion) {
+    document.documentElement.setAttribute("data-reduced-motion", reducedMotion);
+}
+
+export function prefersReducedMotion() {
+    const reducedMotion = document.documentElement.getAttribute("data-reduced-motion");
+
+    if (reducedMotion === "always") {
+        return true;
+    }
+
+    if (reducedMotion === "never") {
+        return false;
+    }
+
+    return !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
 
 function getDocumentScrollTarget() {

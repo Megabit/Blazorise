@@ -66,7 +66,7 @@
         user-select: none;
         cursor: pointer;
         outline: none;
-        transition: color var(--mui-duration-normal), background-color var(--mui-duration-normal);
+        transition: motion-transition(color var(--mui-duration-normal), background-color var(--mui-duration-normal));
     }
 
     &:not(.mui-tabs-pills) > .mui-tab-item > .mui-tab-link:hover {
@@ -105,7 +105,7 @@
         pointer-events: none;
         border-radius: var(--mui-tabs-indicator-size);
         background-color: var(--mui-tabs-active-color);
-        transition: opacity var(--mui-duration-normal);
+        transition: motion-transition(opacity var(--mui-duration-normal));
     }
 }
 
@@ -200,7 +200,7 @@
 
     &-panel.mui-tab-panel-active {
         display: block;
-        animation: mui-tab-panel-fade-in var(--mui-duration-normal) var(--mui-curve-decelerate-min);
+        animation: motion-animation(mui-tab-panel-fade-in var(--mui-duration-normal) var(--mui-curve-decelerate-min));
     }
 }
 

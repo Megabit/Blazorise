@@ -1,3 +1,5 @@
+@use "../mixins" as *;
+
 // The shared carousel lifecycle uses active/previous/next classes, not scroll-snap.
 .carousel.slide {
     position: relative;
@@ -20,7 +22,7 @@
             width: 100%;
             margin-inline-end: -100%;
             backface-visibility: hidden;
-            transition: transform var(--bs-carousel-animation-duration, .6s) ease-in-out;
+            transition: motion-transition(transform var(--bs-carousel-animation-duration, .6s) ease-in-out);
 
             &.active,
             &.carousel-item-next,
@@ -97,11 +99,5 @@
         bottom: 1.25rem;
         color: var(--bs-white);
         text-align: center;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .carousel.slide > .carousel-inner > .carousel-item {
-        transition-duration: 0s;
     }
 }

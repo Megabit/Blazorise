@@ -204,7 +204,7 @@
         font-size: .75rem;
         line-height: 1;
         cursor: pointer;
-        transition: $btn-transition;
+        transition: motion-transition($btn-transition);
 
         + .timepicker-button {
             border-block-start: var(--bs-border-width) solid var(--bs-border-color);

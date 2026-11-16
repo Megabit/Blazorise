@@ -958,6 +958,34 @@
   --fui-nav-item-min-height: 40px;
 }
 
+:root {
+  --fui-reduced-motion-duration: initial;
+  --fui-reduced-motion-transition: initial;
+  --fui-reduced-motion-animation: initial;
+  --fui-reduced-motion-iterations: initial;
+  --fui-reduced-motion-scroll-behavior: initial;
+  --fui-reduced-motion-loading-duration: initial;
+}
+
+:root[data-reduced-motion=always] {
+  --fui-reduced-motion-duration: 0s;
+  --fui-reduced-motion-transition: none;
+  --fui-reduced-motion-animation: none;
+  --fui-reduced-motion-iterations: 1;
+  --fui-reduced-motion-scroll-behavior: auto;
+  --fui-reduced-motion-loading-duration: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduced-motion=always], [data-reduced-motion=never]) {
+    --fui-reduced-motion-duration: 0s;
+    --fui-reduced-motion-transition: none;
+    --fui-reduced-motion-animation: none;
+    --fui-reduced-motion-iterations: 1;
+    --fui-reduced-motion-scroll-behavior: auto;
+    --fui-reduced-motion-loading-duration: 1.5s;
+  }
+}
 body:before {
   display: none;
   visibility: hidden;
@@ -1095,7 +1123,7 @@ html[data-theme=dark] .surface {
   font-weight: var(--fontWeightRegular);
   font-size: var(--fontSizeBase300);
   font-family: var(--fontFamilyBase);
-  transition: background-color var(--durationFaster) var(--curveEasyEase), color var(--durationFaster) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, background-color var(--durationFaster) var(--curveEasyEase), color var(--durationFaster) var(--curveEasyEase));
 }
 .fui-Accordion .fui-AccordionItem .fui-AccordionHeader .fui-AccordionHeader__button:hover {
   background-color: var(--colorSubtleBackgroundHover);
@@ -1116,7 +1144,7 @@ html[data-theme=dark] .surface {
 .fui-Accordion .fui-AccordionItem .fui-AccordionHeader .fui-AccordionHeader__button .fui-AccordionHeader__expandIcon > svg {
   display: inline;
   line-height: 0;
-  transition: transform var(--durationGentle) ease-out;
+  transition: var(--fui-reduced-motion-transition, transform var(--durationGentle) ease-out);
 }
 .fui-Accordion .fui-AccordionItem .fui-AccordionHeader .fui-AccordionHeader__button[aria-expanded=true] .fui-AccordionHeader__expandIcon > svg {
   transform: rotate(90deg);
@@ -1124,7 +1152,7 @@ html[data-theme=dark] .surface {
 .fui-Accordion .fui-AccordionItem .fui-AccordionPanel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows var(--durationGentle) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, grid-template-rows var(--durationGentle) var(--curveEasyEase));
   margin-inline: var(--spacingHorizontalM);
   margin-bottom: 0px;
   margin-top: 0px;
@@ -1143,35 +1171,16 @@ html[data-theme=dark] .surface {
 .fui-Accordion[data-animation-duration] > .fui-AccordionItem > .fui-AccordionHeader .fui-AccordionHeader__button,
 .fui-Accordion[data-animation-duration] > .fui-AccordionItem > .fui-AccordionHeader .fui-AccordionHeader__button::after,
 .fui-Accordion[data-animation-duration] > .fui-AccordionItem > .fui-AccordionHeader .fui-AccordionHeader__expandIcon > svg {
-  transition-duration: var(--fui-accordion-animation-duration);
+  transition-duration: var(--fui-reduced-motion-duration, var(--fui-accordion-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fui-Accordion[data-animation-duration] > .fui-AccordionItem,
-  .fui-Accordion[data-animation-duration] > .fui-AccordionItem > .fui-AccordionPanel,
-  .fui-Accordion[data-animation-duration] > .fui-AccordionItem > .fui-AccordionPanel > .fui-AccordionPanel__content,
-  .fui-Accordion[data-animation-duration] > .fui-AccordionItem > .fui-AccordionHeader,
-  .fui-Accordion[data-animation-duration] > .fui-AccordionItem > .fui-AccordionHeader .fui-AccordionHeader__button,
-  .fui-Accordion[data-animation-duration] > .fui-AccordionItem > .fui-AccordionHeader .fui-AccordionHeader__button::after,
-  .fui-Accordion[data-animation-duration] > .fui-AccordionItem > .fui-AccordionHeader .fui-AccordionHeader__expandIcon > svg {
-    transition-duration: 0s;
-  }
 }
 
 .fui-AccordionItem[data-animation-duration] > .fui-AccordionPanel,
 .fui-AccordionItem[data-animation-duration] > .fui-AccordionPanel > .card-body,
 .fui-AccordionItem[data-animation-duration] > .fui-AccordionHeader,
 .fui-AccordionItem[data-animation-duration] > .fui-AccordionHeader .fui-AccordionHeader__expandIcon > svg {
-  transition-duration: var(--fui-collapse-animation-duration);
+  transition-duration: var(--fui-reduced-motion-duration, var(--fui-collapse-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fui-AccordionItem[data-animation-duration] > .fui-AccordionPanel,
-  .fui-AccordionItem[data-animation-duration] > .fui-AccordionPanel > .card-body,
-  .fui-AccordionItem[data-animation-duration] > .fui-AccordionHeader,
-  .fui-AccordionItem[data-animation-duration] > .fui-AccordionHeader .fui-AccordionHeader__expandIcon > svg {
-    transition-duration: 0s;
-  }
 }
 
 .fui-Input {
@@ -1461,21 +1470,12 @@ html[data-theme=dark] .surface {
 }
 
 .fui-MessageBar[data-animation-duration] {
-  transition-duration: var(--fui-alert-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--fui-alert-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fui-MessageBar[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--fui-reduced-motion-duration, var(--fui-alert-animation-duration)) !important;
+  transition-delay: var(--fui-reduced-motion-duration, 0s) !important;
 }
 
 .fui-MessageBar[data-visible] {
-  transition: opacity var(--durationNormal) var(--curveEasyEase), transform var(--durationNormal) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, opacity var(--durationNormal) var(--curveEasyEase), transform var(--durationNormal) var(--curveEasyEase));
   transition-property: opacity, transform, display;
   transition-behavior: allow-discrete;
   opacity: 1 !important;
@@ -1520,13 +1520,6 @@ html[data-theme=dark] .surface {
 }
 .fui-MessageBar[data-visible][data-animation-duration="0"] {
   transition: none !important;
-  animation: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fui-MessageBar[data-visible] {
-    transition: none !important;
-    animation: none !important;
-  }
 }
 .fui-MessageBar[data-visible] {
   transform: none;
@@ -2138,7 +2131,7 @@ html[data-theme=dark] .surface {
   z-index: var(--zIndexNavigation);
 }
 .fui-NavDrawer.fui-NavDrawer-vertical-inline:not(.fui-NavDrawer-initial), .fui-NavDrawer.fui-NavDrawer-vertical-popout:not(.fui-NavDrawer-initial), .fui-NavDrawer.fui-NavDrawer-vertical-small:not(.fui-NavDrawer-initial) {
-  transition: inline-size var(--durationNormal) var(--curveEasyEase), min-inline-size var(--durationNormal) var(--curveEasyEase), max-inline-size var(--durationNormal) var(--curveEasyEase), visibility var(--durationFast) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, inline-size var(--durationNormal) var(--curveEasyEase), min-inline-size var(--durationNormal) var(--curveEasyEase), max-inline-size var(--durationNormal) var(--curveEasyEase), visibility var(--durationFast) var(--curveEasyEase));
 }
 .fui-NavDrawer .fui-NavDrawerHeader {
   position: relative;
@@ -2219,7 +2212,7 @@ html[data-theme=dark] .surface {
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--durationFaster) var(--curveLinear);
+  transition: var(--fui-reduced-motion-transition, background-color var(--durationFaster) var(--curveLinear));
 }
 .fui-NavDrawer :is(.fui-NavItem, .fui-NavCategoryItem, .fui-NavSubItem):hover {
   color: var(--fui-nav-foreground-hover);
@@ -2367,7 +2360,7 @@ html[data-theme=dark] .surface {
   justify-content: center;
   pointer-events: none;
   transform-origin: center;
-  transition: opacity var(--durationNormal) var(--curveEasyEase), scale var(--durationNormal) var(--curveEasyEase), filter var(--durationNormal) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, opacity var(--durationNormal) var(--curveEasyEase), scale var(--durationNormal) var(--curveEasyEase), filter var(--durationNormal) var(--curveEasyEase));
 }
 .fui-NavDrawer .fui-NavCategoryItem__expandIconLayer > *,
 .fui-NavDrawer .fui-NavCategoryItem__expandIconLayer svg {
@@ -2516,7 +2509,7 @@ html[data-theme=dark] .surface {
   font: inherit;
   cursor: pointer;
   z-index: 2;
-  transition: inline-size var(--durationFast) var(--curveEasyEase), color var(--durationFast) var(--curveEasyEase), background-color var(--durationFast) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, inline-size var(--durationFast) var(--curveEasyEase), color var(--durationFast) var(--curveEasyEase), background-color var(--durationFast) var(--curveEasyEase));
 }
 .fui-NavDrawer .fui-NavDrawer__toggler:hover {
   color: var(--fui-nav-foreground-hover);
@@ -2572,7 +2565,7 @@ html[data-theme=dark] .surface {
   display: grid;
   grid-template-rows: 0fr;
   inline-size: 100%;
-  transition: grid-template-rows var(--durationNormal) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, grid-template-rows var(--durationNormal) var(--curveEasyEase));
 }
 .fui-NavDrawer.fui-NavDrawer-vertical-inline:not([data-collapse]) .fui-NavSubItemGroupContainer[data-visible=true] {
   grid-template-rows: 1fr;
@@ -2638,7 +2631,7 @@ html[data-theme=dark] .surface {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity var(--durationFast) var(--curveDecelerateMid), visibility var(--durationFast) var(--curveDecelerateMid);
+  transition: var(--fui-reduced-motion-transition, opacity var(--durationFast) var(--curveDecelerateMid), visibility var(--durationFast) var(--curveDecelerateMid));
 }
 .fui-NavDrawer.fui-NavDrawer-vertical-popout:not([data-collapse]) .fui-NavCategory > .fui-NavSubItemGroupContainer > :is(.fui-NavSubItemGroup-open, [data-visible=true]),
 .fui-NavDrawer.fui-NavDrawer-vertical-popout:not([data-collapse]) .fui-NavSubCategory > .fui-NavSubItemGroupContainer > :is(.fui-NavSubItemGroup-open, [data-visible=true]), .fui-NavDrawer.fui-NavDrawer-vertical-small .fui-NavCategory > .fui-NavSubItemGroupContainer > :is(.fui-NavSubItemGroup-open, [data-visible=true]),
@@ -2838,18 +2831,6 @@ html[data-theme=dark] .surface {
     display: inline-flex;
   }
 }
-@media screen and (prefers-reduced-motion: reduce) {
-  :where(.fui-NavDrawer,
-  .fui-NavItem,
-  .fui-NavCategoryItem,
-  .fui-NavSubItem,
-  .fui-NavSubItemGroupContainer,
-  .fui-NavSubItemGroup,
-  .fui-NavCategoryItem__expandIconLayer,
-  .fui-NavDrawer__toggler) {
-    transition-duration: 0.01ms !important;
-  }
-}
 @media (forced-colors: active) {
   .fui-NavDrawer {
     color: CanvasText;
@@ -2953,7 +2934,7 @@ html[data-theme=dark] .surface {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--durationFaster) var(--curveLinear);
+  transition: var(--fui-reduced-motion-transition, background-color var(--durationFaster) var(--curveLinear));
 }
 .fui-NavigationBar :is(.fui-NavigationBar__link,
 .fui-NavigationBar__dropdown-toggle,
@@ -3082,7 +3063,7 @@ html[data-theme=dark] .surface {
   border-radius: var(--borderRadiusMedium);
   font: inherit;
   cursor: pointer;
-  transition: background-color var(--durationFaster) var(--curveLinear);
+  transition: var(--fui-reduced-motion-transition, background-color var(--durationFaster) var(--curveLinear));
 }
 .fui-NavigationBar .fui-NavigationBar__toggler:hover,
 .fui-NavigationBar .fui-NavigationBar__mobileToggle:hover {
@@ -3111,7 +3092,7 @@ html[data-theme=dark] .surface {
   inline-size: var(--spacingHorizontalXL);
   block-size: var(--spacingVerticalXL);
   margin-inline-start: var(--spacingHorizontalXXS);
-  transition: rotate var(--durationFaster) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, rotate var(--durationFaster) var(--curveEasyEase));
 }
 .fui-NavigationBar .fui-NavigationBar__toggleIcon > svg {
   inline-size: var(--spacingHorizontalXL);
@@ -3181,7 +3162,7 @@ html[data-theme=dark] .surface {
   border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
   border-radius: var(--borderRadiusMedium);
   box-shadow: var(--shadow16);
-  animation-duration: var(--durationFaster);
+  animation-duration: var(--fui-reduced-motion-duration, var(--durationFaster));
   animation-timing-function: var(--curveDecelerateMid);
   z-index: var(--zIndexDropdown);
 }
@@ -3216,7 +3197,7 @@ html[data-theme=dark] .surface {
   text-decoration: none;
   cursor: pointer;
   user-select: none;
-  transition: background-color var(--durationFaster) var(--curveLinear);
+  transition: var(--fui-reduced-motion-transition, background-color var(--durationFaster) var(--curveLinear));
 }
 .fui-NavigationBar .fui-NavigationBar__dropdown-item:hover, .fui-NavigationBar .fui-NavigationBar__dropdown-item[aria-expanded=true] {
   color: var(--fui-horizontal-menu-foreground);
@@ -3260,18 +3241,6 @@ html[data-theme=dark] .surface {
   scale: -1 1;
 }
 
-@media screen and (prefers-reduced-motion: reduce) {
-  :where(.fui-NavigationBar,
-  .fui-NavigationBar__link,
-  .fui-NavigationBar__dropdown-toggle,
-  .fui-NavigationBar__dropdown-menu,
-  .fui-NavigationBar__dropdown-item,
-  .fui-NavigationBar__toggleIcon,
-  .fui-NavigationBar__toggler) {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
 @media (forced-colors: active) {
   .fui-NavigationBar {
     color: CanvasText;
@@ -3430,7 +3399,7 @@ html[data-theme=dark] .surface {
   padding-top: var(--spacingHorizontalSNudge);
   text-decoration-line: none;
   text-wrap: nowrap;
-  transition-duration: var(--durationFaster);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationFaster));
   transition-property: background, border, color;
   transition-timing-function: var(--curveEasyEase);
   vertical-align: middle;
@@ -3460,7 +3429,7 @@ button {
   font-size: var(--fontSizeBase300);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase300);
-  transition-duration: var(--durationFaster);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationFaster));
   transition-property: background-color, border-color, color, box-shadow;
   transition-timing-function: var(--curveEasyEase);
   user-select: none;
@@ -3972,7 +3941,7 @@ button {
   border: var(--strokeWidthThicker) solid currentColor;
   border-right-color: transparent;
   border-radius: var(--borderRadiusCircular);
-  animation: var(--durationUltraSlow) linear infinite spinner-border;
+  animation: var(--fui-reduced-motion-loading-duration, var(--durationUltraSlow)) linear infinite spinner-border;
 }
 
 @keyframes spinner-border {
@@ -7379,7 +7348,7 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
   z-index: 1;
   color: var(--colorNeutralForegroundOnBrand);
   background-color: var(--colorBackgroundOverlay);
-  transition: background-color var(--durationFaster) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, background-color var(--durationFaster) var(--curveEasyEase));
   border-top-width: 0px;
   border-radius: var(--borderRadiusMedium);
   outline-width: 0px;
@@ -7439,13 +7408,13 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
   animation-name: carousel-slide-next;
   animation-timing-function: cubic-bezier(0, 0, 0, 1);
   animation-fill-mode: forwards;
-  animation-duration: 200ms;
+  animation-duration: var(--fui-reduced-motion-duration, 200ms);
 }
 .fui-Carousel .fui-Carousel__itemswrapper .fui-Carousel__itemscontainer .fui-Carousel__item-prev {
   animation-name: carousel-slide-prev;
   animation-timing-function: cubic-bezier(0, 0, 0, 1);
   animation-fill-mode: forwards;
-  animation-duration: 200ms;
+  animation-duration: var(--fui-reduced-motion-duration, 200ms);
 }
 .fui-Carousel .fui-Carousel__itemswrapper .fui-Carousel__itemscontainer .fui-Carousel__item > img {
   width: 100%;
@@ -7529,17 +7498,8 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
   }
 }
 .fui-Carousel[data-animation-duration] > .fui-Carousel__itemswrapper > .fui-Carousel__itemscontainer > .fui-Carousel__item {
-  transition-duration: var(--fui-carousel-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--fui-carousel-animation-duration) !important;
+  animation-duration: var(--fui-reduced-motion-duration, var(--fui-carousel-animation-duration)) !important;
   animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fui-Carousel[data-animation-duration] > .fui-Carousel__itemswrapper > .fui-Carousel__itemscontainer > .fui-Carousel__item {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
 }
 
 .fui-Checkbox {
@@ -7792,7 +7752,7 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
   text-align: start;
   opacity: 1;
   transition-property: opacity;
-  transition-duration: var(--durationSlower);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationSlower));
   transition-timing-function: var(--curveDecelerateMid);
 }
 @starting-style {
@@ -7801,22 +7761,8 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
   }
 }
 .fui-ColorPicker__menu[data-animation-duration] {
-  transition-duration: var(--fui-dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--fui-dropdown-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fui-ColorPicker__menu[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fui-ColorPicker__menu {
-    transition: none;
-  }
+  transition-duration: var(--fui-reduced-motion-duration, var(--fui-dropdown-animation-duration)) !important;
+  transition-delay: var(--fui-reduced-motion-duration, 0s) !important;
 }
 @supports (position-anchor: --fluent-color-picker-anchor) and (anchor-scope: --fluent-color-picker-anchor) {
   .fui-ColorPicker__menu {
@@ -8289,7 +8235,7 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
 }
 .fui-Dropdown:after {
   transition-timing-function: var(--curveAccelerateMid);
-  transition-duration: var(--durationUltraFast);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationUltraFast));
   transition-property: transform;
   transform: scaleX(0);
   clip-path: inset(calc(100% - 2px) 0px 0px);
@@ -8308,7 +8254,7 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
 }
 .fui-Dropdown:focus-within::after {
   transition-timing-function: var(--curveDecelerateMid);
-  transition-duration: var(--durationNormal);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationNormal));
   transition-property: transform;
   transform: scaleX(1);
 }
@@ -8603,7 +8549,7 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
   translate: var(--fui-positioning-slide-distance-x) var(--fui-positioning-slide-distance-y);
   pointer-events: none;
   transition-property: none;
-  transition-duration: var(--durationSlower);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationSlower));
   transition-timing-function: var(--curveDecelerateMid);
   padding-bottom: 4px;
   box-shadow: var(--shadow16);
@@ -8650,11 +8596,6 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
   .fui-Menu .fui-MenuPopover-show {
     opacity: 0;
     translate: var(--fui-positioning-slide-distance-x) var(--fui-positioning-slide-distance-y);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fui-Menu .fui-MenuPopover {
-    transition: none !important;
   }
 }
 .fui-Menu .fui-MenuPopover-position-strategy {
@@ -8782,19 +8723,8 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
 .fui-Menu[data-animation-duration] > .fui-MenuPopover,
 .fui-Menu[data-animation-duration] > .fui-MenuButton > .fui-MenuButton__menuIcon,
 .fui-Menu[data-animation-duration] > .fui-MenuButton > .fui-MenuButton__menuIcon > svg {
-  transition-duration: var(--fui-dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--fui-dropdown-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fui-Menu[data-animation-duration] > .fui-MenuPopover,
-  .fui-Menu[data-animation-duration] > .fui-MenuButton > .fui-MenuButton__menuIcon,
-  .fui-Menu[data-animation-duration] > .fui-MenuButton > .fui-MenuButton__menuIcon > svg {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--fui-reduced-motion-duration, var(--fui-dropdown-animation-duration)) !important;
+  transition-delay: var(--fui-reduced-motion-duration, 0s) !important;
 }
 
 .fui-DockLayout {
@@ -12849,14 +12779,14 @@ input::file-selector-button {
   clip-path: inset(calc(100% - 2px) 0px 0px);
   transform: scaleX(0);
   transition-property: transform;
-  transition-duration: var(--durationUltraFast);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationUltraFast));
   transition-timing-function: var(--curveAccelerateMid);
 }
 .fui-Input:focus-within::after,
 .fui-Textarea:focus-within::after {
   transform: scaleX(1);
   transition-property: transform;
-  transition-duration: var(--durationNormal);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationNormal));
   transition-timing-function: var(--curveDecelerateMid);
 }
 
@@ -13403,7 +13333,7 @@ input::file-selector-button {
   border-bottom-color: var(--colorBrandBackground);
   border-radius: var(--borderRadiusCircular);
   transform: translate3d(-50%, -50%, 0);
-  animation: fui-layout-spinner 1s linear infinite;
+  animation: fui-layout-spinner var(--fui-reduced-motion-loading-duration, 1s) linear infinite;
 }
 .fui-Layout__header, .fui-Layout__footer {
   color: var(--colorNeutralForeground1);
@@ -13774,17 +13704,17 @@ input::file-selector-button {
   display: none;
 }
 .fui-DialogSurface__backdrop-fade {
-  transition-duration: var(--modal-animation-duration, var(--durationGentle));
+  transition-duration: var(--fui-reduced-motion-duration, var(--modal-animation-duration, var(--durationGentle)));
   transition-timing-function: var(--curveLinear);
   transition-property: opacity;
 }
 .fui-DialogSurface__backdrop-show {
-  animation: fadein var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards;
+  animation: fadein var(--fui-reduced-motion-duration, var(--modal-animation-duration, var(--durationGentle))) cubic-bezier(0, 0, 0, 1) forwards;
   display: block;
   opacity: 1;
 }
 .fui-DialogSurface__backdrop-hide {
-  animation: fadeaway var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards;
+  animation: fadeaway var(--fui-reduced-motion-duration, var(--modal-animation-duration, var(--durationGentle))) cubic-bezier(0, 0, 0, 1) forwards;
   display: none;
 }
 
@@ -13823,15 +13753,15 @@ input::file-selector-button {
 .fui-DialogSurface-fade {
   transition-timing-function: var(--curveDecelerateMid);
   transition-property: opacity, transform, box-shadow;
-  transition-duration: var(--modal-animation-duration, var(--durationGentle));
+  transition-duration: var(--fui-reduced-motion-duration, var(--modal-animation-duration, var(--durationGentle)));
 }
 .fui-DialogSurface-show {
-  animation: fadein var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards;
+  animation: fadein var(--fui-reduced-motion-duration, var(--modal-animation-duration, var(--durationGentle))) cubic-bezier(0, 0, 0, 1) forwards;
   display: block;
   opacity: 1;
 }
 .fui-DialogSurface-hide {
-  animation: fadeaway var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards;
+  animation: fadeaway var(--fui-reduced-motion-duration, var(--modal-animation-duration, var(--durationGentle))) cubic-bezier(0, 0, 0, 1) forwards;
   display: none;
 }
 .fui-DialogSurface .fui-DialogBody {
@@ -14009,13 +13939,13 @@ input::file-selector-button {
   clip-path: inset(calc(100% - 2px) 0px 0px);
   transform: scaleX(0);
   transition-property: transform;
-  transition-duration: var(--durationUltraFast);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationUltraFast));
   transition-timing-function: var(--curveAccelerateMid);
 }
 .fui-SpinButton:not(.fui-Input .fui-SpinButton):focus-within::after {
   transform: scaleX(1);
   transition-property: transform;
-  transition-duration: var(--durationNormal);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationNormal));
   transition-timing-function: var(--curveDecelerateMid);
 }
 .fui-SpinButton:not(.fui-Input .fui-SpinButton):focus-within::after:active {
@@ -14117,7 +14047,7 @@ input::file-selector-button {
   transition-timing-function: var(--curveEasyEase);
   transition-property: opacity, visibility;
   opacity: 0;
-  transition-duration: var(--durationGentle);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationGentle));
   inset: 0px;
   position: fixed;
   background-color: rgba(0, 0, 0, 0.4);
@@ -14136,7 +14066,7 @@ input::file-selector-button {
   opacity: 0;
   will-change: transform, box-shadow, opacity, visibility;
   transition-property: transform, box-shadow, opacity, visibility;
-  transition-duration: var(--durationGentle);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationGentle));
   overflow: hidden;
   max-width: 100vw;
   height: auto;
@@ -14317,7 +14247,7 @@ input::file-selector-button {
   font-size: var(--fontSizeBase300);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase300);
-  transition-duration: var(--durationFaster);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationFaster));
   transition-property: background-color, border-color, color, box-shadow;
   transition-timing-function: var(--curveEasyEase);
   cursor: pointer;
@@ -14549,7 +14479,7 @@ input::file-selector-button {
   background-color: var(--colorCompoundBrandBackground);
   transition-timing-function: ease;
   transition-property: width;
-  transition-duration: 0.3s;
+  transition-duration: var(--fui-reduced-motion-duration, 0.3s);
   height: 100%;
   border-top-left-radius: inherit;
   border-top-right-radius: inherit;
@@ -14578,13 +14508,13 @@ input::file-selector-button {
   background-size: 1rem 1rem;
 }
 .fui-ProgressBar .fui-ProgressBar__bar-animated {
-  animation: 1s linear infinite progress-bar-stripes;
+  animation: var(--fui-reduced-motion-duration, 1s) linear var(--fui-reduced-motion-iterations, infinite) progress-bar-stripes;
 }
 .fui-ProgressBar .fui-ProgressBar__bar-indeterminate {
   position: relative;
-  animation-iteration-count: infinite;
+  animation-iteration-count: var(--fui-reduced-motion-iterations, infinite);
   animation-timing-function: linear;
-  animation-duration: 3s;
+  animation-duration: var(--fui-reduced-motion-duration, 3s);
   animation-name: progress-bar-indeterminate;
   background-image: linear-gradient(to right, var(--colorNeutralBackground6) 0%, var(--colorTransparentBackground) 50%, var(--colorNeutralBackground6) 100%);
   max-width: 33%;
@@ -14622,11 +14552,11 @@ input::file-selector-button {
   width: 0;
   height: 100%;
   background-color: var(--colorBrandBackground);
-  transition: width var(--durationSlow);
+  transition: var(--fui-reduced-motion-transition, width var(--durationSlow));
 }
 .fui-PageProgress__indicator.fui-PageProgress__indicator--indeterminate {
   width: 30%;
-  animation: fui-page-progress 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: fui-page-progress var(--fui-reduced-motion-duration, 2s) cubic-bezier(0.4, 0, 0.2, 1) var(--fui-reduced-motion-iterations, infinite);
 }
 .fui-PageProgress__indicator.fui-PageProgress__indicator--primary {
   background-color: var(--colorBrandBackground);
@@ -15066,7 +14996,7 @@ input::file-selector-button {
   border-top-right-radius: 0px;
   background-image: linear-gradient(0deg, var(--colorCompoundBrandStroke) 0%, var(--colorCompoundBrandStroke) 50%, transparent 50%, transparent 100%);
   transition-timing-function: var(--curveAccelerateMid);
-  transition-duration: var(--durationUltraFast);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationUltraFast));
   transition-property: transform;
   transform: scaleX(0);
   border-bottom-right-radius: var(--borderRadiusMedium);
@@ -15078,7 +15008,7 @@ input::file-selector-button {
 .fui-Select:focus-within::after {
   transform: scaleX(1);
   transition-property: transform;
-  transition-duration: var(--durationNormal);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationNormal));
   transition-timing-function: var(--curveDecelerateMid);
 }
 .fui-Select-error .fui-Select__select {
@@ -15247,8 +15177,8 @@ input::file-selector-button {
   background-image: linear-gradient(to right, var(--colorNeutralStencil1) 0%, var(--colorNeutralStencil2) 50%, var(--colorNeutralStencil1) 100%);
   animation-name: skeleton-wave-anim;
   animation-timing-function: ease-in-out;
-  animation-duration: 3s;
-  animation-iteration-count: infinite;
+  animation-duration: var(--fui-reduced-motion-duration, 3s);
+  animation-iteration-count: var(--fui-reduced-motion-iterations, infinite);
   position: absolute;
   display: block;
   content: "";
@@ -15256,10 +15186,10 @@ input::file-selector-button {
 }
 .fui-Skeleton-pulse .fui-SkeletonItem::after {
   background-color: var(--colorNeutralStencil1);
-  animation-duration: 1s;
+  animation-duration: var(--fui-reduced-motion-duration, 1s);
   animation-name: skeleton-pulse-anim;
   animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
+  animation-iteration-count: var(--fui-reduced-motion-iterations, infinite);
   position: absolute;
   display: block;
   content: "";
@@ -15987,7 +15917,7 @@ input::file-selector-button {
   height: 20px;
   margin: var(--spacingVerticalS) var(--spacingHorizontalS);
   pointer-events: none;
-  transition-duration: var(--durationNormal);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationNormal));
   transition-timing-function: var(--curveEasyEase);
   transition-property: background-color, border-color, color;
   width: 40px;
@@ -15995,7 +15925,7 @@ input::file-selector-button {
 .fui-Switch__input ~ .fui-Switch__indicator .fui-Switch__indicator__icon {
   display: inline;
   line-height: 0;
-  transition-duration: var(--durationNormal);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationNormal));
   transition-timing-function: var(--curveEasyEase);
   transition-property: transform;
 }
@@ -16524,7 +16454,7 @@ td:focus {
   line-height: var(--lineHeightBase300);
   font-size: var(--fontSizeBase300);
   font-family: var(--fontFamilyBase);
-  transition: background-color var(--durationFaster) var(--curveEasyEase), color var(--durationFaster) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, background-color var(--durationFaster) var(--curveEasyEase), color var(--durationFaster) var(--curveEasyEase));
 }
 .fui-TabList .fui-Tab.fui-Tab-top::before {
   right: var(--spacingHorizontalM);
@@ -16599,7 +16529,7 @@ td:focus {
   transform: translateX(var(--fui-Tab__indicator--offset)) scaleX(var(--fui-Tab__indicator--scale));
   transform-origin: left center;
   transition-timing-function: var(--curveDecelerateMax);
-  transition-duration: var(--durationSlow);
+  transition-duration: var(--fui-reduced-motion-duration, var(--durationSlow));
   transition-property: transform;
   background-color: var(--colorCompoundBrandStroke);
   z-index: 1;
@@ -16790,8 +16720,8 @@ td:focus {
 }
 .fui-ToastContainer.fui-ToastContainer-hide {
   animation-name: toast-exit-1, toast-exit-2;
-  animation-delay: 0ms, var(--fui-toast-animation-duration);
-  animation-duration: var(--fui-toast-animation-duration), calc(var(--fui-toast-animation-duration) / 2);
+  animation-delay: var(--fui-reduced-motion-duration, 0ms, var(--fui-toast-animation-duration));
+  animation-duration: var(--fui-reduced-motion-duration, var(--fui-toast-animation-duration), calc(var(--fui-toast-animation-duration) / 2));
   opacity: 0;
 }
 .fui-ToastContainer.fui-ToastContainer-hide:not(.fui-ToastContainer-hiding) {
@@ -16799,8 +16729,8 @@ td:focus {
 }
 .fui-ToastContainer.fui-ToastContainer-show {
   animation-name: toast-enter-1, toast-enter-2;
-  animation-delay: 0ms, calc(var(--fui-toast-animation-duration) / 2);
-  animation-duration: calc(var(--fui-toast-animation-duration) / 2), var(--fui-toast-animation-duration);
+  animation-delay: var(--fui-reduced-motion-duration, 0ms, calc(var(--fui-toast-animation-duration) / 2));
+  animation-duration: var(--fui-reduced-motion-duration, calc(var(--fui-toast-animation-duration) / 2), var(--fui-toast-animation-duration));
   opacity: 1;
 }
 .fui-ToastContainer .fui-Toast {
@@ -16825,7 +16755,7 @@ td:focus {
   font-weight: var(--fontWeightSemibold);
   color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground1);
-  animation-duration: var(--fui-toast-animation-duration);
+  animation-duration: var(--fui-reduced-motion-duration, var(--fui-toast-animation-duration));
   animation-play-state: paused;
 }
 .fui-ToastContainer .fui-Toast.fui-Toast-showing {
@@ -16909,8 +16839,8 @@ td:focus {
   visibility: var(--fui-tooltip-state-visibility);
   pointer-events: none;
   transition-property: opacity, scale, translate, filter, visibility, display;
-  transition-duration: var(--fui-tooltip-fade-duration, 0ms), var(--fui-tooltip-fade-duration, 0ms), var(--fui-tooltip-fade-duration, 0ms), var(--fui-tooltip-fade-duration, 0ms), 0ms, 0ms;
-  transition-delay: var(--fui-tooltip-state-opacity-delay), var(--fui-tooltip-state-opacity-delay), var(--fui-tooltip-state-opacity-delay), var(--fui-tooltip-state-opacity-delay), var(--fui-tooltip-state-visibility-delay), var(--fui-tooltip-state-visibility-delay);
+  transition-duration: var(--fui-reduced-motion-duration, var(--fui-tooltip-fade-duration, 0ms), var(--fui-tooltip-fade-duration, 0ms), var(--fui-tooltip-fade-duration, 0ms), var(--fui-tooltip-fade-duration, 0ms), 0ms, 0ms);
+  transition-delay: var(--fui-reduced-motion-duration, var(--fui-tooltip-state-opacity-delay), var(--fui-tooltip-state-opacity-delay), var(--fui-tooltip-state-opacity-delay), var(--fui-tooltip-state-opacity-delay), var(--fui-tooltip-state-visibility-delay), var(--fui-tooltip-state-visibility-delay));
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), linear, linear;
   transition-behavior: allow-discrete;
 }
@@ -17124,11 +17054,6 @@ td:focus {
     --fui-positioning-angle: -90deg;
     right: -1px;
     left: auto;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fui-Tooltip__content {
-    transition-duration: 0ms;
   }
 }
 .fui-Text {
@@ -17681,7 +17606,7 @@ code {
   font-size: var(--fontSizeBase200);
   line-height: 1;
   cursor: pointer;
-  transition: background-color var(--durationUltraFast) var(--curveEasyEase), color var(--durationUltraFast) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, background-color var(--durationUltraFast) var(--curveEasyEase), color var(--durationUltraFast) var(--curveEasyEase));
 }
 .fui-DatePicker__timeButton > i,
 .fui-DatePicker__timeButton > span,
@@ -17904,7 +17829,7 @@ code {
   font-size: var(--fontSizeBase200);
   line-height: 1;
   cursor: pointer;
-  transition: background-color var(--durationUltraFast) var(--curveEasyEase), color var(--durationUltraFast) var(--curveEasyEase);
+  transition: var(--fui-reduced-motion-transition, background-color var(--durationUltraFast) var(--curveEasyEase), color var(--durationUltraFast) var(--curveEasyEase));
 }
 .fui-TimePicker__button > i,
 .fui-TimePicker__button > span,
@@ -17964,40 +17889,6 @@ code {
   outline-offset: 2px;
 }
 
-@media screen and (prefers-reduced-motion: reduce) {
-  :where(.fui-Button,
-  .fui-AccordionHeader__expandIcon > svg,
-  .fui-AccordionPanel,
-  .fui-Input::after,
-  .fui-Textarea::after,
-  .fui-Select::after,
-  .fui-Dropdown::after,
-  .fui-SpinButton::after,
-  .fui-MenuPopover,
-  .fui-DialogSurface,
-  .fui-DialogSurface__backdrop,
-  .fui-OverlayDrawer,
-  .fui-OverlayDrawer__backdrop,
-  .fui-Switch__indicator,
-  .fui-Switch__indicator__icon,
-  .fui-Tab,
-  .fui-Tab-active::after,
-  .fui-Tooltip__content) {
-    transition-duration: 0.01ms !important;
-  }
-  :where(.fui-Carousel__item-next,
-  .fui-Carousel__item-prev,
-  .fui-DialogSurface,
-  .fui-DialogSurface__backdrop,
-  .fui-OverlayDrawer,
-  .fui-OverlayDrawer__backdrop,
-  .fui-SkeletonItem::after,
-  .fui-Toast,
-  .fui-ToastContainer) {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
 @media (forced-colors: active) {
   :where(.fui-Button,
   .fui-AccordionHeader__button,

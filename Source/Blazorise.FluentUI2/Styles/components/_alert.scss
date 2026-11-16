@@ -135,9 +135,6 @@
         }
     }
 
-    &-info {
-    }
-
     &-light {
         border-bottom-color: var(--colorNeutralStroke1);
         border-left-color: var(--colorNeutralStroke1);
@@ -178,7 +175,7 @@
 }
 
 .fui-MessageBar[data-animation-duration] {
-    @include component-animation-duration(var(--fui-alert-animation-duration));
+    @include component-transition-duration(var(--fui-alert-animation-duration));
 }
 
 .fui-MessageBar {

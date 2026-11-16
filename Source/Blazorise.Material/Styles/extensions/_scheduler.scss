@@ -109,7 +109,7 @@
     }
 
     & .b-scheduler-slot {
-        transition: background-color var(--mui-duration-fast), border-color var(--mui-duration-fast);
+        transition: motion-transition(background-color var(--mui-duration-fast), border-color var(--mui-duration-fast));
     }
 
     & .b-scheduler-slot.bg-light {
@@ -145,7 +145,7 @@
 .b-scheduler {
     & .b-scheduler-item > span:last-child {
         opacity: 0.72;
-        transition: opacity var(--mui-duration-fast);
+        transition: motion-transition(opacity var(--mui-duration-fast));
     }
 
     & .b-scheduler-item:hover > span:last-child {

@@ -36,20 +36,22 @@
                 content: "";
                 position: absolute;
                 top: 0;
-                left: 0;
+                left: var(--bs-reduced-motion-progress-start, 0);
+                width: var(--bs-reduced-motion-progress-width, auto);
                 bottom: 0;
                 background-color: inherit;
-                animation: animation-indeterminate 2s ease infinite;
+                animation: motion-animation(animation-indeterminate 2s ease infinite);
             }
 
             &:after {
                 content: "";
                 position: absolute;
                 top: 0;
-                left: 0;
+                left: var(--bs-reduced-motion-progress-start, 0);
+                width: var(--bs-reduced-motion-progress-width, auto);
                 bottom: 0;
                 background-color: inherit;
-                animation: animation-indeterminate-short 2s ease 0.5s infinite;
+                animation: motion-animation(animation-indeterminate-short 2s ease 0.5s infinite);
             }
         }
     }

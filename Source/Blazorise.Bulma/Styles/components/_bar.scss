@@ -20,7 +20,7 @@
 }
 
 .navbar-dropdown[data-visible="true"] {
-    animation-duration: 0.3s;
+    animation-duration: motion-duration(0.3s);
     animation-fill-mode: both;
     animation-name: fadeIn;
 }
@@ -69,4 +69,11 @@
     .navbar-burger {
         color: inherit;
     }
+}
+
+.navbar-burger span,
+.navbar-link:not(.is-arrowless)::after,
+.navbar.is-spaced .navbar-dropdown,
+.navbar-dropdown.is-boxed {
+    --bulma-duration: var(--bulma-reduced-motion-duration, var(--bulma-duration-normal));
 }

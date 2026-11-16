@@ -7,12 +7,8 @@
     > .card-header,
     > .card-header .btn,
     > .card-header .btn::after {
-        transition-duration: var(--accordion-animation-duration);
+        transition-duration: motion-duration(var(--accordion-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }
 
@@ -22,11 +18,7 @@
     > .collapse > .card-body,
     > .collapsing > .card-body,
     > .card-header {
-        transition-duration: var(--collapse-animation-duration);
+        transition-duration: motion-duration(var(--collapse-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }

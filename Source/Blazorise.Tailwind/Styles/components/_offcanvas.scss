@@ -1,0 +1,8 @@
+
+
+.tw-offcanvas-start,
+.tw-offcanvas-end,
+.tw-offcanvas-top,
+.tw-offcanvas-bottom {
+    transition-duration: motion-duration(var(--tw-duration, var(--default-transition-duration, 150ms)));
+}

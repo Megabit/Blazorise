@@ -36,7 +36,7 @@
         color: var(--ant-color-text-light-solid);
         background-color: var(--b-ant-progress-track-background);
         border-radius: inherit;
-        transition: all var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out-circ);
+        transition: motion-transition(all var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out-circ));
 
         &.ant-progress-track-custom {
             background-color: var(--ant-progress-default-color);
@@ -185,7 +185,7 @@
 }
 
 .ant-progress-track-animated {
-    animation: ant-progress-bar-stripes 1s linear infinite;
+    animation: motion-animation(ant-progress-bar-stripes 1s linear infinite);
 }
 
 .ant-progress-track-indeterminate {
@@ -202,11 +202,15 @@
     }
 
     &::before {
-        animation: ant-progress-indeterminate 2s ease infinite;
+        animation: motion-animation(ant-progress-indeterminate 2s ease infinite);
+        left: 25%;
+        width: 50%;
     }
 
     &::after {
-        animation: ant-progress-indeterminate-short 2s ease .5s infinite;
+        animation: motion-animation(ant-progress-indeterminate-short 2s ease .5s infinite);
+        left: 25%;
+        width: 50%;
     }
 }
 
@@ -265,11 +269,11 @@
         height: 100%;
         background-color: var(--ant-progress-default-color);
         box-shadow: 0 0 8px color-mix(in srgb, var(--ant-progress-default-color) 35%, transparent);
-        transition: width 1s;
+        transition: motion-transition(width 1s);
 
         &.ant-page-progress-indicator-indeterminate {
             width: 30%;
-            animation: ant-running-page-progress 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            animation: motion-animation(ant-running-page-progress 2s cubic-bezier(0.4, 0, 0.2, 1) infinite);
         }
     }
 

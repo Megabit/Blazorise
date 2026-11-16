@@ -263,7 +263,6 @@
     }
 }
 
-
 .ant-table td:focus,
 .ant-table th:focus {
     outline: -webkit-focus-ring-color auto 1px;
@@ -358,4 +357,14 @@
             color: contrast-color(var(--ant-table-row-bg));
         }
     }
+}
+
+.ant-table-tbody > tr > td {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}
+
+.ant-table-row-expand-icon,
+.ant-table-row-expand-icon::before,
+.ant-table-row-expand-icon::after {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
 }

@@ -37,7 +37,7 @@
         min-inline-size: var(--mui-rating-size);
         min-block-size: var(--mui-rating-size);
         color: var(--mui-rating-inactive-color);
-        transition: color var(--mui-duration-fast), transform var(--mui-duration-fast);
+        transition: motion-transition(color var(--mui-duration-fast), transform var(--mui-duration-fast));
 
         > i {
             font-size: var(--mui-rating-size);

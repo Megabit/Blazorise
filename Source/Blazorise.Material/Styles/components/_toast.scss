@@ -132,11 +132,11 @@
     }
 
     &.mui-toast-animated {
-        transition: transform var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid), opacity var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid), visibility 0s linear var(--mui-toast-animation-duration);
+        transition: motion-transition(transform var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid), opacity var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid), visibility 0s linear var(--mui-toast-animation-duration));
     }
 
     &.mui-toast-animated.mui-toast-showing {
-        animation: mui-toast-enter var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid);
+        animation: motion-animation(mui-toast-enter var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid));
     }
 
     &-header {
@@ -167,7 +167,7 @@
         background-color: transparent;
         color: color-mix(in srgb, currentColor 88%, transparent);
         cursor: pointer;
-        transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal));
     }
 
     &-header > .mui-button-close::before {

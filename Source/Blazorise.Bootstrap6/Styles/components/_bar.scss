@@ -155,7 +155,7 @@
     user-select: none;
 
     &:not(.navbar-initial) {
-        transition: width 200ms ease-in-out, min-width 200ms ease-in-out;
+        transition: motion-transition(width 200ms ease-in-out, min-width 200ms ease-in-out);
     }
 
     > .navbar-toggler:not(.position-fixed) {
@@ -189,7 +189,7 @@
         cursor: pointer;
 
         &:not(.navbar-initial) {
-            transition: width 200ms ease-in-out, left 200ms ease-in-out;
+            transition: motion-transition(width 200ms ease-in-out, left 200ms ease-in-out);
         }
 
         & > * {
@@ -314,7 +314,7 @@
         font-size: var(--bs-navbar-font-size, var(--b-bar-font-size, 1rem));
         font-weight: var(--bs-navbar-font-weight, var(--b-bar-font-weight, 500));
         border-radius: var(--bs-radius-5, .375rem);
-        transition: font-size 150ms ease-in;
+        transition: motion-transition(font-size 150ms ease-in);
     }
 
     .navbar-collapse > .nav > .nav-item > .dropdown[data-visible] > .menu-toggle,
@@ -375,7 +375,7 @@
         .menu-item {
             position: relative;
             color: inherit;
-            transition: background 100ms ease-in-out,color 100ms ease-in-out;
+            transition: motion-transition(background 100ms ease-in-out,color 100ms ease-in-out);
             text-decoration: none;
             display: flex;
             align-items: center;
@@ -428,7 +428,7 @@
     .dropdown[data-visible] > .menu-toggle .position-absolute {
         pointer-events: none;
         transform-origin: center;
-        transition: opacity 180ms ease, transform 180ms ease;
+        transition: motion-transition(opacity 180ms ease, transform 180ms ease);
     }
 
     &.navbar-dark {
@@ -627,7 +627,7 @@
     min-width: var(--b-vertical-bar-small-width, 64px);
 
     &:not(.navbar-initial) {
-        transition: width 200ms ease-in-out, min-width 200ms ease-in-out;
+        transition: motion-transition(width 200ms ease-in-out, min-width 200ms ease-in-out);
     }
 
     > .navbar-toggler:not(.position-fixed) {
@@ -743,7 +743,7 @@
             font-size: 0;
             border-radius: 0;
             border-bottom: 1px solid var(--b-bar-border-color, var(--bs-border-color, rgba(0, 0, 0, .175)));
-            transition: font-size 100ms ease-out;
+            transition: motion-transition(font-size 100ms ease-out);
 
             &:after {
                 display: none;
@@ -858,7 +858,7 @@
     visibility: hidden;
 
     &:not(.navbar-initial) {
-        transition: width 200ms ease-in-out, min-width 200ms ease-in-out, visibility 100ms;
+        transition: motion-transition(width 200ms ease-in-out, min-width 200ms ease-in-out, visibility 100ms);
     }
 
     > .navbar-toggler:not(.position-fixed) {

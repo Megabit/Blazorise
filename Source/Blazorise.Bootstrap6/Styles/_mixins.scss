@@ -1,6 +1,8 @@
 @use "sass:list";
 @use "_vendors/bootstrap/layout/breakpoints" as bootstrap;
 @use "variables" as *;
+@use "mixins/motion" as *;
+@forward "mixins/motion";
 
 @mixin media-breakpoint-up($name, $breakpoints: $grid-breakpoints) {
     @include bootstrap.media-breakpoint-up($name, $breakpoints) {
@@ -47,17 +49,14 @@
 }
 
 // Explicit component timing takes precedence over provider state rules and utility classes.
-@mixin component-animation-duration($duration, $transition-delay: 0s) {
-    transition-duration: $duration !important;
-    transition-delay: $transition-delay !important;
-    animation-duration: $duration !important;
-    animation-delay: 0s !important;
+@mixin component-transition-duration($duration, $transition-delay: 0s) {
+    transition-duration: motion-duration($duration) !important;
+    transition-delay: motion-duration($transition-delay) !important;
+}
 
-    @media (prefers-reduced-motion: reduce) {
-        transition-duration: 0s !important;
-        transition-delay: 0s !important;
-        animation-duration: 0s !important;
-    }
+@mixin component-animation-duration($duration) {
+    animation-duration: motion-duration($duration) !important;
+    animation-delay: 0s !important;
 }
 
 // Remove the entire occupied space, including provider and utility spacing.
@@ -75,7 +74,7 @@
 // Discrete display transitions retain layout until the exit effect finishes.
 @mixin visibility-transition($transition, $properties: (opacity, display)) {
     &[data-visible] {
-        transition: $transition;
+        transition: motion-transition($transition);
         transition-property: $properties;
         transition-behavior: allow-discrete;
         opacity: 1 !important;
@@ -109,12 +108,6 @@
 
         &[data-animation-duration="0"] {
             transition: none !important;
-            animation: none !important;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            transition: none !important;
-            animation: none !important;
         }
     }
 }

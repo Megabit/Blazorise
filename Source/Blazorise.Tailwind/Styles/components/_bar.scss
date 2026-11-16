@@ -24,7 +24,7 @@
         .b-bar-dropdown {
             > .b-bar-dropdown-toggle {
                 > .b-bar-dropdown-toggle-arrow {
-                    transition: transform 200ms ease-out;
+                    transition: motion-transition(transform 200ms ease-out);
                 }
 
                 &[aria-expanded="true"] {

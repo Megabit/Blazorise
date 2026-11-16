@@ -52,7 +52,7 @@
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightSemibold);
     line-height: var(--lineHeightBase300);
-    transition-duration: var(--durationFaster);
+    transition-duration: motion-duration(var(--durationFaster));
     transition-property: background-color, border-color, color, box-shadow;
     transition-timing-function: var(--curveEasyEase);
     cursor: pointer;

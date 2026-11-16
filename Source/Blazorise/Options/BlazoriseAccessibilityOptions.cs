@@ -6,6 +6,16 @@ namespace Blazorise;
 public class BlazoriseAccessibilityOptions
 {
     /// <summary>
+    /// Gets or sets how component animations respond to the browser's reduced-motion preference.
+    /// Defaults to <see cref="ReducedMotionMode.Never"/>.
+    /// </summary>
+    /// <remarks>
+    /// Configure this option during service registration. Blazorise applies overrides automatically after the first interactive component render.
+    /// During prerendering, components follow the browser preference. Disabling a component's animation or setting its duration to zero takes precedence in every mode.
+    /// </remarks>
+    public ReducedMotionMode ReducedMotion { get; set; } = ReducedMotionMode.Never;
+
+    /// <summary>
     /// If true, <see cref="FieldLabel"/> can automatically render the <c>for</c> attribute for inputs registered in the same <see cref="Field"/>.
     /// </summary>
     public bool UseLabelForAttribute { get; set; } = true;

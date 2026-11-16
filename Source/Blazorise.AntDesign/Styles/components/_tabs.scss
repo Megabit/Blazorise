@@ -31,7 +31,7 @@
         padding: var(--ant-tabs-horizontal-item-padding);
         color: var(--ant-tabs-item-color);
         cursor: pointer;
-        transition: color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+        transition: motion-transition(color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
     }
 
     .ant-tabs-tab:last-child {
@@ -235,4 +235,15 @@
             border-inline-end: var(--ant-line-width) var(--ant-line-type) var(--ant-color-border-secondary);
         }
     }
+}
+
+.ant-tabs-tab-btn,
+.ant-tabs-tab-remove {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
+}
+
+.ant-tabs-ink-bar,
+.ant-tabs-nav-wrap,
+.ant-tabs-nav-operations {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
 }

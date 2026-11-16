@@ -1,3 +1,11 @@
 .ant-numeric-picker.ant-input-number {
     width: 100%;
 }
+
+.ant-input-number,
+.ant-input-number-input,
+.ant-input-number-action,
+.ant-input-number-actions,
+.ant-input-number-suffix {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}

@@ -205,7 +205,7 @@
             height: 20px;
             margin: var(--spacingVerticalS) var(--spacingHorizontalS);
             pointer-events: none;
-            transition-duration: var(--durationNormal);
+            transition-duration: motion-duration(var(--durationNormal));
             transition-timing-function: var(--curveEasyEase);
             transition-property: background-color, border-color, color;
             width: 40px;
@@ -213,7 +213,7 @@
             .fui-Switch__indicator__icon {
                 display: inline;
                 line-height: 0;
-                transition-duration: var(--durationNormal);
+                transition-duration: motion-duration(var(--durationNormal));
                 transition-timing-function: var(--curveEasyEase);
                 transition-property: transform;
             }

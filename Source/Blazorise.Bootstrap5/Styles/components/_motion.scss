@@ -1,0 +1,117 @@
+// Native framework motion is scoped to the element that animates.
+.form-control {
+    transition: motion-transition($input-transition);
+}
+
+.btn {
+    transition: motion-transition($btn-transition);
+}
+
+.fade {
+    transition: motion-transition($transition-fade);
+}
+
+.collapsing {
+    transition: motion-transition($transition-collapse);
+}
+
+.modal.fade .modal-dialog {
+    transition: motion-transition($modal-transition);
+}
+
+.carousel-item {
+    transition: motion-transition($carousel-transition);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    transition: motion-transition($carousel-control-transition);
+}
+
+.progress-bar-animated {
+    animation: motion-animation($progress-bar-animation-timing progress-bar-stripes);
+}
+
+.form-control::file-selector-button {
+    transition: motion-transition($btn-transition);
+}
+
+.form-select {
+    transition: motion-transition($form-select-transition);
+}
+
+.form-switch .form-check-input {
+    transition: motion-transition($form-switch-transition);
+}
+
+.form-floating > label {
+    transition: motion-transition($form-floating-transition);
+}
+
+.collapsing.collapse-horizontal {
+    transition: motion-transition($transition-collapse-width);
+}
+
+.nav-link {
+    transition: motion-transition($nav-link-transition);
+}
+
+.navbar-toggler {
+    transition: motion-transition(var(--bs-navbar-toggler-transition));
+}
+
+.accordion-button {
+    transition: motion-transition(var(--bs-accordion-transition));
+}
+
+.accordion-button::after {
+    transition: motion-transition(var(--bs-accordion-btn-icon-transition));
+}
+
+.page-link {
+    transition: motion-transition($pagination-transition);
+}
+
+.progress-bar {
+    transition: motion-transition(var(--bs-progress-bar-transition));
+}
+
+.carousel-fade .active.carousel-item-start,
+.carousel-fade .active.carousel-item-end {
+    transition: motion-transition(opacity 0s $carousel-transition-duration);
+}
+
+.carousel-indicators [data-bs-target] {
+    transition: motion-transition($carousel-indicator-transition);
+}
+
+.spinner-border,
+.spinner-grow {
+    --bs-spinner-animation-speed: #{motion-loading-duration($spinner-animation-speed)};
+}
+
+.offcanvas {
+    transition: motion-transition(var(--bs-offcanvas-transition));
+}
+
+.icon-link > .bi {
+    transition: motion-transition($icon-link-icon-transition);
+}
+
+.form-range::-webkit-slider-thumb {
+    transition: motion-transition($form-range-thumb-transition);
+}
+
+.form-range::-moz-range-thumb {
+    transition: motion-transition($form-range-thumb-transition);
+}
+
+@each $breakpoint in map-keys($grid-breakpoints) {
+    @if $breakpoint != xs {
+        @include media-breakpoint-down($breakpoint) {
+            .offcanvas-#{$breakpoint} {
+                transition: motion-transition(var(--bs-offcanvas-transition));
+            }
+        }
+    }
+}

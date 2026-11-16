@@ -1,6 +1,5 @@
 // stylelint-disable function-disallowed-list
 
-
 %offcanvas-css-vars {
     // scss-docs-start offcanvas-css-vars
     --offcanvas-zindex: #{$zindex-offcanvas};
@@ -45,7 +44,7 @@
             background-clip: padding-box;
             outline: 0;
             //@include box-shadow(var(--offcanvas-box-shadow));
-            transition: transform .3s ease-in-out;
+            transition: motion-transition(transform .3s ease-in-out);
 
             &.offcanvas-start {
                 top: 0;

@@ -1,0 +1,118 @@
+// Resolve the policy once. An initial custom property uses the component's native fallback.
+@mixin motion-policy {
+    :root {
+        --bs-reduced-motion-progress-start: initial;
+        --bs-reduced-motion-progress-width: initial;
+        --bs-reduced-motion-duration: initial;
+        --bs-reduced-motion-transition: initial;
+        --bs-reduced-motion-animation: initial;
+        --bs-reduced-motion-iterations: initial;
+        --bs-reduced-motion-scroll-behavior: initial;
+        --bs-reduced-motion-loading-duration: initial;
+    }
+
+    :root[data-reduced-motion="always"] {
+        @include motion-policy-reduced;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :root:not([data-reduced-motion="always"], [data-reduced-motion="never"]) {
+            @include motion-policy-reduced;
+        }
+    }
+}
+
+@mixin motion-policy-reduced {
+    --bs-reduced-motion-progress-start: 25%;
+    --bs-reduced-motion-progress-width: 50%;
+    --bs-reduced-motion-duration: 0s;
+    --bs-reduced-motion-transition: none;
+    --bs-reduced-motion-animation: none;
+    --bs-reduced-motion-iterations: 1;
+    --bs-reduced-motion-scroll-behavior: auto;
+    --bs-reduced-motion-loading-duration: 1.5s;
+}
+
+@function motion-duration($duration...) {
+    @return var(--bs-reduced-motion-duration, #{$duration});
+}
+
+@function motion-loading-duration($duration...) {
+    @return var(--bs-reduced-motion-loading-duration, #{$duration});
+}
+
+@function motion-transition($transition...) {
+    @return var(--bs-reduced-motion-transition, #{$transition});
+}
+
+// Preserve animation names and fill modes so finite animations still reach their final state.
+@function motion-animation($animations...) {
+    @return motion-animation-value($animations);
+}
+
+@function motion-loading-animation($animations...) {
+    @return motion-animation-value($animations, true);
+}
+
+@function motion-animation-value($animation, $loading: false) {
+    @if type-of($animation) == list or type-of($animation) == arglist {
+        $result: ();
+
+        @each $value in $animation {
+            $result: append($result, motion-animation-value($value, $loading), list-separator($animation));
+        }
+
+        @return $result;
+    }
+
+    @if type-of($animation) == number {
+        @if unit($animation) == "s" or unit($animation) == "ms" {
+            @if $loading {
+                @return motion-loading-duration($animation);
+            }
+
+            @return motion-duration($animation);
+        }
+    }
+
+    @if type-of($animation) == string or type-of($animation) == calculation {
+        $value: inspect($animation);
+
+        @if str-index($value, "var(") == 1 or str-index($value, "calc(") == 1 {
+            @if str-index($value, "duration") or str-index($value, "delay") or str-index($value, "speed") {
+                @if $loading {
+                    @return motion-loading-duration($animation);
+                }
+
+                @return motion-duration($animation);
+            }
+        }
+    }
+
+    @if $animation == infinite and not $loading {
+        @return var(--bs-reduced-motion-iterations, infinite);
+    }
+
+    @return $animation;
+}
+
+// Provider transitions use the same policy as their native CSS counterparts.
+@mixin transition($transition...) {
+    @if length($transition) == 0 {
+        $transition: $transition-base;
+    }
+
+    @if length($transition) > 1 {
+        @each $value in $transition {
+            @if $value == null or $value == none {
+                @warn "The keyword 'none' or 'null' must be used as a single argument.";
+            }
+        }
+    }
+
+    @if $enable-transitions {
+        @if nth($transition, 1) != null {
+            transition: motion-transition($transition);
+        }
+    }
+}

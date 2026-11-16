@@ -70,7 +70,7 @@
         --mui-dropdown-item-edge-radius: calc(var(--mui-dropdown-radius) - var(--mui-dropdown-padding));
         --mui-dropdown-expansion: 1;
         animation-name: mui-dropdown-collapse;
-        animation-duration: var(--mui-duration-fast);
+        animation-duration: motion-duration(var(--mui-duration-fast));
         animation-timing-function: var(--mui-curve-accelerate-min);
         transform-origin: center top;
         opacity: 0;
@@ -96,19 +96,19 @@
         flex-direction: column;
         gap: 0.125rem;
         transition-property: opacity, display;
-        transition-duration: var(--mui-duration-fast);
+        transition-duration: motion-duration(var(--mui-duration-fast));
         transition-timing-function: var(--mui-curve-accelerate-min);
         transition-behavior: allow-discrete;
 
         &-active {
             animation-name: mui-dropdown-expand;
-            animation-duration: var(--mui-duration-slow);
+            animation-duration: motion-duration(var(--mui-duration-slow));
             animation-timing-function: var(--mui-curve-decelerate-min);
             display: flex;
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
-            transition-duration: var(--mui-duration-faster), var(--mui-duration-slow);
+            transition-duration: motion-duration(var(--mui-duration-faster), var(--mui-duration-slow));
             transition-timing-function: var(--mui-curve-decelerate-min);
 
             @starting-style {
@@ -159,7 +159,7 @@
             margin: 0 !important;
             cursor: pointer;
             border-radius: 0.25rem;
-            transition: border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal);
+            transition: motion-transition(border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal));
         }
 
         > .mui-dropdown-item:hover,
@@ -220,7 +220,7 @@
         > .mui-dropdown-header,
         > * {
             animation-name: mui-dropdown-content-collapse;
-            animation-duration: inherit;
+            animation-duration: motion-duration(inherit);
             animation-timing-function: inherit;
         }
 
@@ -234,7 +234,7 @@
         // Submenus fade at their final size while the parent menu stays in place.
         .mui-dropdown-menu {
             animation-name: none;
-            transition-duration: var(--mui-duration-fast);
+            transition-duration: motion-duration(var(--mui-duration-fast));
 
             > .mui-dropdown-item,
             > .mui-dropdown-header,
@@ -247,15 +247,6 @@
             &,
             > * {
                 scale: none !important;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            transition: none !important;
-
-            &,
-            > * {
-                animation: none !important;
             }
         }
     }
@@ -271,6 +262,10 @@
     > .mui-dropdown-menu,
     > .mui-dropdown-toggle,
     > .mui-dropdown-toggle::after {
-        @include component-animation-duration(var(--mui-dropdown-animation-duration));
+        @include component-transition-duration(var(--mui-dropdown-animation-duration));
     }
+}
+
+.mui-dropdown[data-animation-duration] > .mui-dropdown-menu {
+    @include component-animation-duration(var(--mui-dropdown-animation-duration));
 }

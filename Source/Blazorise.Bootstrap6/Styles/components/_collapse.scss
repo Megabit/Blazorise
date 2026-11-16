@@ -1,16 +1,12 @@
+@use "../mixins" as *;
+
 .collapsing {
     height: 0;
     overflow: hidden;
-    transition: height var(--bs-collapse-animation-duration, .35s) ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .collapsing {
-        transition-duration: 0s;
-    }
+    transition: motion-transition(height var(--bs-collapse-animation-duration, .35s) ease);
 }
 
 .card[data-animation-duration] > .collapse,
 .card[data-animation-duration] > .collapsing {
-    transition-duration: var(--bs-collapse-animation-duration, .2s);
+    transition-duration: motion-duration(var(--bs-collapse-animation-duration, .2s));
 }

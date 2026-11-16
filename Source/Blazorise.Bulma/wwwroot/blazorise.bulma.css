@@ -16,6 +16,35 @@
 }
 
 /*https://github.com/jgthms/bulma/issues/451#issuecomment-331758839*/
+:root {
+  --bulma-duration-normal: var(--bulma-duration);
+  --bulma-reduced-motion-duration: initial;
+  --bulma-reduced-motion-transition: initial;
+  --bulma-reduced-motion-animation: initial;
+  --bulma-reduced-motion-iterations: initial;
+  --bulma-reduced-motion-scroll-behavior: initial;
+  --bulma-reduced-motion-loading-duration: initial;
+}
+
+:root[data-reduced-motion=always] {
+  --bulma-reduced-motion-duration: 0s;
+  --bulma-reduced-motion-transition: none;
+  --bulma-reduced-motion-animation: none;
+  --bulma-reduced-motion-iterations: 1;
+  --bulma-reduced-motion-scroll-behavior: auto;
+  --bulma-reduced-motion-loading-duration: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduced-motion=always], [data-reduced-motion=never]) {
+    --bulma-reduced-motion-duration: 0s;
+    --bulma-reduced-motion-transition: none;
+    --bulma-reduced-motion-animation: none;
+    --bulma-reduced-motion-iterations: 1;
+    --bulma-reduced-motion-scroll-behavior: auto;
+    --bulma-reduced-motion-loading-duration: 1.5s;
+  }
+}
 body:before {
   display: none;
   visibility: hidden;
@@ -51,21 +80,12 @@ body:before {
   }
 }
 .notification[data-animation-duration] {
-  transition-duration: var(--bulma-alert-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--bulma-alert-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .notification[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--bulma-reduced-motion-duration, var(--bulma-alert-animation-duration)) !important;
+  transition-delay: var(--bulma-reduced-motion-duration, 0s) !important;
 }
 
 .notification[data-visible] {
-  transition: opacity var(--bulma-duration, 294ms) var(--bulma-easing, ease-out);
+  transition: var(--bulma-reduced-motion-transition, opacity var(--bulma-duration, 294ms) var(--bulma-easing, ease-out));
   transition-property: opacity, display;
   transition-behavior: allow-discrete;
   opacity: 1 !important;
@@ -110,13 +130,6 @@ body:before {
 }
 .notification[data-visible][data-animation-duration="0"] {
   transition: none !important;
-  animation: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .notification[data-visible] {
-    transition: none !important;
-    animation: none !important;
-  }
 }
 
 .notification.is-custom {
@@ -187,7 +200,7 @@ body:before {
 }
 
 .navbar-dropdown[data-visible=true] {
-  animation-duration: 0.3s;
+  animation-duration: var(--bulma-reduced-motion-duration, 0.3s);
   animation-fill-mode: both;
   animation-name: fadeIn;
 }
@@ -222,6 +235,13 @@ body:before {
 .b-bar-vertical-popout .navbar-burger,
 .b-bar-vertical-small .navbar-burger {
   color: inherit;
+}
+
+.navbar-burger span,
+.navbar-link:not(.is-arrowless)::after,
+.navbar.is-spaced .navbar-dropdown,
+.navbar-dropdown.is-boxed {
+  --bulma-duration: var(--bulma-reduced-motion-duration, var(--bulma-duration-normal));
 }
 
 .tag.is-custom, .tag.is-custom-subtle {
@@ -795,6 +815,14 @@ label.button.is-custom:has(input:focus-visible) {
   text-decoration: none;
 }
 
+.button {
+  --bulma-duration: var(--bulma-reduced-motion-duration, var(--bulma-duration-normal));
+}
+
+.button.is-loading::after {
+  animation-duration: var(--bulma-reduced-motion-loading-duration, 500ms);
+}
+
 .card {
   overflow: initial;
 }
@@ -990,7 +1018,7 @@ label.button.is-custom:has(input:focus-visible) {
   border: 1px solid var(--b-theme-primary, hsl(171, 100%, 41%));
   background: var(--b-theme-white, hsl(221, 14%, 100%));
   outline: none;
-  transition: 150ms ease-out;
+  transition: var(--bulma-reduced-motion-transition, 150ms ease-out);
 }
 .carousel .carousel-indicator .indicator-item .indicator-style.is-boxes {
   height: 10px;
@@ -1025,7 +1053,7 @@ label.button.is-custom:has(input:focus-visible) {
   width: 100%;
 }
 .carousel-list .carousel-slides:not(.is-dragging) {
-  transition: all 250ms ease-out 0s;
+  transition: var(--bulma-reduced-motion-transition, all 250ms ease-out 0s);
 }
 .carousel-list .carousel-slides.has-grayscale .carousel-slide img {
   filter: grayscale(100%);
@@ -1044,7 +1072,7 @@ label.button.is-custom:has(input:focus-visible) {
   flex-shrink: 0;
 }
 .carousel-arrow {
-  transition: 150ms ease-out;
+  transition: var(--bulma-reduced-motion-transition, 150ms ease-out);
 }
 .carousel-arrow.is-hovered {
   opacity: 0;
@@ -1075,17 +1103,8 @@ label.button.is-custom:has(input:focus-visible) {
 }
 
 .carousel[data-animation-duration] > .carousel-items > .carousel-item {
-  transition-duration: var(--bulma-carousel-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--bulma-carousel-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .carousel[data-animation-duration] > .carousel-items > .carousel-item {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--bulma-reduced-motion-duration, var(--bulma-carousel-animation-duration)) !important;
+  transition-delay: var(--bulma-reduced-motion-duration, 0s) !important;
 }
 
 /*taken from https://github.com/Wikiki/bulma-checkradio/blob/master/src/sass/index.sass */
@@ -1110,7 +1129,7 @@ label.button.is-custom:has(input:focus-visible) {
 .is-checkradio[type=radio] + label:hover::before, .is-checkradio[type=radio] + label:hover:before,
 .is-checkradio[type=checkbox] + label:hover::before,
 .is-checkradio[type=checkbox] + label:hover:before {
-  animation-duration: 0.4s;
+  animation-duration: var(--bulma-reduced-motion-duration, 0.4s);
   animation-fill-mode: both;
   animation-name: hover-color;
 }
@@ -2115,13 +2134,7 @@ label.button.is-custom:has(input:focus-visible) {
 
 .collapse,
 .card > .is-clipped {
-  transition: height var(--bulma-duration, 294ms) var(--bulma-easing, ease-out);
-}
-@media (prefers-reduced-motion: reduce) {
-  .collapse,
-  .card > .is-clipped {
-    transition-duration: 0s;
-  }
+  transition: var(--bulma-reduced-motion-transition, height var(--bulma-duration, 294ms) var(--bulma-easing, ease-out));
 }
 
 .accordion > .card {
@@ -2165,20 +2178,8 @@ label.button.is-custom:has(input:focus-visible) {
 .accordion[data-animation-duration] > .card > .card-header,
 .accordion[data-animation-duration] > .card > .card-header .accordion-toggle,
 .accordion[data-animation-duration] > .card > .card-header .accordion-toggle::after {
-  transition-duration: var(--bulma-accordion-animation-duration);
+  transition-duration: var(--bulma-reduced-motion-duration, var(--bulma-accordion-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .accordion[data-animation-duration] > .card,
-  .accordion[data-animation-duration] > .card > .collapse,
-  .accordion[data-animation-duration] > .card > .is-clipped,
-  .accordion[data-animation-duration] > .card > .collapse > .card-content,
-  .accordion[data-animation-duration] > .card > .is-clipped > .card-content,
-  .accordion[data-animation-duration] > .card > .card-header,
-  .accordion[data-animation-duration] > .card > .card-header .accordion-toggle,
-  .accordion[data-animation-duration] > .card > .card-header .accordion-toggle::after {
-    transition-duration: 0s;
-  }
 }
 
 .card[data-animation-duration] > .collapse,
@@ -2186,17 +2187,8 @@ label.button.is-custom:has(input:focus-visible) {
 .card[data-animation-duration] > .collapse > .card-content,
 .card[data-animation-duration] > .is-clipped > .card-content,
 .card[data-animation-duration] > .card-header {
-  transition-duration: var(--bulma-collapse-animation-duration);
+  transition-duration: var(--bulma-reduced-motion-duration, var(--bulma-collapse-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .card[data-animation-duration] > .collapse,
-  .card[data-animation-duration] > .is-clipped,
-  .card[data-animation-duration] > .collapse > .card-content,
-  .card[data-animation-duration] > .is-clipped > .card-content,
-  .card[data-animation-duration] > .card-header {
-    transition-duration: 0s;
-  }
 }
 
 .context-menu {
@@ -2936,7 +2928,7 @@ hr.divider.divider-text[data-content]:not([data-content=""])::before {
 }
 
 .dropdown.is-active .dropdown-menu {
-  animation-duration: 0.3s;
+  animation-duration: var(--bulma-reduced-motion-duration, 0.3s);
   animation-fill-mode: both;
   animation-name: fadeIn;
 }
@@ -3087,18 +3079,13 @@ hr.divider.divider-text[data-content]:not([data-content=""])::before {
 
 .dropdown[data-animation-duration] > .dropdown-menu,
 .dropdown[data-animation-duration] > .dropdown-trigger > .button {
-  transition-duration: var(--bulma-dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--bulma-dropdown-animation-duration) !important;
-  animation-delay: 0s !important;
+  transition-duration: var(--bulma-reduced-motion-duration, var(--bulma-dropdown-animation-duration)) !important;
+  transition-delay: var(--bulma-reduced-motion-duration, 0s) !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .dropdown[data-animation-duration] > .dropdown-menu,
-  .dropdown[data-animation-duration] > .dropdown-trigger > .button {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+
+.dropdown[data-animation-duration] > .dropdown-menu {
+  animation-duration: var(--bulma-reduced-motion-duration, var(--bulma-dropdown-animation-duration)) !important;
+  animation-delay: 0s !important;
 }
 
 .dock-layout {
@@ -3969,6 +3956,20 @@ fieldset.columns > legend.field-label ~ .column {
   padding-top: 0;
 }
 
+.input,
+.textarea,
+.select select,
+.select:not(.is-multiple):not(.is-loading)::after,
+.file-cta,
+.file-name {
+  animation-duration: var(--bulma-reduced-motion-loading-duration, 500ms);
+}
+
+.control.is-loading::after,
+.select.is-loading::after {
+  animation-duration: var(--bulma-reduced-motion-loading-duration, 500ms);
+}
+
 .input.color-picker {
   display: inline-flex;
   align-items: center;
@@ -4060,27 +4061,13 @@ fieldset.columns > legend.field-label ~ .column {
   box-shadow: var(--bulma-shadow);
   font-family: inherit;
   text-align: start;
-  animation-duration: 0.3s;
+  animation-duration: var(--bulma-reduced-motion-duration, 0.3s);
   animation-fill-mode: both;
   animation-name: fadeIn;
 }
 .color-picker-menu[data-animation-duration] {
-  transition-duration: var(--bulma-dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--bulma-dropdown-animation-duration) !important;
+  animation-duration: var(--bulma-reduced-motion-duration, var(--bulma-dropdown-animation-duration)) !important;
   animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .color-picker-menu[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .color-picker-menu {
-    animation: none;
-  }
 }
 @supports (position-anchor: --bulma-color-picker-anchor) and (anchor-scope: --bulma-color-picker-anchor) {
   .color-picker-menu {
@@ -5066,7 +5053,7 @@ li.list-group-item-action {
   background-color: #fff;
 }
 .modal.is-active.fade {
-  animation-duration: var(--modal-animation-duration, 300ms);
+  animation-duration: var(--bulma-reduced-motion-duration, var(--modal-animation-duration, 300ms));
   animation-fill-mode: both;
   animation-name: fadeIn;
 }
@@ -5082,7 +5069,7 @@ li.list-group-item-action {
   background-color: white;
   z-index: 1050;
   transform: translateX(-100%);
-  transition: transform 0.3s ease-in-out;
+  transition: var(--bulma-reduced-motion-transition, transform 0.3s ease-in-out);
 }
 .offcanvas.is-active {
   transform: translateX(0);
@@ -5153,7 +5140,7 @@ li.list-group-item-action {
   left: 0;
   background-color: rgba(0, 0, 0, 0.5);
   opacity: 0;
-  transition: opacity 0.3s ease-in-out;
+  transition: var(--bulma-reduced-motion-transition, opacity 0.3s ease-in-out);
   z-index: 1040;
 }
 .offcanvas-backdrop.is-active {
@@ -5184,6 +5171,12 @@ li.list-group-item-action {
 .pagination.is-extra-large, .field.has-addons.are-extra-large > .control > .pagination.button,
 .field.is-grouped.are-extra-large > .control > .pagination.button {
   font-size: 2rem;
+}
+
+.pagination-previous,
+.pagination-next,
+.pagination-link {
+  --bulma-duration: var(--bulma-reduced-motion-duration, var(--bulma-duration-normal));
 }
 
 .property-grid {
@@ -5358,8 +5351,8 @@ li.list-group-item-action {
   height: 2rem;
 }
 .progress-wrapper .progress[value].progress-animated::-webkit-progress-value {
-  -webkit-animation: animate-stripes 5s linear infinite;
-  animation: animate-stripes 5s linear infinite;
+  -webkit-animation: animate-stripes var(--bulma-reduced-motion-duration, 5s) linear var(--bulma-reduced-motion-iterations, infinite);
+  animation: animate-stripes var(--bulma-reduced-motion-duration, 5s) linear var(--bulma-reduced-motion-iterations, infinite);
 }
 .progress-wrapper .progress[value].progress-striped::-webkit-progress-value {
   background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
@@ -5440,7 +5433,7 @@ li.list-group-item-action {
   line-height: 2rem;
 }
 .progress-bars-wrapper .progress-bar::-webkit-progress-value {
-  transition: width 0.5s ease;
+  transition: var(--bulma-reduced-motion-transition, width 0.5s ease);
 }
 .progress-bars-wrapper .progress-bar.is-more-than-half + .progress-value {
   color: findColorInvert(hsl(221, 14%, 29%));
@@ -5542,6 +5535,11 @@ li.list-group-item-action {
   background-color: var(--bulma-page-progress-background-color);
 }
 
+.progress:indeterminate {
+  animation: var(--bulma-reduced-motion-animation, moveIndeterminate var(--bulma-progress-indeterminate-duration) infinite linear);
+  background-position: 0 0;
+}
+
 .rating:not(.rating-disabled):not(.rating-readonly):hover .rating-item {
   cursor: pointer;
 }
@@ -5601,8 +5599,8 @@ li.list-group-item-action {
   padding: 0;
 }
 .skeleton-lines-pulse > .skeleton-line {
-  animation-duration: 2s;
-  animation-iteration-count: infinite;
+  animation-duration: var(--bulma-reduced-motion-duration, 2s);
+  animation-iteration-count: var(--bulma-reduced-motion-iterations, infinite);
   animation-name: skeleton-wave-pulse;
   animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
   background-color: hsl(221, 14%, 86%);
@@ -5615,8 +5613,8 @@ li.list-group-item-action {
   background-image: linear-gradient(to right, hsl(221, 14%, 86%) 0%, hsl(0, 0%, 90.2%) 50%, hsl(221, 14%, 86%) 100%);
   animation-name: skeleton-wave-anim;
   animation-timing-function: ease-in-out;
-  animation-duration: 3s;
-  animation-iteration-count: infinite;
+  animation-duration: var(--bulma-reduced-motion-duration, 3s);
+  animation-iteration-count: var(--bulma-reduced-motion-iterations, infinite);
   position: absolute;
   display: block;
   content: "";
@@ -5894,13 +5892,11 @@ li.list-group-item-action {
   font-size: 1em;
   color: var(--bulma-text, hsl(221, 14%, 29%));
 }
-@media (prefers-reduced-motion: no-preference) {
-  .steps.is-animated .step-item > .step-connector::before {
-    transition: background-color 150ms ease;
-  }
-  .steps.is-animated .step-marker {
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-  }
+.steps.is-animated .step-item > .step-connector::before {
+  transition: var(--bulma-reduced-motion-transition, background-color 150ms ease);
+}
+.steps.is-animated .step-marker {
+  transition: var(--bulma-reduced-motion-transition, background-color 150ms ease, border-color 150ms ease, color 150ms ease);
 }
 
 .steps .step-item.is-custom .step-marker {
@@ -6052,7 +6048,7 @@ li.list-group-item-action {
   transform: translate3d(0, 0, 0);
   border-radius: 4px;
   background: var(--b-theme-white, #fff);
-  transition: all 0.25s ease-out;
+  transition: var(--bulma-reduced-motion-transition, all 0.25s ease-out);
   content: "";
 }
 .switch[type=checkbox]:checked + label::before, .switch[type=checkbox]:checked + label:before {
@@ -6095,7 +6091,7 @@ li.list-group-item-action {
   transform: translate3d(0, 0, 0);
   border-radius: 4px;
   background: var(--b-theme-white, #fff);
-  transition: all 0.25s ease-out;
+  transition: var(--bulma-reduced-motion-transition, all 0.25s ease-out);
   content: "";
 }
 .switch[type=checkbox].is-extra-small:checked + label::before, .field.has-addons.are-extra-small > .control > .switch[type=checkbox].button:checked + label::before,
@@ -6140,7 +6136,7 @@ li.list-group-item-action {
   transform: translate3d(0, 0, 0);
   border-radius: 4px;
   background: var(--b-theme-white, #fff);
-  transition: all 0.25s ease-out;
+  transition: var(--bulma-reduced-motion-transition, all 0.25s ease-out);
   content: "";
 }
 .switch[type=checkbox].is-small:checked + label::before, .field.has-addons.are-small > .control > .switch[type=checkbox].button:checked + label::before,
@@ -6185,7 +6181,7 @@ li.list-group-item-action {
   transform: translate3d(0, 0, 0);
   border-radius: 4px;
   background: var(--b-theme-white, #fff);
-  transition: all 0.25s ease-out;
+  transition: var(--bulma-reduced-motion-transition, all 0.25s ease-out);
   content: "";
 }
 .switch[type=checkbox].is-medium:checked + label::before, .field.has-addons.are-medium > .control > .switch[type=checkbox].button:checked + label::before,
@@ -6230,7 +6226,7 @@ li.list-group-item-action {
   transform: translate3d(0, 0, 0);
   border-radius: 4px;
   background: var(--b-theme-white, #fff);
-  transition: all 0.25s ease-out;
+  transition: var(--bulma-reduced-motion-transition, all 0.25s ease-out);
   content: "";
 }
 .switch[type=checkbox].is-large:checked + label::before, .field.has-addons.are-large > .control > .switch[type=checkbox].button:checked + label::before,
@@ -6275,7 +6271,7 @@ li.list-group-item-action {
   transform: translate3d(0, 0, 0);
   border-radius: 4px;
   background: var(--b-theme-white, #fff);
-  transition: all 0.25s ease-out;
+  transition: var(--bulma-reduced-motion-transition, all 0.25s ease-out);
   content: "";
 }
 .switch[type=checkbox].is-extra-large:checked + label::before, .field.has-addons.are-extra-large > .control > .switch[type=checkbox].button:checked + label::before,
@@ -6541,6 +6537,10 @@ td:focus {
   border: none;
 }
 
+.tabs a {
+  --bulma-duration: var(--bulma-reduced-motion-duration, var(--bulma-duration-normal));
+}
+
 .toast-container {
   width: 100%;
   z-index: 99999;
@@ -6712,8 +6712,8 @@ td:focus {
   visibility: var(--bulma-tooltip-state-visibility);
   pointer-events: none;
   transition-property: opacity, scale, translate, filter, visibility, display;
-  transition-duration: var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), 0ms, 0ms;
-  transition-delay: var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-visibility-delay), var(--bulma-tooltip-state-visibility-delay);
+  transition-duration: var(--bulma-reduced-motion-duration, var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), 0ms, 0ms);
+  transition-delay: var(--bulma-reduced-motion-duration, var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-visibility-delay), var(--bulma-tooltip-state-visibility-delay));
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), linear, linear;
   transition-behavior: allow-discrete;
 }
@@ -6901,11 +6901,6 @@ td:focus {
   [data-tooltip-placement^=right] > .bulma-tooltip-surface > .bulma-tooltip-arrow {
     right: -3px;
     left: auto;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bulma-tooltip-content {
-    transition-duration: 0ms;
   }
 }
 blockquote:not(:last-child),

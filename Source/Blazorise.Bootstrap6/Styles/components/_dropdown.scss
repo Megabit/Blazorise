@@ -56,5 +56,6 @@
 }
 
 .menu-wrapper[data-animation-duration] > .menu {
-    @include component-animation-duration(var(--bs-menu-transition-duration));
+    --bs-menu-transition-duration: inherit;
+    @include component-transition-duration(var(--bs-menu-transition-duration));
 }

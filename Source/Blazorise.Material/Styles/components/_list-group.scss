@@ -28,7 +28,7 @@
         background-color: var(--mui-list-item-bg, transparent);
         white-space: normal;
         line-height: 1.5;
-        transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal));
 
         > * {
             margin: 0;

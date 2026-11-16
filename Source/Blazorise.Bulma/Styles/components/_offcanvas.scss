@@ -6,7 +6,7 @@
     background-color: white;
     z-index: 1050;
     transform: translateX(-100%);
-    transition: transform 0.3s ease-in-out;
+    transition: motion-transition(transform 0.3s ease-in-out);
 
     &.is-active {
         transform: translateX(0);
@@ -94,7 +94,7 @@
         left: 0;
         background-color: rgba(0, 0, 0, 0.5);
         opacity: 0;
-        transition: opacity 0.3s ease-in-out;
+        transition: motion-transition(opacity 0.3s ease-in-out);
         z-index: 1040;
 
         &.is-active {

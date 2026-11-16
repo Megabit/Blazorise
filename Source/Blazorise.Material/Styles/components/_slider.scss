@@ -95,7 +95,7 @@
         transform-origin: center bottom;
         opacity: 0;
         pointer-events: none;
-        transition: opacity var(--mui-duration-fast), transform var(--mui-duration-fast);
+        transition: motion-transition(opacity var(--mui-duration-fast), transform var(--mui-duration-fast));
     }
 }
 
@@ -125,7 +125,7 @@
         background-color: var(--mui-slider-color);
         box-shadow: 0 0 0 var(--mui-slider-thumb-gap-size) var(--mui-slider-thumb-gap-color);
         cursor: grab;
-        transition: transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal);
+        transition: motion-transition(transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal));
     }
 
     &::-moz-range-track {
@@ -150,7 +150,7 @@
         background-color: var(--mui-slider-color);
         box-shadow: 0 0 0 var(--mui-slider-thumb-gap-size) var(--mui-slider-thumb-gap-color);
         cursor: grab;
-        transition: transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal);
+        transition: motion-transition(transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal));
     }
 
     &:focus-visible::-webkit-slider-thumb {

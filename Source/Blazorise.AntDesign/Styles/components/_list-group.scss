@@ -48,7 +48,7 @@
         width: 100%;
         padding: var(--ant-padding-sm) var(--ant-padding-lg);
         color: inherit;
-        transition: color var(--ant-motion-duration-mid), background-color var(--ant-motion-duration-mid), border-color var(--ant-motion-duration-mid);
+        transition: motion-transition(color var(--ant-motion-duration-mid), background-color var(--ant-motion-duration-mid), border-color var(--ant-motion-duration-mid));
 
         &.ant-list-group-item-selectable {
             cursor: pointer;

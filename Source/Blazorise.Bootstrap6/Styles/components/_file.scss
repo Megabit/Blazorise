@@ -1,3 +1,5 @@
+@use "../mixins" as *;
+
 .form-file {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -76,13 +78,10 @@
             color: var(--bs-control-disabled-color);
         }
     }
-
-    @media (prefers-reduced-motion: no-preference) {
-        > .form-file-button {
-            transition-property: var(--bs-control-transition-property);
-            transition-duration: var(--bs-control-transition-duration);
-            transition-timing-function: var(--bs-control-transition-timing);
-        }
+    > .form-file-button {
+        transition-property: var(--bs-control-transition-property);
+        transition-duration: motion-duration(var(--bs-control-transition-duration));
+        transition-timing-function: var(--bs-control-transition-timing);
     }
 
     > .valid-feedback,

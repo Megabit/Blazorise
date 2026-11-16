@@ -37,7 +37,7 @@
         opacity: 0;
         pointer-events: none;
         transition-property: opacity, display;
-        transition-duration: var(--tw-duration, var(--default-transition-duration, 150ms));
+        transition-duration: motion-duration(var(--tw-duration, var(--default-transition-duration, 150ms)));
         transition-timing-function: var(--default-transition-timing-function, ease);
         transition-behavior: allow-discrete;
 
@@ -49,10 +49,6 @@
                 opacity: 0;
             }
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            transition: none !important;
-        }
     }
 
     &.b-dropdown-disabled.b-is-autocomplete {
@@ -60,7 +56,7 @@
     }
 
     .b-dropdown-toggle-arrow {
-        transition: transform 200ms ease-out;
+        transition: motion-transition(transform 200ms ease-out);
     }
 
     > .b-dropdown-toggle[aria-expanded="true"] {
@@ -247,6 +243,6 @@
 .b-dropdown[data-animation-duration] {
     > .b-dropdown-menu,
     > .b-dropdown-toggle > .b-dropdown-toggle-arrow {
-        @include component-animation-duration(var(--tw-dropdown-animation-duration));
+        @include component-transition-duration(var(--tw-dropdown-animation-duration));
     }
 }

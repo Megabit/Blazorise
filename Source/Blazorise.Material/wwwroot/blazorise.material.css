@@ -138,6 +138,34 @@
   --mui-curve-easy-ease: cubic-bezier(0.33,0,0.67,1);
 }
 
+:root {
+  --mui-reduced-motion-duration: initial;
+  --mui-reduced-motion-transition: initial;
+  --mui-reduced-motion-animation: initial;
+  --mui-reduced-motion-iterations: initial;
+  --mui-reduced-motion-scroll-behavior: initial;
+  --mui-reduced-motion-loading-duration: initial;
+}
+
+:root[data-reduced-motion=always] {
+  --mui-reduced-motion-duration: 0s;
+  --mui-reduced-motion-transition: none;
+  --mui-reduced-motion-animation: none;
+  --mui-reduced-motion-iterations: 1;
+  --mui-reduced-motion-scroll-behavior: auto;
+  --mui-reduced-motion-loading-duration: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduced-motion=always], [data-reduced-motion=never]) {
+    --mui-reduced-motion-duration: 0s;
+    --mui-reduced-motion-transition: none;
+    --mui-reduced-motion-animation: none;
+    --mui-reduced-motion-iterations: 1;
+    --mui-reduced-motion-scroll-behavior: auto;
+    --mui-reduced-motion-loading-duration: 1.5s;
+  }
+}
 body:before {
   display: none;
   visibility: hidden;
@@ -567,7 +595,7 @@ body {
   background-color: var(--mui-accordion-bg);
   color: var(--mui-accordion-color);
   overflow: hidden;
-  transition: background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal));
 }
 .mui-accordion-item + .mui-accordion-item {
   margin-block-start: -0.0625rem;
@@ -642,7 +670,7 @@ body {
   text-align: start;
   cursor: pointer;
   user-select: none;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal));
 }
 .mui-accordion-header .mui-accordion-toggle::after {
   content: "";
@@ -654,7 +682,7 @@ body {
   border-inline-start: 0;
   color: var(--mui-on-surface-variant);
   transform: rotate(45deg);
-  transition: transform var(--mui-duration-normal), color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-duration-normal), color var(--mui-duration-normal));
   flex: 0 0 auto;
 }
 .mui-accordion-header .mui-accordion-toggle:not(.collapsed) {
@@ -681,13 +709,13 @@ body {
   opacity: 0;
   visibility: hidden;
   overflow: hidden;
-  transition: grid-template-rows var(--mui-duration-slow) var(--mui-curve-easy-ease), opacity var(--mui-duration-fast), visibility 0s linear var(--mui-duration-fast);
+  transition: var(--mui-reduced-motion-transition, grid-template-rows var(--mui-duration-slow) var(--mui-curve-easy-ease), opacity var(--mui-duration-fast), visibility 0s linear var(--mui-duration-fast));
 }
 .mui-accordion-body.show {
   grid-template-rows: 1fr;
   opacity: 1;
   visibility: visible;
-  transition: grid-template-rows var(--mui-duration-slow) var(--mui-curve-easy-ease), opacity var(--mui-duration-fast), visibility 0s;
+  transition: var(--mui-reduced-motion-transition, grid-template-rows var(--mui-duration-slow) var(--mui-curve-easy-ease), opacity var(--mui-duration-fast), visibility 0s);
 }
 .mui-accordion-body-content {
   min-block-size: 0;
@@ -713,32 +741,15 @@ body {
 .mui-accordion[data-animation-duration] > .mui-accordion-item > .mui-accordion-header,
 .mui-accordion[data-animation-duration] > .mui-accordion-item > .mui-accordion-header .mui-accordion-toggle,
 .mui-accordion[data-animation-duration] > .mui-accordion-item > .mui-accordion-header .mui-accordion-toggle::after {
-  transition-duration: var(--mui-accordion-animation-duration);
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-accordion-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mui-accordion[data-animation-duration] > .mui-accordion-item,
-  .mui-accordion[data-animation-duration] > .mui-accordion-item > .mui-accordion-body,
-  .mui-accordion[data-animation-duration] > .mui-accordion-item > .mui-accordion-body > .mui-accordion-body-content,
-  .mui-accordion[data-animation-duration] > .mui-accordion-item > .mui-accordion-header,
-  .mui-accordion[data-animation-duration] > .mui-accordion-item > .mui-accordion-header .mui-accordion-toggle,
-  .mui-accordion[data-animation-duration] > .mui-accordion-item > .mui-accordion-header .mui-accordion-toggle::after {
-    transition-duration: 0s;
-  }
 }
 
 .mui-collapse[data-animation-duration] > .mui-collapse-body,
 .mui-collapse[data-animation-duration] > .mui-collapse-body > .mui-collapse-body-content,
 .mui-collapse[data-animation-duration] > .mui-collapse-header {
-  transition-duration: var(--mui-collapse-animation-duration);
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-collapse-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mui-collapse[data-animation-duration] > .mui-collapse-body,
-  .mui-collapse[data-animation-duration] > .mui-collapse-body > .mui-collapse-body-content,
-  .mui-collapse[data-animation-duration] > .mui-collapse-header {
-    transition-duration: 0s;
-  }
 }
 
 .mui-alert {
@@ -750,7 +761,7 @@ body {
   padding: 1rem 1.25rem;
   text-align: start;
   border-radius: 0.75rem;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal));
   border: 1px solid var(--mui-outline);
   box-shadow: var(--mui-elevate1);
 }
@@ -907,21 +918,12 @@ body {
 }
 
 .mui-alert[data-animation-duration] {
-  transition-duration: var(--mui-alert-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--mui-alert-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mui-alert[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-alert-animation-duration)) !important;
+  transition-delay: var(--mui-reduced-motion-duration, 0s) !important;
 }
 
 .mui-alert[data-visible] {
-  transition: opacity var(--mui-duration-normal), background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, opacity var(--mui-duration-normal), background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal));
   transition-property: opacity, background-color, color, border-color, box-shadow, display;
   transition-behavior: allow-discrete;
   opacity: 1 !important;
@@ -966,13 +968,6 @@ body {
 }
 .mui-alert[data-visible][data-animation-duration="0"] {
   transition: none !important;
-  animation: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mui-alert[data-visible] {
-    transition: none !important;
-    animation: none !important;
-  }
 }
 
 .mui-alert.mui-alert-custom {
@@ -1015,7 +1010,7 @@ body {
   margin: 0;
   text-transform: none;
   border-radius: 0.5rem;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal));
   user-select: none;
   gap: 0.5rem;
   letter-spacing: normal;
@@ -1452,7 +1447,7 @@ body {
   justify-content: center;
   pointer-events: none;
   transform-origin: center;
-  transition: opacity 180ms ease, transform 180ms ease;
+  transition: var(--mui-reduced-motion-transition, opacity 180ms ease, transform 180ms ease);
 }
 .mui-bar-dropdown-toggle-icon-layer-visible {
   opacity: 1;
@@ -1533,7 +1528,7 @@ body {
   user-select: none;
   text-decoration: none;
   border-radius: var(--mui-bar-item-radius);
-  transition: border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal), color var(--mui-duration-normal));
 }
 .mui-bar-dropdown-item > span {
   flex: 1 1 auto;
@@ -1650,7 +1645,7 @@ body {
   border: 1px solid var(--mui-bar-outline);
   background-color: var(--mui-bar-menu-bg);
   box-shadow: var(--mui-elevate2);
-  transition: opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal));
 }
 
 .mui-bar-dropdown-menu:is(.mui-bar-dropdown-menu-show, [data-visible=true]) {
@@ -1724,7 +1719,7 @@ body {
   border-radius: 999rem;
   color: var(--mui-bar-color);
   cursor: pointer;
-  transition: border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal), color var(--mui-duration-normal), inline-size var(--mui-duration-normal), inset-inline-start var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal), color var(--mui-duration-normal), inline-size var(--mui-duration-normal), inset-inline-start var(--mui-duration-normal));
 }
 
 .mui-bar-toggler:not(:has(> :not(.mui-ripple-surface)))::before, .mui-bar-toggler-inline:not(:has(> :not(.mui-ripple-surface)))::before, .mui-bar-toggler-popout:not(:has(> :not(.mui-ripple-surface)))::before {
@@ -2276,7 +2271,7 @@ body {
   overflow-x: visible;
 }
 .mui-bar-vertical-inline:not(.mui-bar-initial), .mui-bar-vertical-popout:not(.mui-bar-initial), .mui-bar-vertical-small:not(.mui-bar-initial) {
-  transition: inline-size var(--mui-duration-normal), min-inline-size var(--mui-duration-normal), max-inline-size var(--mui-duration-normal), visibility var(--mui-duration-fast);
+  transition: var(--mui-reduced-motion-transition, inline-size var(--mui-duration-normal), min-inline-size var(--mui-duration-normal), max-inline-size var(--mui-duration-normal), visibility var(--mui-duration-fast));
 }
 .mui-bar-vertical-inline .mui-bar-brand, .mui-bar-vertical-popout .mui-bar-brand, .mui-bar-vertical-small .mui-bar-brand {
   display: flex;
@@ -2468,7 +2463,7 @@ body {
   border: 1px solid var(--mui-bar-outline);
   background-color: var(--mui-bar-menu-bg);
   box-shadow: var(--mui-elevate2);
-  transition: opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal));
 }
 .mui-bar-vertical-popout:not([data-collapse]) .mui-bar-dropdown > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu:is(.mui-bar-dropdown-menu-show, [data-visible=true]), .mui-bar-vertical-small .mui-bar-dropdown > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu:is(.mui-bar-dropdown-menu-show, [data-visible=true]), .mui-bar-vertical-inline[data-collapse=small] .mui-bar-dropdown > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu:is(.mui-bar-dropdown-menu-show, [data-visible=true]), .mui-bar-vertical-popout[data-collapse=small] .mui-bar-dropdown > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu:is(.mui-bar-dropdown-menu-show, [data-visible=true]) {
   display: flex;
@@ -2512,7 +2507,7 @@ body {
   border: 1px solid var(--mui-bar-outline);
   background-color: var(--mui-bar-menu-bg);
   box-shadow: var(--mui-elevate2);
-  transition: opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal));
 }
 .mui-bar-vertical-popout:not([data-collapse]) .mui-bar-dropdown-menu > .mui-bar-dropdown:hover > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu,
 .mui-bar-vertical-popout:not([data-collapse]) .mui-bar-dropdown-menu > .mui-bar-dropdown:focus-within > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu,
@@ -2651,7 +2646,7 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 999rem;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal));
 }
 .mui-bar-vertical-small .mui-bar-start > .mui-bar-item > .mui-bar-link:hover,
 .mui-bar-vertical-small .mui-bar-end > .mui-bar-item > .mui-bar-link:hover,
@@ -2891,7 +2886,7 @@ body {
   padding-inline: 0.5rem;
   color: var(--mui-primary);
   text-decoration: none;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal));
 }
 .mui-breadcrumb > .mui-breadcrumb-item > .mui-breadcrumb-link:hover {
   background-color: color-mix(in srgb, var(--mui-primary) 12%, transparent);
@@ -2923,7 +2918,7 @@ body {
   font-weight: 500;
   padding: 0 var(--mui-btn-padding);
   margin: 0;
-  transition: transform var(--mui-duration-slow), border-radius var(--mui-duration-slower), padding var(--mui-duration-slow);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-duration-slow), border-radius var(--mui-duration-slower), padding var(--mui-duration-slow));
   user-select: none;
   line-height: normal;
   gap: 0.5rem;
@@ -2955,7 +2950,7 @@ body {
 .mui-button:hover:not(:active):not(.mui-button-active) {
   background-size: 15000%;
   opacity: 0.9;
-  transition: background-size var(--mui-duration-normal) linear;
+  transition: var(--mui-reduced-motion-transition, background-size var(--mui-duration-normal) linear);
 }
 .mui-button:active, .mui-button.mui-button-active {
   border-radius: var(--mui-btn-active-border-radius, 0.5rem) !important;
@@ -3138,17 +3133,12 @@ body {
   border: 2px solid transparent;
   border-top-color: currentColor;
   border-inline-end-color: currentColor;
-  animation: mui-button-loading-spin 900ms linear infinite;
+  animation: mui-button-loading-spin var(--mui-reduced-motion-loading-duration, 900ms) linear infinite;
 }
 .mui-button-block + .mui-button-block {
   margin-top: 0.5rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mui-button-loading-indicator::after {
-    animation-duration: 1.6s;
-  }
-}
 @keyframes mui-button-loading-spin {
   to {
     transform: rotate(360deg);
@@ -3237,7 +3227,7 @@ body {
 .mui-dropdown-item.mui-button-ghost:not(:disabled):not(.mui-button-disabled):not([aria-disabled=true]) {
   color: var(--mui-btn-color);
   opacity: 1;
-  transition: transform var(--mui-duration-slow), border-radius var(--mui-duration-slower), padding var(--mui-duration-slow), background-color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-duration-slow), border-radius var(--mui-duration-slower), padding var(--mui-duration-slow), background-color var(--mui-duration-normal));
 }
 .mui-button.mui-button-ghost:not(:disabled):not(.mui-button-disabled):not([aria-disabled=true]):hover:not(:active):not(.mui-button-active):not([aria-pressed=true]):not([aria-expanded=true]),
 .mui-dropdown-item.mui-button-ghost:not(:disabled):not(.mui-button-disabled):not([aria-disabled=true]):hover:not(:active):not(.mui-button-active):not([aria-pressed=true]):not([aria-expanded=true]) {
@@ -3535,7 +3525,7 @@ body {
   display: flex;
   flex-direction: column;
   position: relative;
-  transition: transform var(--mui-duration-slow), border-radius var(--mui-duration-slow), padding var(--mui-duration-slow);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-duration-slow), border-radius var(--mui-duration-slow), padding var(--mui-duration-slow));
   box-shadow: var(--mui-elevate1);
   border: 0.0625rem solid var(--mui-outline-variant);
   overflow: visible;
@@ -3753,7 +3743,7 @@ body {
   margin-right: -100%;
   backface-visibility: hidden;
   transform: translateX(0);
-  transition: transform var(--mui-carousel-transition-duration) var(--mui-curve-easy-ease), opacity var(--mui-carousel-transition-duration) var(--mui-curve-easy-ease);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-carousel-transition-duration) var(--mui-curve-easy-ease), opacity var(--mui-carousel-transition-duration) var(--mui-curve-easy-ease));
 }
 .mui-carousel > .mui-carousel-slides > .mui-carousel-slide > * {
   inline-size: 100%;
@@ -3790,7 +3780,7 @@ body {
 .mui-carousel.mui-carousel-fade > .mui-carousel-slides > .mui-carousel-slide.mui-carousel-slide-active:is(.mui-carousel-slide-start, .mui-carousel-slide-end) {
   z-index: 0;
   opacity: 0;
-  transition: opacity 0s var(--mui-carousel-transition-duration);
+  transition: var(--mui-reduced-motion-transition, opacity 0s var(--mui-carousel-transition-duration));
 }
 
 .mui-carousel > .mui-carousel-indicators {
@@ -3818,7 +3808,7 @@ body {
   background-color: color-mix(in srgb, var(--mui-surface-bright) 82%, transparent);
   box-shadow: var(--mui-elevate1);
   cursor: pointer;
-  transition: inline-size var(--mui-duration-normal), background-color var(--mui-duration-normal), transform var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, inline-size var(--mui-duration-normal), background-color var(--mui-duration-normal), transform var(--mui-duration-normal));
 }
 .mui-carousel > .mui-carousel-indicators > .mui-carousel-indicator:hover {
   transform: scale(1.08);
@@ -3850,7 +3840,7 @@ body {
   cursor: pointer;
   user-select: none;
   transform: translateY(-50%);
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), box-shadow var(--mui-duration-normal), transform var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal), box-shadow var(--mui-duration-normal), transform var(--mui-duration-normal));
 }
 .mui-carousel > .mui-carousel-control:hover {
   background-color: var(--mui-surface-container-highest);
@@ -3896,30 +3886,12 @@ body {
   }
 }
 .mui-carousel[data-animation-duration] > .mui-carousel-slides > .mui-carousel-slide {
-  transition-duration: var(--mui-carousel-transition-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--mui-carousel-transition-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mui-carousel[data-animation-duration] > .mui-carousel-slides > .mui-carousel-slide {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-carousel-transition-duration)) !important;
+  transition-delay: var(--mui-reduced-motion-duration, 0s) !important;
 }
 .mui-carousel[data-animation-duration].mui-carousel-fade > .mui-carousel-slides > .mui-carousel-slide-active:is(.mui-carousel-slide-start, .mui-carousel-slide-end) {
-  transition-duration: 0s !important;
-  transition-delay: var(--mui-carousel-transition-duration) !important;
-  animation-duration: 0s !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mui-carousel[data-animation-duration].mui-carousel-fade > .mui-carousel-slides > .mui-carousel-slide-active:is(.mui-carousel-slide-start, .mui-carousel-slide-end) {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--mui-reduced-motion-duration, 0s) !important;
+  transition-delay: var(--mui-reduced-motion-duration, var(--mui-carousel-transition-duration)) !important;
 }
 
 .mui-container, .mui-container-fluid, .mui-container-sm, .mui-container-md, .mui-container-lg, .mui-container-xl, .mui-container-xxl {
@@ -4289,7 +4261,7 @@ body {
   font-weight: 500;
   line-height: 1.25rem;
   cursor: pointer;
-  transition: background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), color var(--mui-duration-normal));
 }
 .mui-date-picker-calendar .mui-date-picker-day:hover:not(:disabled) {
   background: color-mix(in srgb, var(--mui-on-surface) 8%, transparent);
@@ -4465,7 +4437,7 @@ body {
   font-weight: 400;
   line-height: 2.5rem;
   text-align: center;
-  transition: background-color var(--mui-duration-normal), border-color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), border-color var(--mui-duration-normal));
 }
 .mui-date-picker-calendar .mui-date-picker-time-input::-webkit-inner-spin-button, .mui-date-picker-calendar .mui-date-picker-time-input::-webkit-outer-spin-button {
   margin: 0;
@@ -4606,7 +4578,7 @@ body {
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal));
 }
 .mui-date-picker-time-button:hover:not(:disabled) {
   background: color-mix(in srgb, var(--mui-on-surface) 8%, transparent);
@@ -4735,7 +4707,7 @@ body {
   font-weight: 400;
   line-height: 2.75rem;
   text-align: center;
-  transition: background-color var(--mui-duration-normal), border-color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), border-color var(--mui-duration-normal));
 }
 .mui-time-picker-input::-webkit-inner-spin-button, .mui-time-picker-input::-webkit-outer-spin-button {
   margin: 0;
@@ -4856,7 +4828,7 @@ body {
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal));
 }
 .mui-time-picker-button:hover:not(:disabled) {
   background: color-mix(in srgb, var(--mui-on-surface) 8%, transparent);
@@ -4932,7 +4904,7 @@ body {
   --mui-dropdown-item-edge-radius: calc(var(--mui-dropdown-radius) - var(--mui-dropdown-padding));
   --mui-dropdown-expansion: 1;
   animation-name: mui-dropdown-collapse;
-  animation-duration: var(--mui-duration-fast);
+  animation-duration: var(--mui-reduced-motion-duration, var(--mui-duration-fast));
   animation-timing-function: var(--mui-curve-accelerate-min);
   transform-origin: center top;
   opacity: 0;
@@ -4958,19 +4930,19 @@ body {
   flex-direction: column;
   gap: 0.125rem;
   transition-property: opacity, display;
-  transition-duration: var(--mui-duration-fast);
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-duration-fast));
   transition-timing-function: var(--mui-curve-accelerate-min);
   transition-behavior: allow-discrete;
 }
 .mui-dropdown-menu-active {
   animation-name: mui-dropdown-expand;
-  animation-duration: var(--mui-duration-slow);
+  animation-duration: var(--mui-reduced-motion-duration, var(--mui-duration-slow));
   animation-timing-function: var(--mui-curve-decelerate-min);
   display: flex;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition-duration: var(--mui-duration-faster), var(--mui-duration-slow);
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-duration-faster), var(--mui-duration-slow));
   transition-timing-function: var(--mui-curve-decelerate-min);
 }
 @starting-style {
@@ -5016,7 +4988,7 @@ body {
   margin: 0 !important;
   cursor: pointer;
   border-radius: 0.25rem;
-  transition: border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal));
 }
 .mui-dropdown-menu > .mui-dropdown-item:hover,
 .mui-dropdown-menu > .mui-dropdown > .mui-dropdown-item:hover {
@@ -5067,7 +5039,7 @@ body {
 .mui-dropdown-menu > .mui-dropdown-header,
 .mui-dropdown-menu > * {
   animation-name: mui-dropdown-content-collapse;
-  animation-duration: inherit;
+  animation-duration: var(--mui-reduced-motion-duration, inherit);
   animation-timing-function: inherit;
 }
 .mui-dropdown-menu-active > .mui-dropdown-item,
@@ -5077,7 +5049,7 @@ body {
 }
 .mui-dropdown-menu .mui-dropdown-menu {
   animation-name: none;
-  transition-duration: var(--mui-duration-fast);
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-duration-fast));
 }
 .mui-dropdown-menu .mui-dropdown-menu > .mui-dropdown-item,
 .mui-dropdown-menu .mui-dropdown-menu > .mui-dropdown-header,
@@ -5088,15 +5060,6 @@ body {
 .mui-dropdown-menu:has(.mui-dropdown-menu-active) > * {
   scale: none !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .mui-dropdown-menu {
-    transition: none !important;
-  }
-  .mui-dropdown-menu,
-  .mui-dropdown-menu > * {
-    animation: none !important;
-  }
-}
 
 .mui-dropdown-toggle-hidden > :last-child {
   display: none !important;
@@ -5105,19 +5068,13 @@ body {
 .mui-dropdown[data-animation-duration] > .mui-dropdown-menu,
 .mui-dropdown[data-animation-duration] > .mui-dropdown-toggle,
 .mui-dropdown[data-animation-duration] > .mui-dropdown-toggle::after {
-  transition-duration: var(--mui-dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--mui-dropdown-animation-duration) !important;
-  animation-delay: 0s !important;
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-dropdown-animation-duration)) !important;
+  transition-delay: var(--mui-reduced-motion-duration, 0s) !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .mui-dropdown[data-animation-duration] > .mui-dropdown-menu,
-  .mui-dropdown[data-animation-duration] > .mui-dropdown-toggle,
-  .mui-dropdown[data-animation-duration] > .mui-dropdown-toggle::after {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+
+.mui-dropdown[data-animation-duration] > .mui-dropdown-menu {
+  animation-duration: var(--mui-reduced-motion-duration, var(--mui-dropdown-animation-duration)) !important;
+  animation-delay: 0s !important;
 }
 
 .mui-divider {
@@ -5815,7 +5772,7 @@ fieldset.mui-row > legend.mui-field-label-horizontal {
   block-size: calc(var(--mui-field-input-size) + 1rem);
   line-height: calc(var(--mui-field-input-size) + 1rem);
   font-size: 1rem;
-  transition: block-size var(--mui-duration-normal), line-height var(--mui-duration-normal), font-size var(--mui-duration-normal), color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, block-size var(--mui-duration-normal), line-height var(--mui-duration-normal), font-size var(--mui-duration-normal), color var(--mui-duration-normal));
   gap: 0.25rem;
   white-space: nowrap;
   z-index: 2;
@@ -5918,7 +5875,7 @@ fieldset.mui-row > legend.mui-field-label-horizontal {
   object-position: center;
   line-height: 1;
   border-radius: 0;
-  transition: transform var(--mui-duration-slow), border-radius var(--mui-duration-slow);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-duration-slow), border-radius var(--mui-duration-slow));
 }
 .mui-figure-image-rounded {
   border-radius: var(--mui-figure-rounded-radius);
@@ -6623,7 +6580,7 @@ textarea.mui-input[data-autosize=true] {
   font-size: 0.75rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), opacity var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal), opacity var(--mui-duration-normal));
 }
 .mui-file .mui-file-selection {
   min-inline-size: 0;
@@ -6690,7 +6647,7 @@ textarea.mui-input[data-autosize=true] {
   border-bottom-color: var(--mui-primary);
   border-radius: 50%;
   transform: translate3d(-50%, -50%, 0);
-  animation: mui-layout-spinner 1s linear infinite;
+  animation: mui-layout-spinner var(--mui-reduced-motion-loading-duration, 1s) linear infinite;
 }
 .mui-layout-header {
   color: var(--mui-on-surface);
@@ -6763,7 +6720,7 @@ a:not(.mui-button, .button, .mui-chip, .chip, .mui-bar-link, .mui-bar-dropdown-i
   color: var(--mui-primary);
   text-decoration: none;
   line-height: inherit;
-  transition: color var(--mui-duration-fast), opacity var(--mui-duration-fast);
+  transition: var(--mui-reduced-motion-transition, color var(--mui-duration-fast), opacity var(--mui-duration-fast));
 }
 
 a:not(.mui-button, .button, .mui-chip, .chip, .mui-bar-link, .mui-bar-dropdown-item, .mui-bar-dropdown-toggle, .mui-dropdown-item, .mui-tab-link, .mui-pagination-link, .mui-breadcrumb-link, .mui-card-link, .mui-button-close):hover {
@@ -6843,7 +6800,7 @@ a:is(.mui-link-disabled, .link-disabled)[aria-disabled=true] {
   background-color: var(--mui-list-item-bg, transparent);
   white-space: normal;
   line-height: 1.5;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal));
 }
 .mui-list > .mui-list-item > * {
   margin: 0;
@@ -7074,7 +7031,7 @@ a:is(.mui-link-disabled, .link-disabled)[aria-disabled=true] {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: transform var(--offcanvas-animation-duration, var(--mui-duration-slower)) var(--mui-curve-decelerate-mid), opacity var(--offcanvas-animation-duration, var(--mui-duration-slower)) var(--mui-curve-decelerate-mid), visibility 0s linear var(--offcanvas-animation-duration, var(--mui-duration-slower));
+  transition: var(--mui-reduced-motion-transition, transform var(--offcanvas-animation-duration, var(--mui-duration-slower)) var(--mui-curve-decelerate-mid), opacity var(--offcanvas-animation-duration, var(--mui-duration-slower)) var(--mui-curve-decelerate-mid), visibility 0s linear var(--offcanvas-animation-duration, var(--mui-duration-slower)));
 }
 
 .mui-offcanvas.mui-offcanvas-start {
@@ -7165,7 +7122,7 @@ a:is(.mui-link-disabled, .link-disabled)[aria-disabled=true] {
   color: var(--mui-on-surface-variant);
   background-color: transparent;
   cursor: pointer;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal));
 }
 .mui-offcanvas-header > .mui-button-close::before {
   content: "close";
@@ -7216,7 +7173,7 @@ a:is(.mui-link-disabled, .link-disabled)[aria-disabled=true] {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower))) linear, visibility 0s linear var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower)));
+  transition: var(--mui-reduced-motion-transition, opacity var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower))) linear, visibility 0s linear var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower))));
 }
 
 .mui-offcanvas-backdrop:is(.mui-offcanvas-backdrop-visible, .mui-offcanvas-backdrop-showing, .mui-offcanvas-backdrop-hiding) {
@@ -7230,7 +7187,7 @@ a:is(.mui-link-disabled, .link-disabled)[aria-disabled=true] {
 }
 
 .mui-offcanvas-backdrop.mui-offcanvas-backdrop-showing {
-  animation: mui-offcanvas-backdrop-fade-in var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower))) linear;
+  animation: mui-offcanvas-backdrop-fade-in var(--mui-reduced-motion-duration, var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower)))) linear;
 }
 .mui-offcanvas-backdrop.mui-offcanvas-backdrop-hiding {
   opacity: 0;
@@ -7283,7 +7240,7 @@ body.modal-open {
   overflow-y: auto;
   visibility: hidden;
   pointer-events: none;
-  transition: visibility 0s linear var(--modal-animation-duration, var(--mui-duration-normal));
+  transition: var(--mui-reduced-motion-transition, visibility 0s linear var(--modal-animation-duration, var(--mui-duration-normal)));
 }
 
 .mui-modal:is(.mui-modal-visible, .mui-modal-showing, .mui-modal-hiding) {
@@ -7305,7 +7262,7 @@ body.modal-open {
 @supports (transition-behavior: allow-discrete) {
   .mui-modal {
     display: none;
-    transition: visibility 0s linear var(--modal-animation-duration, var(--mui-duration-normal)), display var(--modal-animation-duration, var(--mui-duration-normal)) allow-discrete;
+    transition: var(--mui-reduced-motion-transition, visibility 0s linear var(--modal-animation-duration, var(--mui-duration-normal)), display var(--modal-animation-duration, var(--mui-duration-normal)) allow-discrete);
     transition-behavior: allow-discrete;
   }
   @starting-style {
@@ -7329,11 +7286,11 @@ body.modal-open {
   opacity: 0;
 }
 .mui-modal-backdrop.mui-modal-backdrop-fade {
-  transition: opacity var(--modal-animation-duration, var(--mui-duration-normal)) linear;
+  transition: var(--mui-reduced-motion-transition, opacity var(--modal-animation-duration, var(--mui-duration-normal)) linear);
 }
 .mui-modal-backdrop.mui-modal-backdrop-visible {
   opacity: 1;
-  animation: mui-modal-backdrop-fade-in var(--modal-animation-duration, var(--mui-duration-normal)) linear;
+  animation: mui-modal-backdrop-fade-in var(--mui-reduced-motion-duration, var(--modal-animation-duration, var(--mui-duration-normal))) linear;
 }
 
 @keyframes mui-modal-backdrop-fade-in {
@@ -7359,7 +7316,7 @@ body.modal-open {
   overflow: visible;
   opacity: 0;
   transform: translateY(1rem) scale(0.98);
-  transition: transform var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid), opacity var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid);
+  transition: var(--mui-reduced-motion-transition, transform var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid), opacity var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid));
 }
 .mui-modal-content > .focus-trap {
   display: contents;
@@ -7371,7 +7328,7 @@ body.modal-open {
 }
 
 .mui-modal.mui-modal-showing > .mui-modal-content {
-  animation: mui-modal-content-enter var(--modal-animation-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-mid);
+  animation: mui-modal-content-enter var(--mui-reduced-motion-duration, var(--modal-animation-duration, var(--mui-duration-normal))) var(--mui-curve-decelerate-mid);
 }
 .mui-modal.mui-modal-hiding > .mui-modal-content {
   opacity: 0;
@@ -7472,7 +7429,7 @@ body.modal-open {
   color: var(--mui-on-surface-variant);
   background-color: transparent;
   cursor: pointer;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal));
 }
 .mui-modal-header > .mui-button-close::before {
   content: "close";
@@ -7541,7 +7498,7 @@ body.modal-open {
   text-decoration: none;
   user-select: none;
   cursor: pointer;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal), opacity var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal), opacity var(--mui-duration-normal));
 }
 .mui-pagination > .mui-pagination-item > .mui-pagination-link:hover {
   background-color: var(--mui-pagination-hover-bg);
@@ -7802,7 +7759,7 @@ body.modal-open {
   line-height: var(--mui-progress-size);
   white-space: nowrap;
   overflow: hidden;
-  transition: width var(--mui-duration-normal) linear;
+  transition: var(--mui-reduced-motion-transition, width var(--mui-duration-normal) linear);
 }
 @supports (color: contrast-color(red)) {
   .mui-progress-bar.mui-progress-bar-custom {
@@ -7899,23 +7856,15 @@ body.modal-open {
 }
 
 .mui-progress-animated .mui-progress-bar, .mui-progress-bar-animated {
-  animation: mui-progress-stripes 1s linear infinite;
+  animation: mui-progress-stripes var(--mui-reduced-motion-duration, 1s) linear var(--mui-reduced-motion-iterations, infinite);
 }
 
 .mui-progress-indeterminate .mui-progress-bar, .mui-progress-bar-indeterminate {
   width: 40%;
   max-width: 40%;
-  animation: mui-progress-indeterminate 1.5s ease-in-out infinite;
+  animation: mui-progress-indeterminate var(--mui-reduced-motion-duration, 1.5s) ease-in-out var(--mui-reduced-motion-iterations, infinite);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mui-progress-animated .mui-progress-bar,
-  .mui-progress-bar-animated,
-  .mui-progress-indeterminate .mui-progress-bar,
-  .mui-progress-bar-indeterminate {
-    animation: none;
-  }
-}
 @keyframes mui-progress-stripes {
   0% {
     background-position-x: 1rem;
@@ -7955,13 +7904,13 @@ body.modal-open {
   width: 0;
   height: 100%;
   background-color: var(--mui-primary);
-  transition: width var(--mui-duration-normal) var(--mui-curve-decelerate-mid);
+  transition: var(--mui-reduced-motion-transition, width var(--mui-duration-normal) var(--mui-curve-decelerate-mid));
   will-change: width, transform;
 }
 .mui-page-progress-indicator-indeterminate {
   width: 30%;
   transition: none;
-  animation: mui-page-progress-indeterminate 1.5s var(--mui-curve-easy-ease) infinite;
+  animation: mui-page-progress-indeterminate var(--mui-reduced-motion-duration, 1.5s) var(--mui-curve-easy-ease) var(--mui-reduced-motion-iterations, infinite);
 }
 .mui-page-progress-indicator-primary {
   background-color: var(--mui-primary);
@@ -7996,14 +7945,6 @@ body.modal-open {
   background-color: var(--mui-primary);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mui-page-progress-indicator {
-    transition: none;
-  }
-  .mui-page-progress-indicator-indeterminate {
-    animation: none;
-  }
-}
 @keyframes mui-page-progress-indeterminate {
   0% {
     transform: translateX(-100%);
@@ -8050,7 +7991,7 @@ body.modal-open {
   min-inline-size: var(--mui-rating-size);
   min-block-size: var(--mui-rating-size);
   color: var(--mui-rating-inactive-color);
-  transition: color var(--mui-duration-fast), transform var(--mui-duration-fast);
+  transition: var(--mui-reduced-motion-transition, color var(--mui-duration-fast), transform var(--mui-duration-fast));
 }
 .mui-rating-item > i {
   font-size: var(--mui-rating-size);
@@ -8363,7 +8304,7 @@ body.modal-open {
 .mui-check > .mui-radio-label > span::after,
 .mui-radio > .mui-check-label > span::after,
 .mui-radio > .mui-radio-label > span::after {
-  transition: background-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal), opacity var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal), opacity var(--mui-duration-normal));
   background-color: currentColor;
   box-shadow: 0 0 0 0 currentColor;
   opacity: 0;
@@ -8652,7 +8593,7 @@ body.modal-open {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  transition: transform var(--mui-duration-normal), color var(--mui-duration-normal), background-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-duration-normal), color var(--mui-duration-normal), background-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal));
   font-size: calc(var(--_size) - 0.5rem);
   user-select: none;
   min-inline-size: var(--_size);
@@ -8853,7 +8794,7 @@ body.modal-open {
   --mui-btn-border-style: solid;
   border-color: var(--mui-radio-btn-border-color);
   background-image: none;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal), transform var(--mui-duration-fast);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal), transform var(--mui-duration-fast));
 }
 .mui-radio-group.mui-radio-group-buttons > .mui-radio-button > .mui-button:not(.mui-button-active):not(.mui-button-disabled):not([disabled]) {
   background-color: var(--mui-radio-btn-tonal-bg);
@@ -9111,18 +9052,12 @@ body.modal-open {
   inset: 0;
   transform: translateX(-100%);
   background-image: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--mui-skeleton-highlight) 72%, transparent) 50%, transparent 100%);
-  animation: mui-skeleton-wave 1.8s ease-in-out infinite;
+  animation: mui-skeleton-wave var(--mui-reduced-motion-duration, 1.8s) ease-in-out var(--mui-reduced-motion-iterations, infinite);
 }
 .mui-skeleton-pulse .mui-skeleton-item {
-  animation: mui-skeleton-pulse 1.25s ease-in-out infinite;
+  animation: mui-skeleton-pulse var(--mui-reduced-motion-duration, 1.25s) ease-in-out var(--mui-reduced-motion-iterations, infinite);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mui-skeleton-wave .mui-skeleton-item::after,
-  .mui-skeleton-pulse .mui-skeleton-item {
-    animation: none;
-  }
-}
 @keyframes mui-skeleton-wave {
   100% {
     transform: translateX(100%);
@@ -9225,7 +9160,7 @@ body.modal-open {
   transform-origin: center bottom;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--mui-duration-fast), transform var(--mui-duration-fast);
+  transition: var(--mui-reduced-motion-transition, opacity var(--mui-duration-fast), transform var(--mui-duration-fast));
 }
 
 .mui-slider:active + .mui-slider-value, .mui-slider:focus-visible + .mui-slider-value {
@@ -9249,7 +9184,7 @@ body.modal-open {
   background-color: var(--mui-slider-color);
   box-shadow: 0 0 0 var(--mui-slider-thumb-gap-size) var(--mui-slider-thumb-gap-color);
   cursor: grab;
-  transition: transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal));
 }
 .mui-slider::-moz-range-track {
   block-size: var(--mui-slider-track-size);
@@ -9271,7 +9206,7 @@ body.modal-open {
   background-color: var(--mui-slider-color);
   box-shadow: 0 0 0 var(--mui-slider-thumb-gap-size) var(--mui-slider-thumb-gap-color);
   cursor: grab;
-  transition: transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal));
 }
 .mui-slider:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 var(--mui-slider-thumb-gap-size) var(--mui-slider-thumb-gap-color), 0 0 0 calc(var(--mui-slider-thumb-gap-size) + 0.5rem) color-mix(in srgb, var(--mui-slider-color) 28%, transparent);
@@ -9447,7 +9382,7 @@ body.modal-open {
   box-shadow: 0 0 0 var(--mui-slider-thumb-gap-size) var(--mui-slider-thumb-gap-color);
   pointer-events: auto;
   cursor: grab;
-  transition: transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal));
   appearance: none;
   -webkit-appearance: none;
 }
@@ -9472,7 +9407,7 @@ body.modal-open {
   box-shadow: 0 0 0 var(--mui-slider-thumb-gap-size) var(--mui-slider-thumb-gap-color);
   pointer-events: auto;
   cursor: grab;
-  transition: transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-duration-fast), box-shadow var(--mui-duration-normal), background-color var(--mui-duration-normal));
 }
 .mui-range-slider > .mui-range-slider-input:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 var(--mui-slider-thumb-gap-size) var(--mui-slider-thumb-gap-color), 0 0 0 calc(var(--mui-slider-thumb-gap-size) + 0.5rem) color-mix(in srgb, var(--mui-slider-color) 28%, transparent);
@@ -9688,7 +9623,7 @@ body.modal-open {
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
-  transition: background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), color var(--mui-duration-normal), box-shadow var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), color var(--mui-duration-normal), box-shadow var(--mui-duration-normal));
   z-index: 1;
 }
 
@@ -9844,7 +9779,7 @@ body.modal-open {
 }
 .mui-step-panel.mui-step-panel-active {
   display: block;
-  animation: mui-step-panel-fade-in var(--mui-duration-normal) var(--mui-curve-decelerate-min);
+  animation: mui-step-panel-fade-in var(--mui-reduced-motion-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-min);
 }
 
 .mui-steps.mui-steps-vertical {
@@ -10434,7 +10369,7 @@ body.modal-open {
   user-select: none;
   cursor: pointer;
   outline: none;
-  transition: color var(--mui-duration-normal), background-color var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, color var(--mui-duration-normal), background-color var(--mui-duration-normal));
 }
 .mui-tabs:not(.mui-tabs-pills) > .mui-tab-item > .mui-tab-link:hover {
   background-color: var(--mui-tabs-hover-bg);
@@ -10462,7 +10397,7 @@ body.modal-open {
   pointer-events: none;
   border-radius: var(--mui-tabs-indicator-size);
   background-color: var(--mui-tabs-active-color);
-  transition: opacity var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, opacity var(--mui-duration-normal));
 }
 
 .mui-tabs:not(.mui-tabs-pills) > .mui-tab-item:is(.mui-tab-item-top, .mui-tab-item-bottom) > .mui-tab-link::after {
@@ -10531,7 +10466,7 @@ body.modal-open {
 }
 .mui-tab-panel.mui-tab-panel-active {
   display: block;
-  animation: mui-tab-panel-fade-in var(--mui-duration-normal) var(--mui-curve-decelerate-min);
+  animation: mui-tab-panel-fade-in var(--mui-reduced-motion-duration, var(--mui-duration-normal)) var(--mui-curve-decelerate-min);
 }
 
 @keyframes mui-tab-panel-fade-in {
@@ -10655,10 +10590,10 @@ body.modal-open {
   transform: translateY(var(--mui-toast-enter-translate-y)) scale(0.98);
 }
 .mui-toast.mui-toast-animated {
-  transition: transform var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid), opacity var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid), visibility 0s linear var(--mui-toast-animation-duration);
+  transition: var(--mui-reduced-motion-transition, transform var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid), opacity var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid), visibility 0s linear var(--mui-toast-animation-duration));
 }
 .mui-toast.mui-toast-animated.mui-toast-showing {
-  animation: mui-toast-enter var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid);
+  animation: mui-toast-enter var(--mui-reduced-motion-duration, var(--mui-toast-animation-duration)) var(--mui-curve-decelerate-mid);
 }
 .mui-toast-header {
   display: flex;
@@ -10687,7 +10622,7 @@ body.modal-open {
   background-color: transparent;
   color: color-mix(in srgb, currentColor 88%, transparent);
   cursor: pointer;
-  transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal));
 }
 .mui-toast-header > .mui-button-close::before {
   content: "close";
@@ -10801,8 +10736,8 @@ body.modal-open {
   visibility: var(--mui-tooltip-state-visibility);
   pointer-events: none;
   transition-property: opacity, scale, translate, filter, visibility, display;
-  transition-duration: var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), 0ms, 0ms;
-  transition-delay: var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-visibility-delay), var(--mui-tooltip-state-visibility-delay);
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), 0ms, 0ms);
+  transition-delay: var(--mui-reduced-motion-duration, var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-visibility-delay), var(--mui-tooltip-state-visibility-delay));
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), linear, linear;
   transition-behavior: allow-discrete;
 }
@@ -11028,11 +10963,6 @@ body.modal-open {
     clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mui-tooltip-content {
-    transition-duration: 0ms;
-  }
-}
 .mui-button {
   position: relative;
   isolation: isolate;
@@ -11112,7 +11042,7 @@ body.modal-open {
   opacity: 0.16;
   background-color: color-mix(in srgb, currentColor 82%, transparent);
   will-change: transform, opacity;
-  animation: mui-ripple-animation 550ms var(--mui-curve-decelerate-mid);
+  animation: mui-ripple-animation var(--mui-reduced-motion-duration, 550ms) var(--mui-curve-decelerate-mid);
 }
 
 @keyframes mui-ripple-animation {
@@ -11486,7 +11416,7 @@ body.modal-open {
   background-color: var(--mui-scheduler-off-hours-bg) !important;
 }
 .b-scheduler .b-scheduler-slot {
-  transition: background-color var(--mui-duration-fast), border-color var(--mui-duration-fast);
+  transition: var(--mui-reduced-motion-transition, background-color var(--mui-duration-fast), border-color var(--mui-duration-fast));
 }
 .b-scheduler .b-scheduler-slot.bg-light {
   background-color: var(--mui-scheduler-grid-hover-bg) !important;
@@ -11518,7 +11448,7 @@ body.modal-open {
 
 .b-scheduler .b-scheduler-item > span:last-child {
   opacity: 0.72;
-  transition: opacity var(--mui-duration-fast);
+  transition: var(--mui-reduced-motion-transition, opacity var(--mui-duration-fast));
 }
 .b-scheduler .b-scheduler-item:hover > span:last-child {
   opacity: 1;
@@ -11673,7 +11603,7 @@ body .b-report {
   text-align: start;
   opacity: 1;
   transition-property: opacity;
-  transition-duration: var(--mui-duration-faster);
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-duration-faster));
   transition-timing-function: var(--mui-curve-decelerate-min);
 }
 @starting-style {
@@ -11682,22 +11612,8 @@ body .b-report {
   }
 }
 .mui-color-picker-menu[data-animation-duration] {
-  transition-duration: var(--mui-dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--mui-dropdown-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mui-color-picker-menu[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mui-color-picker-menu {
-    transition: none;
-  }
+  transition-duration: var(--mui-reduced-motion-duration, var(--mui-dropdown-animation-duration)) !important;
+  transition-delay: var(--mui-reduced-motion-duration, 0s) !important;
 }
 @supports (position-anchor: --material-color-picker-anchor) and (anchor-scope: --material-color-picker-anchor) {
   .mui-color-picker-menu {

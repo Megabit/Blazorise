@@ -38,3 +38,9 @@
 .ant-rate .ant-rate-star.ant-rate-star-custom {
     color: var(--ant-rate-star-color);
 }
+
+.ant-rate-star > div,
+.ant-rate-star-first,
+.ant-rate-star-second {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}

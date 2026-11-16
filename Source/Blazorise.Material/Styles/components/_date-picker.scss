@@ -270,7 +270,7 @@
             font-weight: 500;
             line-height: 1.25rem;
             cursor: pointer;
-            transition: background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), color var(--mui-duration-normal);
+            transition: motion-transition(background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), color var(--mui-duration-normal));
 
             &:hover:not(:disabled) {
                 background: color-mix(in srgb, var(--mui-on-surface) 8%, transparent);
@@ -482,7 +482,7 @@
             font-weight: 400;
             line-height: 2.5rem;
             text-align: center;
-            transition: background-color var(--mui-duration-normal), border-color var(--mui-duration-normal);
+            transition: motion-transition(background-color var(--mui-duration-normal), border-color var(--mui-duration-normal));
 
             &::-webkit-inner-spin-button,
             &::-webkit-outer-spin-button {
@@ -647,7 +647,7 @@
         font-size: 1rem;
         line-height: 1;
         cursor: pointer;
-        transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal));
 
         &:hover:not(:disabled) {
             background: color-mix(in srgb, var(--mui-on-surface) 8%, transparent);

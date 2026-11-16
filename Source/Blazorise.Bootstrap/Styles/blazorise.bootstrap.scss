@@ -5,7 +5,10 @@
 @import "functions";
 @import "variables";
 @import "mixins/breakpoints";
+@import "mixins/motion";
+@include motion-policy;
 @import "mixins/animation";
+@import "components/motion";
 
 @import "components/accordion";
 @import "components/alert";

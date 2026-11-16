@@ -3,6 +3,8 @@
 @import "variables";
 @import "variables-material";
 @import "mixins";
+@import "mixins/motion";
+@include motion-policy;
 @import "mixins/animation";
 @import "mixins/breakpoints";
 

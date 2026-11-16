@@ -1,0 +1,34 @@
+// Native framework motion is scoped to the element that animates.
+.ant-switch {
+    transition: motion-transition(all var(--ant-motion-duration-mid));
+}
+
+.ant-switch .ant-switch-inner {
+    transition: motion-transition(padding-inline-start var(--ant-motion-duration-mid) ease-in-out, padding-inline-end var(--ant-motion-duration-mid) ease-in-out);
+}
+
+.ant-switch .ant-switch-inner .ant-switch-inner-checked,
+.ant-switch .ant-switch-inner .ant-switch-inner-unchecked {
+    transition: motion-transition(margin-inline-start var(--ant-motion-duration-mid) ease-in-out, margin-inline-end var(--ant-motion-duration-mid) ease-in-out);
+}
+
+.ant-switch .ant-switch-handle,
+.ant-switch .ant-switch-handle::before {
+    transition: motion-transition(all var(--ant-motion-duration-mid) ease-in-out);
+}
+
+.ant-btn {
+    transition: motion-transition(all var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
+}
+
+.ant-checkbox {
+    transition: motion-transition(all var(--ant-motion-duration-slow));
+}
+
+.ant-checkbox::after {
+    transition: motion-transition(all var(--ant-motion-duration-fast) var(--ant-motion-ease-in-back), opacity var(--ant-motion-duration-fast));
+}
+
+.ant-checkbox-checked::after {
+    transition: motion-transition(all var(--ant-motion-duration-mid) var(--ant-motion-ease-out-back) var(--ant-motion-duration-fast));
+}

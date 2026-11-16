@@ -1,4 +1,4 @@
-import { getRequiredElement, registerDisconnectCleanup, unregisterDisconnectCleanup } from "./utilities.js?v=__BLAZORISE_VERSION__";
+import { getRequiredElement, prefersReducedMotion, registerDisconnectCleanup, unregisterDisconnectCleanup } from "./utilities.js?v=__BLAZORISE_VERSION__";
 
 const reorderZones = new Map();
 let dragSource = null;
@@ -54,6 +54,10 @@ export function updateOptions(element, elementId, dotnetAdapter, options) {
     });
     state.resizeObserver = new ResizeObserver(() => synchronizeItems(state));
     state.onMotionChanged = () => {
+        if (!prefersReducedMotion()) {
+            return;
+        }
+
         for (const item of state.items.values()) {
             cancelAnimation(item);
         }
@@ -122,7 +126,7 @@ function synchronizeItems(state) {
 
     const isActive = element.dataset.transactionActive === 'true';
     const isCurrent = element.dataset.transactionCurrent === 'true';
-    const shouldAnimate = state.duration > 0 && (isActive || state.isActive) && !state.reducedMotion.matches;
+    const shouldAnimate = state.duration > 0 && (isActive || state.isActive) && !prefersReducedMotion();
 
     if (isActive && isCurrent && dragSource) {
         const style = getComputedStyle(element);

@@ -110,7 +110,7 @@ $checkradio-top-offset: 0rem !default;
         &:hover {
             &::before,
             &:before {
-                animation-duration: 0.4s;
+                animation-duration: motion-duration(0.4s);
                 animation-fill-mode: both;
                 animation-name: hover-color;
             }

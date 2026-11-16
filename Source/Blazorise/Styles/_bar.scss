@@ -48,7 +48,7 @@
     display: inline-block;
     padding: 2px;
     right: 1rem;
-    transition: transform 200ms ease-out;
+    transition: motion-transition(transform 200ms ease-out);
     float: right;
     position: relative;
 }
@@ -73,7 +73,7 @@
     justify-content: center;
     pointer-events: none;
     transform-origin: center;
-    transition: opacity 180ms ease, transform 180ms ease;
+    transition: motion-transition(opacity 180ms ease, transform 180ms ease);
 }
 
 .b-bar-dropdown-toggle-icon-layer-visible {
@@ -160,7 +160,7 @@
     width: var(--b-vertical-bar-width, 230px);
 
     &:not(.b-bar-initial) {
-        transition: width 200ms ease-in-out, min-width 200ms ease-in-out;
+        transition: motion-transition(width 200ms ease-in-out, min-width 200ms ease-in-out);
     }
 
     box-shadow: 2px 0 6px rgba(0,21,41,.35);
@@ -214,7 +214,7 @@
         align-items: center;
 
         &:not(.b-bar-initial) {
-            transition: width 200ms ease-in-out, left 200ms ease-in-out;
+            transition: motion-transition(width 200ms ease-in-out, left 200ms ease-in-out);
         }
 
         box-shadow: 2px 0 6px rgba(0, 21, 41, 0.35);
@@ -273,7 +273,7 @@
         overflow-x: hidden;
         line-height: 1.5rem;
         vertical-align: middle;
-        transition: font-size 150ms ease-in;
+        transition: motion-transition(font-size 150ms ease-in);
     }
 
     .b-bar-label {
@@ -300,7 +300,7 @@
             .b-bar-dropdown-item {
                 position: relative;
                 color: inherit;
-                transition: background 100ms ease-in-out,color 100ms ease-in-out;
+                transition: motion-transition(background 100ms ease-in-out,color 100ms ease-in-out);
                 text-decoration: none;
                 display: block;
                 width: 100%;
@@ -457,7 +457,7 @@
     min-width: var(--b-vertical-bar-small-width, 64px);
 
     &:not(.b-bar-initial) {
-        transition: width 200ms ease-in-out, min-width 200ms ease-in-out;
+        transition: motion-transition(width 200ms ease-in-out, min-width 200ms ease-in-out);
     }
 
     .b-bar-toggler-inline {
@@ -517,10 +517,10 @@
     .b-bar-item {
         > .b-bar-link,
         > .b-bar-dropdown > .b-bar-link {
-            animation: b-bar-link-small forwards;
-            animation-delay: 170ms;
+            animation: motion-animation(b-bar-link-small forwards);
+            animation-delay: motion-duration(170ms);
             font-size: 0;
-            transition: font-size 100ms ease-out;
+            transition: motion-transition(font-size 100ms ease-out);
 
             &:after {
                 display: none;
@@ -542,8 +542,6 @@
         text-align: center;
     }
 }
-
-
 
 .b-bar-vertical-inline:not([data-collapse]) {
     overflow-y: auto;
@@ -611,7 +609,7 @@
     overflow-y: hidden;
 
     &:not(.b-bar-initial) {
-        transition: width 200ms ease-in-out, min-width 200ms ease-in-out, visibility 100ms;
+        transition: motion-transition(width 200ms ease-in-out, min-width 200ms ease-in-out, visibility 100ms);
     }
 
     visibility: hidden;

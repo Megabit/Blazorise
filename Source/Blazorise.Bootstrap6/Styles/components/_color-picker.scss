@@ -109,16 +109,12 @@
         box-shadow: var(--bs-box-shadow);
         font-family: inherit;
         text-align: start;
-        animation-duration: 0.3s;
+        animation-duration: motion-duration(0.3s);
         animation-fill-mode: both;
         animation-name: fadeIn;
 
         &[data-animation-duration] {
             @include component-animation-duration(var(--bs-menu-transition-duration));
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            animation: none;
         }
 
         @supports (position-anchor: --bootstrap6-color-picker-anchor) and (anchor-scope: --bootstrap6-color-picker-anchor) {

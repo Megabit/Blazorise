@@ -28,7 +28,7 @@
     border: 1px solid var(--mui-bar-outline);
     background-color: var(--mui-bar-menu-bg);
     box-shadow: var(--mui-elevate2);
-    transition: opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal);
+    transition: motion-transition(opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal));
 }
 
 .mui-bar {
@@ -49,7 +49,7 @@
         justify-content: center;
         pointer-events: none;
         transform-origin: center;
-        transition: opacity 180ms ease, transform 180ms ease;
+        transition: motion-transition(opacity 180ms ease, transform 180ms ease);
     }
 
     &-dropdown-toggle-icon-layer-visible {
@@ -140,7 +140,7 @@
         user-select: none;
         text-decoration: none;
         border-radius: var(--mui-bar-item-radius);
-        transition: border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+        transition: motion-transition(border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal), color var(--mui-duration-normal));
     }
 
     &-dropdown-item > span {
@@ -298,7 +298,7 @@
         border: 1px solid var(--mui-bar-outline);
         background-color: var(--mui-bar-menu-bg);
         box-shadow: var(--mui-elevate2);
-        transition: opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal);
+        transition: motion-transition(opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal));
     }
 }
 
@@ -398,7 +398,7 @@
         border-radius: 999rem;
         color: var(--mui-bar-color);
         cursor: pointer;
-        transition: border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal), color var(--mui-duration-normal), inline-size var(--mui-duration-normal), inset-inline-start var(--mui-duration-normal);
+        transition: motion-transition(border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal), color var(--mui-duration-normal), inline-size var(--mui-duration-normal), inset-inline-start var(--mui-duration-normal));
     }
 }
 
@@ -688,7 +688,7 @@
         overflow-x: visible;
 
         &:not(.mui-bar-initial) {
-            transition: inline-size var(--mui-duration-normal), min-inline-size var(--mui-duration-normal), max-inline-size var(--mui-duration-normal), visibility var(--mui-duration-fast);
+            transition: motion-transition(inline-size var(--mui-duration-normal), min-inline-size var(--mui-duration-normal), max-inline-size var(--mui-duration-normal), visibility var(--mui-duration-fast));
         }
 
         .mui-bar-brand {
@@ -1026,7 +1026,7 @@
             align-items: center;
             justify-content: center;
             border-radius: 999rem;
-            transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+            transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal));
         }
 
         .mui-bar-start > .mui-bar-item > .mui-bar-link:hover,

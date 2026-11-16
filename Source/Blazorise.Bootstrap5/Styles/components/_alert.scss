@@ -1,5 +1,5 @@
 .alert[data-animation-duration] {
-    @include component-animation-duration(var(--bs-alert-animation-duration));
+    @include component-transition-duration(var(--bs-alert-animation-duration));
 }
 
 .alert {

@@ -70,6 +70,11 @@ public abstract class BaseAfterRenderComponent : ComponentBase
     {
         if ( firstRender )
         {
+            if ( !Initializer.Initialized )
+            {
+                await Initializer.InitializeAsync();
+            }
+
             await OnFirstAfterRenderAsync();
 
             Rendered = true;
@@ -186,6 +191,11 @@ public abstract class BaseAfterRenderComponent : ComponentBase
     /// Service that frees the component from the memory.
     /// </summary>
     [Inject] protected internal IComponentDisposer ComponentDisposer { get; set; }
+
+    /// <summary>
+    /// Applies the application configuration once for the current service scope.
+    /// </summary>
+    [Inject] private BlazoriseInitializer Initializer { get; set; }
 
     #endregion
 }

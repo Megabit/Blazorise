@@ -562,7 +562,7 @@
         font-size: .75rem;
         line-height: 1;
         cursor: pointer;
-        transition: background-color .15s ease, color .15s ease;
+        transition: motion-transition(background-color .15s ease, color .15s ease);
 
         + .tw-datepicker-time-button {
             border-block-start: 1px solid var(--color-gray-200, var(--btw-color-gray-200));

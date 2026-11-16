@@ -39,7 +39,7 @@
             border-bottom-color: var(--colorBrandBackground);
             border-radius: var(--borderRadiusCircular);
             transform: translate3d(-50%, -50%, 0);
-            animation: fui-layout-spinner 1s linear infinite;
+            animation: motion-loading-animation(fui-layout-spinner 1s linear infinite);
         }
     }
 
