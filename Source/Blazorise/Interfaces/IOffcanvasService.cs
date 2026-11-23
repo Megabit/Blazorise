@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -27,14 +28,14 @@ public interface IOffcanvasService
     /// Shows an <see cref="Offcanvas"/> where the content is TComponent.
     /// </summary>
     /// <typeparam name="TComponent"></typeparam>
-    public Task<OffcanvasInstance> Show<TComponent>() where TComponent : notnull, IComponent;
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>() where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows an <see cref="Offcanvas"/> where the content is TComponent.
     /// </summary>
     /// <typeparam name="TComponent"></typeparam>
     /// <param name="title"></param>
-    public Task<OffcanvasInstance> Show<TComponent>( string title ) where TComponent : notnull, IComponent;
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title ) where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows an <see cref="Offcanvas"/> where the content is TComponent.
@@ -42,14 +43,14 @@ public interface IOffcanvasService
     /// <typeparam name="TComponent"></typeparam>
     /// <param name="title"></param>
     /// <param name="offcanvasInstanceOptions"></param>
-    public Task<OffcanvasInstance> Show<TComponent>( string title, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent;
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows an <see cref="Offcanvas"/> where the content is TComponent.
     /// </summary>
     /// <typeparam name="TComponent"></typeparam>
     /// <param name="parameters"></param>
-    public Task<OffcanvasInstance> Show<TComponent>( Action<OffcanvasProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent;
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<OffcanvasProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows an <see cref="Offcanvas"/> where the content is TComponent.
@@ -57,7 +58,7 @@ public interface IOffcanvasService
     /// <typeparam name="TComponent"></typeparam>
     /// <param name="parameters"></param>
     /// <param name="offcanvasInstanceOptions"></param>
-    public Task<OffcanvasInstance> Show<TComponent>( Action<OffcanvasProviderParameterBuilder<TComponent>> parameters, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent;
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<OffcanvasProviderParameterBuilder<TComponent>> parameters, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows an <see cref="Offcanvas"/> where the content is TComponent.
@@ -65,7 +66,7 @@ public interface IOffcanvasService
     /// <typeparam name="TComponent"></typeparam>
     /// <param name="title"></param>
     /// <param name="parameters"></param>
-    public Task<OffcanvasInstance> Show<TComponent>( string title, Action<OffcanvasProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent;
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, Action<OffcanvasProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows an <see cref="Offcanvas"/> where the content is TComponent.
@@ -74,20 +75,20 @@ public interface IOffcanvasService
     /// <param name="title"></param>
     /// <param name="parameters"></param>
     /// <param name="offcanvasInstanceOptions"></param>
-    public Task<OffcanvasInstance> Show<TComponent>( string title, Action<OffcanvasProviderParameterBuilder<TComponent>> parameters, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent;
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, Action<OffcanvasProviderParameterBuilder<TComponent>> parameters, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows an <see cref="Offcanvas"/> where the content is of <paramref name="componentType"/>.
     /// </summary>
     /// <param name="componentType"></param>
-    public Task<OffcanvasInstance> Show( Type componentType );
+    public Task<OffcanvasInstance> Show( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType );
 
     /// <summary>
     /// Shows an <see cref="Offcanvas"/> where the content is of <paramref name="componentType"/>.
     /// </summary>
     /// <param name="title"></param>
     /// <param name="componentType"></param>
-    public Task<OffcanvasInstance> Show( string title, Type componentType );
+    public Task<OffcanvasInstance> Show( string title, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType );
 
     /// <summary>
     /// Shows an <see cref="Offcanvas"/> where the content is a <see cref="RenderFragment"/>.
@@ -111,7 +112,7 @@ public interface IOffcanvasService
     /// <param name="componentType"></param>
     /// <param name="componentParameters"></param>
     /// <param name="offcanvasInstanceOptions"></param>
-    public Task<OffcanvasInstance> Show( string title, Type componentType, Dictionary<string, object> componentParameters = null, OffcanvasInstanceOptions offcanvasInstanceOptions = null );
+    public Task<OffcanvasInstance> Show( string title, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType, Dictionary<string, object> componentParameters = null, OffcanvasInstanceOptions offcanvasInstanceOptions = null );
 
     /// <summary>
     /// Shows an <see cref="Offcanvas"/> where the content is a <see cref="RenderFragment"/>.

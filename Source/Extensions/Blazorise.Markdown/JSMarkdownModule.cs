@@ -1,4 +1,5 @@
 ﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.AspNetCore.Components;
@@ -21,6 +22,19 @@ public class JSMarkdownModule : BaseJSModule,
     /// <param name="jsRuntime">JavaScript runtime instance.</param>
     /// <param name="versionProvider">Version provider.</param>
     /// <param name="options">Blazorise options.</param>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownImageTextsOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownErrorMessages ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownAutoRefresh ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownAutosave ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownAutosaveTimeFormat ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownAutosaveTimeFormatOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownBlockStyles ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownInsertTexts ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownParsingConfig ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownPromptTexts ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownRenderingConfig ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownShortcuts ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownBaseInputJSOptions ) )]
     public JSMarkdownModule( IJSRuntime jsRuntime, IVersionProvider versionProvider, BlazoriseOptions options )
         : base( jsRuntime, versionProvider, options )
     {
@@ -33,6 +47,7 @@ public class JSMarkdownModule : BaseJSModule,
     /// <summary>
     /// Creates an EasyMDE editor with the supplied toolbar and input settings.
     /// </summary>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownJSOptions ) )]
     public async ValueTask Initialize( DotNetObjectReference<Markdown> dotNetObjectRef, ElementReference elementRef, string elementId, MarkdownJSOptions options )
     {
         var moduleInstance = await Module;
@@ -123,6 +138,7 @@ public class JSMarkdownModule : BaseJSModule,
     /// <summary>
     /// Applies changed accessibility and input-state settings.
     /// </summary>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownBaseInputJSOptions ) )]
     public async ValueTask UpdateBaseInputOptions( string elementId, MarkdownBaseInputJSOptions options )
     {
         var moduleInstance = await Module;

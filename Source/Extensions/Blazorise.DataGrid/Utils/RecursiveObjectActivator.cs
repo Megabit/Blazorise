@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 #endregion
 
@@ -28,6 +29,7 @@ public static class RecursiveObjectActivator
     /// </summary>
     /// <typeparam name="TItem">The type to create.</typeparam>
     /// <returns>A reference to the newly created object.</returns>
+    [RequiresUnreferencedCode( "Recursive activation requires the public properties of every type in the object graph to be preserved, including nested property types." )]
     public static TItem CreateInstance<TItem>()
     {
         var objType = typeof( TItem );

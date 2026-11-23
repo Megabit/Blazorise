@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.AspNetCore.Components;
@@ -33,6 +34,7 @@ namespace Blazorise.SignaturePad
         /// <summary>
         /// Attaches the browser signature pad to its canvas and applies its initial settings.
         /// </summary>
+        [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( SignaturePadJSOptions ) )]
         public virtual async ValueTask Initialize( DotNetObjectReference<SignaturePad> dotNetObjectReference, ElementReference elementRef, string elementId, SignaturePadJSOptions options )
         {
             var moduleInstance = await Module;
@@ -53,6 +55,7 @@ namespace Blazorise.SignaturePad
         /// <summary>
         /// Applies changed drawing and export settings without recreating the canvas.
         /// </summary>
+        [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( SignaturePadUpdateJSOptions ) )]
         public virtual async ValueTask UpdateOptions( ElementReference elementRef, string elementId, SignaturePadUpdateJSOptions options )
         {
             var moduleInstance = await Module;

@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -29,10 +30,12 @@ public class JSResizerModule : BaseJSModule, IJSResizerModule
     #region Methods
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( ResizerJSOptions ) )]
     public virtual ValueTask Initialize( DotNetObjectReference<Resizer> dotNetObjectRef, ElementReference elementRef, string elementId, ResizerJSOptions options )
         => InvokeSafeVoidAsync( "initialize", dotNetObjectRef, elementRef, elementId, options );
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( ResizerJSOptions ) )]
     public virtual ValueTask UpdateOptions( ElementReference elementRef, string elementId, ResizerJSOptions options )
         => InvokeSafeVoidAsync( "updateOptions", elementRef, elementId, options );
 

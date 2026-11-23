@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 #endregion
 
@@ -15,7 +16,7 @@ public static class SchedulerFunctionCompiler
     /// </summary>
     /// <typeparam name="TItem">The type of the item to instantiate.</typeparam>
     /// <returns>A compiled delegate that returns a new instance of <typeparamref name="TItem"/>.</returns>
-    public static Func<TItem> CreateNewItem<TItem>()
+    public static Func<TItem> CreateNewItem<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicParameterlessConstructor | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>()
     {
         return Expression.Lambda<Func<TItem>>( Expression.New( typeof( TItem ) ) ).Compile();
     }

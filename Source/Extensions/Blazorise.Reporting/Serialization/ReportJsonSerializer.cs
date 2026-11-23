@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Blazorise.Reporting.Internal;
@@ -30,6 +31,7 @@ public static class ReportJsonSerializer
     /// </summary>
     /// <param name="definition">Definition to serialize.</param>
     /// <returns>Serialized report JSON.</returns>
+    [RequiresUnreferencedCode( "Report serialization uses reflection. Preserve report model members and any custom types referenced by report values or assembly-qualified type names." )]
     public static string Serialize( ReportDefinition definition )
     {
         ArgumentNullException.ThrowIfNull( definition );
@@ -45,6 +47,7 @@ public static class ReportJsonSerializer
     /// </summary>
     /// <param name="json">Serialized report JSON.</param>
     /// <returns>Deserialized report definition.</returns>
+    [RequiresUnreferencedCode( "Report serialization uses reflection. Preserve report model members and any custom types referenced by report values or assembly-qualified type names." )]
     public static ReportDefinition Deserialize( string json )
     {
         if ( string.IsNullOrWhiteSpace( json ) )

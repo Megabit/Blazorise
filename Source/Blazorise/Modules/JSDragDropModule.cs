@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -33,6 +34,7 @@ public class JSDragDropModule : BaseJSModule, IJSDragDropModule
         => InvokeSafeVoidAsync( "initialize", elementRef, elementId );
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( DragDropJSOptions ) )]
     public virtual ValueTask UpdateOptions<T>( ElementReference elementRef, string elementId, DotNetObjectReference<T> dotNetObjectRef, DragDropJSOptions options ) where T : class
         => InvokeSafeVoidAsync( "updateOptions", elementRef, elementId, dotNetObjectRef, options );
 

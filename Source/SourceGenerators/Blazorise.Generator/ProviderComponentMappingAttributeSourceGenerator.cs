@@ -1,3 +1,4 @@
+#region Using directives
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -6,6 +7,7 @@ using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+#endregion
 
 namespace Blazorise.Generator
 {
@@ -49,14 +51,27 @@ namespace Blazorise.Generator
                 {
                     if ( expression is not InitializerExpressionSyntax elementInitializer
                          || elementInitializer.Expressions.Count != 2
-                         || elementInitializer.Expressions[0] is not TypeOfExpressionSyntax componentTypeOf
-                         || elementInitializer.Expressions[1] is not TypeOfExpressionSyntax implementationTypeOf )
+                         || elementInitializer.Expressions[0] is not TypeOfExpressionSyntax componentTypeOf )
                     {
                         continue;
                     }
 
-                    INamedTypeSymbol componentType = GetNamedTypeSymbol( semanticModel, componentTypeOf.Type );
-                    INamedTypeSymbol implementationType = GetNamedTypeSymbol( semanticModel, implementationTypeOf.Type );
+                    var implementationExpression = elementInitializer.Expressions[1];
+
+                    if ( implementationExpression is InvocationExpressionSyntax preservationCall
+                        && preservationCall.Expression is IdentifierNameSyntax { Identifier.ValueText: "PreserveComponentMembers" }
+                        && preservationCall.ArgumentList.Arguments.Count == 1 )
+                    {
+                        implementationExpression = preservationCall.ArgumentList.Arguments[0].Expression;
+                    }
+
+                    if ( implementationExpression is not TypeOfExpressionSyntax implementationTypeOf )
+                    {
+                        continue;
+                    }
+
+                    var componentType = GetNamedTypeSymbol( semanticModel, componentTypeOf.Type );
+                    var implementationType = GetNamedTypeSymbol( semanticModel, implementationTypeOf.Type );
 
                     if ( !IsOpenGenericTypeDefinition( componentType )
                          || !IsOpenGenericTypeDefinition( implementationType ) )

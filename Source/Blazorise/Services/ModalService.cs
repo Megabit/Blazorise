@@ -1,6 +1,7 @@
 ﻿#region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
 using Microsoft.AspNetCore.Components;
@@ -73,42 +74,42 @@ public class ModalService : IModalService
     }
 
     /// <inheritdoc/>
-    public Task<ModalInstance> Show<TComponent>() where TComponent : notnull, IComponent
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>() where TComponent : notnull, IComponent
         => Show( typeof( TComponent ) );
 
     /// <inheritdoc/>
-    public Task<ModalInstance> Show<TComponent>( string title ) where TComponent : notnull, IComponent
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title ) where TComponent : notnull, IComponent
         => Show( title, typeof( TComponent ) );
 
     /// <inheritdoc/>
-    public Task<ModalInstance> Show<TComponent>( string title, ModalInstanceOptions modalProviderOptions ) where TComponent : notnull, IComponent
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, ModalInstanceOptions modalProviderOptions ) where TComponent : notnull, IComponent
         => Show<TComponent>( title, null, modalProviderOptions );
 
     /// <inheritdoc/>
-    public Task<ModalInstance> Show<TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
         => Show<TComponent>( string.Empty, parameters, null );
 
     /// <inheritdoc/>
-    public Task<ModalInstance> Show<TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters, ModalInstanceOptions modalInstanceOptions ) where TComponent : notnull, IComponent
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters, ModalInstanceOptions modalInstanceOptions ) where TComponent : notnull, IComponent
         => Show<TComponent>( string.Empty, parameters, modalInstanceOptions );
 
     /// <inheritdoc/>
-    public Task<ModalInstance> Show<TComponent>( string title, Action<ModalProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, Action<ModalProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
         => Show<TComponent>( title, parameters, null );
 
     /// <inheritdoc/>
-    public Task<ModalInstance> Show<TComponent>( string title, Action<ModalProviderParameterBuilder<TComponent>> parameters, ModalInstanceOptions modalInstanceOptions ) where TComponent : notnull, IComponent
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, Action<ModalProviderParameterBuilder<TComponent>> parameters, ModalInstanceOptions modalInstanceOptions ) where TComponent : notnull, IComponent
     {
         RenderFragment childContent = BuildParameterfulContent<TComponent>( parameters );
         return Show( title, childContent, modalInstanceOptions );
     }
 
     /// <inheritdoc/>
-    public Task<ModalInstance> Show( Type componentType )
+    public Task<ModalInstance> Show( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType )
         => Show( string.Empty, componentType );
 
     /// <inheritdoc/>
-    public Task<ModalInstance> Show( string title, Type componentType )
+    public Task<ModalInstance> Show( string title, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType )
         => Show( title, componentType, null, null );
 
     /// <inheritdoc/>
@@ -120,7 +121,7 @@ public class ModalService : IModalService
         => Show( title, content, null );
 
     /// <inheritdoc/>
-    public Task<ModalInstance> Show( string title, Type componentType, Dictionary<string, object> componentParameters = null, ModalInstanceOptions modalInstanceOptions = null )
+    public Task<ModalInstance> Show( string title, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType, Dictionary<string, object> componentParameters = null, ModalInstanceOptions modalInstanceOptions = null )
     {
         RenderFragment childContent = BuildParameterfulContent( componentType, componentParameters );
         return Show( title, childContent, modalInstanceOptions );
@@ -180,7 +181,7 @@ public class ModalService : IModalService
             : providerName.Trim();
     }
 
-    private static RenderFragment BuildParameterfulContent( Type componentType, Dictionary<string, object> componentParameters )
+    private static RenderFragment BuildParameterfulContent( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType, Dictionary<string, object> componentParameters )
     {
         return new RenderFragment( __builder =>
         {
@@ -195,7 +196,7 @@ public class ModalService : IModalService
         } );
     }
 
-    private static RenderFragment BuildParameterfulContent<TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
+    private static RenderFragment BuildParameterfulContent<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
     {
         return new RenderFragment( __builder =>
         {

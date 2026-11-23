@@ -1,7 +1,10 @@
-﻿using System;
+﻿#region Using directives
+using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+#endregion
 
 namespace Blazorise.Utilities;
 
@@ -11,11 +14,19 @@ namespace Blazorise.Utilities;
 public static class ReflectionHelper
 {
     /// <summary>
+    /// Preserves constructors, parameters, injected properties, and callbacks on provider components.
+    /// </summary>
+    /// <param name="implementationType">The provider component type to preserve.</param>
+    /// <returns>The supplied component type.</returns>
+    internal static Type PreserveComponentMembers( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type implementationType )
+        => implementationType;
+
+    /// <summary>
     /// Gets the public instance properties of the specified type.
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    public static PropertyInfo[] GetPublicProperties<T>()
+    public static PropertyInfo[] GetPublicProperties<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties )] T>()
     {
         var properties = typeof( T ).GetProperties( BindingFlags.Public | BindingFlags.Instance );
         return properties;
@@ -27,7 +38,7 @@ public static class ReflectionHelper
     /// <param name="type"></param>
     /// <param name="methodName"></param>
     /// <returns></returns>
-    public static MethodInfo GetStaticMethod( Type type, string methodName )
+    public static MethodInfo GetStaticMethod( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] Type type, string methodName )
     {
         return type.GetMethod( methodName, BindingFlags.Public | BindingFlags.Static );
     }
@@ -37,7 +48,7 @@ public static class ReflectionHelper
     /// </summary>
     /// <param name="methodName"></param>
     /// <returns></returns>
-    public static MethodInfo GetStaticMethod<T>( string methodName )
+    public static MethodInfo GetStaticMethod<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] T>( string methodName )
     {
         return GetStaticMethod( typeof( T ), methodName );
     }
@@ -48,7 +59,7 @@ public static class ReflectionHelper
     /// <param name="type"></param>
     /// <param name="methodName"></param>
     /// <returns></returns>
-    public static MethodInfo GetMethod( Type type, string methodName )
+    public static MethodInfo GetMethod( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] Type type, string methodName )
     {
         return type.GetMethod( methodName, BindingFlags.Public | BindingFlags.Instance );
     }
@@ -58,7 +69,7 @@ public static class ReflectionHelper
     /// </summary>
     /// <param name="methodName"></param>
     /// <returns></returns>
-    public static MethodInfo GetMethod<T>( string methodName )
+    public static MethodInfo GetMethod<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] T>( string methodName )
     {
         return GetMethod( typeof( T ), methodName );
     }

@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 #endregion
 
 namespace Blazorise.Reporting;
@@ -17,11 +18,13 @@ public interface IReportElementPlugin
     /// <summary>
     /// Gets the component used to render the element in the designer and HTML preview.
     /// </summary>
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )]
     Type RendererComponentType { get; }
 
     /// <summary>
     /// Gets the optional component used to edit plugin-owned properties.
     /// </summary>
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )]
     Type PropertiesComponentType { get; }
 
     /// <summary>

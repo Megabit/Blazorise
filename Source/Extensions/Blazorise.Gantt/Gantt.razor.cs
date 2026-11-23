@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
@@ -24,8 +25,15 @@ namespace Blazorise.Gantt;
 /// Represents a native Blazorise Gantt chart component with tree and timeline views.
 /// </summary>
 /// <typeparam name="TItem">The item type rendered by the Gantt chart.</typeparam>
+/// <remarks>
+/// When trimming, preserve members on nested and runtime-derived model types used by field paths, validation, or cloning.
+/// </remarks>
 [CascadingTypeParameter( nameof( TItem ) )]
-public partial class Gantt<TItem> : BaseComponent, IDisposable, IAsyncDisposable
+public partial class Gantt<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseComponent, IDisposable, IAsyncDisposable
 {
     #region Members
 

@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Blazorise.Licensing;
 using Blazorise.Localization;
@@ -27,6 +28,7 @@ public static class Config
     /// <param name="serviceCollection"></param>
     /// <param name="configureOptions"></param>
     /// <returns></returns>
+    [UnconditionalSuppressMessage( "Trimming", "IL2072", Justification = "The service maps return fresh dictionaries whose implementation types have public constructors preserved by PreserveServiceConstructors." )]
     public static IServiceCollection AddBlazorise( this IServiceCollection serviceCollection, Action<BlazoriseOptions> configureOptions = null )
     {
         serviceCollection.AddScoped<IComponentActivator, ComponentActivator>();
@@ -108,8 +110,8 @@ public static class Config
     /// </summary>
     public static IDictionary<Type, Type> LocalizationMap => new Dictionary<Type, Type>
     {
-        { typeof( ITextLocalizerService ), typeof( TextLocalizerService ) },
-        { typeof( ITextLocalizer<> ), typeof( TextLocalizer<> ) },
+        { typeof( ITextLocalizerService ), PreserveServiceConstructors( typeof( TextLocalizerService ) ) },
+        { typeof( ITextLocalizer<> ), PreserveServiceConstructors( typeof( TextLocalizer<> ) ) },
     };
 
     /// <summary>
@@ -117,11 +119,11 @@ public static class Config
     /// </summary>
     public static IDictionary<Type, Type> ValidationMap => new Dictionary<Type, Type>
     {
-        { typeof( IEditContextValidator ), typeof( EditContextValidator ) },
-        { typeof( IValidationHandlerFactory ), typeof( ValidationHandlerFactory ) },
-        { typeof( ValidatorValidationHandler ), typeof( ValidatorValidationHandler ) },
-        { typeof( PatternValidationHandler ), typeof( PatternValidationHandler ) },
-        { typeof( DataAnnotationValidationHandler ), typeof( DataAnnotationValidationHandler ) },
+        { typeof( IEditContextValidator ), PreserveServiceConstructors( typeof( EditContextValidator ) ) },
+        { typeof( IValidationHandlerFactory ), PreserveServiceConstructors( typeof( ValidationHandlerFactory ) ) },
+        { typeof( ValidatorValidationHandler ), PreserveServiceConstructors( typeof( ValidatorValidationHandler ) ) },
+        { typeof( PatternValidationHandler ), PreserveServiceConstructors( typeof( PatternValidationHandler ) ) },
+        { typeof( DataAnnotationValidationHandler ), PreserveServiceConstructors( typeof( DataAnnotationValidationHandler ) ) },
     };
 
     /// <summary>
@@ -129,18 +131,18 @@ public static class Config
     /// </summary>
     public static IDictionary<Type, Type> ServiceMap => new Dictionary<Type, Type>
     {
-        { typeof( IMessageService ), typeof( MessageService ) },
-        { typeof( INotificationService ), typeof( NotificationService ) },
-        { typeof( IPageProgressService ), typeof( PageProgressService ) },
-        { typeof( IBreakpointService ), typeof( BreakpointService ) },
-        { typeof( IDocumentObserver ), typeof( DocumentObserver ) },
-        { typeof( IGestureService ), typeof( GestureService ) },
-        { typeof( IModalService ), typeof( ModalService ) },
-        { typeof( IToastService ), typeof( ToastService ) },
-        { typeof( IDropdownCoordinator ), typeof( DropdownCoordinator ) },
-        { typeof( IOffcanvasService ), typeof( OffcanvasService ) },
-        { typeof( IOnScreenKeyboardService ), typeof( OnScreenKeyboardService ) },
-        { typeof( IFontProvider ), typeof( FontProvider ) },
+        { typeof( IMessageService ), PreserveServiceConstructors( typeof( MessageService ) ) },
+        { typeof( INotificationService ), PreserveServiceConstructors( typeof( NotificationService ) ) },
+        { typeof( IPageProgressService ), PreserveServiceConstructors( typeof( PageProgressService ) ) },
+        { typeof( IBreakpointService ), PreserveServiceConstructors( typeof( BreakpointService ) ) },
+        { typeof( IDocumentObserver ), PreserveServiceConstructors( typeof( DocumentObserver ) ) },
+        { typeof( IGestureService ), PreserveServiceConstructors( typeof( GestureService ) ) },
+        { typeof( IModalService ), PreserveServiceConstructors( typeof( ModalService ) ) },
+        { typeof( IToastService ), PreserveServiceConstructors( typeof( ToastService ) ) },
+        { typeof( IDropdownCoordinator ), PreserveServiceConstructors( typeof( DropdownCoordinator ) ) },
+        { typeof( IOffcanvasService ), PreserveServiceConstructors( typeof( OffcanvasService ) ) },
+        { typeof( IOnScreenKeyboardService ), PreserveServiceConstructors( typeof( OnScreenKeyboardService ) ) },
+        { typeof( IFontProvider ), PreserveServiceConstructors( typeof( FontProvider ) ) },
     };
 
     /// <summary>
@@ -148,30 +150,34 @@ public static class Config
     /// </summary>
     public static IDictionary<Type, Type> JSModuleMap => new Dictionary<Type, Type>
     {
-        { typeof( IJSUtilitiesModule ), typeof( JSUtilitiesModule ) },
-        { typeof( IJSFocusTrapModule ), typeof( JSFocusTrapModule ) },
-        { typeof( IJSButtonModule ), typeof( JSButtonModule ) },
-        { typeof( IJSClosableModule ), typeof( JSClosableModule ) },
-        { typeof( IJSCollapseModule ), typeof( JSCollapseModule ) },
-        { typeof( IJSBreakpointModule ), typeof( JSBreakpointModule ) },
-        { typeof( IJSDocumentObserverModule ), typeof( JSDocumentObserverModule ) },
-        { typeof( IJSGesturesModule ), typeof( JSGesturesModule ) },
-        { typeof( IJSTextInputModule ), typeof( JSTextInputModule ) },
-        { typeof( IJSRangeSliderModule ), typeof( JSRangeSliderModule ) },
-        { typeof( IJSResizerModule ), typeof( JSResizerModule ) },
-        { typeof( IJSMemoInputModule ), typeof( JSMemoInputModule ) },
-        { typeof( IJSNumericPickerModule ), typeof( JSNumericPickerModule ) },
-        { typeof( IJSFileInputModule ), typeof( JSFileInputModule ) },
-        { typeof( IJSFilePickerModule ), typeof( JSFilePickerModule ) },
-        { typeof( IJSFileModule ), typeof( JSFileModule ) },
-        { typeof( IJSTableModule ), typeof( JSTableModule ) },
-        { typeof( IJSTabsModule ), typeof( JSTabsModule ) },
-        { typeof( IJSInputMaskModule ), typeof( JSInputMaskModule ) },
-        { typeof( IJSDragDropModule ), typeof( JSDragDropModule ) },
-        { typeof( IJSDropdownModule ), typeof( JSDropdownModule ) },
-        { typeof( IJSContextMenuModule ), typeof( JSContextMenuModule ) },
-        { typeof( IJSDockLayoutModule ), typeof( JSDockLayoutModule ) },
+        { typeof( IJSUtilitiesModule ), PreserveServiceConstructors( typeof( JSUtilitiesModule ) ) },
+        { typeof( IJSFocusTrapModule ), PreserveServiceConstructors( typeof( JSFocusTrapModule ) ) },
+        { typeof( IJSButtonModule ), PreserveServiceConstructors( typeof( JSButtonModule ) ) },
+        { typeof( IJSClosableModule ), PreserveServiceConstructors( typeof( JSClosableModule ) ) },
+        { typeof( IJSCollapseModule ), PreserveServiceConstructors( typeof( JSCollapseModule ) ) },
+        { typeof( IJSBreakpointModule ), PreserveServiceConstructors( typeof( JSBreakpointModule ) ) },
+        { typeof( IJSDocumentObserverModule ), PreserveServiceConstructors( typeof( JSDocumentObserverModule ) ) },
+        { typeof( IJSGesturesModule ), PreserveServiceConstructors( typeof( JSGesturesModule ) ) },
+        { typeof( IJSTextInputModule ), PreserveServiceConstructors( typeof( JSTextInputModule ) ) },
+        { typeof( IJSRangeSliderModule ), PreserveServiceConstructors( typeof( JSRangeSliderModule ) ) },
+        { typeof( IJSResizerModule ), PreserveServiceConstructors( typeof( JSResizerModule ) ) },
+        { typeof( IJSMemoInputModule ), PreserveServiceConstructors( typeof( JSMemoInputModule ) ) },
+        { typeof( IJSNumericPickerModule ), PreserveServiceConstructors( typeof( JSNumericPickerModule ) ) },
+        { typeof( IJSFileInputModule ), PreserveServiceConstructors( typeof( JSFileInputModule ) ) },
+        { typeof( IJSFilePickerModule ), PreserveServiceConstructors( typeof( JSFilePickerModule ) ) },
+        { typeof( IJSFileModule ), PreserveServiceConstructors( typeof( JSFileModule ) ) },
+        { typeof( IJSTableModule ), PreserveServiceConstructors( typeof( JSTableModule ) ) },
+        { typeof( IJSTabsModule ), PreserveServiceConstructors( typeof( JSTabsModule ) ) },
+        { typeof( IJSInputMaskModule ), PreserveServiceConstructors( typeof( JSInputMaskModule ) ) },
+        { typeof( IJSDragDropModule ), PreserveServiceConstructors( typeof( JSDragDropModule ) ) },
+        { typeof( IJSDropdownModule ), PreserveServiceConstructors( typeof( JSDropdownModule ) ) },
+        { typeof( IJSContextMenuModule ), PreserveServiceConstructors( typeof( JSContextMenuModule ) ) },
+        { typeof( IJSDockLayoutModule ), PreserveServiceConstructors( typeof( JSDockLayoutModule ) ) },
     };
+
+    // Type dictionaries cannot carry trimming annotations, so preserve constructors before storing each implementation.
+    private static Type PreserveServiceConstructors( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicConstructors )] Type implementationType )
+        => implementationType;
 
     /// <summary>
     /// Registers an empty providers.

@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.AspNetCore.Components;
@@ -20,6 +21,7 @@ public class JSAnimateModule : BaseJSModule
     /// <param name="jsRuntime">JavaScript runtime instance.</param>
     /// <param name="versionProvider">Version provider.</param>
     /// <param name="options">Blazorise options.</param>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( AnimationFrame ) )]
     public JSAnimateModule( IJSRuntime jsRuntime, IVersionProvider versionProvider, BlazoriseOptions options )
         : base( jsRuntime, versionProvider, options )
     {

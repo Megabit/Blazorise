@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
@@ -43,6 +44,7 @@ public abstract class BaseJSModule : IBaseJSModule, IAsyncDisposable
     /// <param name="jsRuntime">JavaScript runtime instance.</param>
     /// <param name="versionProvider">Version provider.</param>
     /// <param name="options">Blazorise options.</param>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( JSOptionChange<> ) )]
     public BaseJSModule( IJSRuntime jsRuntime, IVersionProvider versionProvider, BlazoriseOptions options )
     {
         this.jsRuntime = jsRuntime;
@@ -73,7 +75,7 @@ public abstract class BaseJSModule : IBaseJSModule, IAsyncDisposable
     /// <param name="identifier"></param>
     /// <param name="args"></param>
     /// <returns></returns>
-    protected async ValueTask<TValue> InvokeAsync<TValue>( string identifier, params object[] args )
+    protected async ValueTask<TValue> InvokeAsync<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.PublicProperties )] TValue>( string identifier, params object[] args )
     {
         var moduleInstance = await Module;
 
@@ -173,7 +175,7 @@ public abstract class BaseJSModule : IBaseJSModule, IAsyncDisposable
     /// <param name="identifier">An identifier for the function to invoke. For example, the value <c>"someScope.someFunction"</c> will invoke the function <c>someScope.someFunction</c> on the target instance.</param>
     /// <param name="args">JSON-serializable arguments.</param>
     /// <returns>An instance of <typeparamref name="TValue"/> obtained by JSON-deserializing the return value.</returns>
-    protected virtual async ValueTask<TValue> InvokeSafeAsync<TValue>( string identifier, params object[] args )
+    protected virtual async ValueTask<TValue> InvokeSafeAsync<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.PublicProperties )] TValue>( string identifier, params object[] args )
     {
         if ( options.SafeJsInvoke )
         {

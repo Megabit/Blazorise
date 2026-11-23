@@ -1,4 +1,5 @@
 ﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -29,6 +30,7 @@ public class JSMemoInputModule : BaseJSModule, IJSMemoInputModule
     #region Methods
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MemoInputJSOptions ) )]
     public virtual ValueTask Initialize( ElementReference elementRef, string elementId, MemoInputJSOptions options )
         => InvokeSafeVoidAsync( "initialize", elementRef, elementId, options );
 
@@ -42,6 +44,7 @@ public class JSMemoInputModule : BaseJSModule, IJSMemoInputModule
     }
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MemoInputUpdateJSOptions ) )]
     public virtual async ValueTask UpdateOptions( ElementReference elementRef, string elementId, MemoInputUpdateJSOptions options )
     {
         if ( IsUnsafe )

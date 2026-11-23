@@ -1,9 +1,11 @@
 ﻿#region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Bootstrap.Providers;
 using Blazorise.Modules;
 using Microsoft.Extensions.DependencyInjection;
+using static Blazorise.Utilities.ReflectionHelper;
 #endregion
 
 namespace Blazorise.Bootstrap;
@@ -36,6 +38,7 @@ public static class Config
         return serviceCollection;
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2072", Justification = "ComponentMap returns a fresh dictionary whose implementation types are preserved by PreserveComponentMembers." )]
     public static IServiceCollection AddBootstrapComponents( this IServiceCollection serviceCollection )
     {
         foreach ( var mapping in ComponentMap )
@@ -48,28 +51,28 @@ public static class Config
 
     public static IDictionary<Type, Type> ComponentMap => new Dictionary<Type, Type>
     {
-        { typeof( Blazorise.AccordionBody ), typeof( Components.AccordionBody ) },
-        { typeof( Blazorise.CollapseBody ), typeof( Components.CollapseBody ) },
-        { typeof( Blazorise.Addon ), typeof( Components.Addon ) },
-        { typeof( Blazorise.Addons ), typeof( Components.Addons ) },
-        { typeof( Blazorise.BarToggler ), typeof( Components.BarToggler ) },
-        { typeof( Blazorise.BarDropdown ), typeof( Components.BarDropdown ) },
-        { typeof( Blazorise.BarDropdownMenu ), typeof( Components.BarDropdownMenu ) },
-        { typeof( Blazorise.CardTitle ), typeof( Components.CardTitle ) },
-        { typeof( Blazorise.CardSubtitle ), typeof( Components.CardSubtitle ) },
-        { typeof( Blazorise.Carousel ), typeof( Components.Carousel ) },
-        { typeof( Blazorise.CloseButton ), typeof( Components.CloseButton ) },
-        { typeof( Blazorise.Check<> ), typeof( Components.Check<> ) },
-        { typeof( Blazorise.DropdownToggle ), typeof( Components.DropdownToggle ) },
-        { typeof( Blazorise.Field ), typeof( Components.Field ) },
-        { typeof( Blazorise.FieldBody ), typeof( Components.FieldBody ) },
-        { typeof( Blazorise.FileInput ), typeof( Components.FileInput ) },
-        { typeof( Blazorise.Modal ), typeof( Components.Modal ) },
-        { typeof( Blazorise.ModalContent ), typeof( Components.ModalContent) },
-        { typeof( Blazorise.NumericPicker<> ), typeof( Components.NumericPicker<> ) },
-        { typeof( Blazorise.Button ), typeof( Components.Button ) },
-        { typeof( Blazorise.Radio<> ), typeof( Components.Radio<> ) },
-        { typeof( Blazorise.Switch<> ), typeof( Components.Switch<> ) },
-        { typeof( Blazorise.Step ), typeof( Components.Step ) },
+        { typeof( Blazorise.AccordionBody ), PreserveComponentMembers( typeof( Components.AccordionBody ) ) },
+        { typeof( Blazorise.CollapseBody ), PreserveComponentMembers( typeof( Components.CollapseBody ) ) },
+        { typeof( Blazorise.Addon ), PreserveComponentMembers( typeof( Components.Addon ) ) },
+        { typeof( Blazorise.Addons ), PreserveComponentMembers( typeof( Components.Addons ) ) },
+        { typeof( Blazorise.BarToggler ), PreserveComponentMembers( typeof( Components.BarToggler ) ) },
+        { typeof( Blazorise.BarDropdown ), PreserveComponentMembers( typeof( Components.BarDropdown ) ) },
+        { typeof( Blazorise.BarDropdownMenu ), PreserveComponentMembers( typeof( Components.BarDropdownMenu ) ) },
+        { typeof( Blazorise.CardTitle ), PreserveComponentMembers( typeof( Components.CardTitle ) ) },
+        { typeof( Blazorise.CardSubtitle ), PreserveComponentMembers( typeof( Components.CardSubtitle ) ) },
+        { typeof( Blazorise.Carousel ), PreserveComponentMembers( typeof( Components.Carousel ) ) },
+        { typeof( Blazorise.CloseButton ), PreserveComponentMembers( typeof( Components.CloseButton ) ) },
+        { typeof( Blazorise.Check<> ), PreserveComponentMembers( typeof( Components.Check<> ) ) },
+        { typeof( Blazorise.DropdownToggle ), PreserveComponentMembers( typeof( Components.DropdownToggle ) ) },
+        { typeof( Blazorise.Field ), PreserveComponentMembers( typeof( Components.Field ) ) },
+        { typeof( Blazorise.FieldBody ), PreserveComponentMembers( typeof( Components.FieldBody ) ) },
+        { typeof( Blazorise.FileInput ), PreserveComponentMembers( typeof( Components.FileInput ) ) },
+        { typeof( Blazorise.Modal ), PreserveComponentMembers( typeof( Components.Modal ) ) },
+        { typeof( Blazorise.ModalContent ), PreserveComponentMembers( typeof( Components.ModalContent) ) },
+        { typeof( Blazorise.NumericPicker<> ), PreserveComponentMembers( typeof( Components.NumericPicker<> ) ) },
+        { typeof( Blazorise.Button ), PreserveComponentMembers( typeof( Components.Button ) ) },
+        { typeof( Blazorise.Radio<> ), PreserveComponentMembers( typeof( Components.Radio<> ) ) },
+        { typeof( Blazorise.Switch<> ), PreserveComponentMembers( typeof( Components.Switch<> ) ) },
+        { typeof( Blazorise.Step ), PreserveComponentMembers( typeof( Components.Step ) ) },
     };
 }

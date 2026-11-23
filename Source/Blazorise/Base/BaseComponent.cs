@@ -1,5 +1,6 @@
 #region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
 using Blazorise.Licensing;
@@ -456,7 +457,7 @@ public abstract class BaseComponent : BaseStyledComponent
     /// <typeparam name="T">Type of the object.</typeparam>
     /// <param name="value">The reference of the tracked object.</param>
     /// <returns>An instance of <see cref="DotNetObjectReference{T}"/>.</returns>
-    protected static DotNetObjectReference<T> CreateDotNetObjectRef<T>( T value ) where T : class
+    protected static DotNetObjectReference<T> CreateDotNetObjectRef<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] T>( T value ) where T : class
     {
         return DotNetObjectReference.Create( value );
     }
@@ -466,7 +467,7 @@ public abstract class BaseComponent : BaseStyledComponent
     /// </summary>
     /// <typeparam name="T">Type of the object.</typeparam>
     /// <param name="value">The reference of the tracked object.</param>
-    protected static void DisposeDotNetObjectRef<T>( DotNetObjectReference<T> value ) where T : class
+    protected static void DisposeDotNetObjectRef<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] T>( DotNetObjectReference<T> value ) where T : class
     {
         value?.Dispose();
     }

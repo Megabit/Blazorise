@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -29,10 +30,12 @@ public class JSGesturesModule : BaseJSModule, IJSGesturesModule
     #region Methods
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( GesturesJSOptions ) )]
     public virtual ValueTask Initialize( DotNetObjectReference<GestureAdapter> dotNetObjectRef, ElementReference elementRef, string elementId, GesturesJSOptions options )
         => InvokeSafeVoidAsync( "initialize", dotNetObjectRef, elementRef, elementId, options );
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( GesturesJSOptions ) )]
     public virtual ValueTask UpdateOptions( ElementReference elementRef, string elementId, GesturesJSOptions options )
         => InvokeSafeVoidAsync( "updateOptions", elementRef, elementId, options );
 

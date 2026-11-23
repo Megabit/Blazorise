@@ -1,4 +1,6 @@
 ﻿#region Using directives
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.AspNetCore.Components;
@@ -9,17 +11,25 @@ namespace Blazorise.Cropper;
 
 internal class JSCropperModule : BaseJSModule, IJSDestroyableModule
 {
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( CropperGridOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( CropperImageOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( CropperJSOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( CropperSelectionJSOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( CropperSelectionOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( CropperUpdateJSOptions ) )]
     public JSCropperModule( IJSRuntime jsRuntime, IVersionProvider versionProvider, BlazoriseOptions options )
         : base( jsRuntime, versionProvider, options )
     {
     }
 
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( CropperJSOptions ) )]
     public ValueTask Initialize( DotNetObjectReference<CropperAdapter> adapterReference, ElementReference elementRef, string elementId, CropperJSOptions options )
         => InvokeSafeVoidAsync( "initialize", adapterReference, elementRef, elementId, options );
 
     public ValueTask Destroy( ElementReference elementRef, string elementId )
         => InvokeSafeVoidAsync( "destroy", elementRef, elementId );
 
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( CropperUpdateJSOptions ) )]
     public ValueTask UpdateOptions( ElementReference elementRef, string elementId, CropperUpdateJSOptions options )
         => InvokeSafeVoidAsync( "updateOptions", elementRef, elementId, options );
 
@@ -28,12 +38,12 @@ internal class JSCropperModule : BaseJSModule, IJSDestroyableModule
 
     public ValueTask<string> CropBase64( ElementReference elementRef, string elementId, CropperCropOptions options )
     {
-        var cropOptions = new
+        var cropOptions = new Dictionary<string, object>
         {
-            width = options.Width,
-            height = options.Height,
-            imageType = options.ImageType,
-            imageQuality = options.ImageQuality,
+            ["width"] = options.Width,
+            ["height"] = options.Height,
+            ["imageType"] = options.ImageType,
+            ["imageQuality"] = options.ImageQuality,
         };
 
         return InvokeSafeAsync<string>( "cropBase64", elementRef, elementId, cropOptions );

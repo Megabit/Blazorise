@@ -1,4 +1,5 @@
 ﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -29,6 +30,7 @@ public class JSNumericPickerModule : BaseJSModule, IJSNumericPickerModule
     #region Methods
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( NumericPickerJSOptions ) )]
     public virtual ValueTask Initialize( DotNetObjectReference<NumericPickerAdapter> dotNetObjectRef, ElementReference elementRef, string elementId, NumericPickerJSOptions options )
         => InvokeSafeVoidAsync( "initialize", dotNetObjectRef, elementRef, elementId, options );
 
@@ -42,6 +44,7 @@ public class JSNumericPickerModule : BaseJSModule, IJSNumericPickerModule
     }
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( NumericPickerUpdateJSOptions ) )]
     public virtual async ValueTask UpdateOptions( ElementReference elementRef, string elementId, NumericPickerUpdateJSOptions options )
     {
         if ( IsUnsafe )

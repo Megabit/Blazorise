@@ -2,9 +2,10 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.Threading;
 using System.Threading.Tasks;
+using System.Threading;
 using Blazorise.Reporting.Internal;
 #endregion
 
@@ -214,6 +215,7 @@ public sealed class DataSetReportDataSourceProvider : IReportDataSourceProvider
     public string DisplayName => "DataSet / DataTable";
 
     /// <inheritdoc />
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )]
     public Type EditorComponentType => typeof( _ReportDataSetDataSourceEditor );
 
     #endregion

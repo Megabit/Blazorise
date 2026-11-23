@@ -1,6 +1,7 @@
 ﻿#region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -17,7 +18,7 @@ public static class FunctionCompiler
     /// <summary>
     /// Compiles a function delegate for the requested signature.
     /// </summary>
-    public static Func<TItem> CreateNewItem<TItem>()
+    public static Func<TItem> CreateNewItem<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicParameterlessConstructor | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>()
     {
         return Expression.Lambda<Func<TItem>>( Expression.New( typeof( TItem ) ) ).Compile();
     }

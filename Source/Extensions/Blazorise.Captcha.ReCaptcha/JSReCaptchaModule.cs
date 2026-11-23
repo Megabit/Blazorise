@@ -1,4 +1,5 @@
 ﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Captcha.ReCaptcha;
 using Blazorise.Modules;
@@ -15,6 +16,7 @@ internal class JSReCaptchaModule : BaseJSModule, IJSDestroyableModule
     {
     }
 
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( ReCaptchaJSOptions ) )]
     public ValueTask Initialize( DotNetObjectReference<ReCaptcha> dotNetObjectReference, ElementReference elementRef, string elementId, ReCaptchaJSOptions options )
         => InvokeSafeVoidAsync( "initialize", dotNetObjectReference, elementRef, elementId, options );
 

@@ -1,6 +1,9 @@
-﻿using System;
+﻿#region Using directives
+using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
+#endregion
 
 namespace Blazorise.DeepCloner.Helpers;
 
@@ -30,61 +33,61 @@ internal static class ReflectionHelper
 
     }
 
-    public static FieldInfo[] GetAllFields( this Type t )
+    public static FieldInfo[] GetAllFields( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.NonPublicFields )] this Type t )
     {
         return t.GetTypeInfo().DeclaredFields.Where( x => !x.IsStatic ).ToArray();
 
     }
 
-    public static PropertyInfo[] GetPublicProperties( this Type t )
+    public static PropertyInfo[] GetPublicProperties( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.NonPublicProperties )] this Type t )
     {
         return t.GetTypeInfo().DeclaredProperties.ToArray();
 
     }
 
-    public static FieldInfo[] GetDeclaredFields( this Type t )
+    public static FieldInfo[] GetDeclaredFields( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.NonPublicFields )] this Type t )
     {
         return t.GetTypeInfo().DeclaredFields.Where( x => !x.IsStatic ).ToArray();
 
     }
 
-    public static ConstructorInfo[] GetPrivateConstructors( this Type t )
+    public static ConstructorInfo[] GetPrivateConstructors( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.NonPublicConstructors )] this Type t )
     {
         return t.GetTypeInfo().DeclaredConstructors.ToArray();
 
     }
 
-    public static ConstructorInfo[] GetPublicConstructors( this Type t )
+    public static ConstructorInfo[] GetPublicConstructors( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.NonPublicConstructors )] this Type t )
     {
         return t.GetTypeInfo().DeclaredConstructors.ToArray();
 
     }
 
-    public static MethodInfo GetPrivateMethod( this Type t, string methodName )
+    public static MethodInfo GetPrivateMethod( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods | DynamicallyAccessedMemberTypes.NonPublicMethods )] this Type t, string methodName )
     {
         return t.GetTypeInfo().GetDeclaredMethod( methodName );
 
     }
 
-    public static MethodInfo GetMethod( this Type t, string methodName )
+    public static MethodInfo GetMethod( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods | DynamicallyAccessedMemberTypes.NonPublicMethods )] this Type t, string methodName )
     {
         return t.GetTypeInfo().GetDeclaredMethod( methodName );
 
     }
 
-    public static MethodInfo GetPrivateStaticMethod( this Type t, string methodName )
+    public static MethodInfo GetPrivateStaticMethod( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods | DynamicallyAccessedMemberTypes.NonPublicMethods )] this Type t, string methodName )
     {
         return t.GetTypeInfo().GetDeclaredMethod( methodName );
 
     }
 
-    public static FieldInfo GetPrivateField( this Type t, string fieldName )
+    public static FieldInfo GetPrivateField( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.NonPublicFields )] this Type t, string fieldName )
     {
         return t.GetTypeInfo().GetDeclaredField( fieldName );
 
     }
 
-    public static FieldInfo GetPrivateStaticField( this Type t, string fieldName )
+    public static FieldInfo GetPrivateStaticField( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.NonPublicFields )] this Type t, string fieldName )
     {
         return t.GetTypeInfo().GetDeclaredField( fieldName );
 

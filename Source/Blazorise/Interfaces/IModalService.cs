@@ -1,6 +1,7 @@
 ﻿#region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -41,7 +42,7 @@ public interface IModalService
     /// Shows a Modal where the content is TComponent.
     /// </summary>
     /// <typeparam name="TComponent"></typeparam>
-    public Task<ModalInstance> Show<TComponent>() where TComponent : notnull, IComponent;
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>() where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows a Modal where the content is TComponent.
@@ -49,7 +50,7 @@ public interface IModalService
     /// <typeparam name="TComponent"></typeparam>
     /// <param name="title"></param>
     /// <returns></returns>
-    public Task<ModalInstance> Show<TComponent>( string title ) where TComponent : notnull, IComponent;
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title ) where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows a Modal where the content is TComponent.
@@ -57,50 +58,50 @@ public interface IModalService
     /// <typeparam name="TComponent"></typeparam>
     /// <param name="parameters"></param>
     /// <returns></returns>
-    public Task<ModalInstance> Show<TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent;
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows a Modal where the content is TComponent.
     /// </summary>
     /// <typeparam name="TComponent"></typeparam>
-    /// <param name="parameters"></param>
-    /// <param name="modalInstanceOptions"></param>
-    /// <returns></returns>
-    public Task<ModalInstance> Show<TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters, ModalInstanceOptions modalInstanceOptions ) where TComponent : notnull, IComponent;
-
-    /// <summary>
-    /// Shows a Modal where the content is TComponent.
-    /// </summary>
-    /// <typeparam name="TComponent"></typeparam>
-    /// <param name="title"></param>
-    /// <param name="parameters"></param>
-    /// <returns></returns>
-    public Task<ModalInstance> Show<TComponent>( string title, Action<ModalProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent;
-
-    /// <summary>
-    /// Shows a Modal where the content is TComponent.
-    /// </summary>
-    /// <typeparam name="TComponent"></typeparam>
-    /// <param name="title"></param>
-    /// <param name="modalInstanceOptions"></param>
-    /// <returns></returns>
-    public Task<ModalInstance> Show<TComponent>( string title, ModalInstanceOptions modalInstanceOptions ) where TComponent : notnull, IComponent;
-
-    /// <summary>
-    /// Shows a Modal where the content is TComponent.
-    /// </summary>
-    /// <typeparam name="TComponent"></typeparam>
-    /// <param name="title"></param>
     /// <param name="parameters"></param>
     /// <param name="modalInstanceOptions"></param>
     /// <returns></returns>
-    public Task<ModalInstance> Show<TComponent>( string title, Action<ModalProviderParameterBuilder<TComponent>> parameters, ModalInstanceOptions modalInstanceOptions ) where TComponent : notnull, IComponent;
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters, ModalInstanceOptions modalInstanceOptions ) where TComponent : notnull, IComponent;
+
+    /// <summary>
+    /// Shows a Modal where the content is TComponent.
+    /// </summary>
+    /// <typeparam name="TComponent"></typeparam>
+    /// <param name="title"></param>
+    /// <param name="parameters"></param>
+    /// <returns></returns>
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, Action<ModalProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent;
+
+    /// <summary>
+    /// Shows a Modal where the content is TComponent.
+    /// </summary>
+    /// <typeparam name="TComponent"></typeparam>
+    /// <param name="title"></param>
+    /// <param name="modalInstanceOptions"></param>
+    /// <returns></returns>
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, ModalInstanceOptions modalInstanceOptions ) where TComponent : notnull, IComponent;
+
+    /// <summary>
+    /// Shows a Modal where the content is TComponent.
+    /// </summary>
+    /// <typeparam name="TComponent"></typeparam>
+    /// <param name="title"></param>
+    /// <param name="parameters"></param>
+    /// <param name="modalInstanceOptions"></param>
+    /// <returns></returns>
+    public Task<ModalInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, Action<ModalProviderParameterBuilder<TComponent>> parameters, ModalInstanceOptions modalInstanceOptions ) where TComponent : notnull, IComponent;
 
     /// <summary>
     /// Shows a Modal where the content is of componentType.
     /// </summary>
     /// <param name="componentType"></param>
-    public Task<ModalInstance> Show( Type componentType );
+    public Task<ModalInstance> Show( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType );
 
     /// <summary>
     /// Shows a Modal where the content is of componentType.
@@ -108,7 +109,7 @@ public interface IModalService
     /// <param name="title"></param>
     /// <param name="componentType"></param>
     /// <returns></returns>
-    public Task<ModalInstance> Show( string title, Type componentType );
+    public Task<ModalInstance> Show( string title, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType );
 
     /// <summary>
     /// Shows a Modal where the content is a RenderFragment.
@@ -135,7 +136,7 @@ public interface IModalService
     /// <param name="componentParameters"></param>
     /// <param name="modalInstanceOptions"></param>
     /// <returns></returns>
-    public Task<ModalInstance> Show( string title, Type componentType, Dictionary<string, object> componentParameters = null, ModalInstanceOptions modalInstanceOptions = null );
+    public Task<ModalInstance> Show( string title, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType, Dictionary<string, object> componentParameters = null, ModalInstanceOptions modalInstanceOptions = null );
 
     /// <summary>
     /// Shows a Modal where the content is a RenderFragment.

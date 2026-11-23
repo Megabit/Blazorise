@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
@@ -33,7 +34,7 @@ public class ComponentActivator : IComponentActivator
     /// </summary>
     /// <param name="componentType">Type of component to create.</param>
     /// <returns>Return the newly created component or raises an exception if the specified typo is invalid.</returns>
-    public IComponent CreateInstance( Type componentType )
+    public IComponent CreateInstance( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicConstructors )] Type componentType )
     {
         if ( TryCreateMappedInstance( componentType, out IComponent mappedComponent ) )
         {

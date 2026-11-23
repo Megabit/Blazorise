@@ -1,6 +1,7 @@
 ﻿#region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
@@ -18,14 +19,14 @@ public static class RenderTreeBuilderExtensions
         return builder;
     }
 
-    public static RenderTreeBuilder OpenComponent( this RenderTreeBuilder builder, Type componentType, [CallerLineNumber] int line = 0 )
+    public static RenderTreeBuilder OpenComponent( this RenderTreeBuilder builder, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType, [CallerLineNumber] int line = 0 )
     {
         builder.OpenComponent( GetSequence( line ), componentType );
 
         return builder;
     }
 
-    public static RenderTreeBuilder OpenComponent<TComponent>( this RenderTreeBuilder builder, [CallerLineNumber] int line = 0 )
+    public static RenderTreeBuilder OpenComponent<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( this RenderTreeBuilder builder, [CallerLineNumber] int line = 0 )
         where TComponent : IComponent
     {
         builder.OpenComponent<TComponent>( GetSequence( line ) );

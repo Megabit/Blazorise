@@ -1,4 +1,5 @@
 ﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -29,6 +30,7 @@ public class JSDropdownModule : BaseJSModule, IJSDropdownModule
     #region Methods
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( DropdownJSOptions ) )]
     public virtual ValueTask Initialize( ElementReference elementRef, string elementId, string targetElementId, string menuElementId, DropdownJSOptions options )
         => InvokeSafeVoidAsync( "initialize", elementRef, elementId, targetElementId, menuElementId, options );
 

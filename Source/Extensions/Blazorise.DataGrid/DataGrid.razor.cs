@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
 using System.Dynamic;
 using System.Linq;
 using System.Threading;
@@ -24,8 +25,17 @@ namespace Blazorise.DataGrid;
 /// The DataGrid component allows you to display and manage data in a tabular (rows/columns) format.
 /// </summary>
 /// <typeparam name="TItem">Type parameter for the model displayed in the <see cref="DataGrid{TItem}"/>.</typeparam>
+/// <remarks>
+/// When trimming, preserve members on nested and runtime-derived model types used by field paths or validation.
+/// Supply <see cref="CloneItemCreator"/> and <see cref="ValidationItemCreator"/> to avoid the reflective cloning and recursive activation fallbacks.
+/// </remarks>
 [CascadingTypeParameter( nameof( TItem ) )]
-public partial class DataGrid<TItem> : BaseDataGridComponent
+public partial class DataGrid<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseDataGridComponent
 {
     #region Members
 
@@ -1791,7 +1801,7 @@ public partial class DataGrid<TItem> : BaseDataGridComponent
             return;
         }
 
-        var editItemClone = editItem.DeepClone();
+        var editItemClone = CloneItemCreator is not null ? CloneItemCreator.Invoke( editItem ) : editItem.DeepClone();
         SetItemEditedValues( editItemClone );
 
         batchChanges ??= new();

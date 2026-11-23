@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 #endregion
@@ -343,7 +344,7 @@ internal sealed class SvgChartSeriesRendererContext
         return !series.Hidden || materializedSeries.Contains( key );
     }
 
-    public void RenderRetainedSeries<TContent>( RenderTreeBuilder builder, ref int sequence, SvgChartPluginSeries series, string className, bool hidden )
+    public void RenderRetainedSeries<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TContent>( RenderTreeBuilder builder, ref int sequence, SvgChartPluginSeries series, string className, bool hidden )
         where TContent : SvgChartSeriesContentBase
     {
         var seriesKey = GetSeriesKey( series );

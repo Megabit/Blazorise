@@ -1,4 +1,6 @@
 ﻿#region Using directives
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.JSInterop;
@@ -17,6 +19,15 @@ public class JSChartZoomModule : BaseJSModule
     /// <param name="jsRuntime">JavaScript runtime instance.</param>
     /// <param name="versionProvider">Version provider.</param>
     /// <param name="options">Blazorise options.</param>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( ChartZoomDragOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( ChartZoomLimitsOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( ChartZoomOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( ChartZoomPanOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( ChartZoomPinchOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( ChartZoomPluginOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( ChartZoomScaleLimitsOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( ChartZoomTransitionOptions ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields, typeof( ChartZoomWheelOptions ) )]
     public JSChartZoomModule( IJSRuntime jsRuntime, IVersionProvider versionProvider, BlazoriseOptions options )
         : base( jsRuntime, versionProvider, options )
     {
@@ -59,7 +70,7 @@ public class JSChartZoomModule : BaseJSModule
     /// </summary>
     public virtual async ValueTask SetZoomLevel( string canvasId, double zoomLevelX, double zoomLevelY )
     {
-        await InvokeSafeVoidAsync( "setZoomLevel", canvasId, new { x = zoomLevelX, y = zoomLevelY } );
+        await InvokeSafeVoidAsync( "setZoomLevel", canvasId, new Dictionary<string, double> { ["x"] = zoomLevelX, ["y"] = zoomLevelY } );
     }
 
     /// <summary>
@@ -75,7 +86,7 @@ public class JSChartZoomModule : BaseJSModule
     /// </summary>
     public virtual async ValueTask Pan( string canvasId, double deltaX, double deltaY )
     {
-        await InvokeSafeVoidAsync( "pan", canvasId, new { x = deltaX, y = deltaY } );
+        await InvokeSafeVoidAsync( "pan", canvasId, new Dictionary<string, double> { ["x"] = deltaX, ["y"] = deltaY } );
     }
 
     /// <summary>

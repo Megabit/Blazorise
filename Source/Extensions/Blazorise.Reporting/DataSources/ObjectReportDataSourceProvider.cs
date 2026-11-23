@@ -1,7 +1,8 @@
 #region Using directives
 using System;
-using System.Threading;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
+using System.Threading;
 using Blazorise.Reporting.Internal;
 #endregion
 
@@ -50,6 +51,7 @@ public sealed class ObjectReportDataSourceProvider : IReportDataSourceProvider
     public string DisplayName => "Object model";
 
     /// <inheritdoc />
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )]
     public Type EditorComponentType => typeof( _ReportObjectDataSourceEditor );
 
     #endregion

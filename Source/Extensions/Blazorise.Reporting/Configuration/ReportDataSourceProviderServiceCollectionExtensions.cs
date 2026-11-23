@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 #endregion
@@ -18,7 +19,7 @@ public static class ReportDataSourceProviderServiceCollectionExtensions
     /// <typeparam name="TProvider">Provider implementation type.</typeparam>
     /// <param name="services">The service collection.</param>
     /// <returns>The service collection.</returns>
-    public static IServiceCollection AddReportDataSourceProvider<TProvider>( this IServiceCollection services )
+    public static IServiceCollection AddReportDataSourceProvider<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicConstructors )] TProvider>( this IServiceCollection services )
         where TProvider : class, IReportDataSourceProvider
     {
         services.TryAddScoped<IReportDataSourceProviderRegistry, ReportDataSourceProviderRegistry>();

@@ -279,23 +279,23 @@ public partial class Animate : BaseComponent, IAsyncDisposable
     /// Gets the animation options to pass to the JavaScript runtime.
     /// </summary>
     private object AnimationOptions
-        => new
+        => new Dictionary<string, object>
         {
-            animation = AnimationName,
-            easing = EasingName,
-            easingValue = EasingRuntimeValue,
-            keyframes = AnimationKeyframes,
-            duration = DurationMillisecondsValue,
-            delay = DelayMillisecondsValue,
-            mirror = MirrorValue,
-            once = OnceValue,
-            offset = Offset,
-            anchor = Anchor,
-            anchorPlacement = AnchorPlacement,
-            trigger = Trigger.ToString(),
-            direction = animationDirection,
-            waitForCompletion = animationDirection == "out",
-            animatedSize = AnimatedSize.ToString()
+            ["animation"] = AnimationName,
+            ["easing"] = EasingName,
+            ["easingValue"] = EasingRuntimeValue,
+            ["keyframes"] = AnimationKeyframes,
+            ["duration"] = DurationMillisecondsValue,
+            ["delay"] = DelayMillisecondsValue,
+            ["mirror"] = MirrorValue,
+            ["once"] = OnceValue,
+            ["offset"] = Offset,
+            ["anchor"] = Anchor,
+            ["anchorPlacement"] = AnchorPlacement,
+            ["trigger"] = Trigger.ToString(),
+            ["direction"] = animationDirection,
+            ["waitForCompletion"] = animationDirection == "out",
+            ["animatedSize"] = AnimatedSize.ToString(),
         };
 
     /// <summary>

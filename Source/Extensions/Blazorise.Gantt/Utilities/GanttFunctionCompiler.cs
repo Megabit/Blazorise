@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 #endregion
 
@@ -13,7 +14,7 @@ public static class GanttFunctionCompiler
     /// <summary>
     /// Creates a default item constructor delegate.
     /// </summary>
-    public static Func<TItem> CreateNewItem<TItem>()
+    public static Func<TItem> CreateNewItem<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicParameterlessConstructor | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>()
     {
         return Expression.Lambda<Func<TItem>>( Expression.New( typeof( TItem ) ) ).Compile();
     }

@@ -365,10 +365,10 @@ public class BaseChart<TDataSet, TItem, TOptions, TModel> : BaseChart<TItem>, IB
     {
         DotNetObjectRef ??= DotNetObjectReference.Create<ChartAdapter>( new( this ) );
 
-        var eventOptions = new
+        var eventOptions = new Dictionary<string, bool>
         {
-            HasClickEvent = Clicked.HasDelegate,
-            HasHoverEvent = Hovered.HasDelegate,
+            ["hasClickEvent"] = Clicked.HasDelegate,
+            ["hasHoverEvent"] = Hovered.HasDelegate,
         };
 
         await JSModule.Initialize( DotNetObjectRef, eventOptions, ElementRef, ElementId, Type,

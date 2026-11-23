@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 #endregion
 
 namespace Blazorise;
@@ -17,7 +18,7 @@ public static class GeneratedComponentMappingRegistry
     /// </summary>
     /// <param name="componentType">The requested component type.</param>
     /// <param name="implementationType">The provider-specific implementation type.</param>
-    public static void Register( Type componentType, Type implementationType )
+    public static void Register( Type componentType, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type implementationType )
     {
         mappings[componentType] = implementationType;
     }
@@ -28,7 +29,8 @@ public static class GeneratedComponentMappingRegistry
     /// <param name="componentType">The requested component type.</param>
     /// <param name="implementationType">The resolved provider-specific implementation type.</param>
     /// <returns>True if a generated mapping exists; otherwise false.</returns>
-    public static bool TryResolve( Type componentType, out Type implementationType )
+    [UnconditionalSuppressMessage( "Trimming", "IL2067", Justification = "Only implementation types preserved by Register are stored in the private mappings dictionary." )]
+    public static bool TryResolve( Type componentType, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] out Type implementationType )
     {
         return mappings.TryGetValue( componentType, out implementationType );
     }

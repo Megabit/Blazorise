@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -29,6 +30,7 @@ public class JSContextMenuModule : BaseJSModule, IJSContextMenuModule
     #region Methods
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( ContextMenuJSOptions ) )]
     public virtual ValueTask Initialize( ElementReference elementRef, string elementId, string menuElementId, double? clientX, double? clientY, string contextElementSelector, ContextMenuJSOptions options )
         => InvokeSafeVoidAsync( "initialize", elementRef, elementId, menuElementId, clientX, clientY, contextElementSelector, options );
 

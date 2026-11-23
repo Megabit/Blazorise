@@ -94,12 +94,7 @@ public class TextLocalizer<T> : ITextLocalizer<T>
     /// <returns>A deserialized resource object.</returns>
     protected virtual TextLocalizationResource DeserializeResourceAsJson( Assembly assembly, string resourceName )
     {
-        var options = new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true,
-        };
-
-        return JsonSerializer.Deserialize<TextLocalizationResource>( ReadResourceAsString( assembly, resourceName ), options );
+        return JsonSerializer.Deserialize( ReadResourceAsString( assembly, resourceName ), TextLocalizationJsonContext.Default.TextLocalizationResource );
     }
 
     /// <summary>

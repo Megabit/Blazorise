@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
 using Microsoft.AspNetCore.Components;
@@ -21,42 +22,42 @@ public class OffcanvasService : IOffcanvasService
         => OffcanvasProvider = offcanvasProvider;
 
     /// <inheritdoc/>
-    public Task<OffcanvasInstance> Show<TComponent>() where TComponent : notnull, IComponent
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>() where TComponent : notnull, IComponent
         => Show( typeof( TComponent ) );
 
     /// <inheritdoc/>
-    public Task<OffcanvasInstance> Show<TComponent>( string title ) where TComponent : notnull, IComponent
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title ) where TComponent : notnull, IComponent
         => Show( title, typeof( TComponent ) );
 
     /// <inheritdoc/>
-    public Task<OffcanvasInstance> Show<TComponent>( string title, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent
         => Show<TComponent>( title, null, offcanvasInstanceOptions );
 
     /// <inheritdoc/>
-    public Task<OffcanvasInstance> Show<TComponent>( Action<OffcanvasProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<OffcanvasProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
         => Show<TComponent>( string.Empty, parameters, null );
 
     /// <inheritdoc/>
-    public Task<OffcanvasInstance> Show<TComponent>( Action<OffcanvasProviderParameterBuilder<TComponent>> parameters, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<OffcanvasProviderParameterBuilder<TComponent>> parameters, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent
         => Show<TComponent>( string.Empty, parameters, offcanvasInstanceOptions );
 
     /// <inheritdoc/>
-    public Task<OffcanvasInstance> Show<TComponent>( string title, Action<OffcanvasProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, Action<OffcanvasProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
         => Show<TComponent>( title, parameters, null );
 
     /// <inheritdoc/>
-    public Task<OffcanvasInstance> Show<TComponent>( string title, Action<OffcanvasProviderParameterBuilder<TComponent>> parameters, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent
+    public Task<OffcanvasInstance> Show<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( string title, Action<OffcanvasProviderParameterBuilder<TComponent>> parameters, OffcanvasInstanceOptions offcanvasInstanceOptions ) where TComponent : notnull, IComponent
     {
         RenderFragment childContent = BuildParameterfulContent<TComponent>( parameters );
         return Show( title, childContent, offcanvasInstanceOptions );
     }
 
     /// <inheritdoc/>
-    public Task<OffcanvasInstance> Show( Type componentType )
+    public Task<OffcanvasInstance> Show( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType )
         => Show( string.Empty, componentType );
 
     /// <inheritdoc/>
-    public Task<OffcanvasInstance> Show( string title, Type componentType )
+    public Task<OffcanvasInstance> Show( string title, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType )
         => Show( title, componentType, null, null );
 
     /// <inheritdoc/>
@@ -68,7 +69,7 @@ public class OffcanvasService : IOffcanvasService
         => Show( title, content, null );
 
     /// <inheritdoc/>
-    public Task<OffcanvasInstance> Show( string title, Type componentType, Dictionary<string, object> componentParameters = null, OffcanvasInstanceOptions offcanvasInstanceOptions = null )
+    public Task<OffcanvasInstance> Show( string title, [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType, Dictionary<string, object> componentParameters = null, OffcanvasInstanceOptions offcanvasInstanceOptions = null )
     {
         RenderFragment childContent = BuildParameterfulContent( componentType, componentParameters );
         return Show( title, childContent, offcanvasInstanceOptions );
@@ -104,7 +105,7 @@ public class OffcanvasService : IOffcanvasService
     public Task Remove( OffcanvasInstance offcanvasInstance )
         => OffcanvasProvider.Remove( offcanvasInstance );
 
-    private static RenderFragment BuildParameterfulContent( Type componentType, Dictionary<string, object> componentParameters )
+    private static RenderFragment BuildParameterfulContent( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] Type componentType, Dictionary<string, object> componentParameters )
     {
         return new RenderFragment( __builder =>
         {
@@ -119,7 +120,7 @@ public class OffcanvasService : IOffcanvasService
         } );
     }
 
-    private static RenderFragment BuildParameterfulContent<TComponent>( Action<OffcanvasProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
+    private static RenderFragment BuildParameterfulContent<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<OffcanvasProviderParameterBuilder<TComponent>> parameters ) where TComponent : notnull, IComponent
     {
         return new RenderFragment( __builder =>
         {

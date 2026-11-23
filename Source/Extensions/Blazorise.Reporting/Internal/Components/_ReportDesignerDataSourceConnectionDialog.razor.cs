@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
@@ -323,6 +324,7 @@ public partial class _ReportDesignerDataSourceConnectionDialog
 
     private string ConfirmCaption => IsEditingDataSource ? Localize( "Save changes" ) : Localize( "Connect" );
 
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )]
     private Type SelectedProviderEditorComponentType => FindSelectedProvider()?.EditorComponentType ?? typeof( _ReportDataSourceSettingsEditor );
 
     private Dictionary<string, object> ProviderEditorParameters => new()

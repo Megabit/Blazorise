@@ -10,6 +10,9 @@
     <IsPackable>true</IsPackable>
     <LangVersion>latest</LangVersion>
 
+    <IsTrimmable>true</IsTrimmable>
+    <EnableTrimAnalyzer Condition="'$(EnableTrimAnalyzer)' == ''">true</EnableTrimAnalyzer>
+
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
   </PropertyGroup>

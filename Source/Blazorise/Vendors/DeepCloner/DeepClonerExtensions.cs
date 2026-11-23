@@ -1,6 +1,9 @@
-﻿using System;
+﻿#region Using directives
+using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Security;
 using Blazorise.DeepCloner.Helpers;
+#endregion
 
 namespace Blazorise.DeepCloner;
 
@@ -13,6 +16,7 @@ public static class DeepClonerExtensions
     /// <summary>
     /// Performs deep (full) copy of object and related graph
     /// </summary>
+    [RequiresUnreferencedCode( "Cloning uses reflection over runtime types. Preserve the instance fields of every type in the cloned object graph, including derived types." )]
     public static T DeepClone<T>( this T obj )
     {
         return DeepClonerGenerator.CloneObject( obj );
@@ -23,6 +27,7 @@ public static class DeepClonerExtensions
     /// </summary>
     /// <returns>existing filled object</returns>
     /// <remarks>Method is valid only for classes, classes should be descendants in reality, not in declaration</remarks>
+    [RequiresUnreferencedCode( "Cloning uses reflection over runtime types. Preserve the instance fields of every type in the cloned object graph, including derived types." )]
     public static TTo DeepCloneTo<TFrom, TTo>( this TFrom objFrom, TTo objTo ) where TTo : class, TFrom
     {
         return (TTo)DeepClonerGenerator.CloneObjectTo( objFrom, objTo, true );
@@ -33,6 +38,7 @@ public static class DeepClonerExtensions
     /// </summary>
     /// <returns>existing filled object</returns>
     /// <remarks>Method is valid only for classes, classes should be descendants in reality, not in declaration</remarks>
+    [RequiresUnreferencedCode( "Cloning uses reflection over runtime types. Preserve the instance fields of every type in the cloned object graph, including derived types." )]
     public static TTo ShallowCloneTo<TFrom, TTo>( this TFrom objFrom, TTo objTo ) where TTo : class, TFrom
     {
         return (TTo)DeepClonerGenerator.CloneObjectTo( objFrom, objTo, false );

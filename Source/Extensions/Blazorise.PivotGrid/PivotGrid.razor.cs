@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -21,8 +22,13 @@ namespace Blazorise.PivotGrid;
 /// Represents a read-only pivot table component for multi-dimensional data analysis.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
+/// <remarks>
+/// When trimming, preserve members on nested and runtime-derived model types used by field paths.
+/// </remarks>
 [CascadingTypeParameter( nameof( TItem ) )]
-public partial class PivotGrid<TItem> : BaseComponent
+public partial class PivotGrid<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields )] TItem> : BaseComponent
 {
     #region Members
 

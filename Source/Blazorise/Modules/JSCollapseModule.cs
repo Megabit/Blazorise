@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -27,6 +28,7 @@ public class JSCollapseModule : BaseJSModule, IJSCollapseModule
     #region Methods
 
     /// <inheritdoc/>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( CollapseJSOptions ) )]
     public virtual ValueTask Initialize( ElementReference elementRef, string elementId, CollapseJSOptions options )
         => InvokeSafeVoidAsync( "initialize", elementRef, elementId, options );
 

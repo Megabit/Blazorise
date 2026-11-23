@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.AspNetCore.Components;
@@ -21,6 +22,8 @@ public class JSPdfViewerModule : BaseJSModule,
     /// <param name="jsRuntime">JavaScript runtime instance.</param>
     /// <param name="versionProvider">Version provider.</param>
     /// <param name="options">Blazorise options.</param>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( PdfModel ) )]
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( PdfPasswordRequestModel ) )]
     public JSPdfViewerModule( IJSRuntime jsRuntime, IVersionProvider versionProvider, BlazoriseOptions options )
         : base( jsRuntime, versionProvider, options )
     {
@@ -33,6 +36,7 @@ public class JSPdfViewerModule : BaseJSModule,
     /// <summary>
     /// Creates a browser viewer for the supplied PDF source and settings.
     /// </summary>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( PdfViewerJSOptions ) )]
     public virtual async ValueTask Initialize( DotNetObjectReference<PdfViewer> dotNetObjectReference, ElementReference elementRef, string elementId, PdfViewerJSOptions options )
     {
         var moduleInstance = await Module;
@@ -53,6 +57,7 @@ public class JSPdfViewerModule : BaseJSModule,
     /// <summary>
     /// Applies changed viewer settings without recreating the component.
     /// </summary>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( PdfViewerUpdateJSOptions ) )]
     public virtual async ValueTask UpdateOptions( ElementReference elementRef, string elementId, PdfViewerUpdateJSOptions options )
     {
         var moduleInstance = await Module;

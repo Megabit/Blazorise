@@ -1,4 +1,5 @@
 ﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.AspNetCore.Components;
@@ -35,6 +36,7 @@ public class JSQRCodeModule : BaseJSModule
     /// <param name="elementId">ID of the rendered element.</param>
     /// <param name="options">Additional options for the tooltip initialization.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
+    [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( QRCodeJSOptions ) )]
     public virtual ValueTask Initialize( ElementReference elementRef, string elementId, QRCodeJSOptions options )
         => InvokeSafeVoidAsync( "initialize", elementRef, elementId, options );
 

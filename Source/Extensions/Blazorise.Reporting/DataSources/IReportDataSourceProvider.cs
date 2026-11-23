@@ -1,7 +1,8 @@
 #region Using directives
 using System;
-using System.Threading;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
+using System.Threading;
 #endregion
 
 namespace Blazorise.Reporting;
@@ -26,6 +27,7 @@ public interface IReportDataSourceProvider
     /// <summary>
     /// Component type used by the designer to edit provider-specific settings. The component should expose a parameter named <c>Context</c> of type <see cref="ReportDataSourceProviderEditorContext" />.
     /// </summary>
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )]
     Type EditorComponentType { get; }
 
     /// <summary>

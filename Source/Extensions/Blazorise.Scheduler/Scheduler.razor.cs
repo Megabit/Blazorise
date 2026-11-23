@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Blazorise.DeepCloner;
@@ -23,8 +24,15 @@ namespace Blazorise.Scheduler;
 /// Represents a scheduler component that manages and displays appointments, allowing navigation and editing of scheduled items.
 /// </summary>
 /// <typeparam name="TItem">Represents the type of items that the scheduler will manage, such as appointments or events.</typeparam>
+/// <remarks>
+/// When trimming, preserve members on nested and runtime-derived model types used by field paths, validation, or cloning.
+/// </remarks>
 [CascadingTypeParameter( nameof( TItem ) )]
-public partial class Scheduler<TItem> : BaseComponent, IAsyncDisposable
+public partial class Scheduler<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseComponent, IAsyncDisposable
 {
     #region Members
 
