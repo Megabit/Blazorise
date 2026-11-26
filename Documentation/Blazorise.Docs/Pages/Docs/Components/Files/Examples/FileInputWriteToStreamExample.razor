@@ -38,10 +38,6 @@
         {
             Console.WriteLine( exc.Message );
         }
-        finally
-        {
-            this.StateHasChanged();
-        }
     }
 
     void OnWritten( FileWrittenEventArgs e )

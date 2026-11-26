@@ -1,3 +1,7 @@
+#region Using directives
+using System.Diagnostics.CodeAnalysis;
+#endregion
+
 namespace Blazorise.Scheduler;
 
 /// <summary>
@@ -5,7 +9,11 @@ namespace Blazorise.Scheduler;
 /// </summary>
 /// <typeparam name="TItem">The scheduler item type.</typeparam>
 /// <typeparam name="TValue">The scheduler column value type.</typeparam>
-public class SchedulerColumnDisplayContext<TItem, TValue>
+public class SchedulerColumnDisplayContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem, TValue>
 {
     #region Constructors
 

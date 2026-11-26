@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.AspNetCore.Components;
@@ -11,7 +12,12 @@ namespace Blazorise.DataGrid.Internal;
 /// Internal component for editing the row item cell value.
 /// </summary>
 /// <typeparam name="TItem"></typeparam>
-public partial class _DataGridCellNumericEdit<TItem> : ComponentBase
+public partial class _DataGridCellNumericEdit<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase
 {
     #region Members
 

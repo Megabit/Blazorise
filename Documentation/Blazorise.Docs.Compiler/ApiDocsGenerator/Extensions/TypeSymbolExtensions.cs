@@ -23,7 +23,7 @@ public static class TypeSymbolExtensions
                 {
                     if ( x is INamedTypeSymbol t && t.IsGenericType )
                     {//this is for the case where generic param (in dictionary) has generic param of TItem (which is not valid, thus replacing with <object>)
-                     //spotted in DataGrid._BaseDataGridRowEdit<>.CellValues (of type Dictionary<string, CellEditContext<TItem>> => Dictionary<string, CellEditContext<object>>)
+                     //spotted in DataGrid._DataGridRowEdit<>.CellValues (of type Dictionary<string, CellEditContext<TItem>> => Dictionary<string, CellEditContext<object>>)
                      //maybe this can be also used for other generics of generic where TItem lives, but currently there is no such case, thus the limit for Dictionary.
                         return $"{t.ToDisplayString( SymbolDisplayFormat.FullyQualifiedFormat.WithGenericsOptions( SymbolDisplayGenericsOptions.None ) )}<object>";
                     }

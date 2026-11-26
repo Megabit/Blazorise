@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Threading.Tasks;
 using Blazorise.Localization;
@@ -13,7 +14,11 @@ namespace Blazorise.Scheduler.Components;
 /// Represents a slot item within a scheduler, providing functionality for rendering, interaction, and event handling.
 /// </summary>
 /// <typeparam name="TItem">The type of the data item associated with the scheduler slot.</typeparam>
-public partial class _SchedulerSlotItem<TItem>
+public partial class _SchedulerSlotItem<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     #region Members
 

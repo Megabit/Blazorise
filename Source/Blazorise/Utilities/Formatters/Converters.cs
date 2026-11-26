@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Linq.Expressions;
@@ -45,6 +46,7 @@ public static class Converters
     /// <param name="addEmptyObjects">Objects which do not have any properties are also added to the dictionary. Default value is true.</param>
     /// <param name="forceCamelCase">Force to use CamelCase, even if a DataMember has another casing defined. Default value is true.</param>
     /// <returns>Dictionary</returns>
+    [RequiresUnreferencedCode( "Object conversion uses TypeDescriptor recursively. Preserve properties and custom type descriptors for all runtime types in the object graph." )]
     public static IDictionary<string, object> ToDictionary( object source, bool addEmptyObjects = true, bool forceCamelCase = true )
     {
         if ( source is null )
@@ -408,6 +410,7 @@ public static class Converters
             ( type.IsGenericType && type.GetGenericTypeDefinition() == typeof( Nullable<> ) && IsSimpleType( type.GetGenericArguments()[0] ) );
     }
 
+    [RequiresUnreferencedCode( "Checking boxed defaults may invoke a runtime type's parameterless constructor. Preserve that constructor for every value type in the converted object graph." )]
     private static bool IsEqualToDefaultValue<T>( T argument )
     {
         // deal with non-null nullables
@@ -440,6 +443,7 @@ public static class Converters
     /// This method uses reflection to dynamically handle conversion to generic types at runtime.
     /// </remarks>
     /// <exception cref="ArgumentException">Thrown if the targetType is not a generic IReadOnlyList.</exception>
+    [RequiresUnreferencedCode( "Failed conversion creates an instance of the collection element type. Preserve its public parameterless constructor if it declares one." )]
     public static TValue ConvertCsvToReadOnlyList<TValue>( string csv, string delimiter )
     {
         var targetType = typeof( TValue );

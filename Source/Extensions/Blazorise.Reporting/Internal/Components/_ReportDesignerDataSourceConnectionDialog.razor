@@ -43,7 +43,7 @@
         <FieldBody>
             @if ( editorContext is not null )
             {
-                <DynamicComponent Type="@SelectedProviderEditorComponentType" Parameters="@ProviderEditorParameters" />
+                @ReportComponentRenderer.Render( SelectedProviderEditorComponentType, ProviderEditorParameters )
             }
         </FieldBody>
     </Field>

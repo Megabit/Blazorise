@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
@@ -10,7 +11,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports base data grid cell behavior in DataGrid components.
 /// </summary>
-public abstract class _BaseDataGridCell<TItem> : ComponentBase
+public partial class _DataGridCell<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase
 {
     #region Members
 

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -186,6 +187,7 @@ public partial class Validation : ComponentBase, IValidation, IDisposable
     /// <param name="expression">The expression used to identify the field for validation.</param>
     /// <remarks>
     /// This method is designed to work with models and edit contexts, allowing for dynamic validation based on expressions.
+    /// In trimmed apps, preserve the bound public property and its validation attributes on the runtime model type.
     /// It ensures that validation is only re-triggered if the component has been initialized and validation conditions are met.
     /// </remarks>
     public async Task InitializeInputExpression<T>( Expression<Func<T>> expression )
@@ -219,6 +221,7 @@ public partial class Validation : ComponentBase, IValidation, IDisposable
         }
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2075", Justification = "The application must preserve the validated public property and its RequiredAttribute on the runtime model type, as for EditContextValidator." )]
     private static bool HasRequiredField( in FieldIdentifier fieldIdentifier )
     {
         var propertyInfo = fieldIdentifier.Model?.GetType()?.GetProperty( fieldIdentifier.FieldName );

@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 #endregion
 
@@ -17,7 +18,12 @@ public static class DataGridReadDataEventArgsExtensions
     /// <param name="args"></param>
     /// <param name="url"></param>
     /// <returns></returns>
-    public static string ToODataString<T>( this DataGridReadDataEventArgs<T> args, string url )
+    public static string ToODataString<
+        [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+            | DynamicallyAccessedMemberTypes.PublicFields
+            | DynamicallyAccessedMemberTypes.PublicMethods
+            | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+            | DynamicallyAccessedMemberTypes.NonPublicConstructors )] T>( this DataGridReadDataEventArgs<T> args, string url )
     {
         var selects = new List<string>();
         var filters = new List<string>();

@@ -16,7 +16,14 @@ public partial class PurchaseButton
 
     async Task OnPurchaseClicked()
     {
-        await JSRuntime.InvokeVoidAsync( "blazorisePRO.paddle.openCheckout", ProductId, Quantity, Upsell );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "blazorisePRO.paddle.openCheckout", ProductId, Quantity, Upsell );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
     }
 
     #endregion

@@ -1,4 +1,5 @@
 ﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -8,7 +9,12 @@ namespace Blazorise.DataGrid;
 /// A multi select column for the <see cref="DataGrid{TItem}"/>.
 /// </summary>
 /// <typeparam name="TItem">The type of the model that the <see cref="DataGrid{TItem}"/> will handle.</typeparam>
-public partial class DataGridMultiSelectColumn<TItem> : DataGridColumn<TItem>
+public partial class DataGridMultiSelectColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : DataGridColumn<TItem>
 {
     #region Constructors
 

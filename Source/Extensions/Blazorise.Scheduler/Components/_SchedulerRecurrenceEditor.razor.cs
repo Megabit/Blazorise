@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,7 +16,11 @@ namespace Blazorise.Scheduler.Components;
 /// used by the <see cref="Scheduler{TItem}"/> component.
 /// </summary>
 /// <typeparam name="TItem">The type of the scheduler item.</typeparam>
-public partial class _SchedulerRecurrenceEditor<TItem> : BaseComponent, IDisposable
+public partial class _SchedulerRecurrenceEditor<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseComponent, IDisposable
 {
     /// <inheritdoc/>
     protected override void OnInitialized()

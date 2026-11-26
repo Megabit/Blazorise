@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 #endregion
@@ -379,9 +380,11 @@ public static class Parsers
     /// <param name="inputMode">The date input mode to determine supported date formats.</param>
     /// <returns>A readonly list or array containing the parsed date values.</returns>
     /// <exception cref="ArgumentException">Thrown if the target type is not an array or IReadOnlyList.</exception>
+    [RequiresUnreferencedCode( "Failed conversion creates an instance of the collection element type. Preserve its public parameterless constructor if it declares one." )]
     public static TValue ParseCsvDatesToReadOnlyList<TValue>( string csv, string delimiter, DateInputMode inputMode )
         => ParseCsvDatesToReadOnlyList<TValue>( csv, delimiter, inputMode, null );
 
+    [RequiresUnreferencedCode( "Failed conversion creates an instance of the collection element type. Preserve its public parameterless constructor if it declares one." )]
     internal static TValue ParseCsvDatesToReadOnlyList<TValue>( string csv, string delimiter, DateInputMode inputMode, TimeSpan? dateTimeOffset )
     {
         var targetType = typeof( TValue );

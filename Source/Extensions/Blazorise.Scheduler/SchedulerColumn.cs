@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 
 namespace Blazorise.Scheduler;
@@ -9,7 +10,11 @@ namespace Blazorise.Scheduler;
 /// <typeparam name="TItem">The scheduler item type.</typeparam>
 /// <typeparam name="TValue">The scheduler column value type.</typeparam>
 [CascadingTypeParameter( nameof( TItem ) )]
-public class SchedulerColumn<TItem, TValue> : BaseSchedulerColumn<TItem>
+public class SchedulerColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem, TValue> : BaseSchedulerColumn<TItem>
 {
     #region Members
 

@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Localization;
 using Microsoft.AspNetCore.Components;
@@ -11,7 +12,9 @@ namespace Blazorise.PivotGrid.Components;
 /// Internal PivotGrid pagination renderer.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public partial class _PivotGridPagination<TItem> : IDisposable
+public partial class _PivotGridPagination<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields )] TItem> : IDisposable
 {
     #region Methods
 

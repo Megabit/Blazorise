@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
@@ -3801,6 +3802,7 @@ public static class PayloadGenerator
         /// <summary>
         /// Holds optional payer, tax, and payment metadata for a Russian order.
         /// </summary>
+        [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties )]
         public class OptionalFields
         {
             private string _sum;
@@ -4458,7 +4460,7 @@ public static class PayloadGenerator
         /// <returns>A List of strings</returns>
         private List<string> GetMandatoryFieldsAsList()
         {
-            return ( from field in mFields.GetType().GetFields()
+            return ( from field in typeof( MandatoryFields ).GetFields()
                      where field.GetValue( mFields ) != null
                      select field ).Select( delegate ( FieldInfo field )
                      {

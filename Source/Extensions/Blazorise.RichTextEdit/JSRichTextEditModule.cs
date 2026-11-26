@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
 using Blazorise.Modules;
@@ -39,6 +40,7 @@ public class JSRichTextEditModule : BaseJSModule,
     #region Methods
 
     /// <inheritdoc />
+    [SuppressMessage( "Usage", "BL0016", Justification = "Module initialization must propagate stylesheet loading failures to the pending module import." )]
     protected override async ValueTask OnModuleLoaded( IJSObjectReference jsObjectReference )
     {
         List<string> styles = [];

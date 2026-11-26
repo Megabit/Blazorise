@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 #endregion
 
@@ -17,6 +18,7 @@ public static class ExpressionCompiler
     /// <param name="instance"></param>
     /// <param name="propertyName"></param>
     /// <returns></returns>
+    [RequiresUnreferencedCode( "Preserve the properties accessed by name on the instance's runtime type. Use the Type overload of CreatePropertyGetter with a statically known type when possible." )]
     public static T GetProperty<T>( object instance, string propertyName )
         => CreatePropertyGetter<T>( instance, propertyName )( instance );
 
@@ -27,6 +29,7 @@ public static class ExpressionCompiler
     /// <param name="instance"></param>
     /// <param name="propertyName"></param>
     /// <returns></returns>
+    [RequiresUnreferencedCode( "Preserve the properties accessed by name on the instance's runtime type. Use the Type overload with a statically known type when possible." )]
     public static Func<object, T> CreatePropertyGetter<T>( object instance, string propertyName )
             => CreatePropertyGetter<T>( instance.GetType(), propertyName );
 
@@ -37,7 +40,8 @@ public static class ExpressionCompiler
     /// <param name="instanceType"></param>
     /// <param name="propertyName"></param>
     /// <returns></returns>
-    public static Func<object, T> CreatePropertyGetter<T>( Type instanceType, string propertyName )
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The expression's type is instanceType, whose public and non-public properties are preserved by its annotation." )]
+    public static Func<object, T> CreatePropertyGetter<T>( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.NonPublicProperties )] Type instanceType, string propertyName )
     {
         var parameterExp = Expression.Parameter( typeof( object ), "instance" );
         var castExp = Expression.TypeAs( parameterExp, instanceType );
@@ -53,6 +57,7 @@ public static class ExpressionCompiler
     /// <param name="instance"></param>
     /// <param name="fieldName"></param>
     /// <returns></returns>
+    [RequiresUnreferencedCode( "Preserve the fields accessed by name on the instance's runtime type. Use the Type overload of CreateFieldGetter with a statically known type when possible." )]
     public static T GetField<T>( object instance, string fieldName )
         => CreateFieldGetter<T>( instance, fieldName )( instance );
 
@@ -63,6 +68,7 @@ public static class ExpressionCompiler
     /// <param name="instance"></param>
     /// <param name="fieldName"></param>
     /// <returns></returns>
+    [RequiresUnreferencedCode( "Preserve the fields accessed by name on the instance's runtime type. Use the Type overload with a statically known type when possible." )]
     public static Func<object, T> CreateFieldGetter<T>( object instance, string fieldName )
         => CreateFieldGetter<T>( instance.GetType(), fieldName );
 
@@ -73,7 +79,8 @@ public static class ExpressionCompiler
     /// <param name="instanceType"></param>
     /// <param name="fieldName"></param>
     /// <returns></returns>
-    public static Func<object, T> CreateFieldGetter<T>( Type instanceType, string fieldName )
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The expression's type is instanceType, whose public and non-public fields are preserved by its annotation." )]
+    public static Func<object, T> CreateFieldGetter<T>( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.NonPublicFields )] Type instanceType, string fieldName )
     {
         var parameterExp = Expression.Parameter( typeof( object ), "instance" );
         var castExp = Expression.TypeAs( parameterExp, instanceType );

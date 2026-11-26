@@ -313,13 +313,27 @@
 
     private async Task OnCopyText( string text )
     {
-        await JSRuntime.InvokeVoidAsync( "blazoriseDocs.code.copyToClipboard", GetFullUrl( text ) );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "blazoriseDocs.code.copyToClipboard", GetFullUrl( text ) );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
         await NotificationService.Success( $"Copied text to clipboard!" );
     }
 
     private async Task OnCopyUrl( string url )
     {
-        await JSRuntime.InvokeVoidAsync( "blazoriseDocs.code.copyToClipboard", GetFullUrl( url ) );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "blazoriseDocs.code.copyToClipboard", GetFullUrl( url ) );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
         await NotificationService.Success( $"Copied URL to clipboard!" );
     }
 

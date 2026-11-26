@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -8,7 +9,11 @@ namespace Blazorise.Gantt;
 /// Defines command column in <see cref="Gantt{TItem}"/>.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class GanttCommandColumn<TItem> : BaseGanttColumn<TItem>
+public class GanttCommandColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseGanttColumn<TItem>
 {
     #region Constructors
 

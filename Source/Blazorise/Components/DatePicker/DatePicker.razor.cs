@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
@@ -461,7 +462,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     /// Opens the calendar when the visible input is clicked.
     /// </summary>
     [JSInvokable]
-    protected async Task OnClickHandler( MouseEventArgs eventArgs )
+    public async Task OnClickHandler( MouseEventArgs eventArgs )
     {
         if ( !OpenTrigger.HasFlag( PickerOpenTrigger.Click ) )
             return;
@@ -553,6 +554,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             : PickerDateTimeFormat.FormatDateValue( value, format, culture, Localizer );
 
     /// <inheritdoc/>
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "Multiple and range selection parse DateTime, DateTimeOffset, DateOnly, or their nullable forms. The constructor requirement for other element types is documented on SelectionMode." )]
     protected override Task<ParseValue<TValue>> ParseValueFromStringAsync( string value )
     {
         if ( !TryNormalizeInputValue( value, out string normalizedValue ) )
@@ -2075,6 +2077,10 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     /// <summary>
     /// Specifies the mode in which the dates can be selected.
     /// </summary>
+    /// <remarks>
+    /// For multiple or range selection in trimmed apps, preserve any public parameterless constructor
+    /// on custom element types. The component calls it when date conversion fails.
+    /// </remarks>
     [Parameter] public DateInputSelectionMode SelectionMode { get; set; } = DateInputSelectionMode.Single;
 
     /// <summary>

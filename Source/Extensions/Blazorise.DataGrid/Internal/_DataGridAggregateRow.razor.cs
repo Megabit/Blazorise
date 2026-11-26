@@ -1,5 +1,6 @@
 #region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -9,7 +10,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports data grid aggregate row rendering and interaction in a DataGrid.
 /// </summary>
-public partial class _DataGridAggregateRow<TItem> : BaseDataGridComponent
+public partial class _DataGridAggregateRow<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseDataGridComponent
 {
     #region Methods
 

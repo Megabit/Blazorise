@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Blazorise.Localization;
@@ -17,7 +18,11 @@ namespace Blazorise.Scheduler.Components;
 /// <typeparam name="TItem">
 /// The type of the item used in the scheduler. This supports binding to user-defined data models for occurrence-specific edits.
 /// </typeparam>
-public partial class _SchedulerItemOccurrenceModal<TItem> : BaseComponent, IDisposable
+public partial class _SchedulerItemOccurrenceModal<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseComponent, IDisposable
 {
     #region Members
 

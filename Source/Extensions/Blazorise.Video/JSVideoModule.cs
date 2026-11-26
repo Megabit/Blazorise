@@ -45,9 +45,7 @@ public class JSVideoModule : BaseJSModule,
     [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( VideoJSOptions ) )]
     public virtual async ValueTask Initialize( DotNetObjectReference<Video> dotNetObjectReference, ElementReference elementRef, string elementId, VideoJSOptions options )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "initialize", dotNetObjectReference, elementRef, elementId, options );
+        await InvokeVoidAsync( "initialize", dotNetObjectReference, elementRef, elementId, options );
     }
 
     /// <summary>
@@ -55,9 +53,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Destroy( ElementReference canvasRef, string canvasId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "destroy", canvasRef, canvasId );
+        await InvokeVoidAsync( "destroy", canvasRef, canvasId );
     }
 
     /// <summary>
@@ -66,9 +62,7 @@ public class JSVideoModule : BaseJSModule,
     [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( VideoUpdateJSOptions ) )]
     public virtual async ValueTask UpdateOptions( ElementReference elementRef, string elementId, VideoUpdateJSOptions options )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "updateOptions", elementRef, elementId, options );
+        await InvokeVoidAsync( "updateOptions", elementRef, elementId, options );
     }
 
     /// <summary>
@@ -76,9 +70,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask UpdateSource( ElementReference elementRef, string elementId, object source, object protection )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "updateSource", elementRef, elementId, source, protection );
+        await InvokeVoidAsync( "updateSource", elementRef, elementId, source, protection );
     }
 
     /// <summary>
@@ -86,9 +78,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Play( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "play", elementRef, elementId );
+        await InvokeVoidAsync( "play", elementRef, elementId );
     }
 
     /// <summary>
@@ -96,9 +86,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Pause( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "pause", elementRef, elementId );
+        await InvokeVoidAsync( "pause", elementRef, elementId );
     }
 
     /// <summary>
@@ -106,9 +94,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask TogglePlay( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "togglePlay", elementRef, elementId );
+        await InvokeVoidAsync( "togglePlay", elementRef, elementId );
     }
 
     /// <summary>
@@ -116,9 +102,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Stop( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "stop", elementRef, elementId );
+        await InvokeVoidAsync( "stop", elementRef, elementId );
     }
 
     /// <summary>
@@ -126,9 +110,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Restart( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "restart", elementRef, elementId );
+        await InvokeVoidAsync( "restart", elementRef, elementId );
     }
 
     /// <summary>
@@ -136,9 +118,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Rewind( ElementReference elementRef, string elementId, double seekTime )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "rewind", elementRef, elementId, seekTime );
+        await InvokeVoidAsync( "rewind", elementRef, elementId, seekTime );
     }
 
     /// <summary>
@@ -146,9 +126,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Forward( ElementReference elementRef, string elementId, double seekTime )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "forward", elementRef, elementId, seekTime );
+        await InvokeVoidAsync( "forward", elementRef, elementId, seekTime );
     }
 
     /// <summary>
@@ -156,9 +134,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask IncreaseVolume( ElementReference elementRef, string elementId, double step )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "increaseVolume", elementRef, elementId, step );
+        await InvokeVoidAsync( "increaseVolume", elementRef, elementId, step );
     }
 
     /// <summary>
@@ -166,9 +142,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask DecreaseVolume( ElementReference elementRef, string elementId, double step )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "decreaseVolume", elementRef, elementId, step );
+        await InvokeVoidAsync( "decreaseVolume", elementRef, elementId, step );
     }
 
     /// <summary>
@@ -176,9 +150,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask ToggleCaptions( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "toggleCaptions", elementRef, elementId );
+        await InvokeVoidAsync( "toggleCaptions", elementRef, elementId );
     }
 
     /// <summary>
@@ -186,9 +158,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask EnterFullscreen( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "enterFullscreen", elementRef, elementId );
+        await InvokeVoidAsync( "enterFullscreen", elementRef, elementId );
     }
 
     /// <summary>
@@ -196,9 +166,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask ExitFullscreen( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "exitFullscreen", elementRef, elementId );
+        await InvokeVoidAsync( "exitFullscreen", elementRef, elementId );
     }
 
     /// <summary>
@@ -206,9 +174,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask ToggleFullscreen( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "toggleFullscreen", elementRef, elementId );
+        await InvokeVoidAsync( "toggleFullscreen", elementRef, elementId );
     }
 
     /// <summary>
@@ -216,9 +182,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Airplay( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "airplay", elementRef, elementId );
+        await InvokeVoidAsync( "airplay", elementRef, elementId );
     }
 
     /// <summary>
@@ -226,9 +190,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask ToggleControls( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "toggleControls", elementRef, elementId );
+        await InvokeVoidAsync( "toggleControls", elementRef, elementId );
     }
 
     /// <summary>
@@ -236,9 +198,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask ShowTextTrack( ElementReference elementRef, string elementId, int textTrackId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "showTextTrack", elementRef, elementId, textTrackId );
+        await InvokeVoidAsync( "showTextTrack", elementRef, elementId, textTrackId );
     }
 
     /// <summary>
@@ -246,9 +206,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask HideTextTrack( ElementReference elementRef, string elementId, int textTrackId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "hideTextTrack", elementRef, elementId, textTrackId );
+        await InvokeVoidAsync( "hideTextTrack", elementRef, elementId, textTrackId );
     }
 
     /// <summary>
@@ -256,9 +214,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask AddTextTrack( ElementReference elementRef, string elementId, VideoTrack track )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "addTextTrack", elementRef, elementId, track );
+        await InvokeVoidAsync( "addTextTrack", elementRef, elementId, track );
     }
 
     /// <summary>
@@ -266,9 +222,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask ClearTextTracks( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "clearTextTracks", elementRef, elementId );
+        await InvokeVoidAsync( "clearTextTracks", elementRef, elementId );
     }
 
     /// <summary>
@@ -276,9 +230,7 @@ public class JSVideoModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask SetPlaybackRate( ElementReference elementRef, string elementId, double playbackRate )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "setPlaybackRate", elementRef, elementId, playbackRate );
+        await InvokeVoidAsync( "setPlaybackRate", elementRef, elementId, playbackRate );
     }
 
     #endregion

@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text.Json;
@@ -62,6 +63,7 @@ public partial class Select<TValue> : BaseInputComponent<TValue, SelectClasses, 
     }
 
     /// <inheritdoc/>
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "Only multiple selection uses the CSV fallback. Its element constructor requirement is documented on Multiple." )]
     protected override Task<ParseValue<TValue>> ParseValueFromStringAsync( string value )
     {
         if ( string.IsNullOrEmpty( value ) )
@@ -96,14 +98,14 @@ public partial class Select<TValue> : BaseInputComponent<TValue, SelectClasses, 
         if ( value is IEnumerable<TValue> values )
         {
             return Multiple
-                ? JsonSerializer.Serialize( values.Select( x => x?.ToString() ) )
-                : JsonSerializer.Serialize( values.FirstOrDefault()?.ToString() );
+                ? JsonSerializer.Serialize( values.Select( x => x?.ToString() ), SelectJsonContext.Default.StringValues )
+                : JsonSerializer.Serialize( values.FirstOrDefault()?.ToString(), SelectJsonContext.Default.String );
         }
         else if ( value is IEnumerable objects && CurrentValue is not string )
         {
             return Multiple
-                ? JsonSerializer.Serialize( objects.Cast<object>().Select( x => x?.ToString() ) )
-                : JsonSerializer.Serialize( objects.Cast<object>().FirstOrDefault()?.ToString() );
+                ? JsonSerializer.Serialize( objects.Cast<object>().Select( x => x?.ToString() ), SelectJsonContext.Default.StringValues )
+                : JsonSerializer.Serialize( objects.Cast<object>().FirstOrDefault()?.ToString(), SelectJsonContext.Default.String );
         }
 
         return value?.ToString();
@@ -184,6 +186,10 @@ public partial class Select<TValue> : BaseInputComponent<TValue, SelectClasses, 
     /// <summary>
     /// Specifies that multiple items can be selected.
     /// </summary>
+    /// <remarks>
+    /// In trimmed apps, preserve the public parameterless constructor of custom element types
+    /// that define one. The component calls it when conversion fails.
+    /// </remarks>
     [Parameter]
     public bool Multiple
     {

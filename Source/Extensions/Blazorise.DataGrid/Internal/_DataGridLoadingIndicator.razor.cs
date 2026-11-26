@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Localization;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -9,7 +10,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Renders the compact default loading indicator for DataGrid.
 /// </summary>
-public partial class _DataGridLoadingIndicator<TItem> : ComponentBase, IDisposable
+public partial class _DataGridLoadingIndicator<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase, IDisposable
 {
     #region Methods
 

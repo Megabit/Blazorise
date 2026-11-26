@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 #endregion
@@ -9,7 +10,7 @@ namespace Blazorise.PivotGrid;
 /// Represents an external data provider for the <see cref="PivotGrid{TItem}"/>.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public interface IPivotGridDataProvider<TItem>
+public interface IPivotGridDataProvider<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>
 {
     /// <summary>
     /// Reads pivot grid data for the supplied request.

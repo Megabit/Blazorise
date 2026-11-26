@@ -1,9 +1,13 @@
-﻿using System;
+﻿#region Using directives
+using System;
+using System.Diagnostics.CodeAnalysis;
+#endregion
 
 namespace Blazorise.DeepCloner.Helpers;
 
 internal static class ShallowClonerGenerator
 {
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "Value types return before CanReturnSameObject is called. For reference types that helper does not inspect instance fields, so shallow cloning needs no model metadata." )]
     public static T CloneObject<T>( T obj )
     {
         // this is faster than typeof(T).IsValueType

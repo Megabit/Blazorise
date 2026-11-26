@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Blazorise.Utilities;
 #endregion
 
@@ -33,16 +34,18 @@ public class SingleValueOrArrayJsonConverter<TItem> : JsonConverter<SingleValueO
                 while ( reader.Read() )
                 {
                     if ( reader.TokenType == JsonTokenType.EndArray )
+                    {
                         break;
+                    }
 
-                    list.Add( JsonSerializer.Deserialize<TItem>( ref reader, options )! );
+                    list.Add( JsonSerializer.Deserialize( ref reader, (JsonTypeInfo<TItem>)options.GetTypeInfo( typeof( TItem ) ) )! );
                 }
 
                 return new SingleValueOrArray<TItem>( list );
             default:
                 return new List<TItem>
                 {
-                    JsonSerializer.Deserialize<TItem>( ref reader, options )!
+                    JsonSerializer.Deserialize( ref reader, (JsonTypeInfo<TItem>)options.GetTypeInfo( typeof( TItem ) ) )!
                 };
         }
     }
@@ -52,14 +55,16 @@ public class SingleValueOrArrayJsonConverter<TItem> : JsonConverter<SingleValueO
     {
         if ( CanWrite && value.Values.Count == 1 )
         {
-            JsonSerializer.Serialize( writer, value.Values.First(), options );
+            JsonSerializer.Serialize( writer, value.Values.First(), (JsonTypeInfo<TItem>)options.GetTypeInfo( typeof( TItem ) ) );
         }
         else
         {
             writer.WriteStartArray();
 
-            foreach ( TItem item in value.Values )
-                JsonSerializer.Serialize( writer, item, options );
+            foreach ( var item in value.Values )
+            {
+                JsonSerializer.Serialize( writer, item, (JsonTypeInfo<TItem>)options.GetTypeInfo( typeof( TItem ) ) );
+            }
 
             writer.WriteEndArray();
         }

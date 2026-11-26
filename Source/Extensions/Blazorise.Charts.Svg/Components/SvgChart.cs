@@ -365,52 +365,59 @@ public class SvgChart<TItem> : SvgChartBase
         var shouldRunAnimations = ShouldRunAnimations();
         var shouldRunStreamingAnimations = runStreamingAnimationAfterRender;
 
-        if ( shouldPreventWheelScroll && !zoomWheelInitialized )
+        try
         {
-            jsModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>( "import", "./_content/Blazorise.Charts.Svg/svgChart.js" );
-            await jsModule.InvokeVoidAsync( "initializeZoomWheel", ElementRef );
-            zoomWheelInitialized = true;
-        }
-        else if ( !shouldPreventWheelScroll && zoomWheelInitialized )
-        {
-            await DestroyZoomWheel();
-        }
+            if ( shouldPreventWheelScroll && !zoomWheelInitialized )
+            {
+                jsModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>( "import", "./_content/Blazorise.Charts.Svg/svgChart.js" );
+                await jsModule.InvokeVoidAsync( "initializeZoomWheel", ElementRef );
+                zoomWheelInitialized = true;
+            }
+            else if ( !shouldPreventWheelScroll && zoomWheelInitialized )
+            {
+                await DestroyZoomWheel();
+            }
 
-        if ( shouldInitializeDataDrag && !dataDragInitialized )
-        {
-            await DocumentObserver.EnsureInitializedAsync();
-            jsModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>( "import", "./_content/Blazorise.Charts.Svg/svgChart.js" );
-            dataDragDotNetRef ??= DotNetObjectReference.Create( new SvgChartDataDragAdapter<TItem>( this ) );
-            await jsModule.InvokeVoidAsync( "initializeDataDrag", ElementRef, dataDragDotNetRef );
-            dataDragInitialized = true;
-        }
-        else if ( !shouldInitializeDataDrag && dataDragInitialized )
-        {
-            await DestroyDataDrag();
-        }
+            if ( shouldInitializeDataDrag && !dataDragInitialized )
+            {
+                await DocumentObserver.EnsureInitializedAsync();
+                jsModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>( "import", "./_content/Blazorise.Charts.Svg/svgChart.js" );
+                dataDragDotNetRef ??= DotNetObjectReference.Create( new SvgChartDataDragAdapter<TItem>( this ) );
+                await jsModule.InvokeVoidAsync( "initializeDataDrag", ElementRef, dataDragDotNetRef );
+                dataDragInitialized = true;
+            }
+            else if ( !shouldInitializeDataDrag && dataDragInitialized )
+            {
+                await DestroyDataDrag();
+            }
 
-        if ( shouldRunAnimations )
-        {
-            jsModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>( "import", "./_content/Blazorise.Charts.Svg/svgChart.js" );
-            await jsModule.InvokeVoidAsync( "runAnimations", ElementRef );
-        }
+            if ( shouldRunAnimations )
+            {
+                jsModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>( "import", "./_content/Blazorise.Charts.Svg/svgChart.js" );
+                await jsModule.InvokeVoidAsync( "runAnimations", ElementRef );
+            }
 
-        if ( shouldRunStreamingAnimations )
-        {
-            jsModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>( "import", "./_content/Blazorise.Charts.Svg/svgChart.js" );
-            await jsModule.InvokeVoidAsync( "runStreamingAnimations", ElementRef );
-        }
+            if ( shouldRunStreamingAnimations )
+            {
+                jsModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>( "import", "./_content/Blazorise.Charts.Svg/svgChart.js" );
+                await jsModule.InvokeVoidAsync( "runStreamingAnimations", ElementRef );
+            }
 
-        if ( activeTooltip is not null )
-        {
-            jsModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>( "import", "./_content/Blazorise.Charts.Svg/svgChart.js" );
-            await jsModule.InvokeVoidAsync( "updateTooltip", ElementRef );
-            tooltipInitialized = true;
+            if ( activeTooltip is not null )
+            {
+                jsModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>( "import", "./_content/Blazorise.Charts.Svg/svgChart.js" );
+                await jsModule.InvokeVoidAsync( "updateTooltip", ElementRef );
+                tooltipInitialized = true;
+            }
+            else if ( tooltipInitialized )
+            {
+                await jsModule.InvokeVoidAsync( "destroyTooltip", ElementRef );
+                tooltipInitialized = false;
+            }
         }
-        else if ( tooltipInitialized )
+        catch ( JSDisconnectedException )
         {
-            await jsModule.InvokeVoidAsync( "destroyTooltip", ElementRef );
-            tooltipInitialized = false;
+            return;
         }
 
         renderedOnce = true;

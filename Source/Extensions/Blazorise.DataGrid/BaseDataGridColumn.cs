@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Utilities;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -10,7 +11,12 @@ namespace Blazorise.DataGrid;
 /// Provides base data grid column behavior within a DataGrid.
 /// </summary>
 [CascadingTypeParameter( nameof( TItem ) )]
-public class BaseDataGridColumn<TItem> : BaseDataGridComponent
+public class BaseDataGridColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseDataGridComponent
 {
     #region Methods
 

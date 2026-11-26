@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Scheduler.Extensions;
 using Blazorise.Scheduler.Utilities;
@@ -11,7 +12,11 @@ namespace Blazorise.Scheduler;
 /// A scheduler transaction representing a selection or inspection operation.
 /// </summary>
 /// <typeparam name="TItem">The type of the scheduler item.</typeparam>
-public class SchedulerSelectingTransaction<TItem> : SchedulerTransaction<TItem>
+public class SchedulerSelectingTransaction<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : SchedulerTransaction<TItem>
 {
     #region Members
 

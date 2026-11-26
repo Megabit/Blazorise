@@ -9,6 +9,9 @@ namespace Blazorise.Scheduler.Utilities;
 /// <summary>
 /// Utility class for dynamically compiling property accessors and mutators for scheduler item types.
 /// </summary>
+/// <remarks>
+/// In trimmed apps, preserve each member named by a nested path and any interface that declares an inherited member.
+/// </remarks>
 public static class SchedulerFunctionCompiler
 {
     /// <summary>
@@ -27,7 +30,7 @@ public static class SchedulerFunctionCompiler
     /// <typeparam name="TItem">The item type.</typeparam>
     /// <param name="fieldName">The name of the property or field.</param>
     /// <returns>A compiled delegate that returns the value as <see cref="object"/>.</returns>
-    public static Func<TItem, object> CreateValueGetter<TItem>( string fieldName )
+    public static Func<TItem, object> CreateValueGetter<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( string fieldName )
     {
         return SchedulerExpressionCompiler.CreateValueGetterExpression<TItem>( fieldName ).Compile();
     }
@@ -39,7 +42,7 @@ public static class SchedulerFunctionCompiler
     /// <typeparam name="TValue">The expected return type of the property or field.</typeparam>
     /// <param name="fieldName">The name of the property or field.</param>
     /// <returns>A compiled delegate that returns the value as <typeparamref name="TValue"/>.</returns>
-    public static Func<TItem, TValue> CreateValueGetter<TItem, TValue>( string fieldName )
+    public static Func<TItem, TValue> CreateValueGetter<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem, TValue>( string fieldName )
     {
         return SchedulerExpressionCompiler.CreateValueGetterExpression<TItem, TValue>( fieldName ).Compile();
     }
@@ -50,12 +53,11 @@ public static class SchedulerFunctionCompiler
     /// <typeparam name="TItem">The item type.</typeparam>
     /// <param name="fieldName">The name of the property or field to assign to.</param>
     /// <returns>A compiled delegate that sets the property value.</returns>
-    public static Action<TItem, object> CreateValueSetter<TItem>( string fieldName )
+    public static Action<TItem, object> CreateValueSetter<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( string fieldName )
     {
-        var item = Expression.Parameter( typeof( TItem ), "item" );
         var value = Expression.Parameter( typeof( object ), "value" );
 
-        var field = SchedulerExpressionCompiler.GetPropertyOrFieldExpression( item, fieldName );
+        var field = MemberExpressionCompiler.GetItemMemberExpression<TItem>( fieldName, out var item );
         return Expression.Lambda<Action<TItem, object>>( Expression.Assign( field, Expression.Convert( value, field.Type ) ), item, value ).Compile();
     }
 
@@ -66,12 +68,11 @@ public static class SchedulerFunctionCompiler
     /// <typeparam name="TValue">The value type to assign.</typeparam>
     /// <param name="fieldName">The name of the property or field to assign to.</param>
     /// <returns>A compiled delegate that sets the property value using <typeparamref name="TValue"/>.</returns>
-    public static Action<TItem, TValue> CreateValueSetter<TItem, TValue>( string fieldName )
+    public static Action<TItem, TValue> CreateValueSetter<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem, TValue>( string fieldName )
     {
-        var item = Expression.Parameter( typeof( TItem ), "item" );
         var value = Expression.Parameter( typeof( TValue ), "value" );
 
-        var field = SchedulerExpressionCompiler.GetPropertyOrFieldExpression( item, fieldName );
+        var field = MemberExpressionCompiler.GetItemMemberExpression<TItem>( fieldName, out var item );
         return Expression.Lambda<Action<TItem, TValue>>( Expression.Assign( field, Expression.Convert( value, field.Type ) ), item, value ).Compile();
     }
 }

@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Utilities;
 #endregion
 
@@ -47,7 +48,12 @@ internal static class DataGridFilterUtils
     /// The coerced value for single filters, or a coerced array for range filters.
     /// If coercion fails, the original value is returned.
     /// </returns>
-    public static object CoerceSearchValue<TItem>( DataGridColumn<TItem> column, object searchValue )
+    public static object CoerceSearchValue<
+        [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+            | DynamicallyAccessedMemberTypes.PublicFields
+            | DynamicallyAccessedMemberTypes.PublicMethods
+            | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+            | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>( DataGridColumn<TItem> column, object searchValue )
     {
         if ( searchValue is null )
         {

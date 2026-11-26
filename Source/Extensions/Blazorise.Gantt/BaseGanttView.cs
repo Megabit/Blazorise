@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -8,7 +9,11 @@ namespace Blazorise.Gantt;
 /// Base class for all Gantt chart view definitions.
 /// </summary>
 /// <typeparam name="TItem">The item type.</typeparam>
-public class BaseGanttView<TItem> : ComponentBase
+public class BaseGanttView<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase
 {
     /// <summary>
     /// Parent Gantt chart component.

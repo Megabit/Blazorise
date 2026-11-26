@@ -3,6 +3,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Blazorise.Reporting.Internal;
 #endregion
 
@@ -64,11 +65,13 @@ public static class ReportJsonSerializer
         return ReportDefinitionHelper.EnsureDefinitionIds( ReportContext.CloneDefinition( definition ) );
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "This method only constructs the reflection fallback. It is used by Serialize and Deserialize, which both declare RequiresUnreferencedCode; built-in report definitions use generated metadata." )]
     private static JsonSerializerOptions CreateOptions()
     {
         var options = new JsonSerializerOptions( JsonSerializerDefaults.Web )
         {
             WriteIndented = true,
+            TypeInfoResolver = JsonTypeInfoResolver.Combine( ReportJsonContext.Default, new DefaultJsonTypeInfoResolver() ),
         };
 
         options.Converters.Add( new JsonStringEnumConverter() );

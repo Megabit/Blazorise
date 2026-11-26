@@ -39,7 +39,14 @@
 
     private async Task OnCopyCode()
     {
-        await JSRuntime.InvokeVoidAsync( "blazoriseDocs.code.copyToClipboard", CurrentCode );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "blazoriseDocs.code.copyToClipboard", CurrentCode );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
         await NotificationService.Info( $"Copied code example!" );
     }
 

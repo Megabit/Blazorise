@@ -1,10 +1,19 @@
-﻿namespace Blazorise.DataGrid;
+﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
+#endregion
+
+namespace Blazorise.DataGrid;
 
 /// <summary>
 /// Represents the arguments for the event that is raised when the display state of a data grid column changes.
 /// </summary>
 /// <typeparam name="TItem">The type of the item in the data grid column.</typeparam>
-public class ColumnDisplayChangedEventArgs<TItem>
+public class ColumnDisplayChangedEventArgs<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     /// <summary>
     /// Gets or sets the column whose display state has changed.

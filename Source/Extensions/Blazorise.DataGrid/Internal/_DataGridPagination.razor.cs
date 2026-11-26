@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Localization;
 using Microsoft.AspNetCore.Components;
@@ -10,7 +11,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Coordinates pager controls, grid commands, and pagination templates.
 /// </summary>
-partial class _DataGridPagination<TItem> : BaseComponent, IDisposable
+partial class _DataGridPagination<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseComponent, IDisposable
 {
     #region Methods
 

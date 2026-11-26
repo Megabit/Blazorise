@@ -1,6 +1,8 @@
+#region Using directives
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+#endregion
 
 namespace Blazorise.LottieAnimation;
 
@@ -18,6 +20,17 @@ public class LoopConfigurationConverter : JsonConverter<LoopConfiguration>
     /// <inheritdoc />
     public override void Write( Utf8JsonWriter writer, LoopConfiguration value, JsonSerializerOptions options )
     {
-        writer.WriteRawValue( value.Iterations != null ? JsonSerializer.Serialize( value.Iterations ) : JsonSerializer.Serialize( value.ShouldLoop ) );
+        if ( value.Iterations is int iterations )
+        {
+            writer.WriteNumberValue( iterations );
+        }
+        else if ( value.ShouldLoop is bool shouldLoop )
+        {
+            writer.WriteBooleanValue( shouldLoop );
+        }
+        else
+        {
+            writer.WriteNullValue();
+        }
     }
 }

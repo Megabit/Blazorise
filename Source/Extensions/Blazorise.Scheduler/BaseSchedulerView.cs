@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -9,7 +10,11 @@ namespace Blazorise.Scheduler;
 /// Represents a base class for a scheduler view component, allowing customization of time settings and scheduling parameters.
 /// </summary>
 /// <typeparam name="TItem">Specifies the type of items that the scheduler will manage, enabling flexibility in the data being scheduled.</typeparam>
-public class BaseSchedulerView<TItem> : ComponentBase
+public class BaseSchedulerView<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase
 {
     #region Properties
 

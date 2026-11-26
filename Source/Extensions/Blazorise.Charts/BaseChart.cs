@@ -1,5 +1,6 @@
 #region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
@@ -292,6 +293,7 @@ public class BaseChart<TDataSet, TItem, TOptions, TModel> : BaseChart<TItem>, IB
     /// </summary>
     /// <param name="options">New chart options used though OptionsJsonString or OptionsObject will supersede.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
+    [RequiresUnreferencedCode( "Chart option conversion uses TypeDescriptor recursively. Preserve properties and custom type descriptors for all runtime types in the options graph." )]
     public async Task SetOptions( TOptions options )
     {
         await initializationTask;
@@ -428,21 +430,21 @@ public class BaseChart<TDataSet, TItem, TOptions, TModel> : BaseChart<TItem>, IB
         switch ( Type )
         {
             case ChartType.Line:
-                return System.Text.Json.JsonSerializer.Deserialize<LineChartModel>( data );
+                return System.Text.Json.JsonSerializer.Deserialize( data, ChartModelJsonContext.Default.LineChartModel );
             case ChartType.Bar:
-                return System.Text.Json.JsonSerializer.Deserialize<BarChartModel>( data );
+                return System.Text.Json.JsonSerializer.Deserialize( data, ChartModelJsonContext.Default.BarChartModel );
             case ChartType.Pie:
-                return System.Text.Json.JsonSerializer.Deserialize<PieChartModel>( data );
+                return System.Text.Json.JsonSerializer.Deserialize( data, ChartModelJsonContext.Default.PieChartModel );
             case ChartType.Doughnut:
-                return System.Text.Json.JsonSerializer.Deserialize<DoughnutChartModel>( data );
+                return System.Text.Json.JsonSerializer.Deserialize( data, ChartModelJsonContext.Default.DoughnutChartModel );
             case ChartType.PolarArea:
-                return System.Text.Json.JsonSerializer.Deserialize<PolarChartModel>( data );
+                return System.Text.Json.JsonSerializer.Deserialize( data, ChartModelJsonContext.Default.PolarChartModel );
             case ChartType.Radar:
-                return System.Text.Json.JsonSerializer.Deserialize<RadarChartModel>( data );
+                return System.Text.Json.JsonSerializer.Deserialize( data, ChartModelJsonContext.Default.RadarChartModel );
             case ChartType.Scatter:
-                return System.Text.Json.JsonSerializer.Deserialize<ScatterChartModel>( data );
+                return System.Text.Json.JsonSerializer.Deserialize( data, ChartModelJsonContext.Default.ScatterChartModel );
             case ChartType.Bubble:
-                return System.Text.Json.JsonSerializer.Deserialize<BubbleChartModel>( data );
+                return System.Text.Json.JsonSerializer.Deserialize( data, ChartModelJsonContext.Default.BubbleChartModel );
             default:
                 return null;
         }

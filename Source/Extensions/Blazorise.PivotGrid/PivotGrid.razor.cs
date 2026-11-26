@@ -23,7 +23,7 @@ namespace Blazorise.PivotGrid;
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
 /// <remarks>
-/// When trimming, preserve members on nested and runtime-derived model types used by field paths.
+/// In trimmed apps, preserve the fields and properties named by field paths on nested and derived model types.
 /// </remarks>
 [CascadingTypeParameter( nameof( TItem ) )]
 public partial class PivotGrid<

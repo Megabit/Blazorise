@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 #endregion
@@ -10,6 +11,7 @@ internal sealed class ReportTypeJsonConverter : JsonConverter<Type>
 {
     #region Methods
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2057", Justification = "ReportJsonSerializer.Deserialize requires callers to preserve custom types referenced by assembly-qualified names." )]
     public override Type Read( ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options )
     {
         string typeName = reader.GetString();

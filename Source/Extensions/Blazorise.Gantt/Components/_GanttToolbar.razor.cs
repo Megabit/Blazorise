@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Gantt.Extensions;
 using Blazorise.Localization;
@@ -14,7 +15,11 @@ namespace Blazorise.Gantt.Components;
 /// Internal toolbar renderer for <see cref="Gantt{TItem}"/>.
 /// </summary>
 /// <typeparam name="TItem">The item type.</typeparam>
-public partial class _GanttToolbar<TItem> : BaseComponent, IDisposable
+public partial class _GanttToolbar<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseComponent, IDisposable
 {
     #region Members
 

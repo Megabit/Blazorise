@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 #endregion
 
@@ -8,7 +9,7 @@ namespace Blazorise.PivotGrid.Utilities;
 
 internal static class PivotGridResultNormalizer
 {
-    public static PivotGridResult<TItem> Normalize<TItem>( PivotGridResult<TItem> result )
+    public static PivotGridResult<TItem> Normalize<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( PivotGridResult<TItem> result )
     {
         if ( result is null )
             return null;
@@ -48,7 +49,7 @@ internal static class PivotGridResultNormalizer
             rows );
     }
 
-    public static PivotGridResult<TItem> NormalizeVirtualized<TItem>( PivotGridResult<TItem> result, PivotGridResult<TItem> currentResult )
+    public static PivotGridResult<TItem> NormalizeVirtualized<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( PivotGridResult<TItem> result, PivotGridResult<TItem> currentResult )
     {
         var normalizedResult = Normalize( result );
 
@@ -68,7 +69,7 @@ internal static class PivotGridResultNormalizer
         return new( currentResult.RowFields, currentResult.ColumnFields, currentResult.Aggregates, currentResult.DataColumns, rows );
     }
 
-    private static int FindDataColumnIndex<TItem>( IReadOnlyList<PivotGridDataColumn<TItem>> dataColumns, PivotGridDataColumn<TItem> currentDataColumn )
+    private static int FindDataColumnIndex<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( IReadOnlyList<PivotGridDataColumn<TItem>> dataColumns, PivotGridDataColumn<TItem> currentDataColumn )
     {
         for ( var i = 0; i < dataColumns.Count; i++ )
         {
@@ -82,12 +83,12 @@ internal static class PivotGridResultNormalizer
         return -1;
     }
 
-    private static bool AggregateInfoMatches<TItem>( PivotGridAggregateInfo<TItem> aggregate, PivotGridAggregateInfo<TItem> currentAggregate )
+    private static bool AggregateInfoMatches<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( PivotGridAggregateInfo<TItem> aggregate, PivotGridAggregateInfo<TItem> currentAggregate )
         => string.Equals( aggregate.Field, currentAggregate.Field, StringComparison.Ordinal )
             && string.Equals( aggregate.Caption, currentAggregate.Caption, StringComparison.Ordinal )
             && aggregate.Aggregate == currentAggregate.Aggregate;
 
-    private static IReadOnlyList<PivotGridCell<TItem>> ProjectCells<TItem>( IReadOnlyList<PivotGridCell<TItem>> sourceCells, IReadOnlyList<PivotGridDataColumn<TItem>> dataColumns, IReadOnlyList<int> sourceIndexes, PivotGridAxisItem<TItem> row )
+    private static IReadOnlyList<PivotGridCell<TItem>> ProjectCells<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( IReadOnlyList<PivotGridCell<TItem>> sourceCells, IReadOnlyList<PivotGridDataColumn<TItem>> dataColumns, IReadOnlyList<int> sourceIndexes, PivotGridAxisItem<TItem> row )
         => sourceIndexes
             .Select( ( sourceIndex, index ) =>
                 sourceCells is not null && sourceIndex >= 0 && sourceIndex < sourceCells.Count
@@ -100,7 +101,7 @@ internal static class PivotGridResultNormalizer
             ? axisItem
             : new( axisItem.Values ?? [], axisItem.Items ?? [], axisItem.Level, axisItem.IsTotal, axisItem.IsGrandTotal );
 
-    private static PivotGridCell<TItem> CreateCell<TItem>( PivotGridCell<TItem> cell, PivotGridDataColumn<TItem> dataColumn, PivotGridAxisItem<TItem> row )
+    private static PivotGridCell<TItem> CreateCell<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( PivotGridCell<TItem> cell, PivotGridDataColumn<TItem> dataColumn, PivotGridAxisItem<TItem> row )
     {
         if ( cell is null )
             return CreateEmptyCell( dataColumn, row );
@@ -111,7 +112,7 @@ internal static class PivotGridResultNormalizer
         return new( dataColumn, cell.Value, cell.FormattedValue ?? string.Empty, cell.Items ?? [], isRowTotalsColumn, isColumnTotalsRow, row.IsGrandTotal && dataColumn.Column.IsGrandTotal );
     }
 
-    private static PivotGridCell<TItem> CreateEmptyCell<TItem>( PivotGridDataColumn<TItem> dataColumn, PivotGridAxisItem<TItem> row )
+    private static PivotGridCell<TItem> CreateEmptyCell<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( PivotGridDataColumn<TItem> dataColumn, PivotGridAxisItem<TItem> row )
     {
         var isColumnTotalsRow = row.IsTotal || row.IsGrandTotal;
         var isRowTotalsColumn = dataColumn.Column.IsTotal || dataColumn.Column.IsGrandTotal;

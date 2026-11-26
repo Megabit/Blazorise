@@ -1,10 +1,14 @@
+#region Using directives
+using System.Diagnostics.CodeAnalysis;
+#endregion
+
 namespace Blazorise.PivotGrid;
 
 /// <summary>
 /// Represents a PivotGrid data column.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class PivotGridDataColumn<TItem>
+public class PivotGridDataColumn<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>
 {
     /// <summary>
     /// Initializes a new <see cref="PivotGridDataColumn{TItem}"/>.

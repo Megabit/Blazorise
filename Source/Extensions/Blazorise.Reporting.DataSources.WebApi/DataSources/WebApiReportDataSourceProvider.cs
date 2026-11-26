@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -253,6 +254,7 @@ public sealed class WebApiReportDataSourceProvider : IReportDataSourceProvider
     public string DisplayName => "REST / Web API";
 
     /// <inheritdoc />
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )]
     public Type EditorComponentType => typeof( _WebApiReportDataSourceEditor );
 
     #endregion

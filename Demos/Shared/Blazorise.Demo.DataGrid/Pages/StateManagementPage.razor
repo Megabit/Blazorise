@@ -37,7 +37,7 @@
                           ShowColumnChooser
                           PagerPosition="DataGridPagerPosition.Top">
                     <DataGridColumns>
-                        <DataGridColumn TextAlignment="TextAlignment.Center" TItem="Employee" Field="@nameof( Employee.Id )" Caption="#" Width="Width.Px(60)" />
+                        <DataGridColumn TextAlignment="TextAlignment.Center" TItem="Employee" Field="@nameof( Employee.Id )" Caption="#" Width="Width.Px( 60 )" />
                         <DataGridColumn TItem="Employee" Field="@nameof( Employee.FirstName )" Caption="First Name">
                         </DataGridColumn>
                         <DataGridColumn TItem="Employee" Field="@nameof( Employee.LastName )" Caption="Last Name" />
@@ -51,10 +51,10 @@
                         </DataGridColumn>
                         <DataGridDateColumn TItem="Employee" Field="@nameof( Employee.DateOfBirth )" DisplayFormat="dd.MM.yyyy" Caption="Birth Date" Editable />
                         <DataGridNumericColumn TItem="Employee" Field="@nameof( Employee.Childrens )" Caption="Childrens" ReverseSorting="true" Editable Filterable="false" />
-                        <DataGridSelectColumn TItem="Employee" Field="@nameof( Employee.Gender )" Caption="Gender" Editable Data="EmployeeData.Genders" ValueField="(x) => ((Gender)x).Code" TextField="(x) => ((Gender)x).Description" />
-                        <DataGridColumn TItem="Employee" Field="@nameof( Employee.Salary )" Caption="Salary" Editable Width="Width.Px(140)" DisplayFormat="C" DisplayFormatProvider="@System.Globalization.CultureInfo.GetCultureInfo("fr-FR")" TextAlignment="TextAlignment.End">
+                        <DataGridSelectColumn TItem="Employee" Field="@nameof( Employee.Gender )" Caption="Gender" Editable Data="EmployeeData.Genders" ValueField="( x ) => ( (Gender)x ).Code" TextField="( x ) => ( (Gender)x ).Description" />
+                        <DataGridColumn TItem="Employee" Field="@nameof( Employee.Salary )" Caption="Salary" Editable Width="Width.Px( 140 )" DisplayFormat="C" DisplayFormatProvider="@System.Globalization.CultureInfo.GetCultureInfo( "fr-FR" )" TextAlignment="TextAlignment.End">
                         </DataGridColumn>
-                        <DataGridCheckColumn TItem="Employee" Field="@nameof(Employee.IsActive)" Caption="Active" Editable Filterable="false">
+                        <DataGridCheckColumn TItem="Employee" Field="@nameof( Employee.IsActive )" Caption="Active" Editable Filterable="false">
                             <DisplayTemplate>
                                 <Check TValue="bool" Value="context.Item.IsActive" Disabled ReadOnly />
                             </DisplayTemplate>
@@ -71,7 +71,6 @@
     [Inject] EmployeeData EmployeeData { get; set; }
 
     private const string STORAGE_KEY = "__DATAGRID_STATE__";
-    private static readonly System.Text.Json.JsonSerializerOptions serializerOptions = new( System.Text.Json.JsonSerializerDefaults.Web );
     private DataGrid<Employee> dataGridRef;
     private IEnumerable<Employee> inMemoryData;
 
@@ -92,24 +91,40 @@
 
     private async Task ResetState()
     {
-        await JSRuntime.InvokeVoidAsync( "localStorage.removeItem", STORAGE_KEY );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "localStorage.removeItem", STORAGE_KEY );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
 
         var state = new DataGridState<Employee>()
-            {
-                Page = 1,
-                PageSize = 10,
-            };
+        {
+            Page = 1,
+            PageSize = 10,
+        };
 
         await dataGridRef.LoadState( state );
     }
 
     private async Task LoadState()
     {
-        string stateJson = await JSRuntime.InvokeAsync<string>( "localStorage.getItem", STORAGE_KEY );
+        string stateJson;
+
+        try
+        {
+            stateJson = await JSRuntime.InvokeAsync<string>( "localStorage.getItem", STORAGE_KEY );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
 
         DataGridState<Employee> stateFromLocalStorage = string.IsNullOrWhiteSpace( stateJson )
             ? null
-            : System.Text.Json.JsonSerializer.Deserialize<DataGridState<Employee>>( stateJson, serializerOptions );
+            : System.Text.Json.JsonSerializer.Deserialize( stateJson, EmployeeGridStateJsonContext.Default.GridState );
 
         if ( stateFromLocalStorage is not null )
         {
@@ -130,7 +145,14 @@
     private async Task SaveState()
     {
         var state = await dataGridRef.GetState();
-        string stateJson = System.Text.Json.JsonSerializer.Serialize( state, serializerOptions );
-        await JSRuntime.InvokeVoidAsync( "localStorage.setItem", STORAGE_KEY, stateJson );
+        var stateJson = System.Text.Json.JsonSerializer.Serialize( state, EmployeeGridStateJsonContext.Default.GridState );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "localStorage.setItem", STORAGE_KEY, stateJson );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
     }
 }

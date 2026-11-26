@@ -1,9 +1,18 @@
-﻿namespace Blazorise.DataGrid;
+﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
+#endregion
+
+namespace Blazorise.DataGrid;
 
 /// <summary>
 /// Provides data grid check column behavior within a DataGrid.
 /// </summary>
-public class DataGridCheckColumn<TItem> : DataGridColumn<TItem>
+public class DataGridCheckColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : DataGridColumn<TItem>
 {
     /// <inheritdoc/>
     internal override DataGridColumnFilterMethod GetDefaultFilterMethod()

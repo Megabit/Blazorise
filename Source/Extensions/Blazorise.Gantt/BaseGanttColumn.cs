@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Gantt.Utilities;
 using Blazorise.Utilities;
 using Microsoft.AspNetCore.Components;
@@ -12,7 +13,11 @@ namespace Blazorise.Gantt;
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
 [CascadingTypeParameter( nameof( TItem ) )]
-public abstract class BaseGanttColumn<TItem> : ComponentBase, IDisposable
+public abstract class BaseGanttColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase, IDisposable
 {
     #region Members
 

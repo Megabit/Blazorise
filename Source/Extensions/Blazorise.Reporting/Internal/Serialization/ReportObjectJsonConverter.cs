@@ -28,7 +28,7 @@ internal sealed class ReportObjectJsonConverter : JsonConverter<object>
             writer.WriteEndObject();
         }
         else
-            JsonSerializer.Serialize( writer, value, value.GetType(), options );
+            JsonSerializer.Serialize( writer, value, options.GetTypeInfo( value.GetType() ) );
     }
 
     private static object ReadElement( JsonElement element )

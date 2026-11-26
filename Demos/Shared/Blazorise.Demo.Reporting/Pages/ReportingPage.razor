@@ -195,14 +195,30 @@
     {
         string json = ReportJsonSerializer.Serialize( reportDefinition );
 
-        await JSRuntime.InvokeVoidAsync( "localStorage.setItem", ReportStorageKey, json );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "localStorage.setItem", ReportStorageKey, json );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
         cleanDefinitionJson = json;
         await NotificationService.Success( "The report definition was saved.", "Report saved" );
     }
 
     private async Task<ReportDefinition> LoadReport()
     {
-        string json = await JSRuntime.InvokeAsync<string>( "localStorage.getItem", ReportStorageKey );
+        string json;
+
+        try
+        {
+            json = await JSRuntime.InvokeAsync<string>( "localStorage.getItem", ReportStorageKey );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return null;
+        }
 
         if ( string.IsNullOrWhiteSpace( json ) )
         {
@@ -213,7 +229,8 @@
 
         if ( json.StartsWith( '"' ) )
         {
-            string legacyJson = System.Text.Json.JsonSerializer.Deserialize<string>( json );
+            using var document = System.Text.Json.JsonDocument.Parse( json );
+            var legacyJson = document.RootElement.GetString();
 
             if ( !string.IsNullOrWhiteSpace( legacyJson ) )
                 json = legacyJson;

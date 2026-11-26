@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Blazorise.DataGrid;
@@ -207,6 +208,7 @@ public partial class DataGridPage
             || model.Email?.Contains( customFilterValue, StringComparison.OrdinalIgnoreCase ) == true;
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The demo query uses standard Queryable filtering, sorting, paging and counting operators, which preserve the Enumerable methods they rebind to." )]
     private async Task OnReadData( DataGridReadDataEventArgs<Employee> e )
     {
         if ( !e.CancellationToken.IsCancellationRequested )

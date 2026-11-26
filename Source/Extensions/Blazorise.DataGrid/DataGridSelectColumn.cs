@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -11,7 +12,12 @@ namespace Blazorise.DataGrid;
 /// <summary>
 /// Provides data grid select column behavior within a DataGrid.
 /// </summary>
-public class DataGridSelectColumn<TItem> : DataGridColumn<TItem>
+public class DataGridSelectColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : DataGridColumn<TItem>
 {
     #region Methods
 

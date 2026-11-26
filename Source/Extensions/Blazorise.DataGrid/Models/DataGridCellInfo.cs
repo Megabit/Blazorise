@@ -1,10 +1,19 @@
-﻿namespace Blazorise.DataGrid;
+﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
+#endregion
+
+namespace Blazorise.DataGrid;
 
 /// <summary>
 /// Represents information about a cell in a data grid.
 /// </summary>
 /// <typeparam name="TItem">The type of the item represented by the row.</typeparam>
-public class DataGridCellInfo<TItem>
+public class DataGridCellInfo<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="DataGridCellInfo{TItem}"/> class.

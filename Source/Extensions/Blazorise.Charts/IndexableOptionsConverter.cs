@@ -22,8 +22,8 @@ public class IndexableOptionsConverter<T> : JsonConverter<IndexableOption<T>>
     public override void Write( Utf8JsonWriter writer, IndexableOption<T> value, JsonSerializerOptions options )
     {
         if ( value.IsIndexed && value.IndexedValues != null )
-            JsonSerializer.Serialize( writer, value.IndexedValues, value.IndexedValues.GetType(), options );
+            JsonSerializer.Serialize( writer, value.IndexedValues, options.GetTypeInfo( value.IndexedValues.GetType() ) );
         else if ( value.SingleValue != null )
-            JsonSerializer.Serialize( writer, value.SingleValue, value.SingleValue.GetType(), options );
+            JsonSerializer.Serialize( writer, value.SingleValue, options.GetTypeInfo( value.SingleValue.GetType() ) );
     }
 }

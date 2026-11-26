@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components.Forms;
@@ -29,6 +30,9 @@ internal static class EditContextExtensions
     /// <param name="markAsUnmodified">
     /// Specifies whether the <see cref="EditContext"/> should be marked as unmodified. This will affect the assignment of css classes to a form's input controls in Blazor.
     /// </param>
+    [DynamicDependency( FIELD_STATES, typeof( EditContext ) )]
+    [DynamicDependency( FIELD_VALIDATION_MESSAGE_STORES, "Microsoft.AspNetCore.Components.Forms.FieldState", "Microsoft.AspNetCore.Components.Forms" )]
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The getters access only EditContext._fieldStates and FieldState._validationMessageStores, both explicitly preserved by DynamicDependency." )]
     public static void ClearValidationMessages( this EditContext editContext, FieldIdentifier fieldIdentifier, bool markAsUnmodified = false )
     {
         fieldStatesGetter ??= ExpressionCompiler.CreateFieldGetter<IDictionary>( editContext, FIELD_STATES );

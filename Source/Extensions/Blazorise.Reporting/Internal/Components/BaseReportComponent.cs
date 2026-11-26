@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Localization;
 using Microsoft.AspNetCore.Components;
@@ -36,7 +37,7 @@ public abstract class BaseReportComponent : BaseStyledComponent
     /// <summary>
     /// Shows a report-owned modal component.
     /// </summary>
-    protected Task<ModalInstance> ShowReportModal<TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters = null, ModalInstanceOptions options = null )
+    protected Task<ModalInstance> ShowReportModal<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.All )] TComponent>( Action<ModalProviderParameterBuilder<TComponent>> parameters = null, ModalInstanceOptions options = null )
         where TComponent : BaseReportComponent
     {
         options ??= CreateReportModalOptions();

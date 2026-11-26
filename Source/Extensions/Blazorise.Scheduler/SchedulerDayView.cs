@@ -2,13 +2,18 @@
 namespace Blazorise.Scheduler;
 #endregion
 
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 
 /// <summary>
 /// Represents a view for scheduling events on a daily basis within a scheduler framework.
 /// </summary>
 /// <typeparam name="TItem">Represents the type of items that can be scheduled, such as events or tasks.</typeparam>
-public partial class SchedulerDayView<TItem> : BaseSchedulerView<TItem>
+public partial class SchedulerDayView<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseSchedulerView<TItem>
 {
     #region Members
 

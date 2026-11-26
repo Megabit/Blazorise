@@ -39,9 +39,7 @@ public class JSPdfViewerModule : BaseJSModule,
     [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( PdfViewerJSOptions ) )]
     public virtual async ValueTask Initialize( DotNetObjectReference<PdfViewer> dotNetObjectReference, ElementReference elementRef, string elementId, PdfViewerJSOptions options )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "initialize", dotNetObjectReference, elementRef, elementId, options );
+        await InvokeVoidAsync( "initialize", dotNetObjectReference, elementRef, elementId, options );
     }
 
     /// <summary>
@@ -49,9 +47,7 @@ public class JSPdfViewerModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Destroy( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "destroy", elementRef, elementId );
+        await InvokeVoidAsync( "destroy", elementRef, elementId );
     }
 
     /// <summary>
@@ -60,9 +56,7 @@ public class JSPdfViewerModule : BaseJSModule,
     [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( PdfViewerUpdateJSOptions ) )]
     public virtual async ValueTask UpdateOptions( ElementReference elementRef, string elementId, PdfViewerUpdateJSOptions options )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "updateOptions", elementRef, elementId, options );
+        await InvokeVoidAsync( "updateOptions", elementRef, elementId, options );
     }
 
     /// <summary>
@@ -70,9 +64,7 @@ public class JSPdfViewerModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask PreviousPage( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "prevPage", elementRef, elementId );
+        await InvokeVoidAsync( "prevPage", elementRef, elementId );
     }
 
     /// <summary>
@@ -80,9 +72,7 @@ public class JSPdfViewerModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask NextPage( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "nextPage", elementRef, elementId );
+        await InvokeVoidAsync( "nextPage", elementRef, elementId );
     }
 
     /// <summary>
@@ -90,9 +80,7 @@ public class JSPdfViewerModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask GoToPage( ElementReference elementRef, string elementId, int pageNumber )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "goToPage", elementRef, elementId, pageNumber );
+        await InvokeVoidAsync( "goToPage", elementRef, elementId, pageNumber );
     }
 
     /// <summary>
@@ -100,9 +88,7 @@ public class JSPdfViewerModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask SetScale( ElementReference elementRef, string elementId, double scale )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "setScale", elementRef, elementId, scale );
+        await InvokeVoidAsync( "setScale", elementRef, elementId, scale );
     }
 
     /// <summary>
@@ -110,9 +96,7 @@ public class JSPdfViewerModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Print( ElementReference elementRef, string elementId, string source )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "print", elementRef, elementId, source );
+        await InvokeVoidAsync( "print", elementRef, elementId, source );
     }
 
     /// <summary>
@@ -120,9 +104,7 @@ public class JSPdfViewerModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Download( ElementReference elementRef, string elementId, string source, string fileName )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "download", elementRef, elementId, source, fileName );
+        await InvokeVoidAsync( "download", elementRef, elementId, source, fileName );
     }
 
     #endregion

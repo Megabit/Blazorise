@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Localization;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -9,7 +10,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports data grid save batch command behavior in DataGrid components.
 /// </summary>
-public partial class _DataGridSaveBatchCommand<TItem> : ComponentBase, IDisposable
+public partial class _DataGridSaveBatchCommand<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase, IDisposable
 {
     /// <inheritdoc />
     protected override void OnInitialized()

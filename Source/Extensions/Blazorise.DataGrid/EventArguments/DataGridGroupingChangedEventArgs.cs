@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 #endregion
 
 namespace Blazorise.DataGrid;
@@ -9,7 +10,12 @@ namespace Blazorise.DataGrid;
 /// Provides all the information about a DataGrid grouping change.
 /// </summary>
 /// <typeparam name="TItem">Type of the data model.</typeparam>
-public sealed class DataGridGroupingChangedEventArgs<TItem> : EventArgs
+public sealed class DataGridGroupingChangedEventArgs<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : EventArgs
 {
     /// <summary>
     /// Initializes a new instance of grouping-changed event argument.

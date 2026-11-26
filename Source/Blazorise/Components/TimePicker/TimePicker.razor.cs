@@ -361,7 +361,7 @@ public partial class TimePicker<TValue> : BaseTextInput<TValue, TimePickerClasse
     /// Opens the time menu when the visible input is clicked.
     /// </summary>
     [JSInvokable]
-    protected async Task OnClickHandler( MouseEventArgs eventArgs )
+    public async Task OnClickHandler( MouseEventArgs eventArgs )
     {
         if ( !OpenTrigger.HasFlag( PickerOpenTrigger.Click ) )
             return;

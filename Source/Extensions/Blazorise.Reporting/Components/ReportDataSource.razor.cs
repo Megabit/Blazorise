@@ -53,6 +53,10 @@ public partial class ReportDataSource : BaseReportDataSourceComponent
     /// <summary>
     /// Object or enumerable exposed to the report designer and preview renderer, including nested objects and collections.
     /// </summary>
+    /// <remarks>
+    /// In trimmed apps, preserve public fields and properties referenced by report paths on each model type,
+    /// including nested types and inherited interfaces. Preserve collection interfaces used to discover child rows.
+    /// </remarks>
     [Parameter] public object Data { get; set; }
 
     /// <summary>

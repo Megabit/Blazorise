@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise;
 #endregion
@@ -10,7 +11,11 @@ namespace Blazorise.Gantt;
 /// Context passed to <see cref="BaseGanttColumn{TItem}.HeaderTemplate"/>.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class GanttColumnHeaderContext<TItem>
+public class GanttColumnHeaderContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     /// <summary>
     /// Creates a new <see cref="GanttColumnHeaderContext{TItem}"/>.

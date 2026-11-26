@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 #endregion
 
@@ -8,7 +9,11 @@ namespace Blazorise.Gantt;
 /// Transaction that applies an insert or update operation.
 /// </summary>
 /// <typeparam name="TItem">The item type.</typeparam>
-public class GanttEditingTransaction<TItem> : GanttTransaction<TItem>
+public class GanttEditingTransaction<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : GanttTransaction<TItem>
 {
     #region Constructors
 

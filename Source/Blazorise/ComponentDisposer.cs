@@ -1,6 +1,7 @@
 ﻿#region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Extensions;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -85,6 +86,8 @@ internal class ComponentDisposer : IComponentDisposer
     /// Loads the ServiceProvider's list of disposables
     /// </summary>
     /// <returns>List of object references the ServiceProvider uses to track disposables</returns>
+    [DynamicDependency( FIELD_DISPOSABLES, "Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope", "Microsoft.Extensions.DependencyInjection" )]
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The supported Microsoft dependency injection scope's _disposables field is explicitly preserved by DynamicDependency." )]
     private IList<object> LoadServiceProviderDisposableList()
     {
         if ( disposablesGetter is null )

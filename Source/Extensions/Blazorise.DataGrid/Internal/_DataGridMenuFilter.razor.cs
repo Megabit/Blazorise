@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
 using Blazorise.Localization;
@@ -11,7 +12,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports data grid menu filter behavior in DataGrid components.
 /// </summary>
-public partial class _DataGridMenuFilter<TItem> : ComponentBase, IDisposable
+public partial class _DataGridMenuFilter<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase, IDisposable
 {
     #region Methods
 

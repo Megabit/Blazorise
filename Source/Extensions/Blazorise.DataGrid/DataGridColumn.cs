@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Dynamic;
 using System.Linq;
 using System.Text;
@@ -19,7 +20,12 @@ namespace Blazorise.DataGrid;
 /// <summary>
 /// Provides data grid column behavior within a DataGrid.
 /// </summary>
-public partial class DataGridColumn<TItem> : BaseDataGridColumn<TItem>
+public partial class DataGridColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseDataGridColumn<TItem>
 {
     #region Members
 

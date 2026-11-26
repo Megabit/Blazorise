@@ -1,10 +1,19 @@
+#region Using directives
+using System.Diagnostics.CodeAnalysis;
+#endregion
+
 namespace Blazorise.DataGrid;
 
 /// <summary>
 /// Context for display templates in a datagrid cell.
 /// </summary>
 /// <typeparam name="TItem">Type parameter for the model displayed in the <see cref="DataGrid{TItem}"/>.</typeparam>
-public class CellDisplayContext<TItem> : BaseTemplateContext<TItem>
+public class CellDisplayContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseTemplateContext<TItem>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="CellDisplayContext{TItem}"/> class.

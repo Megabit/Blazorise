@@ -1,12 +1,16 @@
-﻿using System;
+﻿#region Using directives
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+#endregion
 
 namespace Blazorise.DeepCloner.Helpers;
 
+[RequiresUnreferencedCode( "Cloning uses reflection over runtime types. Preserve the instance fields of every type in the cloned object graph, including derived types." )]
 internal static class DeepClonerExprGenerator
 {
     private static readonly ConcurrentDictionary<FieldInfo, bool> _readonlyFields = new ConcurrentDictionary<FieldInfo, bool>();

@@ -1,4 +1,5 @@
 ﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -8,7 +9,12 @@ namespace Blazorise.DataGrid;
 /// Datagrid column declarations for numeric types.
 /// </summary>
 /// <typeparam name="TItem">Type parameter for the model displayed in the <see cref="DataGrid{TItem}"/>.</typeparam>
-public class DataGridNumericColumn<TItem> : DataGridColumn<TItem>
+public class DataGridNumericColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : DataGridColumn<TItem>
 {
     /// <inheritdoc/>
     internal override DataGridColumnFilterMethod GetDefaultFilterMethod()

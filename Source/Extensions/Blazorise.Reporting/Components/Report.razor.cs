@@ -112,6 +112,10 @@ public partial class Report : BaseComponent, IReportCommandExecutor
     /// <summary>
     /// Default data source object or enumerable used when no explicit <see cref="ReportDataSource"/> is declared.
     /// </summary>
+    /// <remarks>
+    /// In trimmed apps, preserve public fields and properties referenced by report paths on each model type,
+    /// including nested types and inherited interfaces. Preserve collection interfaces used to discover child rows.
+    /// </remarks>
     [Parameter] public object Data { get; set; }
 
     /// <summary>

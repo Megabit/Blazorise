@@ -35,11 +35,11 @@ public class JSDragDropModule : BaseJSModule, IJSDragDropModule
 
     /// <inheritdoc/>
     [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( DragDropJSOptions ) )]
-    public virtual ValueTask UpdateOptions<T>( ElementReference elementRef, string elementId, DotNetObjectReference<T> dotNetObjectRef, DragDropJSOptions options ) where T : class
+    public virtual ValueTask UpdateOptions<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] T>( ElementReference elementRef, string elementId, DotNetObjectReference<T> dotNetObjectRef, DragDropJSOptions options ) where T : class
         => InvokeSafeVoidAsync( "updateOptions", elementRef, elementId, dotNetObjectRef, options );
 
     /// <inheritdoc/>
-    public virtual ValueTask InitializeThrottledDragEvents<T>( ElementReference elementRef, string elementId, DotNetObjectReference<T> dotNetObjectReference ) where T : class
+    public virtual ValueTask InitializeThrottledDragEvents<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] T>( ElementReference elementRef, string elementId, DotNetObjectReference<T> dotNetObjectReference ) where T : class
         => InvokeSafeVoidAsync( "initializeThrottledDragEvents", elementRef, elementId, dotNetObjectReference );
 
     /// <inheritdoc/>

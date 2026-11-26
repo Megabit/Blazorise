@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using Blazorise.Gantt.Utilities;
@@ -13,7 +14,11 @@ namespace Blazorise.Gantt;
 /// Maps item fields used by the Gantt chart.
 /// </summary>
 /// <typeparam name="TItem">The item type.</typeparam>
-public class GanttPropertyMapper<TItem>
+public class GanttPropertyMapper<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     #region Members
 
@@ -548,6 +553,7 @@ public class GanttPropertyMapper<TItem>
     private static bool IsFractionScale( double progressValue )
         => progressValue > 0d && progressValue <= 1d;
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2077", Justification = "ItemsField documents the constructor requirement for custom child collections. Arrays and collection types assignable from List<TItem> bypass activation." )]
     private object CreateItemsCollection( object sourceItems )
     {
         var source = sourceItems switch

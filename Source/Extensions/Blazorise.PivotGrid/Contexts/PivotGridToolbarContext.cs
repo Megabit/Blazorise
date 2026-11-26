@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 #endregion
 
@@ -9,7 +10,9 @@ namespace Blazorise.PivotGrid;
 /// Provides state and commands for PivotGrid toolbar templates.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class PivotGridToolbarContext<TItem>
+public class PivotGridToolbarContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields )] TItem>
 {
     /// <summary>
     /// Initializes a new instance of <see cref="PivotGridToolbarContext{TItem}"/>.

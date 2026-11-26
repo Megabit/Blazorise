@@ -1,7 +1,7 @@
 ﻿#region Using directives
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
 using Microsoft.JSInterop;
@@ -62,6 +62,7 @@ public abstract class BaseJSModule : IBaseJSModule, IAsyncDisposable
     /// <param name="identifier"></param>
     /// <param name="args"></param>
     /// <returns></returns>
+    [SuppressMessage( "Usage", "BL0016", Justification = "This wrapper intentionally propagates JS failures to its caller. Callers that tolerate disconnection use InvokeSafeVoidAsync instead." )]
     protected async ValueTask InvokeVoidAsync( string identifier, params object[] args )
     {
         var moduleInstance = await Module;
@@ -75,6 +76,7 @@ public abstract class BaseJSModule : IBaseJSModule, IAsyncDisposable
     /// <param name="identifier"></param>
     /// <param name="args"></param>
     /// <returns></returns>
+    [SuppressMessage( "Usage", "BL0016", Justification = "This wrapper intentionally propagates JS failures to its caller. Callers that tolerate disconnection use InvokeSafeAsync instead." )]
     protected async ValueTask<TValue> InvokeAsync<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.PublicProperties )] TValue>( string identifier, params object[] args )
     {
         var moduleInstance = await Module;
@@ -216,6 +218,7 @@ public abstract class BaseJSModule : IBaseJSModule, IAsyncDisposable
         }
     }
 
+    [SuppressMessage( "Usage", "BL0016", Justification = "Module import failures must fault the cached initialization task and reach the caller's error handling." )]
     private Task<IJSObjectReference> GetModule()
     {
         return moduleTask ??= InitializeModule();

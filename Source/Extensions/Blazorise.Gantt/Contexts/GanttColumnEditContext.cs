@@ -1,10 +1,18 @@
+#region Using directives
+using System.Diagnostics.CodeAnalysis;
+#endregion
+
 namespace Blazorise.Gantt;
 
 /// <summary>
 /// Context passed to <see cref="BaseGanttColumn{TItem}.EditTemplate"/>.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class GanttColumnEditContext<TItem>
+public class GanttColumnEditContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     /// <summary>
     /// Creates a new <see cref="GanttColumnEditContext{TItem}"/>.

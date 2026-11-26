@@ -205,29 +205,19 @@
                         {
                             @if ( VirtualizeManualReadMode )
                             {
-                                <Virtualize @ref="virtualizeRef" TItem="TItem" Context="item" ItemsProvider="VirtualizeItemsProviderHandler" OverscanCount="@(VirtualizeOptions?.OverscanCount ?? 10)">
-                                    <ChildContent>
-                                        @rowFragment( item )
-                                    </ChildContent>
-                                    <Placeholder Context="placeholderContext">
-                                        <_DataGridFullColumnSpanRow TItem="TItem" Columns="@Columns" Height="@Blazorise.Height.Px( placeholderContext.Size )" RenderUpdates>
-                                            &nbsp;@loadingFragment
-                                        </_DataGridFullColumnSpanRow>
-                                    </Placeholder>
-                                </Virtualize>
+#if NET11_0_OR_GREATER
+                                {
+                                    <Virtualize @ref="virtualizeRef" TItem="TItem" ItemsProvider="VirtualizeItemsProviderHandler" OverscanCount="@(VirtualizeOptions?.OverscanCount ?? 10)" ItemComparer="@VirtualizeItemComparer" ChildContent="@rowFragment" Placeholder="@virtualizePlaceholderFragment" />
+                                }
+#else
+                                {
+                                    <Virtualize @ref="virtualizeRef" TItem="TItem" ItemsProvider="VirtualizeItemsProviderHandler" OverscanCount="@(VirtualizeOptions?.OverscanCount ?? 10)" ChildContent="@rowFragment" Placeholder="@virtualizePlaceholderFragment" />
+                                }
+#endif
                             }
                             else if ( Virtualize )
                             {
-                                <Virtualize @ref="virtualizeRef" TItem="TItem" Context="item" Items="@DisplayData.ToList()" OverscanCount="@(VirtualizeOptions?.OverscanCount ?? 10)">
-                                    <ChildContent>
-                                        @rowFragment( item )
-                                    </ChildContent>
-                                    <Placeholder Context="placeholderContext">
-                                        <_DataGridFullColumnSpanRow TItem="TItem" Columns="@Columns" Height="@Blazorise.Height.Px( placeholderContext.Size )" RenderUpdates>
-                                            &nbsp;@loadingFragment
-                                        </_DataGridFullColumnSpanRow>
-                                    </Placeholder>
-                                </Virtualize>
+                                <Virtualize @ref="virtualizeRef" TItem="TItem" Items="@DisplayData.ToList()" OverscanCount="@(VirtualizeOptions?.OverscanCount ?? 10)" ChildContent="@rowFragment" Placeholder="@virtualizePlaceholderFragment" />
                             }
                             else
                             {
@@ -307,6 +297,13 @@
 </CascadingValue>
 
 @code {
+
+    private RenderFragment<PlaceholderContext> virtualizePlaceholderFragment => context => __builder =>
+    {
+        <_DataGridFullColumnSpanRow TItem="TItem" Columns="@Columns" Height="@Blazorise.Height.Px( context.Size )" RenderUpdates>
+            &nbsp;@loadingFragment
+        </_DataGridFullColumnSpanRow>
+    };
 
     private RenderFragment loadingFragment => __builder =>
     {

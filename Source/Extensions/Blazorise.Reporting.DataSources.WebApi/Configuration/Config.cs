@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Http;
 using System.Runtime.Versioning;
@@ -53,7 +54,7 @@ public static class Config
     /// <typeparam name="TReader">Response reader implementation type.</typeparam>
     /// <param name="services">The service collection.</param>
     /// <returns>The service collection.</returns>
-    public static IServiceCollection AddBlazoriseReportingWebApiResponseReader<TReader>( this IServiceCollection services )
+    public static IServiceCollection AddBlazoriseReportingWebApiResponseReader<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicConstructors )] TReader>( this IServiceCollection services )
         where TReader : class, IReportWebApiResponseReader
     {
         services.TryAddEnumerable( ServiceDescriptor.Scoped<IReportWebApiResponseReader, TReader>() );

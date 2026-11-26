@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Localization;
 #endregion
 
@@ -55,7 +56,7 @@ public static class ExtensionMethods
     /// </summary>
     /// <param name="type">Type to check.</param>
     /// <returns>True if <paramref name="type"/> is a collection.</returns>
-    public static bool IsCollection( this Type type )
+    public static bool IsCollection( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.Interfaces )] this Type type )
         => typeof( ICollection ).IsAssignableFrom( type )
            || type.IsGenericCollection()
            || type.IsGenericIEnumerable()

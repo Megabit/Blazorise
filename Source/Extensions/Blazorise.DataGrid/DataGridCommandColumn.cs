@@ -1,4 +1,5 @@
 ﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -7,7 +8,12 @@ namespace Blazorise.DataGrid;
 /// <summary>
 /// Provides data grid command column behavior within a DataGrid.
 /// </summary>
-public partial class DataGridCommandColumn<TItem> : DataGridColumn<TItem>
+public partial class DataGridCommandColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : DataGridColumn<TItem>
 {
     #region Properties
 

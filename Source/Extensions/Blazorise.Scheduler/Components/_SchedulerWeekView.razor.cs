@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -9,7 +10,11 @@ namespace Blazorise.Scheduler.Components;
 /// Represents a week view in a scheduler component, allowing configuration of various display and time settings.
 /// </summary>
 /// <typeparam name="TItem">This type parameter is used to define the type of items that will be scheduled and displayed in the component.</typeparam>
-public partial class _SchedulerWeekView<TItem>
+public partial class _SchedulerWeekView<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     #region Methods
 

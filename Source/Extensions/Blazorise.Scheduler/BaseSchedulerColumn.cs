@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -9,7 +10,11 @@ namespace Blazorise.Scheduler;
 /// Defines a scheduler column that maps an additional item field to custom editor and display templates.
 /// </summary>
 /// <typeparam name="TItem">The scheduler item type.</typeparam>
-public abstract class BaseSchedulerColumn<TItem> : ComponentBase, IDisposable
+public abstract class BaseSchedulerColumn<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase, IDisposable
 {
     #region Methods
 

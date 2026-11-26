@@ -52,7 +52,7 @@
                         </DataGridColumn>
                         <DataGridCheckColumn Field="IsActive" Caption="Active" Editable Filterable="false">
                             <DisplayTemplate>
-                                <Check TValue="bool" Value="@(((dynamic)context.Item).IsActive)" Disabled ReadOnly />
+                                <Check TValue="bool" Value="@((bool)( (IDictionary<string, object>)context.Item )[nameof( Employee.IsActive )])" Disabled ReadOnly />
                             </DisplayTemplate>
                         </DataGridCheckColumn>
                     </DataGridColumns>
@@ -117,11 +117,12 @@
 
     private ExpandoObject NewItemCreator()
     {
+        var defaults = new Employee();
         IDictionary<string, object> expando = new ExpandoObject();
 
         foreach ( var property in typeof( Employee ).GetProperties() )
         {
-            expando.Add( property.Name, property.PropertyType.IsValueType ? Activator.CreateInstance( property.PropertyType ) : null );
+            expando.Add( property.Name, property.PropertyType.IsValueType ? property.GetValue( defaults ) : null );
         }
 
         return (ExpandoObject)expando;

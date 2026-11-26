@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Blazorise.Localization;
@@ -15,9 +16,18 @@ namespace Blazorise.PivotGrid.Components;
 /// Internal PivotGrid table renderer.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public partial class _PivotGridTable<TItem> : IDisposable
+public partial class _PivotGridTable<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields )] TItem> : IDisposable
 {
     private static readonly IEqualityComparer<PivotGridAxisItem<TItem>> AxisItemEqualityComparer = PivotGridAxisItemEqualityComparer<TItem>.Instance;
+
+#if NET11_0_OR_GREATER
+    private static readonly IEqualityComparer<PivotGridResultRow<TItem>> RowComparer = EqualityComparer<PivotGridResultRow<TItem>>.Create(
+        ( left, right ) => AxisItemEqualityComparer.Equals( left?.Row, right?.Row ),
+        row => AxisItemEqualityComparer.GetHashCode( row?.Row ) );
+#endif
+
     private Virtualize<PivotGridResultRow<TItem>> virtualizeRef;
 
     /// <inheritdoc />

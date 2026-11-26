@@ -1,5 +1,6 @@
 #region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 #endregion
 
 namespace Blazorise.PivotGrid;
@@ -8,7 +9,7 @@ namespace Blazorise.PivotGrid;
 /// Context passed to PivotGrid header templates.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class PivotGridHeaderContext<TItem>
+public class PivotGridHeaderContext<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>
 {
     /// <summary>
     /// Initializes a new <see cref="PivotGridHeaderContext{TItem}"/>.

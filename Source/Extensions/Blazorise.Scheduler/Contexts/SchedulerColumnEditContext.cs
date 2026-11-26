@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -10,7 +11,11 @@ namespace Blazorise.Scheduler;
 /// </summary>
 /// <typeparam name="TItem">The scheduler item type.</typeparam>
 /// <typeparam name="TValue">The scheduler column value type.</typeparam>
-public class SchedulerColumnEditContext<TItem, TValue>
+public class SchedulerColumnEditContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem, TValue>
 {
     #region Members
 

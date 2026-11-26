@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Blazorise.Localization;
@@ -12,7 +13,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports data grid modal behavior in DataGrid components.
 /// </summary>
-public partial class _DataGridModal<TItem> : BaseAfterRenderComponent, IDisposable
+public partial class _DataGridModal<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseAfterRenderComponent, IDisposable
 {
     #region Members
 

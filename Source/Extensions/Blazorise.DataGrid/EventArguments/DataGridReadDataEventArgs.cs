@@ -1,6 +1,7 @@
 ﻿#region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading;
 #endregion
@@ -11,7 +12,12 @@ namespace Blazorise.DataGrid;
 /// Provides all the information for loading the datagrid data manually.
 /// </summary>
 /// <typeparam name="TItem">Type of the data model.</typeparam>
-public class DataGridReadDataEventArgs<TItem> : EventArgs
+public class DataGridReadDataEventArgs<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : EventArgs
 {
     /// <summary>
     /// Initializes a new instance of read-data event argument.

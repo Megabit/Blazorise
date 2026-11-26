@@ -1,6 +1,4 @@
 ﻿@page "/tests/cropper"
-@using System.Security.Cryptography.X509Certificates
-@using Blazorise.Utilities
 @inject IJSRuntime JSRuntime
 @implements IAsyncDisposable
 
@@ -27,7 +25,7 @@
                             Update Image
                         </FieldLabel>
                         <FieldBody>
-                            <Button Color="Color.Primary" Clicked="@(() =>{source = "_content/Blazorise.Demo/img/gallery/5.jpg"; return Task.CompletedTask;})">
+                            <Button Color="Color.Primary" Clicked="@(() => { source = "_content/Blazorise.Demo/img/gallery/5.jpg"; return Task.CompletedTask; })">
                                 Update
                             </Button>
                         </FieldBody>
@@ -72,10 +70,10 @@
                         </FieldLabel>
                         <FieldBody>
                             <Buttons>
-                                <Button Color="Color.Primary" Clicked="@(() => cropper.Rotate(-30))">
+                                <Button Color="Color.Primary" Clicked="@(() => cropper.Rotate( -30 ))">
                                     <Icon Name="IconName.AngleLeft" />
                                 </Button>
-                                <Button Color="Color.Primary" Clicked="@(() => cropper.Rotate(30))">
+                                <Button Color="Color.Primary" Clicked="@(() => cropper.Rotate( 30 ))">
                                     <Icon Name="IconName.AngleRight" />
                                 </Button>
                             </Buttons>
@@ -87,10 +85,10 @@
                         </FieldLabel>
                         <FieldBody>
                             <Buttons>
-                                <Button Color="Color.Primary" Clicked="@(() => cropper.Zoom(-0.10d))">
+                                <Button Color="Color.Primary" Clicked="@(() => cropper.Zoom( -0.10d ))">
                                     <Icon Name="IconName.SearchMinus" />
                                 </Button>
-                                <Button Color="Color.Primary" Clicked="@(() => cropper.Zoom(0.10d))">
+                                <Button Color="Color.Primary" Clicked="@(() => cropper.Zoom( 0.10d ))">
                                     <Icon Name="IconName.SearchPlus" />
                                 </Button>
                             </Buttons>
@@ -102,13 +100,13 @@
                         </FieldLabel>
                         <FieldBody>
                             <Buttons>
-                                <Button Color="Color.Primary" Clicked="@(() => cropper.Center(default))">
+                                <Button Color="Color.Primary" Clicked="@(() => cropper.Center( default ))">
                                     Default
                                 </Button>
-                                <Button Color="Color.Primary" Clicked="@(() => cropper.Center("contain"))">
+                                <Button Color="Color.Primary" Clicked="@(() => cropper.Center( "contain" ))">
                                     Contain
                                 </Button>
-                                <Button Color="Color.Primary" Clicked="@(() => cropper.Center("cover"))">
+                                <Button Color="Color.Primary" Clicked="@(() => cropper.Center( "cover" ))">
                                     Cover
                                 </Button>
                             </Buttons>
@@ -169,7 +167,7 @@
     private double? ratio = 1.0;
     private bool enabled = true;
     private bool flipX, flipY;
-    private IAsyncDisposable urlCleanup;
+    private string objectUrl;
 
     private async Task GetCroppedImage()
     {
@@ -202,18 +200,37 @@
 
         await CleanupObjectUrl();
 
-        source = await JSRuntime.InvokeAsync<string>( "blazoriseDemo.getInputFileUrl", fileRef.ElementRef );
-        urlCleanup = AsyncDisposable.Create( () => JSRuntime.InvokeVoidAsync( "URL.revokeObjectURL", source ) );
-        StateHasChanged();
+        try
+        {
+            objectUrl = await JSRuntime.InvokeAsync<string>( "blazoriseDemo.getInputFileUrl", fileRef.ElementRef );
+           
+            source = objectUrl;
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
     }
 
     public ValueTask DisposeAsync() => CleanupObjectUrl();
 
     private async ValueTask CleanupObjectUrl()
     {
-        if ( urlCleanup is not null )
+        if ( objectUrl is null )
         {
-            await urlCleanup.DisposeAsync();
+            return;
+        }
+
+        var url = objectUrl;
+        objectUrl = null;
+
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "URL.revokeObjectURL", url );
+        }
+        catch ( JSDisconnectedException )
+        {
+            // The browser is no longer connected.
         }
     }
 }

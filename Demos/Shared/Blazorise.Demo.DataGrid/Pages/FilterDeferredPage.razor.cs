@@ -1,5 +1,6 @@
 #region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Blazorise.DataGrid;
@@ -54,6 +55,7 @@ public partial class FilterDeferredPage
         await remoteGrid.ApplyFilters();
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The demo query uses standard Queryable filtering, sorting, paging and counting operators, which preserve the Enumerable methods they rebind to." )]
     private Task OnReadDataHandler( DataGridReadDataEventArgs<Employee> args )
     {
         if ( args.CancellationToken.IsCancellationRequested )

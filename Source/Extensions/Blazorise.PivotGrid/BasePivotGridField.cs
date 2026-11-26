@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.PivotGrid.Utilities;
 using Blazorise.Utilities;
@@ -13,7 +14,9 @@ namespace Blazorise.PivotGrid;
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
 [CascadingTypeParameter( nameof( TItem ) )]
-public abstract class BasePivotGridField<TItem> : ComponentBase, IDisposable
+public abstract class BasePivotGridField<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields )] TItem> : ComponentBase, IDisposable
 {
     #region Members
 

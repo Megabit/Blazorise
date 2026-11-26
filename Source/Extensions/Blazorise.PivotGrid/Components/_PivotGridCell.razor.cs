@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -10,7 +11,9 @@ namespace Blazorise.PivotGrid.Components;
 /// Internal PivotGrid aggregate cell.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public partial class _PivotGridCell<TItem>
+public partial class _PivotGridCell<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields )] TItem>
 {
     private PivotGridCellContext<TItem> CellContext
         => new(

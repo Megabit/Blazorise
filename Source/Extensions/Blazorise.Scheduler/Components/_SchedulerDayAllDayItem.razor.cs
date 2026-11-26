@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Scheduler.Utilities;
 using Microsoft.AspNetCore.Components;
@@ -12,7 +13,11 @@ namespace Blazorise.Scheduler.Components;
 /// Represents an all-day item in a scheduler, allowing interaction through click and drag events.
 /// </summary>
 /// <typeparam name="TItem">Represents the type of data displayed in the all-day slot, enabling customization of the item content.</typeparam>
-public partial class _SchedulerDayAllDayItem<TItem>
+public partial class _SchedulerDayAllDayItem<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     #region Members
 

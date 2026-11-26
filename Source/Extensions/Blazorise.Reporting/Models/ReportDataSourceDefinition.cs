@@ -30,6 +30,10 @@ public sealed class ReportDataSourceDefinition
     /// <summary>
     /// Runtime source object or enumerable used when resolving report fields and data source paths. This value is not persisted.
     /// </summary>
+    /// <remarks>
+    /// In trimmed apps, preserve public fields and properties referenced by report paths on each model type,
+    /// including nested types and inherited interfaces. Preserve collection interfaces used to discover child rows.
+    /// </remarks>
     [JsonIgnore]
     public object Data { get; set; }
 

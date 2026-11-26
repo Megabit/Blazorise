@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -95,6 +96,7 @@ internal static class ReportFunctionCompiler
         };
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2070", Justification = "Report.Data documents the public fields, properties and inherited interfaces required by string field paths." )]
     private static MemberInfo GetSafeMember( Type type, string fieldName )
     {
         if ( type is null || string.IsNullOrWhiteSpace( fieldName ) )
@@ -125,12 +127,14 @@ internal static class ReportFunctionCompiler
         return null;
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2070", Justification = "Report.Data documents the public fields, properties and inherited interfaces required by string field paths." )]
     private static PropertyInfo FindProperty( Type type, string fieldName )
     {
         return type.GetProperties( BindingFlags.Instance | BindingFlags.Public )
             .FirstOrDefault( property => string.Equals( property.Name, fieldName, StringComparison.OrdinalIgnoreCase ) );
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2070", Justification = "Report.Data documents the public fields, properties and inherited interfaces required by string field paths." )]
     private static FieldInfo FindField( Type type, string fieldName )
     {
         return type.GetFields( BindingFlags.Instance | BindingFlags.Public )

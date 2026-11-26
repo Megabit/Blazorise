@@ -1,4 +1,5 @@
 ﻿#region Using directives
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -7,7 +8,12 @@ namespace Blazorise.DataGrid;
 /// <summary>
 /// Supports pagination templates behavior in DataGrid components.
 /// </summary>
-public class PaginationTemplates<TItem>
+public class PaginationTemplates<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     /// <summary>
     /// Template used to render page button.

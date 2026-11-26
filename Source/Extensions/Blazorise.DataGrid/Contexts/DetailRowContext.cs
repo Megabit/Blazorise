@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Blazorise;
 
 namespace Blazorise.DataGrid;
@@ -6,7 +7,12 @@ namespace Blazorise.DataGrid;
 /// Context for a detail row template.
 /// </summary>
 /// <typeparam name="TItem">Type parameter for the model displayed in the <see cref="DataGrid{TItem}"/>.</typeparam>
-public class DetailRowContext<TItem> : BaseTemplateContext<TItem>
+public class DetailRowContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseTemplateContext<TItem>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="DetailRowContext{TItem}"/> class.

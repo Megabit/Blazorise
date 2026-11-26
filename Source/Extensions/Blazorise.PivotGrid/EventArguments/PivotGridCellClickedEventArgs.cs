@@ -1,5 +1,6 @@
 #region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 #endregion
 
 namespace Blazorise.PivotGrid;
@@ -8,7 +9,7 @@ namespace Blazorise.PivotGrid;
 /// Event arguments for PivotGrid cell click events.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class PivotGridCellClickedEventArgs<TItem>
+public class PivotGridCellClickedEventArgs<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>
 {
     /// <summary>
     /// Initializes a new <see cref="PivotGridCellClickedEventArgs{TItem}"/>.

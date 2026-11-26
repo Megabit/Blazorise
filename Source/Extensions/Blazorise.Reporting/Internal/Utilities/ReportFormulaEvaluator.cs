@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 #endregion
@@ -552,6 +553,7 @@ internal static class ReportFormulaEvaluator
             return false;
         }
 
+        [UnconditionalSuppressMessage( "Trimming", "IL2067", Justification = "Formula validation constructs sample values only for value types. ReportDataSourceSchemaField.DataType documents the custom struct constructor requirement." )]
         private static object CreateValidationValue( Type dataType )
         {
             dataType = Nullable.GetUnderlyingType( dataType ) ?? dataType;

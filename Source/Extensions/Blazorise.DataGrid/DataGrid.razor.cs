@@ -9,7 +9,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Blazorise.DataGrid.Internal;
 using Blazorise.DataGrid.Utils;
-using Blazorise.DeepCloner;
 using Blazorise.Extensions;
 using Blazorise.Licensing;
 using Blazorise.Modules;
@@ -26,8 +25,11 @@ namespace Blazorise.DataGrid;
 /// </summary>
 /// <typeparam name="TItem">Type parameter for the model displayed in the <see cref="DataGrid{TItem}"/>.</typeparam>
 /// <remarks>
-/// When trimming, preserve members on nested and runtime-derived model types used by field paths or validation.
-/// Supply <see cref="CloneItemCreator"/> and <see cref="ValidationItemCreator"/> to avoid the reflective cloning and recursive activation fallbacks.
+/// In trimmed apps, preserve members used by field paths or validation on nested and derived model types.
+/// For editing, supply <see cref="CloneItemCreator"/> or preserve all instance fields in the cloned graph.
+/// Supply <see cref="ValidationItemCreator"/> or preserve public properties and constructors on each model type created for validation.
+/// When editing custom struct columns, preserve any explicit public parameterless constructor.
+/// For generated select columns, preserve the option properties named by <see cref="SelectAttribute"/> for text and value.
 /// </remarks>
 [CascadingTypeParameter( nameof( TItem ) )]
 public partial class DataGrid<
@@ -796,6 +798,7 @@ public partial class DataGrid<
     /// <summary>
     /// Auto generates columns based on the <typeparamref name="TItem"/> properties.
     /// </summary>
+    [UnconditionalSuppressMessage( "Trimming", "IL2062", Justification = "Generated select columns access the named text and value properties of the option type supplied by the application, as documented on DataGrid." )]
     private void AutomaticallyGenerateColumns()
     {
         if ( IsDynamicItem )
@@ -1781,6 +1784,8 @@ public partial class DataGrid<
         await InvokeAsync( StateHasChanged );
     }
 
+    private TItem CloneEditItem() => ItemCloner.Clone( editItem, CloneItemCreator );
+
     /// <summary>
     /// Saves the internal state of the editing items to the batch edit changes.
     /// </summary>
@@ -1801,7 +1806,7 @@ public partial class DataGrid<
             return;
         }
 
-        var editItemClone = CloneItemCreator is not null ? CloneItemCreator.Invoke( editItem ) : editItem.DeepClone();
+        var editItemClone = CloneEditItem();
         SetItemEditedValues( editItemClone );
 
         batchChanges ??= new();
@@ -1839,8 +1844,8 @@ public partial class DataGrid<
             .Where( x => !string.IsNullOrEmpty( x.Field ) )
             .Select( c => new { c.Field, editItemCellValues[c.ElementId].CellValue } ).ToDictionary( x => x.Field, x => x.CellValue );
 
-        var oldItem = CloneItemCreator != null ? CloneItemCreator.Invoke( editItem ) : editItem.DeepClone();
-        var editItemClone = CloneItemCreator != null ? CloneItemCreator.Invoke( editItem ) : editItem.DeepClone();
+        var oldItem = CloneEditItem();
+        var editItemClone = CloneEditItem();
         SetItemEditedValues( editItemClone );
 
         if ( await IsSafeToProceed( rowSavingHandler, editItem, editItemClone, editedCellValues ) )
@@ -2258,6 +2263,7 @@ public partial class DataGrid<
     /// Keep in mind that this command will always trigger <see cref="FilteredDataChanged"/> even
     /// though not any data is actually changed.
     /// </remarks>
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "FilterData uses standard Queryable operators, which preserve their Enumerable counterparts for in-memory queries." )]
     public async void FilterData()
     {
         var wasDirty = dirtyFilter;
@@ -2539,6 +2545,7 @@ public partial class DataGrid<
     /// Prepares edit item and it's cell values for editing.
     /// </summary>
     /// <param name="item">Item to set.</param>
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The documented validation contract requires ValidationItemCreator or preserved model metadata for recursive activation." )]
     private void InitEditItem( TItem item )
     {
         editItem = item;
@@ -2558,6 +2565,7 @@ public partial class DataGrid<
         }
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2072", Justification = "Only value-type columns are activated. Cell editing requires the application to preserve explicit public parameterless struct constructors." )]
     internal async Task HandleCellEdit( DataGridColumn<TItem> column, TItem item, string startingvalue = null )
     {
         if ( !IsCellEdit )
@@ -3076,6 +3084,7 @@ public partial class DataGrid<
         return Task.CompletedTask;
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The let clauses construct anonymous types. Their expression trees reference the constructor and property getters directly." )]
     private void FilterData( IQueryable<TItem> query )
     {
         dirtyFilter = false;
@@ -4567,6 +4576,13 @@ public partial class DataGrid<
     /// Specifies Virtualize options when using the Virtualize functionality.
     /// </summary>
     [Parameter] public VirtualizeOptions VirtualizeOptions { get; set; }
+
+#if NET11_0_OR_GREATER
+    /// <summary>
+    /// Compares rows loaded by a virtualized data provider. Supply a comparer based on a unique key when a reload returns new instances.
+    /// </summary>
+    [Parameter] public IEqualityComparer<TItem> VirtualizeItemComparer { get; set; } = EqualityComparer<TItem>.Default;
+#endif
 
     /// <summary>
     /// Specifies Pager options.

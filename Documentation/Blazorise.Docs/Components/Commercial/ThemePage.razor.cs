@@ -20,7 +20,14 @@ public partial class ThemePage
 
     async Task OnPurchaseClicked()
     {
-        await JSRuntime.InvokeVoidAsync( "blazorisePRO.paddle.openCheckout", checkedPriceId );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "blazorisePRO.paddle.openCheckout", checkedPriceId );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
     }
 
     bool PurchaseDisabled => string.IsNullOrEmpty( checkedPriceId );

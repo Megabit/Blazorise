@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.AspNetCore.Components;
@@ -48,7 +49,11 @@ public class JSSchedulerModule : BaseJSModule,
     /// <summary>
     /// Attaches scheduler selection listeners and .NET callbacks.
     /// </summary>
-    public virtual async ValueTask Initialize<TItem>( DotNetObjectReference<Scheduler<TItem>> dotNetObjectReference )
+    public virtual async ValueTask Initialize<
+        [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+            | DynamicallyAccessedMemberTypes.PublicFields
+            | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+            | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>( DotNetObjectReference<Scheduler<TItem>> dotNetObjectReference )
     {
         await InvokeSafeVoidAsync( "initialize", dotNetObjectReference, ElementRef, ElementId );
     }

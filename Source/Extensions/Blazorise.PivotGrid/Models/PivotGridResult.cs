@@ -1,5 +1,6 @@
 #region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 #endregion
 
 namespace Blazorise.PivotGrid;
@@ -14,7 +15,7 @@ namespace Blazorise.PivotGrid;
 /// Row fields, column fields, aggregate info, data columns, rows, and cells should not be <c>null</c>. PivotGrid will normalize inconsistent provider results before rendering.
 /// </remarks>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class PivotGridResult<TItem>
+public class PivotGridResult<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>
 {
     private static readonly PivotGridResult<TItem> empty = new( [], [], [], [], [] );
 

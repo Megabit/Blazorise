@@ -33,7 +33,7 @@ public class ScriptableOptionsConverter<TValue, TContext> : JsonConverter<Script
             writer.WriteStringValue( result );
         }
         else if ( value.Value != null )
-            JsonSerializer.Serialize( writer, value.Value, value.Value.GetType(), options );
+            JsonSerializer.Serialize( writer, value.Value, options.GetTypeInfo( value.Value.GetType() ) );
     }
 
     private static string BuildFunction<T>( Expression<T> expression, string jsBody )

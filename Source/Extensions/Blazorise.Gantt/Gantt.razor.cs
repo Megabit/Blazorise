@@ -6,7 +6,6 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Blazorise.DeepCloner;
 using Blazorise.Extensions;
 using Blazorise.Gantt.Components;
 using Blazorise.Gantt.Extensions;
@@ -26,7 +25,7 @@ namespace Blazorise.Gantt;
 /// </summary>
 /// <typeparam name="TItem">The item type rendered by the Gantt chart.</typeparam>
 /// <remarks>
-/// When trimming, preserve members on nested and runtime-derived model types used by field paths, validation, or cloning.
+/// In trimmed apps, preserve the members used by field paths, validation, or cloning on nested and derived model types.
 /// </remarks>
 [CascadingTypeParameter( nameof( TItem ) )]
 public partial class Gantt<
@@ -512,9 +511,9 @@ public partial class Gantt<
                  && editItem is not null )
             {
                 if ( editState == GanttEditState.New )
-                    await ganttItemModalRef.ShowModal( editItem.DeepClone(), editState, editParentItem );
+                    await ganttItemModalRef.ShowModal( CloneItem( editItem ), editState, editParentItem );
                 else if ( editState == GanttEditState.Edit )
-                    await ganttItemModalRef.ShowModal( editItem.DeepClone(), editState );
+                    await ganttItemModalRef.ShowModal( CloneItem( editItem ), editState );
             }
 
             await RefreshInternalAsync();
@@ -753,7 +752,7 @@ public partial class Gantt<
 
         if ( Editable && UseInternalEditing && ganttItemModalRef is not null )
         {
-            await ganttItemModalRef.ShowModal( item.DeepClone(), editState, parentItem );
+            await ganttItemModalRef.ShowModal( CloneItem( item ), editState, parentItem );
         }
     }
 
@@ -774,7 +773,7 @@ public partial class Gantt<
 
         if ( Editable && UseInternalEditing && ganttItemModalRef is not null )
         {
-            await ganttItemModalRef.ShowModal( item.DeepClone(), editState );
+            await ganttItemModalRef.ShowModal( CloneItem( item ), editState );
         }
     }
 
@@ -963,8 +962,8 @@ public partial class Gantt<
         }
 
         var handler = submittedEditState == GanttEditState.New ? ItemInserting : ItemUpdating;
-        var oldItem = submittedEditState == GanttEditState.New ? targetItem : targetItem.DeepClone();
-        var newItem = submittedItem.DeepClone();
+        var oldItem = submittedEditState == GanttEditState.New ? targetItem : CloneItem( targetItem );
+        var newItem = CloneItem( submittedItem );
 
         if ( !await IsSafeToProceed( handler, targetItem, newItem ) )
             return false;
@@ -1056,6 +1055,16 @@ public partial class Gantt<
     /// <returns>New item instance.</returns>
     protected internal TItem CreateNewItem()
         => NewItemCreator is not null ? NewItemCreator.Invoke() : newItemCreator.Value();
+
+    internal TItem CloneItem( TItem item )
+    {
+        if ( item is null )
+        {
+            return item;
+        }
+
+        return ItemCloner.Clone( item, CloneItemCreator );
+    }
 
     /// <summary>
     /// Creates a new item identifier using custom or default generator.
@@ -2113,7 +2122,7 @@ public partial class Gantt<
         if ( !TryGetBarInteractionDates( interactionMode, itemStart, itemEnd, slotOffset, out var nextItemStart, out var nextItemEnd ) )
             return;
 
-        var updatedItem = targetItem.DeepClone();
+        var updatedItem = CloneItem( targetItem );
 
         if ( propertyMapper.HasId )
             propertyMapper.SetId( updatedItem, propertyMapper.GetId( targetItem ) );
@@ -4934,6 +4943,9 @@ public partial class Gantt<
     /// <summary>
     /// Specifies the data field that contains child items for hierarchical data.
     /// </summary>
+    /// <remarks>
+    /// In trimmed apps, preserve the public parameterless constructor of custom child collection types created during editing.
+    /// </remarks>
     [Parameter] public string ItemsField { get; set; } = "Items";
 
     /// <summary>
@@ -5020,6 +5032,11 @@ public partial class Gantt<
     /// Provides a factory used to create new item instances.
     /// </summary>
     [Parameter] public Func<TItem> NewItemCreator { get; set; }
+
+    /// <summary>
+    /// Creates an independent copy of an item for editing and rollback. In trimmed apps, supply this callback or preserve all instance fields in the cloned graph.
+    /// </summary>
+    [Parameter] public Func<TItem, TItem> CloneItemCreator { get; set; }
 
     /// <summary>
     /// Provides a factory used to create new item identifiers.

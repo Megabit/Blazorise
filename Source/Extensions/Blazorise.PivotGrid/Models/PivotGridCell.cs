@@ -1,5 +1,6 @@
 #region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 #endregion
 
 namespace Blazorise.PivotGrid;
@@ -8,7 +9,7 @@ namespace Blazorise.PivotGrid;
 /// Represents a PivotGrid aggregate value cell.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class PivotGridCell<TItem>
+public class PivotGridCell<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>
 {
     /// <summary>
     /// Initializes a new <see cref="PivotGridCell{TItem}"/>.

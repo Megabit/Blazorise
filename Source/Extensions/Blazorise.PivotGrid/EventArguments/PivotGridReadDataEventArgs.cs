@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 #endregion
 
@@ -10,7 +11,7 @@ namespace Blazorise.PivotGrid;
 /// Supplies data request information for the <see cref="PivotGrid{TItem}.ReadData"/> callback.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class PivotGridReadDataEventArgs<TItem> : EventArgs
+public class PivotGridReadDataEventArgs<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem> : EventArgs
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="PivotGridReadDataEventArgs{TItem}"/> class.

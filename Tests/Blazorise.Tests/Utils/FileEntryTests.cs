@@ -80,7 +80,7 @@ public class FileEntryTests
 
         await file.Cancel();
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>( async () => await stream.ReadAsync( buffer.AsMemory() ) );
+        await Assert.ThrowsAnyAsync<OperationCanceledException>( async () => await stream.ReadExactlyAsync( buffer.AsMemory() ) );
 
         await using var result = new MemoryStream();
         await file.WriteToStreamAsync( result );

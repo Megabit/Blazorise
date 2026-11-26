@@ -37,9 +37,7 @@ public class JSChartAnnotationModule : BaseJSModule
     /// </summary>
     public virtual async ValueTask AddAnnotationOptions( string canvasId, Dictionary<string, ChartAnnotationOptions> annotationOptions )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "addAnnotation", canvasId, annotationOptions );
+        await InvokeVoidAsync( "addAnnotation", canvasId, annotationOptions );
     }
 
     /// <inheritdoc/>

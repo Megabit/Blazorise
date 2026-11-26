@@ -1,10 +1,19 @@
+#region Using directives
+using System.Diagnostics.CodeAnalysis;
+#endregion
+
 namespace Blazorise.DataGrid;
 
 /// <summary>
 /// Context for the sort direction template.
 /// </summary>
 /// <typeparam name="TItem">Type parameter for the model displayed in the <see cref="DataGrid{TItem}"/>.</typeparam>
-public class SortDirectionContext<TItem>
+public class SortDirectionContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SortDirectionContext{TItem}"/> class.

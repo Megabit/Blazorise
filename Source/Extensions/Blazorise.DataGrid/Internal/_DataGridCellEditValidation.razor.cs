@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 using Blazorise.DataGrid.Utils;
@@ -11,7 +12,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports data grid cell edit validation behavior in DataGrid components.
 /// </summary>
-public partial class _DataGridCellEditValidation<TItem> : _DataGridCellEdit<TItem>
+public partial class _DataGridCellEditValidation<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : _DataGridCellEdit<TItem>
 {
     #region Members
 

@@ -1,5 +1,4 @@
 ﻿@typeparam TItem
-@inherits _BaseDataGridClearFilterCommand<TItem>
 @if ( ParentDataGrid.CommandColumn?.ClearFilterCommandAllowed == true )
 {
     var clearFilterString = Localizer.Localize( ParentDataGrid.Localizers?.ClearFilterButtonLocalizer, "Clear Filter" );

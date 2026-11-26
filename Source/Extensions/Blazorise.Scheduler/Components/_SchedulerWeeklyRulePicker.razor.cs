@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Localization;
 using Microsoft.AspNetCore.Components;
@@ -11,7 +12,11 @@ namespace Blazorise.Scheduler.Components;
 /// Used within the <see cref="Scheduler{TItem}"/> recurrence editor.
 /// </summary>
 /// <typeparam name="TItem">The type of the scheduler item.</typeparam>
-public partial class _SchedulerWeeklyRulePicker<TItem> : BaseComponent, IDisposable
+public partial class _SchedulerWeeklyRulePicker<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseComponent, IDisposable
 {
     /// <summary>
     /// Subscribes to localization change notifications.

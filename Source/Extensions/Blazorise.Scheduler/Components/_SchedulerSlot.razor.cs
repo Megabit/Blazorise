@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
@@ -17,7 +18,11 @@ namespace Blazorise.Scheduler.Components;
 /// Represents a slot in a scheduler that can handle mouse events and manage items within it.
 /// </summary>
 /// <typeparam name="TItem">Represents the type of items that can be scheduled and displayed in the slot.</typeparam>
-public class _SchedulerSlot<TItem> : ComponentBase
+public class _SchedulerSlot<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase
 {
     #region Members
 

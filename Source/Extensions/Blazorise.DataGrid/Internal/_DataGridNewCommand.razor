@@ -1,5 +1,4 @@
 ﻿@typeparam TItem
-@inherits _BaseDataGridNewCommand<TItem>
 @if ( ParentDataGrid.CommandColumn?.NewCommandAllowed == true )
 {
     var newButtonString = Localizer.Localize( ParentDataGrid.Localizers?.NewButtonLocalizer, "New" );

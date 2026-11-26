@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
@@ -15,7 +16,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports data grid column drop zone behavior in DataGrid components.
 /// </summary>
-public partial class _DataGridColumnDropZone<TItem> : ComponentBase, IDisposable
+public partial class _DataGridColumnDropZone<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase, IDisposable
 {
     #region Methods
 

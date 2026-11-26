@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
@@ -14,7 +15,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports base data grid row edit rendering and interaction in a DataGrid.
 /// </summary>
-public abstract class _BaseDataGridRowEdit<TItem> : ComponentBase, IDisposable
+public partial class _DataGridRowEdit<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase, IDisposable
 {
     #region Members
 

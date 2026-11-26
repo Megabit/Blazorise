@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
@@ -325,6 +326,7 @@ internal static class ReportDataSourceExplorer
             : typeof( object );
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2075", Justification = "Object data sources must preserve discoverable public properties on nested model types, as documented on Report.Data." )]
     private static IEnumerable<ReportDesignerFieldNode> ResolveDataSourceFields( object item, string parentPath, int depth, HashSet<Type> visitedTypes )
     {
         if ( item is null || depth > 4 )
@@ -534,6 +536,7 @@ internal static class ReportDataSourceExplorer
             || IsEnumerableData( dataSource?.Data?.GetType() );
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2070", Justification = "Object data sources must preserve collection interfaces used for schema discovery, as documented on Report.Data." )]
     private static Type GetEnumerableItemType( Type type )
     {
         if ( type is null || type == typeof( string ) )

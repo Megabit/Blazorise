@@ -37,9 +37,7 @@ namespace Blazorise.SignaturePad
         [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( SignaturePadJSOptions ) )]
         public virtual async ValueTask Initialize( DotNetObjectReference<SignaturePad> dotNetObjectReference, ElementReference elementRef, string elementId, SignaturePadJSOptions options )
         {
-            var moduleInstance = await Module;
-
-            await moduleInstance.InvokeVoidAsync( "initialize", dotNetObjectReference, elementRef, elementId, options );
+            await InvokeVoidAsync( "initialize", dotNetObjectReference, elementRef, elementId, options );
         }
 
         /// <summary>
@@ -47,9 +45,7 @@ namespace Blazorise.SignaturePad
         /// </summary>
         public virtual async ValueTask Destroy( ElementReference canvasRef, string elementId )
         {
-            var moduleInstance = await Module;
-
-            await moduleInstance.InvokeVoidAsync( "destroy", canvasRef, elementId );
+            await InvokeVoidAsync( "destroy", canvasRef, elementId );
         }
 
         /// <summary>
@@ -58,9 +54,7 @@ namespace Blazorise.SignaturePad
         [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( SignaturePadUpdateJSOptions ) )]
         public virtual async ValueTask UpdateOptions( ElementReference elementRef, string elementId, SignaturePadUpdateJSOptions options )
         {
-            var moduleInstance = await Module;
-
-            await moduleInstance.InvokeVoidAsync( "updateOptions", elementRef, elementId, options );
+            await InvokeVoidAsync( "updateOptions", elementRef, elementId, options );
         }
 
         /// <summary>
@@ -68,9 +62,7 @@ namespace Blazorise.SignaturePad
         /// </summary>
         public virtual async ValueTask Clear( ElementReference canvasRef, string elementId )
         {
-            var moduleInstance = await Module;
-
-            await moduleInstance.InvokeVoidAsync( "clear", canvasRef, elementId );
+            await InvokeVoidAsync( "clear", canvasRef, elementId );
         }
 
         /// <summary>
@@ -78,9 +70,7 @@ namespace Blazorise.SignaturePad
         /// </summary>
         public virtual async ValueTask<string> Undo( ElementReference canvasRef, string elementId )
         {
-            var moduleInstance = await Module;
-
-            return await moduleInstance.InvokeAsync<string>( "undo", canvasRef, elementId );
+            return await InvokeAsync<string>( "undo", canvasRef, elementId );
         }
 
         /// <summary>
@@ -88,9 +78,7 @@ namespace Blazorise.SignaturePad
         /// </summary>
         public virtual async ValueTask<SignaturePad> GetData( ElementReference canvasRef )
         {
-            var moduleInstance = await Module;
-
-            return await moduleInstance.InvokeAsync<SignaturePad>( "getData", canvasRef );
+            return await InvokeAsync<SignaturePad>( "getData", canvasRef );
         }
 
         /// <summary>
@@ -98,9 +86,7 @@ namespace Blazorise.SignaturePad
         /// </summary>
         public virtual async ValueTask SetData( ElementReference canvasRef, string elementId, byte[] data )
         {
-            var moduleInstance = await Module;
-
-            await moduleInstance.InvokeVoidAsync( "setData", canvasRef, elementId, data );
+            await InvokeVoidAsync( "setData", canvasRef, elementId, data );
         }
 
         #endregion

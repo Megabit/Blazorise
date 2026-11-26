@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 
 namespace Blazorise.Gantt;
@@ -7,7 +8,11 @@ namespace Blazorise.Gantt;
 /// Context for rendering tree command cell content.
 /// </summary>
 /// <typeparam name="TItem">The item type.</typeparam>
-public class GanttTreeCommandCellContext<TItem>
+public class GanttTreeCommandCellContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     /// <summary>
     /// Creates a new context.

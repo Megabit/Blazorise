@@ -25,6 +25,9 @@ public sealed class ReportDataSourceSchemaField
     /// <summary>
     /// Runtime field value type when the provider can determine it.
     /// </summary>
+    /// <remarks>
+    /// In trimmed apps, preserve any explicit public parameterless constructor on custom struct field types. Formula validation uses it to create a sample value.
+    /// </remarks>
     public Type DataType { get; set; }
 
     /// <summary>

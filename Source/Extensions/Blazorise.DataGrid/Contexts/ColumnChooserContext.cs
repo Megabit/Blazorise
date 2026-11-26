@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -10,7 +11,12 @@ namespace Blazorise.DataGrid;
 /// This includes maintaining a list of available columns and handling changes to their display states.
 /// </summary>
 /// <typeparam name="TItem">The type of the data items that the columns in the data grid are bound to.</typeparam>
-public class ColumnChooserContext<TItem>
+public class ColumnChooserContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     /// <summary>
     /// Gets the list of columns that are available for display in the data grid.

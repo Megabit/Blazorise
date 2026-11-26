@@ -25,7 +25,7 @@ namespace Blazorise.Scheduler;
 /// </summary>
 /// <typeparam name="TItem">Represents the type of items that the scheduler will manage, such as appointments or events.</typeparam>
 /// <remarks>
-/// When trimming, preserve members on nested and runtime-derived model types used by field paths, validation, or cloning.
+/// In trimmed apps, preserve the members used by field paths, validation, or cloning on nested and derived model types.
 /// </remarks>
 [CascadingTypeParameter( nameof( TItem ) )]
 public partial class Scheduler<
@@ -1013,7 +1013,7 @@ public partial class Scheduler<
 
         if ( Editable && UseInternalEditing && schedulerItemModalRef is not null )
         {
-            await schedulerItemModalRef.ShowModal( item.DeepClone(), editState );
+            await schedulerItemModalRef.ShowModal( CloneItem( item ), editState );
         }
     }
 
@@ -1032,7 +1032,7 @@ public partial class Scheduler<
 
         if ( Editable && UseInternalEditing && schedulerItemModalRef is not null )
         {
-            await schedulerItemModalRef.ShowModal( item.DeepClone(), editState );
+            await schedulerItemModalRef.ShowModal( CloneItem( item ), editState );
         }
     }
 
@@ -1121,7 +1121,7 @@ public partial class Scheduler<
             editItem = GetParentItem( item );
             editState = SchedulerEditState.Edit;
 
-            await schedulerItemOccurrenceModalRef.ShowModal( item.DeepClone() );
+            await schedulerItemOccurrenceModalRef.ShowModal( CloneItem( item ) );
         }
     }
 
@@ -1135,7 +1135,7 @@ public partial class Scheduler<
     {
         var handler = editState == SchedulerEditState.New ? ItemInserting : ItemUpdating;
 
-        var editItemClone = submitedItem.DeepClone();
+        var editItemClone = CloneItem( submitedItem );
 
         if ( await IsSafeToProceed( handler, editItem, editItemClone ) )
         {
@@ -1208,7 +1208,7 @@ public partial class Scheduler<
     /// <returns><c>true</c> if the occurrence was saved successfully; otherwise, <c>false</c>.</returns>
     protected internal async Task<bool> SaveOccurrenceImpl( TItem recurringItem )
     {
-        var editItemClone = editItem.DeepClone();
+        var editItemClone = CloneItem( editItem );
 
         AddRecurrenceException( editItemClone, recurringItem );
 
@@ -1361,7 +1361,7 @@ public partial class Scheduler<
 
         editState = SchedulerEditState.Edit;
 
-        var editItemClone = editItem.DeepClone();
+        var editItemClone = CloneItem( editItem );
 
         if ( RemoveRecurrenceException( editItemClone, item ) && PropertyMapper.GetOriginalStart( item ) is not null )
         {
@@ -1406,6 +1406,16 @@ public partial class Scheduler<
     protected internal TItem CreateNewItem()
        => NewItemCreator is not null ? NewItemCreator.Invoke() : newItemCreator.Value();
 
+    internal TItem CloneItem( TItem item )
+    {
+        if ( item is null )
+        {
+            return item;
+        }
+
+        return ItemCloner.Clone( item, CloneItemCreator );
+    }
+
     /// <summary>
     /// Generates a new identifier using a specified creator if available; otherwise, it generates a new GUID as a string.
     /// </summary>
@@ -1418,6 +1428,7 @@ public partial class Scheduler<
     /// </summary>
     /// <param name="source">The source appointment to copy values from.</param>
     /// <param name="destination">The destination appointment to copy values to.</param>
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The default recurrence list clone uses the same field preservation contract as CloneItemCreator." )]
     internal void CopyItemValues( TItem source, TItem destination )
     {
         propertyMapper.SetId( destination, propertyMapper.GetId( source ) );
@@ -1428,9 +1439,13 @@ public partial class Scheduler<
         propertyMapper.SetAllDay( destination, propertyMapper.GetAllDay( source ) );
         propertyMapper.SetRecurrenceRule( destination, propertyMapper.GetRecurrenceRule( source ) );
         propertyMapper.SetRecurrenceId( destination, propertyMapper.GetRecurrenceId( source ) );
-        propertyMapper.SetDeletedOccurrences( destination, propertyMapper.GetDeletedOccurrences( source ).DeepClone() );
+
+        var deletedOccurrences = propertyMapper.GetDeletedOccurrences( source );
+        propertyMapper.SetDeletedOccurrences( destination, CloneItemCreator is null ? deletedOccurrences.DeepClone() : deletedOccurrences?.ToList() );
         propertyMapper.SetOriginalStart( destination, propertyMapper.GetOriginalStart( source ) );
-        propertyMapper.SetRecurrenceExceptions( destination, propertyMapper.GetRecurrenceExceptions( source ).DeepClone() );
+
+        var exceptions = propertyMapper.GetRecurrenceExceptions( source );
+        propertyMapper.SetRecurrenceExceptions( destination, CloneItemCreator is null ? exceptions.DeepClone() : exceptions?.Select( CloneItem ).ToList() );
 
         CopyColumnValues( source, destination );
     }
@@ -1469,7 +1484,7 @@ public partial class Scheduler<
 
     private TItem CreateOccurrence( TItem item, DateTime start, DateTime end )
     {
-        var occurrenceItem = item.DeepClone();
+        var occurrenceItem = CloneItem( item );
 
         PropertyMapper.SetId( occurrenceItem, CreateNewId() );
         propertyMapper.SetRecurrenceId( occurrenceItem, GetItemId( item ) );
@@ -2401,6 +2416,11 @@ public partial class Scheduler<
     /// Defines a function that creates a new item of type TItem. It allows for custom item creation logic.
     /// </summary>
     [Parameter] public Func<TItem> NewItemCreator { get; set; }
+
+    /// <summary>
+    /// Creates an independent copy of an item for editing and rollback. In trimmed apps, supply this callback or preserve all instance fields in the cloned graph.
+    /// </summary>
+    [Parameter] public Func<TItem, TItem> CloneItemCreator { get; set; }
 
     /// <summary>
     /// Defines a function that creates a new ID for the item. It allows for custom ID generation logic.

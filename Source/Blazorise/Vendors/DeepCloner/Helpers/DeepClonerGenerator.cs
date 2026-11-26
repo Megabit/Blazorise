@@ -1,8 +1,12 @@
-﻿using System;
+﻿#region Using directives
+using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+#endregion
 
 namespace Blazorise.DeepCloner.Helpers;
 
+[RequiresUnreferencedCode( "Cloning uses reflection over runtime types. Preserve the instance fields of every type in the cloned object graph, including derived types." )]
 internal static class DeepClonerGenerator
 {
     public static T CloneObject<T>( T obj )

@@ -1,6 +1,7 @@
 ﻿#region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -13,6 +14,10 @@ namespace Blazorise.DataGrid.Utils;
 /// <summary>
 /// Supports expression compiler behavior in DataGrid components.
 /// </summary>
+/// <remarks>
+/// In trimmed apps, preserve each member named by a nested field path, including any interface that declares an inherited member.
+/// For string filters on custom reference types, preserve the <c>HasValue</c> and <c>Value</c> accessors when used.
+/// </remarks>
 public static class ExpressionCompiler
 {
     /// <summary>
@@ -24,7 +29,7 @@ public static class ExpressionCompiler
     /// <param name="page">Optionally provide the page number</param>
     /// <param name="pageSize">Optionally provide the page size</param>
     /// <returns></returns>
-    public static IQueryable<TItem> ApplyDataGridFilters<TItem>( this IQueryable<TItem> data, IEnumerable<DataGridColumnInfo> dataGridColumns, int page = 0, int pageSize = 0 )
+    public static IQueryable<TItem> ApplyDataGridFilters<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( this IQueryable<TItem> data, IEnumerable<DataGridColumnInfo> dataGridColumns, int page = 0, int pageSize = 0 )
     {
         return data.ApplyDataGridSort( dataGridColumns ).ApplyDataGridSearch( dataGridColumns ).ApplyDataGridPaging( page, pageSize );
     }
@@ -36,7 +41,7 @@ public static class ExpressionCompiler
     /// <param name="data">The Data to be queried</param>
     /// <param name="dataGridColumns">The DataGrid Columns Info</param>
     /// <returns></returns>
-    public static IQueryable<TItem> ApplyDataGridSearch<TItem>( this IQueryable<TItem> data, IEnumerable<DataGridColumnInfo> dataGridColumns )
+    public static IQueryable<TItem> ApplyDataGridSearch<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( this IQueryable<TItem> data, IEnumerable<DataGridColumnInfo> dataGridColumns )
     {
         if ( dataGridColumns.IsNullOrEmpty() )
             return data;
@@ -288,7 +293,7 @@ public static class ExpressionCompiler
     /// <param name="data">The Data to be queried</param>
     /// <param name="dataGridColumns">The DataGrid Columns Info</param>
     /// <returns></returns>
-    public static IQueryable<TItem> ApplyDataGridSort<TItem>( this IQueryable<TItem> data, IEnumerable<DataGridColumnInfo> dataGridColumns )
+    public static IQueryable<TItem> ApplyDataGridSort<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( this IQueryable<TItem> data, IEnumerable<DataGridColumnInfo> dataGridColumns )
     {
         if ( dataGridColumns.IsNullOrEmpty() )
             return data;
@@ -374,7 +379,12 @@ public static class ExpressionCompiler
     /// <param name="data">The Data to be queried</param>
     /// <param name="dataGridReadDataEventArgs">The DataGrid Read Data Event Arguments</param>
     /// <returns></returns>
-    public static IQueryable<TItem> ApplyDataGridFilters<TItem>( this IQueryable<TItem> data, DataGridReadDataEventArgs<TItem> dataGridReadDataEventArgs )
+    public static IQueryable<TItem> ApplyDataGridFilters<
+        [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+            | DynamicallyAccessedMemberTypes.PublicFields
+            | DynamicallyAccessedMemberTypes.PublicMethods
+            | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+            | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>( this IQueryable<TItem> data, DataGridReadDataEventArgs<TItem> dataGridReadDataEventArgs )
     {
         return data.ApplyDataGridSort( dataGridReadDataEventArgs ).ApplyDataGridSearch( dataGridReadDataEventArgs ).ApplyDataGridPaging( dataGridReadDataEventArgs );
     }
@@ -386,7 +396,12 @@ public static class ExpressionCompiler
     /// <param name="data">The Data to be queried</param>
     /// <param name="dataGridReadDataEventArgs">The DataGrid Read Data Event Arguments</param>
     /// <returns></returns>
-    public static IQueryable<TItem> ApplyDataGridSearch<TItem>( this IQueryable<TItem> data, DataGridReadDataEventArgs<TItem> dataGridReadDataEventArgs )
+    public static IQueryable<TItem> ApplyDataGridSearch<
+        [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+            | DynamicallyAccessedMemberTypes.PublicFields
+            | DynamicallyAccessedMemberTypes.PublicMethods
+            | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+            | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>( this IQueryable<TItem> data, DataGridReadDataEventArgs<TItem> dataGridReadDataEventArgs )
     {
         return data.ApplyDataGridSearch( dataGridReadDataEventArgs.Columns );
     }
@@ -398,7 +413,12 @@ public static class ExpressionCompiler
     /// <param name="data">The Data to be queried</param>
     /// <param name="dataGridReadDataEventArgs">The DataGrid Read Data Event Arguments</param>
     /// <returns></returns>
-    public static IQueryable<TItem> ApplyDataGridSort<TItem>( this IQueryable<TItem> data, DataGridReadDataEventArgs<TItem> dataGridReadDataEventArgs )
+    public static IQueryable<TItem> ApplyDataGridSort<
+        [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+            | DynamicallyAccessedMemberTypes.PublicFields
+            | DynamicallyAccessedMemberTypes.PublicMethods
+            | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+            | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>( this IQueryable<TItem> data, DataGridReadDataEventArgs<TItem> dataGridReadDataEventArgs )
     {
         return data.ApplyDataGridSort( dataGridReadDataEventArgs.Columns );
     }
@@ -410,7 +430,12 @@ public static class ExpressionCompiler
     /// <param name="data">The Data to be queried</param>
     /// <param name="dataGridReadDataEventArgs">The DataGrid Read Data Event Arguments</param>
     /// <returns></returns>
-    public static IQueryable<TItem> ApplyDataGridPaging<TItem>( this IQueryable<TItem> data, DataGridReadDataEventArgs<TItem> dataGridReadDataEventArgs )
+    public static IQueryable<TItem> ApplyDataGridPaging<
+        [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+            | DynamicallyAccessedMemberTypes.PublicFields
+            | DynamicallyAccessedMemberTypes.PublicMethods
+            | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+            | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>( this IQueryable<TItem> data, DataGridReadDataEventArgs<TItem> dataGridReadDataEventArgs )
     {
         if ( dataGridReadDataEventArgs.ReadDataMode is DataGridReadDataMode.Virtualize )
             data = data.ApplyDataGridPaging( dataGridReadDataEventArgs.VirtualizeOffset + 1, dataGridReadDataEventArgs.VirtualizeCount );
@@ -428,10 +453,9 @@ public static class ExpressionCompiler
     /// <param name="item">An actual instance of the validation model.</param>
     /// <param name="fieldName">Field name to validate.</param>
     /// <returns>Expression compatible with <see cref="FieldIdentifier"/> parser.</returns>
-    public static Expression<Func<TValue>> CreateValidationGetterExpression<TItem, TValue>( TItem item, string fieldName )
+    public static Expression<Func<TValue>> CreateValidationGetterExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem, TValue>( TItem item, string fieldName )
     {
-        var parameter = Expression.Parameter( typeof( TItem ), "item" );
-        var property = ExpressionCompiler.GetPropertyOrFieldExpression( parameter, fieldName );
+        var property = MemberExpressionCompiler.GetItemMemberExpression<TItem>( fieldName, out _ );
         var path = fieldName.Split( '.' );
 
         //TODO : Couldn't this be done with an expression?
@@ -453,19 +477,21 @@ public static class ExpressionCompiler
     /// <param name="item">Item that has the requested field name.</param>
     /// <param name="propertyOrFieldName">Item field name.</param>
     /// <returns>Returns the requested field if it exists.</returns>
+    [RequiresUnreferencedCode( MemberExpressionCompiler.TrimmingMessage )]
     public static Expression GetSafePropertyOrFieldExpression( Expression item, string propertyOrFieldName )
         => MemberExpressionCompiler.GetSafePropertyOrFieldExpression( item, propertyOrFieldName );
 
     /// <summary>
     /// Returns property or field expression.
     /// </summary>
+    [RequiresUnreferencedCode( MemberExpressionCompiler.TrimmingMessage )]
     public static MemberExpression GetPropertyOrFieldExpression( Expression item, string propertyOrFieldName )
         => MemberExpressionCompiler.GetPropertyOrFieldExpression( item, propertyOrFieldName );
 
     /// <summary>
     /// Compiles the expression into an executable delegate.
     /// </summary>
-    public static Expression<Func<TItem, object>> CreateValueGetterExpression<TItem>( string fieldName )
+    public static Expression<Func<TItem, object>> CreateValueGetterExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( string fieldName )
         => MemberExpressionCompiler.CreateValueGetterExpression<TItem>( fieldName );
 
     /// <summary>
@@ -482,17 +508,22 @@ public static class ExpressionCompiler
             return getter;
         }
 
-        var value = underlyingType is null ? property : Expression.Property( property, nameof( Nullable<DateTime>.Value ) );
-        Expression date = Expression.Convert( Expression.Property( value, nameof( DateTime.Date ) ), typeof( object ) );
+        var dateType = valueType == typeof( DateTime ) ? typeof( DateTime ) : typeof( DateTimeOffset );
+        var nullableType = valueType == typeof( DateTime ) ? typeof( DateTime? ) : typeof( DateTimeOffset? );
+        var value = underlyingType is null ? property : Expression.Property( property, nullableType.GetProperty( nameof( Nullable<DateTime>.Value ) ) );
+        Expression date = Expression.Convert( Expression.Property( value, dateType.GetProperty( nameof( DateTime.Date ) ) ), typeof( object ) );
 
         if ( underlyingType is not null )
         {
-            date = Expression.Condition( Expression.Property( property, nameof( Nullable<DateTime>.HasValue ) ), date, Expression.Constant( null, typeof( object ) ) );
+            date = Expression.Condition( Expression.Property( property, nullableType.GetProperty( nameof( Nullable<DateTime>.HasValue ) ) ), date, Expression.Constant( null, typeof( object ) ) );
         }
 
         return Expression.Lambda<Func<TItem, object>>( date, getter.Parameters );
     }
 
+    [DynamicDependency( nameof( Nullable<int>.HasValue ), typeof( Nullable<> ) )]
+    [DynamicDependency( nameof( Nullable<int>.Value ), typeof( Nullable<> ) )]
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "Nullable<T>.HasValue and Value are explicitly preserved. Custom reference types used by this conversion must preserve their corresponding accessors." )]
     private static Expression ConvertToStringExpression( Expression property )
     {
         Expression convert;
@@ -586,12 +617,11 @@ public static class ExpressionCompiler
     /// <param name="sourceProperty"></param>
     /// <param name="searchValue"></param>
     /// <returns></returns>
-    public static Expression<Func<TItem, bool>> GetWhereContainsExpression<TItem>(
+    public static Expression<Func<TItem, bool>> GetWhereContainsExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>(
                              string sourceProperty,
                              string searchValue )
     {
-        var sourceParameterExpression = GetParameterExpression<TItem>();
-        var sourcePropertyExpression = GetPropertyOrFieldExpression( sourceParameterExpression, sourceProperty );
+        var sourcePropertyExpression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var sourceParameterExpression );
 
         Expression convertSourcePropertyExpression = ConvertToStringExpression( sourcePropertyExpression );
         Expression body = ContainsExpression( convertSourcePropertyExpression, searchValue );
@@ -605,12 +635,11 @@ public static class ExpressionCompiler
     /// <param name="sourceProperty"></param>
     /// <param name="searchValue"></param>
     /// <returns></returns>
-    public static Expression<Func<TItem, bool>> GetWhereStartsWithExpression<TItem>(
+    public static Expression<Func<TItem, bool>> GetWhereStartsWithExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>(
                          string sourceProperty,
                          string searchValue )
     {
-        var sourceParameterExpression = GetParameterExpression<TItem>();
-        var sourcePropertyExpression = GetPropertyOrFieldExpression( sourceParameterExpression, sourceProperty );
+        var sourcePropertyExpression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var sourceParameterExpression );
 
         Expression convertSourcePropertyExpression = ConvertToStringExpression( sourcePropertyExpression );
         Expression body = StartsWithExpression( convertSourcePropertyExpression, searchValue );
@@ -624,12 +653,11 @@ public static class ExpressionCompiler
     /// <param name="sourceProperty"></param>
     /// <param name="searchValue"></param>
     /// <returns></returns>
-    public static Expression<Func<TItem, bool>> GetWhereEndsWithExpression<TItem>(
+    public static Expression<Func<TItem, bool>> GetWhereEndsWithExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>(
                          string sourceProperty,
                          string searchValue )
     {
-        var sourceParameterExpression = GetParameterExpression<TItem>();
-        var sourcePropertyExpression = GetPropertyOrFieldExpression( sourceParameterExpression, sourceProperty );
+        var sourcePropertyExpression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var sourceParameterExpression );
 
         Expression convertSourcePropertyExpression = ConvertToStringExpression( sourcePropertyExpression );
         Expression body = EndsWithExpression( convertSourcePropertyExpression, searchValue );
@@ -643,12 +671,11 @@ public static class ExpressionCompiler
     /// <param name="sourceProperty"></param>
     /// <param name="searchValue"></param>
     /// <returns></returns>
-    public static Expression<Func<TItem, bool>> GetWhereEqualsExpression<TItem>(
+    public static Expression<Func<TItem, bool>> GetWhereEqualsExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>(
                      string sourceProperty,
                      string searchValue )
     {
-        var sourceParameterExpression = GetParameterExpression<TItem>();
-        var sourcePropertyExpression = GetPropertyOrFieldExpression( sourceParameterExpression, sourceProperty );
+        var sourcePropertyExpression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var sourceParameterExpression );
 
         Expression convertSourcePropertyExpression = ConvertToStringExpression( sourcePropertyExpression );
         Expression body = EqualsWithExpression( convertSourcePropertyExpression, searchValue );
@@ -662,12 +689,11 @@ public static class ExpressionCompiler
     /// <param name="sourceProperty"></param>
     /// <param name="searchValue"></param>
     /// <returns></returns>
-    public static Expression<Func<TItem, bool>> GetWhereNotEqualsExpression<TItem>(
+    public static Expression<Func<TItem, bool>> GetWhereNotEqualsExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>(
                  string sourceProperty,
                  string searchValue )
     {
-        var sourceParameterExpression = GetParameterExpression<TItem>();
-        var sourcePropertyExpression = GetPropertyOrFieldExpression( sourceParameterExpression, sourceProperty );
+        var sourcePropertyExpression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var sourceParameterExpression );
 
         Expression convertSourcePropertyExpression = ConvertToStringExpression( sourcePropertyExpression );
         Expression body = NotEqualsWithExpression( convertSourcePropertyExpression, searchValue );
@@ -682,12 +708,11 @@ public static class ExpressionCompiler
     /// <param name="sourceProperty"></param>
     /// <param name="searchValue"></param>
     /// <returns></returns>
-    public static Expression<Func<TItem, bool>> GetWhereLessThanExpression<TItem, TValue>(
+    public static Expression<Func<TItem, bool>> GetWhereLessThanExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem, TValue>(
              string sourceProperty,
              TValue searchValue )
     {
-        var sourceParameterExpression = GetParameterExpression<TItem>();
-        var sourcePropertyExpression = GetPropertyOrFieldExpression( sourceParameterExpression, sourceProperty );
+        var sourcePropertyExpression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var sourceParameterExpression );
 
         //Note : Another option, would be to not convert and assume the searchValue is of the same type as the source property?
         var convertSourcePropertyExpression = Expression.Convert( sourcePropertyExpression, typeof( TValue ) );
@@ -702,12 +727,11 @@ public static class ExpressionCompiler
     /// <param name="sourceProperty"></param>
     /// <param name="searchValue"></param>
     /// <returns></returns>
-    public static Expression<Func<TItem, bool>> GetWhereLessThanOrEqualExpression<TItem, TValue>(
+    public static Expression<Func<TItem, bool>> GetWhereLessThanOrEqualExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem, TValue>(
          string sourceProperty,
          TValue searchValue )
     {
-        var sourceParameterExpression = GetParameterExpression<TItem>();
-        var sourcePropertyExpression = GetPropertyOrFieldExpression( sourceParameterExpression, sourceProperty );
+        var sourcePropertyExpression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var sourceParameterExpression );
 
         //Note : Another option, would be to not convert and assume the searchValue is of the same type as the source property?
         var convertSourcePropertyExpression = Expression.Convert( sourcePropertyExpression, typeof( TValue ) );
@@ -722,12 +746,11 @@ public static class ExpressionCompiler
     /// <param name="sourceProperty"></param>
     /// <param name="searchValue"></param>
     /// <returns></returns>
-    public static Expression<Func<TItem, bool>> GetWhereGreaterThanExpression<TItem, TValue>(
+    public static Expression<Func<TItem, bool>> GetWhereGreaterThanExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem, TValue>(
          string sourceProperty,
          TValue searchValue )
     {
-        var sourceParameterExpression = GetParameterExpression<TItem>();
-        var sourcePropertyExpression = GetPropertyOrFieldExpression( sourceParameterExpression, sourceProperty );
+        var sourcePropertyExpression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var sourceParameterExpression );
 
         //Note : Another option, would be to not convert and assume the searchValue is of the same type as the source property?
         var convertSourcePropertyExpression = Expression.Convert( sourcePropertyExpression, typeof( TValue ) );
@@ -742,12 +765,11 @@ public static class ExpressionCompiler
     /// <param name="sourceProperty"></param>
     /// <param name="searchValue"></param>
     /// <returns></returns>
-    public static Expression<Func<TItem, bool>> GetWhereGreaterThanOrEqualExpression<TItem, TValue>(
+    public static Expression<Func<TItem, bool>> GetWhereGreaterThanOrEqualExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem, TValue>(
          string sourceProperty,
          TValue searchValue )
     {
-        var sourceParameterExpression = GetParameterExpression<TItem>();
-        var sourcePropertyExpression = GetPropertyOrFieldExpression( sourceParameterExpression, sourceProperty );
+        var sourcePropertyExpression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var sourceParameterExpression );
 
         //Note : Another option, would be to not convert and assume the searchValue is of the same type as the source property?
         var convertSourcePropertyExpression = Expression.Convert( sourcePropertyExpression, typeof( TValue ) );
@@ -763,13 +785,12 @@ public static class ExpressionCompiler
     /// <param name="searchValue1"></param>
     /// <param name="searchValue2"></param>
     /// <returns></returns>
-    public static Expression<Func<TItem, bool>> GetWhereBetweenExpression<TItem, TValue>(
+    public static Expression<Func<TItem, bool>> GetWhereBetweenExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem, TValue>(
      string sourceProperty,
      TValue searchValue1,
      TValue searchValue2 )
     {
-        var sourceParameterExpression = GetParameterExpression<TItem>();
-        var sourcePropertyExpression = GetPropertyOrFieldExpression( sourceParameterExpression, sourceProperty );
+        var sourcePropertyExpression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var sourceParameterExpression );
 
         //Note : Another option, would be to not convert and assume the searchValue is of the same type as the source property?
         var convertSourcePropertyExpression = Expression.Convert( sourcePropertyExpression, typeof( TValue ) );
@@ -784,14 +805,18 @@ public static class ExpressionCompiler
     /// <summary>
     /// Builds a date-only comparison with a null guard for nullable date fields.
     /// </summary>
-    private static Expression<Func<TItem, bool>> GetWhereDateOnlyExpression<TItem>( string sourceProperty, object searchValue, DataGridColumnFilterMethod filterMethod )
+    private static Expression<Func<TItem, bool>> GetWhereDateOnlyExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( string sourceProperty, object searchValue, DataGridColumnFilterMethod filterMethod )
     {
-        var parameter = GetParameterExpression<TItem>();
-        var property = GetPropertyOrFieldExpression( parameter, sourceProperty );
+        var property = MemberExpressionCompiler.GetItemMemberExpression<TItem>( sourceProperty, out var parameter );
         var underlyingType = Nullable.GetUnderlyingType( property.Type );
         var valueType = underlyingType ?? property.Type;
-        var value = underlyingType is null ? property : Expression.Property( property, nameof( Nullable<DateTime>.Value ) );
-        var date = valueType == typeof( DateOnly ) ? value : Expression.Property( value, nameof( DateTime.Date ) );
+        var dateType = valueType == typeof( DateTimeOffset ) ? typeof( DateTimeOffset ) : typeof( DateTime );
+        var nullableType = valueType == typeof( DateOnly )
+            ? typeof( DateOnly? )
+            : valueType == typeof( DateTimeOffset ) ? typeof( DateTimeOffset? ) : typeof( DateTime? );
+
+        var value = underlyingType is null ? property : Expression.Property( property, nullableType.GetProperty( nameof( Nullable<DateTime>.Value ) ) );
+        var date = valueType == typeof( DateOnly ) ? value : Expression.Property( value, dateType.GetProperty( nameof( DateTime.Date ) ) );
 
         if ( filterMethod == DataGridColumnFilterMethod.Between
             && ( searchValue is not object[] range || range.Length < 2 ) )
@@ -838,7 +863,7 @@ public static class ExpressionCompiler
 
         if ( underlyingType is not null )
         {
-            comparison = Expression.AndAlso( Expression.Property( property, nameof( Nullable<DateTime>.HasValue ) ), comparison );
+            comparison = Expression.AndAlso( Expression.Property( property, nullableType.GetProperty( nameof( Nullable<DateTime>.HasValue ) ) ), comparison );
         }
 
         return Expression.Lambda<Func<TItem, bool>>( comparison, parameter );
@@ -856,8 +881,5 @@ public static class ExpressionCompiler
 
         return type.IsGenericType && type.GetGenericTypeDefinition() == typeof( Nullable<> );
     }
-
-    private static ParameterExpression GetParameterExpression<TItem>()
-        => Expression.Parameter( typeof( TItem ), "item" );
 
 }

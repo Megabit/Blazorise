@@ -40,6 +40,7 @@ public static class RecursiveObjectActivator
         return obj;
     }
 
+    [RequiresUnreferencedCode( "Recursive activation requires the public properties and constructors of nested runtime types to be preserved." )]
     private static void CreateInstanceRecursive( object currObjInstance, PropertyInfo[] properties, (Type previousParentType, Type parentType) typeTracker, int depthLevel = 0, int circularReferenceLevel = 0 )
     {
         //Possible object cycle detected
@@ -72,7 +73,7 @@ public static class RecursiveObjectActivator
         }
     }
 
-    private static object Instantiate( Type type )
+    private static object Instantiate( [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.NonPublicConstructors )] Type type )
     {
         return System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject( type );
     }

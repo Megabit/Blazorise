@@ -38,8 +38,7 @@
             && SelectedCustomElementPlugin?.PropertiesComponentType is not null )
         {
             <PropertyGridGroup Title="@(SelectedCustomElementPlugin.Descriptor.PropertiesGroupName ?? SelectedCustomElementPlugin.Descriptor.DisplayName)">
-                <DynamicComponent Type="@SelectedCustomElementPlugin.PropertiesComponentType"
-                                  Parameters="@GetCustomPropertiesParameters()" />
+                @ReportComponentRenderer.Render( SelectedCustomElementPlugin.PropertiesComponentType, GetCustomPropertiesParameters() )
             </PropertyGridGroup>
         }
 

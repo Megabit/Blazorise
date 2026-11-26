@@ -203,8 +203,18 @@ public partial class Routes
     {
         if ( firstRender )
         {
-            var theme = await JSRuntime.InvokeAsync<string>( "blazoriseDocs.theme.getStoredTheme" );
-            var systemIsDarkMode = await JSRuntime.InvokeAsync<bool>( "blazoriseDocs.theme.isSystemDark" );
+            string theme;
+            bool systemIsDarkMode;
+
+            try
+            {
+                theme = await JSRuntime.InvokeAsync<string>( "blazoriseDocs.theme.getStoredTheme" );
+                systemIsDarkMode = await JSRuntime.InvokeAsync<bool>( "blazoriseDocs.theme.isSystemDark" );
+            }
+            catch ( JSDisconnectedException )
+            {
+                return;
+            }
 
             jsReady = true;
 
@@ -224,7 +234,14 @@ public partial class Routes
         if ( !jsReady )
             return;
 
-        await JSRuntime.InvokeVoidAsync( "blazoriseDocs.theme.save", theme, ThemeService.SystemIsDarkMode );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "blazoriseDocs.theme.save", theme, ThemeService.SystemIsDarkMode );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
 
         await InvokeAsync( StateHasChanged );
     }

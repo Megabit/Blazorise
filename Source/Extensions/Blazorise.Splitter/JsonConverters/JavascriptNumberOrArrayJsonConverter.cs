@@ -1,8 +1,11 @@
-﻿using System;
+﻿#region Using directives
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
+#endregion
 
 namespace Blazorise.Splitter;
 
@@ -26,14 +29,14 @@ public class JavascriptNumberOrArrayJsonConverter : JsonConverter<JavascriptNumb
                     if ( reader.TokenType == JsonTokenType.EndArray )
                         break;
 
-                    list.Add( JsonSerializer.Deserialize<JavascriptNumber>( ref reader, options )! );
+                    list.Add( JsonSerializer.Deserialize( ref reader, (JsonTypeInfo<JavascriptNumber>)options.GetTypeInfo( typeof( JavascriptNumber ) ) )! );
                 }
 
                 return new JavascriptNumberOrArray( list );
             default:
                 return new List<JavascriptNumber>
                 {
-                    JsonSerializer.Deserialize<JavascriptNumber>( ref reader, options )!
+                    JsonSerializer.Deserialize( ref reader, (JsonTypeInfo<JavascriptNumber>)options.GetTypeInfo( typeof( JavascriptNumber ) ) )!
                 };
         }
     }
@@ -42,13 +45,13 @@ public class JavascriptNumberOrArrayJsonConverter : JsonConverter<JavascriptNumb
     public override void Write( Utf8JsonWriter writer, JavascriptNumberOrArray value, JsonSerializerOptions options )
     {
         if ( value.Values.Count == 1 )
-            JsonSerializer.Serialize( writer, value.Values.First(), options );
+            JsonSerializer.Serialize( writer, value.Values.First(), options.GetTypeInfo( typeof( JavascriptNumber ) ) );
         else
         {
             writer.WriteStartArray();
 
             foreach ( JavascriptNumber number in value.Values )
-                JsonSerializer.Serialize( writer, number, options );
+                JsonSerializer.Serialize( writer, number, options.GetTypeInfo( typeof( JavascriptNumber ) ) );
 
             writer.WriteEndArray();
         }

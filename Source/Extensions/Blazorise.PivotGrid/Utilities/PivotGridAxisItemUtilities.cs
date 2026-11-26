@@ -1,5 +1,6 @@
 #region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 #endregion
 
@@ -7,7 +8,7 @@ namespace Blazorise.PivotGrid.Utilities;
 
 internal static class PivotGridAxisItemUtilities
 {
-    internal static bool CanToggleExpansion<TItem>( PivotGridAxisItem<TItem> axisItem, IReadOnlyList<PivotGridFieldInfo<TItem>> axisFields )
+    internal static bool CanToggleExpansion<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( PivotGridAxisItem<TItem> axisItem, IReadOnlyList<PivotGridFieldInfo<TItem>> axisFields )
         => axisItem is not null
             && axisFields is not null
             && axisItem.IsTotal

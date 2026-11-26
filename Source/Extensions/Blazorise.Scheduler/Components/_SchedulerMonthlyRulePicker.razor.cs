@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,7 +15,11 @@ namespace Blazorise.Scheduler.Components;
 /// either by specific day of the month or by week and weekday.
 /// </summary>
 /// <typeparam name="TItem">The type of the scheduler item.</typeparam>
-public partial class _SchedulerMonthlyRulePicker<TItem> : RadioGroup<string>, IDisposable
+public partial class _SchedulerMonthlyRulePicker<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : RadioGroup<string>, IDisposable
 {
     #region Members
 

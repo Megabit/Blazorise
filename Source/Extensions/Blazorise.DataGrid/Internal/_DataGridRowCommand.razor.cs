@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using System.Threading.Tasks;
 using Blazorise.Localization;
@@ -11,7 +12,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports base data grid row command rendering and interaction in a DataGrid.
 /// </summary>
-public abstract class _BaseDataGridRowCommand<TItem> : ComponentBase, IDisposable
+public partial class _DataGridRowCommand<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase, IDisposable
 {
     /// <summary>
     /// Default flex behavior for command content.

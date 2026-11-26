@@ -92,9 +92,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Initialize<TItem, TOptions>( DotNetObjectReference<ChartAdapter> dotNetObjectReference, object eventOptions, ElementReference canvasRef, string canvasId, ChartType type, ChartData<TItem> data, TOptions options, string dataJsonString, string optionsJsonString, object optionsObject, IReadOnlyList<string> pluginNames )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "initialize",
+        await InvokeVoidAsync( "initialize",
             dotNetObjectReference,
             eventOptions,
             canvasRef,
@@ -113,9 +111,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask ChangeType( ElementReference canvasRef, string canvasId, ChartType type )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "changeChartType",
+        await InvokeVoidAsync( "changeChartType",
             canvasRef,
             canvasId,
             ToChartTypeString( type ) );
@@ -126,9 +122,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Destroy( ElementReference canvasRef, string canvasId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "destroy", canvasRef, canvasId );
+        await InvokeVoidAsync( "destroy", canvasRef, canvasId );
     }
 
     /// <summary>
@@ -136,9 +130,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask SetOptions<TOptions>( string canvasId, TOptions options, string optionsJsonString, object optionsObject )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "setOptions", canvasId, options, optionsJsonString, optionsObject );
+        await InvokeVoidAsync( "setOptions", canvasId, options, optionsJsonString, optionsObject );
     }
 
     /// <summary>
@@ -146,9 +138,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Update( string canvasId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "update", canvasId );
+        await InvokeVoidAsync( "update", canvasId );
     }
 
     /// <summary>
@@ -156,9 +146,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Clear( string canvasId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "clear", canvasId );
+        await InvokeVoidAsync( "clear", canvasId );
     }
 
     /// <summary>
@@ -166,9 +154,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask AddLabel( string canvasId, IReadOnlyCollection<object> newLabels )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "addLabel", canvasId, newLabels );
+        await InvokeVoidAsync( "addLabel", canvasId, newLabels );
     }
 
     /// <summary>
@@ -176,9 +162,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask AddDataSet( string canvasId, IReadOnlyCollection<object> newDataSet )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "addDataset", canvasId, ToChartDataSet( newDataSet ) );
+        await InvokeVoidAsync( "addDataset", canvasId, ToChartDataSet( newDataSet ) );
     }
 
     /// <summary>
@@ -186,9 +170,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask RemoveDataSet( string canvasId, int dataSetIndex )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "removeDataset", canvasId, dataSetIndex );
+        await InvokeVoidAsync( "removeDataset", canvasId, dataSetIndex );
     }
 
     /// <summary>
@@ -196,9 +178,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask AddDatasetsAndUpdate( string canvasId, IReadOnlyCollection<object> newDataSet )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "addDatasetsAndUpdate", canvasId, ToChartDataSet( newDataSet ) );
+        await InvokeVoidAsync( "addDatasetsAndUpdate", canvasId, ToChartDataSet( newDataSet ) );
     }
 
     /// <summary>
@@ -206,9 +186,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask AddLabelsDatasetsAndUpdate( string canvasId, IReadOnlyCollection<object> newLabels, IReadOnlyCollection<object> newDataSet )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "addLabelsDatasetsAndUpdate", canvasId, newLabels, ToChartDataSet( newDataSet ) );
+        await InvokeVoidAsync( "addLabelsDatasetsAndUpdate", canvasId, newLabels, ToChartDataSet( newDataSet ) );
     }
 
     /// <summary>
@@ -216,9 +194,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask SetData<TItem>( string canvasId, int dataSetIndex, IReadOnlyCollection<TItem> newData )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "setData", canvasId, dataSetIndex, newData );
+        await InvokeVoidAsync( "setData", canvasId, dataSetIndex, newData );
     }
 
     /// <summary>
@@ -226,9 +202,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask AddData<TItem>( string canvasId, int dataSetIndex, IReadOnlyCollection<TItem> newData )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "addData", canvasId, dataSetIndex, newData );
+        await InvokeVoidAsync( "addData", canvasId, dataSetIndex, newData );
     }
 
     /// <summary>
@@ -236,9 +210,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask ShiftLabel( string canvasId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "shiftLabel", canvasId );
+        await InvokeVoidAsync( "shiftLabel", canvasId );
     }
 
     /// <summary>
@@ -246,9 +218,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask ShiftData( string canvasId, int dataSetIndex )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "shiftData", canvasId, dataSetIndex );
+        await InvokeVoidAsync( "shiftData", canvasId, dataSetIndex );
     }
 
     /// <summary>
@@ -256,9 +226,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask PopLabel( string canvasId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "popLabel", canvasId );
+        await InvokeVoidAsync( "popLabel", canvasId );
     }
 
     /// <summary>
@@ -266,9 +234,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask PopData( string canvasId, int dataSetIndex )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "popData", canvasId, dataSetIndex );
+        await InvokeVoidAsync( "popData", canvasId, dataSetIndex );
     }
 
     /// <summary>
@@ -276,9 +242,7 @@ public class JSChartModule : BaseJSModule,
     /// </summary>
     public virtual async ValueTask Resize( string canvasId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "resize", canvasId );
+        await InvokeVoidAsync( "resize", canvasId );
     }
 
     /// <summary>

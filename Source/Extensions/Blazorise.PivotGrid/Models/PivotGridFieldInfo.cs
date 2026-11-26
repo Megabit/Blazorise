@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.PivotGrid.Utilities;
 using Blazorise.Utilities;
 using Microsoft.AspNetCore.Components;
@@ -11,7 +12,7 @@ namespace Blazorise.PivotGrid;
 /// Holds information about a PivotGrid result field without requiring a Blazor component instance.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class PivotGridFieldInfo<TItem>
+public class PivotGridFieldInfo<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>
 {
     #region Members
 

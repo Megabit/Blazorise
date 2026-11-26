@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Localization;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -10,7 +11,9 @@ namespace Blazorise.PivotGrid.Components;
 /// Internal PivotGrid toolbar renderer.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public partial class _PivotGridToolbar<TItem> : IDisposable
+public partial class _PivotGridToolbar<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields )] TItem> : IDisposable
 {
     #region Methods
 

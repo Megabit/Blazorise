@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -10,7 +11,11 @@ namespace Blazorise.Scheduler.Components;
 /// displaying the time slots for a single day.
 /// </summary>
 /// <typeparam name="TItem">The type of the scheduler item.</typeparam>
-public partial class _SchedulerDayView<TItem>
+public partial class _SchedulerDayView<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     #region Methods
 

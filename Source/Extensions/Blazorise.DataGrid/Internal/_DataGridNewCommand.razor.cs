@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Localization;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -9,7 +10,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports base data grid new command behavior in DataGrid components.
 /// </summary>
-public abstract class _BaseDataGridNewCommand<TItem> : ComponentBase, IDisposable
+public partial class _DataGridNewCommand<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase, IDisposable
 {
     /// <inheritdoc />
     protected override void OnInitialized()

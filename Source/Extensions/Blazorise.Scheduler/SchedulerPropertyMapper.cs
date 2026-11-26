@@ -1,6 +1,7 @@
 ﻿#region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Blazorise.Scheduler.Utilities;
 #endregion
 
@@ -10,7 +11,11 @@ namespace Blazorise.Scheduler;
 /// Maps properties of a scheduler item, allowing retrieval and modification of various attributes like title, description, and dates.
 /// </summary>
 /// <typeparam name="TItem">Represents the type of the items being scheduled, enabling flexible property mapping for different item types.</typeparam>
-public class SchedulerPropertyMapper<TItem>
+public class SchedulerPropertyMapper<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     private Func<TItem, object> getIdFunc;
     private Action<TItem, object> setIdFunc;

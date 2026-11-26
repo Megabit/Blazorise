@@ -3,6 +3,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using Blazorise.Extensions;
@@ -32,6 +33,10 @@ public interface IEditContextValidator
 /// <summary>
 /// Default Blazorise implementation of <see cref="IEditContextValidator"/>.
 /// </summary>
+/// <remarks>
+/// In trimmed apps, preserve validated public properties, their validation and display attributes,
+/// and any members those attributes access. Include nested and derived model types.
+/// </remarks>
 public class EditContextValidator : IEditContextValidator
 {
     #region Members
@@ -92,6 +97,7 @@ public class EditContextValidator : IEditContextValidator
     #region Methods
 
     /// <inheritdoc/>
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "As with Blazor's DataAnnotations validator, callers must preserve validation model metadata and members used by validation and display attributes, as documented on EditContextValidator." )]
     public virtual void ValidateField( EditContext editContext, ValidationMessageStore messages, in FieldIdentifier fieldIdentifier, Func<string, IEnumerable<string>, string> messageLocalizer )
     {
         if ( TryGetValidatableProperty( fieldIdentifier, out var validationPropertyInfo, messageLocalizer is not null ) )
@@ -173,6 +179,7 @@ public class EditContextValidator : IEditContextValidator
     /// <param name="validationPropertyInfo">When this method returns it will return the information for the found property.</param>
     /// <param name="forLocalization">True if method should also handle localization.</param>
     /// <returns>True if property is found.</returns>
+    [UnconditionalSuppressMessage( "Trimming", "IL2080", Justification = "As with Blazor's DataAnnotations validator, callers must preserve the validated public properties of runtime model types, as documented on EditContextValidator." )]
     protected virtual bool TryGetValidatableProperty( in FieldIdentifier fieldIdentifier, out ValidationPropertyInfo validationPropertyInfo, bool forLocalization )
     {
         validationPropertyInfo = null;

@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 #endregion
@@ -8,7 +9,12 @@ namespace Blazorise.DataGrid.Internal;
 /// <summary>
 /// Supports base data grid multi select all behavior in DataGrid components.
 /// </summary>
-public abstract class _BaseDataGridMultiSelectAll<TItem> : ComponentBase
+public partial class _DataGridMultiSelectAll<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase
 {
     #region Methods
 

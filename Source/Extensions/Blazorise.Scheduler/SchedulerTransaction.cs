@@ -1,7 +1,7 @@
 ﻿#region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
-using Blazorise.DeepCloner;
 #endregion
 
 namespace Blazorise.Scheduler;
@@ -10,7 +10,11 @@ namespace Blazorise.Scheduler;
 /// Represents a base transactional context for scheduler operations (dragging, selecting, etc.).
 /// </summary>
 /// <typeparam name="TItem">The type of the scheduler item.</typeparam>
-public abstract class SchedulerTransaction<TItem>
+public abstract class SchedulerTransaction<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     #region Members
 
@@ -36,7 +40,7 @@ public abstract class SchedulerTransaction<TItem>
         this.scheduler = scheduler;
 
         OriginalItem = item;
-        Item = item.DeepClone();
+        Item = scheduler.CloneItem( item );
         Section = section;
     }
 
@@ -103,7 +107,7 @@ public abstract class SchedulerTransaction<TItem>
     /// <returns>Returns a Task representing the asynchronous rollback operation.</returns>
     protected virtual Task RollbackImpl()
     {
-        Item = OriginalItem.DeepClone();
+        Item = scheduler.CloneItem( OriginalItem );
 
         return Task.CompletedTask;
     }

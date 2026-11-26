@@ -141,11 +141,28 @@ public partial class LottieAnimation : BaseComponent, IAsyncDisposable
     /// </summary>
     protected async ValueTask DisposeAnimation()
     {
-        if ( JSAnimationReference != null )
+        var animationReference = JSAnimationReference;
+
+        if ( animationReference is null )
         {
-            await JSAnimationReference.InvokeVoidAsync( "destroy" );
-            await JSAnimationReference.DisposeAsync();
-            JSAnimationReference = null;
+            return;
+        }
+
+        JSAnimationReference = null;
+
+        try
+        {
+            await animationReference.InvokeVoidAsync( "destroy" );
+        }
+        catch ( JSDisconnectedException )
+        {
+        }
+        catch ( TaskCanceledException )
+        {
+        }
+        finally
+        {
+            await animationReference.SafeDisposeAsync();
         }
     }
 
@@ -173,7 +190,13 @@ public partial class LottieAnimation : BaseComponent, IAsyncDisposable
     /// </summary>
     protected virtual async Task SynchronizeDirection()
     {
-        await JSAnimationReference.InvokeVoidAsync( "setDirection", Direction );
+        try
+        {
+            await JSAnimationReference.InvokeVoidAsync( "setDirection", Direction );
+        }
+        catch ( JSDisconnectedException )
+        {
+        }
     }
 
     /// <summary>
@@ -181,7 +204,13 @@ public partial class LottieAnimation : BaseComponent, IAsyncDisposable
     /// </summary>
     protected virtual async Task SynchronizeSpeed()
     {
-        await JSAnimationReference.InvokeVoidAsync( "setSpeed", Speed );
+        try
+        {
+            await JSAnimationReference.InvokeVoidAsync( "setSpeed", Speed );
+        }
+        catch ( JSDisconnectedException )
+        {
+        }
     }
 
     /// <summary>
@@ -189,7 +218,13 @@ public partial class LottieAnimation : BaseComponent, IAsyncDisposable
     /// </summary>
     protected virtual async Task SynchronizeLoop()
     {
-        await JSAnimationReference.InvokeVoidAsync( "setLoop", Loop );
+        try
+        {
+            await JSAnimationReference.InvokeVoidAsync( "setLoop", Loop );
+        }
+        catch ( JSDisconnectedException )
+        {
+        }
     }
 
     /// <summary>
@@ -197,16 +232,22 @@ public partial class LottieAnimation : BaseComponent, IAsyncDisposable
     /// </summary>
     protected virtual async Task SynchronizeCurrentFrame()
     {
-        if ( Paused )
+        try
         {
-            await JSAnimationReference.InvokeVoidAsync( "goToAndStop", CurrentFrame, true );
-        }
-        else
-        {
-            await JSAnimationReference.InvokeVoidAsync( "goToAndPlay", CurrentFrame, true );
-        }
+            if ( Paused )
+            {
+                await JSAnimationReference.InvokeVoidAsync( "goToAndStop", CurrentFrame, true );
+            }
+            else
+            {
+                await JSAnimationReference.InvokeVoidAsync( "goToAndPlay", CurrentFrame, true );
+            }
 
-        frameSyncRequired = false;
+            frameSyncRequired = false;
+        }
+        catch ( JSDisconnectedException )
+        {
+        }
     }
 
     /// <summary>
@@ -214,13 +255,19 @@ public partial class LottieAnimation : BaseComponent, IAsyncDisposable
     /// </summary>
     protected virtual async Task SynchronizePaused()
     {
-        if ( Paused )
+        try
         {
-            await JSAnimationReference.InvokeVoidAsync( "pause" );
+            if ( Paused )
+            {
+                await JSAnimationReference.InvokeVoidAsync( "pause" );
+            }
+            else
+            {
+                await JSAnimationReference.InvokeVoidAsync( "play" );
+            }
         }
-        else
+        catch ( JSDisconnectedException )
         {
-            await JSAnimationReference.InvokeVoidAsync( "play" );
         }
     }
 
@@ -231,7 +278,13 @@ public partial class LottieAnimation : BaseComponent, IAsyncDisposable
     /// </summary>
     protected virtual async Task SynchronizeSendCurrentFrame()
     {
-        await JSAnimationReference.InvokeVoidAsync( "setSendCurrentFrame", CurrentFrameChanged.HasDelegate );
+        try
+        {
+            await JSAnimationReference.InvokeVoidAsync( "setSendCurrentFrame", CurrentFrameChanged.HasDelegate );
+        }
+        catch ( JSDisconnectedException )
+        {
+        }
     }
 
     #region Event Notifiers

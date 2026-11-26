@@ -1,21 +1,20 @@
 #region Using directives
 using System;
-using System.Linq.Expressions;
+using System.Diagnostics.CodeAnalysis;
 #endregion
 
 namespace Blazorise.PivotGrid.Utilities;
 
 internal static class PivotGridFieldUtilities
 {
-    internal static Type GetFieldValueType<TItem>( string fieldName )
+    internal static Type GetFieldValueType<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( string fieldName )
     {
         if ( string.IsNullOrWhiteSpace( fieldName ) )
             return typeof( object );
 
         try
         {
-            ParameterExpression item = Expression.Parameter( typeof( TItem ), "item" );
-            Expression expression = PivotGridExpressionCompiler.GetSafePropertyOrFieldExpression( item, fieldName );
+            var expression = MemberExpressionCompiler.GetItemMemberExpression<TItem>( fieldName, out _ );
 
             return Nullable.GetUnderlyingType( expression.Type ) ?? expression.Type;
         }

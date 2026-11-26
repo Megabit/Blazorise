@@ -1,7 +1,10 @@
-﻿using System;
+﻿#region Using directives
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+#endregion
 
 namespace Blazorise.DeepCloner.Helpers;
 
@@ -30,6 +33,7 @@ internal static class DeepClonerSafeTypes
             KnownTypes.TryAdd( x, true );
     }
 
+    [RequiresUnreferencedCode( "Cloning uses reflection over runtime types. Preserve the instance fields of every type in the cloned object graph, including derived types." )]
     private static bool CanReturnSameType( Type type, HashSet<Type> processingTypes )
     {
         bool isSafe;
@@ -167,6 +171,7 @@ internal static class DeepClonerSafeTypes
         return true;
     }*/
 
+    [RequiresUnreferencedCode( "Cloning uses reflection over runtime types. Preserve the instance fields of every type in the cloned object graph, including derived types." )]
     public static bool CanReturnSameObject( Type type )
     {
         return CanReturnSameType( type, null );

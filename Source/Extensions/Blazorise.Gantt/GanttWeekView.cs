@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -9,7 +10,11 @@ namespace Blazorise.Gantt;
 /// Week view configuration.
 /// </summary>
 /// <typeparam name="TItem">The item type.</typeparam>
-public partial class GanttWeekView<TItem> : BaseGanttView<TItem>
+public partial class GanttWeekView<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseGanttView<TItem>
 {
     /// <summary>
     /// Specifies the first day of the week used for date calculations.

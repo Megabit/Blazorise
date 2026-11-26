@@ -1,8 +1,6 @@
 ﻿#region Using directives
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Reflection;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Blazorise.Shared.Models;
@@ -19,8 +17,8 @@ public class CountryData
 
     private static List<Country> LoadData()
     {
-        Assembly assembly = typeof( EmployeeData ).Assembly;
+        var assembly = typeof( CountryData ).Assembly;
         using var stream = assembly.GetManifestResourceStream( "Blazorise.Shared.Resources.CountryData.json" );
-        return JsonSerializer.Deserialize<List<Country>>( new StreamReader( stream ).ReadToEnd() );
+        return JsonSerializer.Deserialize( stream, SharedDataJsonContext.Default.ListCountry );
     }
 }

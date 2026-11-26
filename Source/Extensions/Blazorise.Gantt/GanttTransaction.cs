@@ -1,7 +1,7 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
-using Blazorise.DeepCloner;
 #endregion
 
 namespace Blazorise.Gantt;
@@ -10,7 +10,11 @@ namespace Blazorise.Gantt;
 /// Represents a base transaction for Gantt chart item operations.
 /// </summary>
 /// <typeparam name="TItem">The item type.</typeparam>
-public abstract class GanttTransaction<TItem>
+public abstract class GanttTransaction<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     #region Members
 
@@ -27,7 +31,7 @@ public abstract class GanttTransaction<TItem>
     {
         Gantt = gantt;
         OriginalItem = item;
-        Item = item.DeepClone();
+        Item = Gantt.CloneItem( item );
     }
 
     #endregion
@@ -100,7 +104,7 @@ public abstract class GanttTransaction<TItem>
     /// </summary>
     protected virtual Task RollbackImpl()
     {
-        Item = OriginalItem.DeepClone();
+        Item = Gantt.CloneItem( OriginalItem );
 
         return Task.CompletedTask;
     }

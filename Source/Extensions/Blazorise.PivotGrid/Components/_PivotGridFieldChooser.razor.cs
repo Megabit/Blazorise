@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Blazorise.Localization;
@@ -14,7 +15,9 @@ namespace Blazorise.PivotGrid.Components;
 /// Internal PivotGrid field chooser modal.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public partial class _PivotGridFieldChooser<TItem> : IDisposable
+public partial class _PivotGridFieldChooser<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields )] TItem> : IDisposable
 {
     #region Members
 

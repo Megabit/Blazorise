@@ -116,7 +116,7 @@ public partial class DropdownList<TItem, TValue> : ComponentBase
         return DisabledItem.Invoke( item );
     }
 
-    private void FilterData( IQueryable<TItem> query )
+    private void FilterData()
     {
         dirtyFilter = false;
 
@@ -126,7 +126,7 @@ public partial class DropdownList<TItem, TValue> : ComponentBase
             return;
         }
 
-        if ( query == null )
+        if ( Data is null )
         {
             filteredData = new List<TItem>();
             return;
@@ -242,7 +242,7 @@ public partial class DropdownList<TItem, TValue> : ComponentBase
         get
         {
             if ( dirtyFilter )
-                FilterData( Data?.AsQueryable() );
+                FilterData();
 
             return filteredData;
         }

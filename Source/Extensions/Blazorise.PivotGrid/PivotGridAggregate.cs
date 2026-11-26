@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using Microsoft.AspNetCore.Components;
@@ -12,7 +13,9 @@ namespace Blazorise.PivotGrid;
 /// Defines an aggregate value in <see cref="PivotGrid{TItem}"/>.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class PivotGridAggregate<TItem> : BasePivotGridField<TItem>
+public class PivotGridAggregate<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields )] TItem> : BasePivotGridField<TItem>
 {
     #region Methods
 

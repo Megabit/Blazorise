@@ -59,15 +59,19 @@
         {
             @if ( VirtualizeManualReadMode )
             {
-                <Virtualize @ref="virtualizeRef" TItem="TItem" Context="item" ItemsProvider="VirtualizeItemsProviderHandler">
-                    @RenderItem( item, FilteredData.IndexOf( item ) )
-                </Virtualize>
+#if NET11_0_OR_GREATER
+                {
+                    <Virtualize @ref="virtualizeRef" TItem="TItem" ItemsProvider="VirtualizeItemsProviderHandler" ItemComparer="@VirtualizeItemComparer" ChildContent="@RenderVirtualizedItem" />
+                }
+#else
+                {
+                    <Virtualize @ref="virtualizeRef" TItem="TItem" ItemsProvider="VirtualizeItemsProviderHandler" ChildContent="@RenderVirtualizedItem" />
+                }
+#endif
             }
             else if ( Virtualize )
             {
-                <Virtualize @ref="virtualizeRef" TItem="TItem" Context="item" Items="@FilteredData">
-                    @RenderItem( item, FilteredData.IndexOf( item ) )
-                </Virtualize>
+                <Virtualize @ref="virtualizeRef" TItem="TItem" Items="@FilteredData" ChildContent="@RenderVirtualizedItem" />
             }
             else
             {
@@ -98,6 +102,8 @@
 </Dropdown>
 @Feedback
 @code {
+    private RenderFragment RenderVirtualizedItem( TItem item ) => RenderItem( item, FilteredData.IndexOf( item ) );
+
     protected RenderFragment RenderItem( TItem item, int itemIndex ) => __builder =>
     {
         var isActiveItem = IsSuggestedActiveItem( item );

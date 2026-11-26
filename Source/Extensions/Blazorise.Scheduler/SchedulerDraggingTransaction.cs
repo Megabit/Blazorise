@@ -1,7 +1,7 @@
 ﻿#region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
-using Blazorise.DeepCloner;
 #endregion
 
 namespace Blazorise.Scheduler;
@@ -10,7 +10,11 @@ namespace Blazorise.Scheduler;
 /// A scheduler transaction representing an item being dragged or edited.
 /// </summary>
 /// <typeparam name="TItem">The type of the scheduler item.</typeparam>
-public class SchedulerDraggingTransaction<TItem> : SchedulerTransaction<TItem>
+public class SchedulerDraggingTransaction<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : SchedulerTransaction<TItem>
 {
     #region Constructors
 
@@ -36,7 +40,7 @@ public class SchedulerDraggingTransaction<TItem> : SchedulerTransaction<TItem>
         var isRecurrenceItem = scheduler.IsRecurrenceItem( Item );
 
         var editItemClone = isRecurrenceItem
-            ? scheduler.GetParentItem( Item ).DeepClone()
+            ? scheduler.CloneItem( scheduler.GetParentItem( Item ) )
             : Item;
 
         if ( isRecurrenceItem && editItemClone is not null )

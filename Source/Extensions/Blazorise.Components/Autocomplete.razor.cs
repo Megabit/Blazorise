@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
@@ -1218,6 +1219,7 @@ public partial class Autocomplete<TItem, TValue>
         DirtyFilter();
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "FilterData uses standard Queryable operators, which preserve their Enumerable counterparts for in-memory queries." )]
     private void FilterData()
     {
         FilterData( Data?.AsQueryable() );
@@ -1249,17 +1251,11 @@ public partial class Autocomplete<TItem, TValue>
             }
             else if ( Filter == AutocompleteFilter.Contains )
             {
-                query = from q in query
-                        let text = GetItemText( q )
-                        where text.IndexOf( FilterSearch, 0, StringComparison.OrdinalIgnoreCase ) >= 0
-                        select q;
+                query = query.Where( q => GetItemText( q ).IndexOf( FilterSearch, 0, StringComparison.OrdinalIgnoreCase ) >= 0 );
             }
             else
             {
-                query = from q in query
-                        let text = GetItemText( q )
-                        where text.StartsWith( FilterSearch, StringComparison.OrdinalIgnoreCase )
-                        select q;
+                query = query.Where( q => GetItemText( q ).StartsWith( FilterSearch, StringComparison.OrdinalIgnoreCase ) );
             }
         }
 
@@ -2172,6 +2168,13 @@ public partial class Autocomplete<TItem, TValue>
     /// Determines whether the Autocomplete will use the Virtualize functionality.
     /// </summary>
     [Parameter] public bool Virtualize { get; set; }
+
+#if NET11_0_OR_GREATER
+    /// <summary>
+    /// Compares virtualized items across provider requests. Supply a key comparer when reloading creates new item instances.
+    /// </summary>
+    [Parameter] public IEqualityComparer<TItem> VirtualizeItemComparer { get; set; } = EqualityComparer<TItem>.Default;
+#endif
 
     /// <summary>
     /// Specifies the total number of items available when data is loaded through <see cref="ReadData"/>.

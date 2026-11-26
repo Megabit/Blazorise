@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.AspNetCore.Components;
@@ -59,7 +60,11 @@ public class JSGanttModule : BaseJSModule,
     /// <typeparam name="TItem">The type of items managed by the Gantt component.</typeparam>
     /// <param name="dotNetObjectReference">A reference to the .NET Gantt object to be initialized. Cannot be null.</param>
     /// <returns>A ValueTask representing the asynchronous initialization operation.</returns>
-    public virtual async ValueTask Initialize<TItem>( DotNetObjectReference<Gantt<TItem>> dotNetObjectReference )
+    public virtual async ValueTask Initialize<
+        [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+            | DynamicallyAccessedMemberTypes.PublicFields
+            | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+            | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>( DotNetObjectReference<Gantt<TItem>> dotNetObjectReference )
     {
         await InvokeSafeVoidAsync( "initialize", dotNetObjectReference, ElementRef, ElementId );
     }

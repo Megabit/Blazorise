@@ -142,8 +142,7 @@
 
                         @if ( plugin?.RendererComponentType is not null )
                         {
-                            <DynamicComponent Type="@plugin.RendererComponentType"
-                                              Parameters="@GetCustomRendererParameters( customElement )" />
+                            @ReportComponentRenderer.Render( plugin.RendererComponentType, GetCustomRendererParameters( customElement ) )
                         }
                         else
                         {

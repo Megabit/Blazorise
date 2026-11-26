@@ -31,9 +31,7 @@ public class JSChartTrendlineModule : BaseJSModule
     /// <returns>Whether the browser plugin accepted the settings.</returns>
     public virtual async ValueTask<bool> AddTrendlineOptions( string canvasId, List<ChartTrendlineData> trendlineData )
     {
-        var moduleInstance = await Module;
-
-        return await moduleInstance.InvokeAsync<bool>( "addTrendlines", canvasId, trendlineData );
+        return await InvokeAsync<bool>( "addTrendlines", canvasId, trendlineData );
     }
 
     /// <inheritdoc/>

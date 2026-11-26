@@ -26,6 +26,6 @@ public class User
     [Required]
     public string Title { get; set; }
 
-    [Range( typeof( bool ), "true", "true", ErrorMessage = "You gotta tick the box!" )]
+    [AllowedValues( true, ErrorMessage = "You gotta tick the box!" )]
     public bool TermsAndConditions { get; set; }
 }

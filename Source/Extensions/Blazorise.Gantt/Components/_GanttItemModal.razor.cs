@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Localization;
 using Blazorise.Gantt.Utilities;
@@ -13,7 +14,11 @@ namespace Blazorise.Gantt.Components;
 /// Internal modal used for item edit and insert operations.
 /// </summary>
 /// <typeparam name="TItem">The item type.</typeparam>
-public partial class _GanttItemModal<TItem> : BaseComponent, IDisposable
+public partial class _GanttItemModal<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : BaseComponent, IDisposable
 {
     #region Members
 

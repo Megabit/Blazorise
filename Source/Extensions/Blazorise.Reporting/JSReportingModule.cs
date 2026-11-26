@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Modules;
 using Microsoft.AspNetCore.Components;
@@ -37,7 +38,7 @@ public class JSReportingModule : BaseJSModule
     /// <param name="startClientY">Initial document pointer Y coordinate.</param>
     /// <param name="pointerId">The starting pointer identifier.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
-    public virtual async ValueTask StartSectionResize<TComponent>( DotNetObjectReference<TComponent> dotNetObjectReference, double startClientY, long pointerId )
+    public virtual async ValueTask StartSectionResize<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] TComponent>( DotNetObjectReference<TComponent> dotNetObjectReference, double startClientY, long pointerId )
         where TComponent : class
     {
         await InvokeSafeVoidAsync( "startSectionResize", dotNetObjectReference, startClientY, pointerId );
@@ -61,7 +62,7 @@ public class JSReportingModule : BaseJSModule
     /// <param name="startClientY">Initial document pointer Y coordinate.</param>
     /// <param name="pointerId">The starting pointer identifier.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
-    public virtual async ValueTask StartElementResize<TComponent>( DotNetObjectReference<TComponent> dotNetObjectReference, double startClientX, double startClientY, long pointerId )
+    public virtual async ValueTask StartElementResize<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] TComponent>( DotNetObjectReference<TComponent> dotNetObjectReference, double startClientX, double startClientY, long pointerId )
         where TComponent : class
     {
         await InvokeSafeVoidAsync( "startElementResize", dotNetObjectReference, startClientX, startClientY, pointerId );
@@ -86,7 +87,7 @@ public class JSReportingModule : BaseJSModule
     /// <param name="startClientY">Initial document pointer Y coordinate.</param>
     /// <param name="pointerId">The starting pointer identifier.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
-    public virtual async ValueTask StartElementDrag<TComponent>( ElementReference pageElement, DotNetObjectReference<TComponent> dotNetObjectReference, double startClientX, double startClientY, long pointerId )
+    public virtual async ValueTask StartElementDrag<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] TComponent>( ElementReference pageElement, DotNetObjectReference<TComponent> dotNetObjectReference, double startClientX, double startClientY, long pointerId )
         where TComponent : class
     {
         await InvokeSafeVoidAsync( "startElementDrag", pageElement, dotNetObjectReference, startClientX, startClientY, pointerId );
@@ -108,7 +109,7 @@ public class JSReportingModule : BaseJSModule
     /// <param name="element">Designer root element that scopes shortcut activation.</param>
     /// <param name="dotNetObjectReference">Component reference that receives shortcut callbacks.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
-    public virtual async ValueTask StartDesignerKeyboardShortcuts<TComponent>( ElementReference element, DotNetObjectReference<TComponent> dotNetObjectReference )
+    public virtual async ValueTask StartDesignerKeyboardShortcuts<[DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicMethods )] TComponent>( ElementReference element, DotNetObjectReference<TComponent> dotNetObjectReference )
         where TComponent : class
     {
         await InvokeSafeVoidAsync( "startDesignerKeyboardShortcuts", element, dotNetObjectReference );

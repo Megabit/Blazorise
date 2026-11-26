@@ -1,5 +1,6 @@
 #region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 #endregion
 
 namespace Blazorise.PivotGrid;
@@ -8,7 +9,7 @@ namespace Blazorise.PivotGrid;
 /// Represents data returned by an external pivot grid data provider.
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
-public class PivotGridDataResult<TItem>
+public class PivotGridDataResult<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>
 {
     /// <summary>
     /// Gets or sets raw data items used by the pivot grid to build the result locally. In virtualized result requests, prefer returning <see cref="Result"/> because partial raw data can produce incomplete aggregates.

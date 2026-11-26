@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 #endregion
 
 namespace Blazorise.Charts.Convertes;
@@ -29,7 +30,7 @@ internal class ChartScalesJsonConverter : JsonConverter<ChartScales>
 
             reader.Read();
 
-            var axis = JsonSerializer.Deserialize<ChartAxis>( ref reader, options );
+            var axis = JsonSerializer.Deserialize( ref reader, (JsonTypeInfo<ChartAxis>)options.GetTypeInfo( typeof( ChartAxis ) ) );
 
             if ( propertyName == "x" )
             {
@@ -58,13 +59,13 @@ internal class ChartScalesJsonConverter : JsonConverter<ChartScales>
         if ( value?.X is not null )
         {
             writer.WritePropertyName( "x" );
-            JsonSerializer.Serialize( writer, value.X, options );
+            JsonSerializer.Serialize( writer, value.X, options.GetTypeInfo( typeof( ChartAxis ) ) );
         }
 
         if ( value?.Y is not null )
         {
             writer.WritePropertyName( "y" );
-            JsonSerializer.Serialize( writer, value.Y, options );
+            JsonSerializer.Serialize( writer, value.Y, options.GetTypeInfo( typeof( ChartAxis ) ) );
         }
 
         if ( value?.AdditionalAxes is not null )
@@ -75,7 +76,7 @@ internal class ChartScalesJsonConverter : JsonConverter<ChartScales>
                     continue;
 
                 writer.WritePropertyName( axisName );
-                JsonSerializer.Serialize( writer, axis, options );
+                JsonSerializer.Serialize( writer, axis, options.GetTypeInfo( typeof( ChartAxis ) ) );
             }
         }
 

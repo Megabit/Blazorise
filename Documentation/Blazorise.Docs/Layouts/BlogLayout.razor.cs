@@ -27,7 +27,14 @@ public partial class BlogLayout
 
     private async void OnLocationChanged( object sender, LocationChangedEventArgs e )
     {
-        await JSRuntime.InvokeVoidAsync( "blazoriseDocs.navigation.scrollToTop" );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "blazoriseDocs.navigation.scrollToTop" );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
     }
 
     protected override void Dispose( bool disposing )

@@ -34,9 +34,7 @@ public class JSDataGridModule : BaseJSModule
     /// </summary>
     public virtual async ValueTask Initialize( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "initialize", elementRef, elementId );
+        await InvokeVoidAsync( "initialize", elementRef, elementId );
     }
 
     /// <inheritdoc/>
@@ -53,9 +51,7 @@ public class JSDataGridModule : BaseJSModule
     /// </summary>
     public virtual async ValueTask InitializeTableCellNavigation( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "initializeTableCellNavigation", elementRef, elementId );
+        await InvokeVoidAsync( "initializeTableCellNavigation", elementRef, elementId );
     }
 
     /// <summary>
@@ -63,9 +59,7 @@ public class JSDataGridModule : BaseJSModule
     /// </summary>
     public virtual async ValueTask BlurActiveCellEditor( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "blurActiveCellEditor", elementRef, elementId );
+        await InvokeVoidAsync( "blurActiveCellEditor", elementRef, elementId );
     }
 
     /// <summary>
@@ -79,9 +73,7 @@ public class JSDataGridModule : BaseJSModule
     /// </summary>
     public virtual async ValueTask<int> GetCellWidth( ElementReference elementRef, string elementId, int rowIndex, string columnId )
     {
-        var moduleInstance = await Module;
-
-        return await moduleInstance.InvokeAsync<int>( "getCellWidth", elementRef, elementId, rowIndex, columnId );
+        return await InvokeAsync<int>( "getCellWidth", elementRef, elementId, rowIndex, columnId );
     }
 
     /// <summary>
@@ -89,9 +81,7 @@ public class JSDataGridModule : BaseJSModule
     /// </summary>
     public virtual async ValueTask<int> ScrollTo( ElementReference elementRef, string classname )
     {
-        var moduleInstance = await Module;
-
-        return await moduleInstance.InvokeAsync<int>( "scrollTo", elementRef, classname );
+        return await InvokeAsync<int>( "scrollTo", elementRef, classname );
     }
 
     /// <summary>
@@ -99,9 +89,7 @@ public class JSDataGridModule : BaseJSModule
     /// </summary>
     public virtual async ValueTask ScrollToVirtualizedRow( ElementReference elementRef, string elementId, int rowIndex, int totalRows )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "scrollToVirtualizedRow", elementRef, elementId, rowIndex, totalRows );
+        await InvokeVoidAsync( "scrollToVirtualizedRow", elementRef, elementId, rowIndex, totalRows );
     }
 
     /// <summary>
@@ -109,9 +97,7 @@ public class JSDataGridModule : BaseJSModule
     /// </summary>
     public virtual async ValueTask ScrollVirtualizedRowIntoView( ElementReference elementRef, string elementId, int rowIndex )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "scrollVirtualizedRowIntoView", elementRef, elementId, rowIndex );
+        await InvokeVoidAsync( "scrollVirtualizedRowIntoView", elementRef, elementId, rowIndex );
     }
 
     #endregion

@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -8,7 +9,11 @@ namespace Blazorise.Gantt;
 /// Marker component used to enable the default toolbar in <see cref="Gantt{TItem}"/>.
 /// </summary>
 /// <typeparam name="TItem">The item type.</typeparam>
-public partial class GanttToolbar<TItem>
+public partial class GanttToolbar<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     /// <summary>
     /// Registers toolbar with parent chart.

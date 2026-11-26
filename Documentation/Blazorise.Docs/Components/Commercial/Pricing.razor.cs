@@ -10,12 +10,26 @@ public partial class Pricing
 {
     protected async Task OnProfessionalClicked()
     {
-        await JSRuntime.InvokeVoidAsync( "blazorisePRO.paddle.openCheckout", ProfessionalPrices[Plan].ProductId, Quantity );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "blazorisePRO.paddle.openCheckout", ProfessionalPrices[Plan].ProductId, Quantity );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
     }
 
     protected async Task OnEnterpriseClicked()
     {
-        await JSRuntime.InvokeVoidAsync( "blazorisePRO.paddle.openCheckout", EnterprisePrices[Plan].ProductId, Quantity );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "blazorisePRO.paddle.openCheckout", EnterprisePrices[Plan].ProductId, Quantity );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
     }
 
     private string DevLabel => Quantity == 1 ? "developer" : "developers";

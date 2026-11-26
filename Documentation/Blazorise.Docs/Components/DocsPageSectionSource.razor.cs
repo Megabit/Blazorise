@@ -140,7 +140,14 @@ public partial class DocsPageSectionSource
 
     private async Task OnCopyCodeHandler()
     {
-        await JSRuntime.InvokeVoidAsync( "blazoriseDocs.code.copyToClipboard", Snippets.GetCode( CopyFullExample ? Code : CurrentCode ) );
+        try
+        {
+            await JSRuntime.InvokeVoidAsync( "blazoriseDocs.code.copyToClipboard", Snippets.GetCode( CopyFullExample ? Code : CurrentCode ) );
+        }
+        catch ( JSDisconnectedException )
+        {
+            return;
+        }
         await NotificationService.Info( CopyFullExample ? "Copied full example!" : "Copied code example!" );
     }
 

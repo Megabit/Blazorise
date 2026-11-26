@@ -1,5 +1,6 @@
 ﻿#region Using directives
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 #endregion
 
 namespace Blazorise.DataGrid;
@@ -8,7 +9,12 @@ namespace Blazorise.DataGrid;
 /// Represents information about a row in a data grid.
 /// </summary>
 /// <typeparam name="TItem">The type of the data item represented by the row.</typeparam>
-public class DataGridRowInfo<TItem>
+public class DataGridRowInfo<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="DataGridRowInfo{TItem}"/> class.

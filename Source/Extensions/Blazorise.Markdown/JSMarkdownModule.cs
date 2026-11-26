@@ -50,9 +50,7 @@ public class JSMarkdownModule : BaseJSModule,
     [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownJSOptions ) )]
     public async ValueTask Initialize( DotNetObjectReference<Markdown> dotNetObjectRef, ElementReference elementRef, string elementId, MarkdownJSOptions options )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "initialize", dotNetObjectRef, elementRef, elementId, options );
+        await InvokeVoidAsync( "initialize", dotNetObjectRef, elementRef, elementId, options );
     }
 
     /// <summary>
@@ -60,9 +58,7 @@ public class JSMarkdownModule : BaseJSModule,
     /// </summary>
     public async ValueTask Destroy( ElementReference elementRef, string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "destroy", elementRef, elementId );
+        await InvokeVoidAsync( "destroy", elementRef, elementId );
     }
 
     /// <summary>
@@ -70,9 +66,7 @@ public class JSMarkdownModule : BaseJSModule,
     /// </summary>
     public async ValueTask SetValue( string elementId, string value )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "setValue", elementId, value );
+        await InvokeVoidAsync( "setValue", elementId, value );
     }
 
     /// <summary>
@@ -80,9 +74,7 @@ public class JSMarkdownModule : BaseJSModule,
     /// </summary>
     public async ValueTask<string> GetValue( string elementId )
     {
-        var moduleInstance = await Module;
-
-        return await moduleInstance.InvokeAsync<string>( "getValue", elementId );
+        return await InvokeAsync<string>( "getValue", elementId );
     }
 
     /// <summary>
@@ -90,9 +82,7 @@ public class JSMarkdownModule : BaseJSModule,
     /// </summary>
     public async ValueTask InsertText( string elementId, string text )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "insertText", elementId, text );
+        await InvokeVoidAsync( "insertText", elementId, text );
     }
 
     /// <summary>
@@ -100,9 +90,7 @@ public class JSMarkdownModule : BaseJSModule,
     /// </summary>
     public async ValueTask Backspace( string elementId )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "backspace", elementId );
+        await InvokeVoidAsync( "backspace", elementId );
     }
 
     /// <summary>
@@ -110,9 +98,7 @@ public class JSMarkdownModule : BaseJSModule,
     /// </summary>
     public async ValueTask NotifyImageUploadSuccess( string elementId, string imageUrl )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "notifyImageUploadSuccess", elementId, imageUrl );
+        await InvokeVoidAsync( "notifyImageUploadSuccess", elementId, imageUrl );
     }
 
     /// <summary>
@@ -120,9 +106,7 @@ public class JSMarkdownModule : BaseJSModule,
     /// </summary>
     public async ValueTask NotifyImageUploadError( string elementId, string errorMessage )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "notifyImageUploadError", elementId, errorMessage );
+        await InvokeVoidAsync( "notifyImageUploadError", elementId, errorMessage );
     }
 
     /// <summary>
@@ -130,9 +114,7 @@ public class JSMarkdownModule : BaseJSModule,
     /// </summary>
     public async ValueTask Focus( string elementId, bool scrollToElement )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "focus", elementId, scrollToElement );
+        await InvokeVoidAsync( "focus", elementId, scrollToElement );
     }
 
     /// <summary>
@@ -141,9 +123,7 @@ public class JSMarkdownModule : BaseJSModule,
     [DynamicDependency( DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof( MarkdownBaseInputJSOptions ) )]
     public async ValueTask UpdateBaseInputOptions( string elementId, MarkdownBaseInputJSOptions options )
     {
-        var moduleInstance = await Module;
-
-        await moduleInstance.InvokeVoidAsync( "updateBaseInputOptions", elementId, options );
+        await InvokeVoidAsync( "updateBaseInputOptions", elementId, options );
     }
 
     #endregion

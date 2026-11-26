@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 
 namespace Blazorise.DataGrid;
@@ -6,7 +7,12 @@ namespace Blazorise.DataGrid;
 /// <summary>
 /// Context for the Filter Column.
 /// </summary>
-public class FilterColumnContext<TItem>
+public class FilterColumnContext<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicMethods
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem>
 {
     #region Constructors
 

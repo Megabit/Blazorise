@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 using System.Reflection;
 #endregion
@@ -12,10 +13,15 @@ namespace Blazorise;
 /// </summary>
 internal static class MemberExpressionCompiler
 {
+    internal const DynamicallyAccessedMemberTypes FieldPathMembers = DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields;
+
+    internal const string TrimmingMessage = "Preserve the public properties and fields named by the path on every model type it traverses, including inherited interface members and the interfaces that declare them.";
+
     /// <summary>
     /// Creates an object getter expression.
     /// </summary>
-    internal static Expression<Func<TItem, object>> CreateValueGetterExpression<TItem>( string fieldName )
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The generic row type preserves its public fields and properties. The caller must preserve additional members on nested types and inherited interfaces." )]
+    internal static Expression<Func<TItem, object>> CreateValueGetterExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem>( string fieldName )
     {
         var item = Expression.Parameter( typeof( TItem ), "item" );
         var property = GetSafePropertyOrFieldExpression( item, fieldName );
@@ -26,7 +32,8 @@ internal static class MemberExpressionCompiler
     /// <summary>
     /// Creates a typed getter expression.
     /// </summary>
-    internal static Expression<Func<TItem, TValue>> CreateValueGetterExpression<TItem, TValue>( string fieldName )
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The generic row type preserves its public fields and properties. The caller must preserve additional members on nested types and inherited interfaces." )]
+    internal static Expression<Func<TItem, TValue>> CreateValueGetterExpression<[DynamicallyAccessedMembers( MemberExpressionCompiler.FieldPathMembers )] TItem, TValue>( string fieldName )
     {
         var item = Expression.Parameter( typeof( TItem ), "item" );
         var property = GetSafePropertyOrFieldExpression( item, fieldName );
@@ -37,6 +44,7 @@ internal static class MemberExpressionCompiler
     /// <summary>
     /// Creates a null-safe member expression supporting nested paths.
     /// </summary>
+    [RequiresUnreferencedCode( TrimmingMessage )]
     internal static Expression GetSafePropertyOrFieldExpression( Expression item, string propertyOrFieldName )
     {
         if ( string.IsNullOrEmpty( propertyOrFieldName ) )
@@ -77,9 +85,17 @@ internal static class MemberExpressionCompiler
         return field;
     }
 
+    [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "The generic row type preserves its public fields and properties. The caller must preserve additional members on nested types and inherited interfaces." )]
+    internal static MemberExpression GetItemMemberExpression<[DynamicallyAccessedMembers( FieldPathMembers )] TItem>( string fieldName, out ParameterExpression item )
+    {
+        item = Expression.Parameter( typeof( TItem ), "item" );
+        return GetPropertyOrFieldExpression( item, fieldName );
+    }
+
     /// <summary>
     /// Creates a direct member expression supporting nested paths.
     /// </summary>
+    [RequiresUnreferencedCode( TrimmingMessage )]
     internal static MemberExpression GetPropertyOrFieldExpression( Expression item, string propertyOrFieldName )
     {
         if ( string.IsNullOrEmpty( propertyOrFieldName ) )
@@ -116,6 +132,7 @@ internal static class MemberExpressionCompiler
     }
 
     // Inspired by: https://stackoverflow.com/questions/2496256/expression-tree-with-property-inheritance-causes-an-argument-exception
+    [RequiresUnreferencedCode( TrimmingMessage )]
     private static MemberInfo GetSafeMember( Type type, string fieldName )
     {
         var memberInfo = (MemberInfo)type.GetProperty( fieldName )

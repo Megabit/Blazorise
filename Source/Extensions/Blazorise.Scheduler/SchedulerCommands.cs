@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Blazorise.Extensions;
 using Microsoft.AspNetCore.Components;
@@ -12,7 +13,11 @@ namespace Blazorise.Scheduler;
 /// This component does not render any markup.
 /// </summary>
 /// <typeparam name="TItem">The type of the items used in the scheduler.</typeparam>
-public class SchedulerCommands<TItem> : ComponentBase, IAsyncDisposable
+public class SchedulerCommands<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields
+        | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor
+        | DynamicallyAccessedMemberTypes.NonPublicConstructors )] TItem> : ComponentBase, IAsyncDisposable
 {
     #region Methods
 

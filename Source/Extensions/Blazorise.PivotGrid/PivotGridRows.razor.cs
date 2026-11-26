@@ -1,4 +1,5 @@
 #region Using directives
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 #endregion
 
@@ -9,7 +10,9 @@ namespace Blazorise.PivotGrid;
 /// </summary>
 /// <typeparam name="TItem">Item type.</typeparam>
 [CascadingTypeParameter( nameof( TItem ) )]
-public partial class PivotGridRows<TItem>
+public partial class PivotGridRows<
+    [DynamicallyAccessedMembers( DynamicallyAccessedMemberTypes.PublicProperties
+        | DynamicallyAccessedMemberTypes.PublicFields )] TItem>
 {
     /// <summary>
     /// Parent PivotGrid component.
