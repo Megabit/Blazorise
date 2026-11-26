@@ -215,18 +215,14 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     /// </summary>
     /// <param name="builder">Class builder used to append the class names.</param>
     private void BuildPickerContainerClasses( ClassBuilder builder )
-    {
-        AppendWrapperUtilities( builder );
-    }
+        => AppendWrapperUtilities( builder );
 
     /// <summary>
     /// Builds the styles for the picker container.
     /// </summary>
     /// <param name="builder">Style builder used to append the styles.</param>
     private void BuildPickerContainerStyles( StyleBuilder builder )
-    {
-        AppendWrapperUtilities( builder );
-    }
+        => AppendWrapperUtilities( builder );
 
     /// <inheritdoc/>
     protected internal override void DirtyClasses()
@@ -279,18 +275,18 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     {
         await base.OnAfterSetParametersAsync( parameters );
 
-        bool formatChanged = ( paramDisplayFormat.Defined && paramDisplayFormat.Changed )
+        var formatChanged = ( paramDisplayFormat.Defined && paramDisplayFormat.Changed )
             || ( paramInputFormat.Defined && paramInputFormat.Changed )
             || ( paramSelectionMode.Defined && paramSelectionMode.Changed )
             || ( paramInputMode.Defined && paramInputMode.Changed )
             || ( paramRangeSeparator.Defined && paramRangeSeparator.Changed );
 
-        bool navigationDefaultsChanged = ( paramMin.Defined && paramMin.Changed )
+        var navigationDefaultsChanged = ( paramMin.Defined && paramMin.Changed )
             || ( paramMax.Defined && paramMax.Changed )
             || ( paramDefaultHour.Defined && paramDefaultHour.Changed )
             || ( paramDefaultMinute.Defined && paramDefaultMinute.Changed );
 
-        bool resetEmptyNavigation = navigationDefaultsChanged && GetSelectedDates().Count == 0;
+        var resetEmptyNavigation = navigationDefaultsChanged && GetSelectedDates().Count == 0;
 
         if ( !stateInitialized || paramValue.Changed || formatChanged || resetEmptyNavigation )
         {
@@ -309,7 +305,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             await SynchronizeOutsidePointerSubscriptionAsync();
         }
 
-        bool inputMaskConfigurationChanged = ( paramInputFormat.Defined && paramInputFormat.Changed )
+        var inputMaskConfigurationChanged = ( paramInputFormat.Defined && paramInputFormat.Changed )
             || ( paramInputMode.Defined && paramInputMode.Changed );
 
         if ( Rendered && inputMaskConfigurationChanged )
@@ -412,9 +408,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
     /// <inheritdoc/>
     protected override Task OnChangeHandler( ChangeEventArgs eventArgs )
-    {
-        return ProcessInputTextAsync( eventArgs?.Value?.ToString(), formatParsedValue: true );
-    }
+        => ProcessInputTextAsync( eventArgs?.Value?.ToString(), formatParsedValue: true );
 
     private async Task ProcessInputTextAsync( string value, bool formatParsedValue )
     {
@@ -440,7 +434,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             return;
         }
 
-        if ( TryNormalizeInputValue( inputText, out string normalizedValue ) )
+        if ( TryNormalizeInputValue( inputText, out var normalizedValue ) )
         {
             await CurrentValueHandler( normalizedValue );
             SynchronizeStateFromValue( resetVisibleMonth: true, updateInputText: formatParsedValue && !isMaskedEditing );
@@ -501,9 +495,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
     /// <inheritdoc/>
     protected override string FormatValueAsString( TValue value )
-    {
-        return FormatValueWithFormat( value, EffectiveDisplayFormat );
-    }
+        => FormatValueWithFormat( value, EffectiveDisplayFormat );
 
     private string FormatValueWithFormat( TValue value, string format, CultureInfo culture = null )
     {
@@ -530,7 +522,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             {
                 if ( SelectionMode == DateInputSelectionMode.Multiple )
                 {
-                    results = results.Distinct().ToList();
+                    results = [.. results.Distinct()];
                 }
                 else if ( SelectionMode == DateInputSelectionMode.Range
                           && results.Count == 2
@@ -557,18 +549,18 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "Multiple and range selection parse DateTime, DateTimeOffset, DateOnly, or their nullable forms. The constructor requirement for other element types is documented on SelectionMode." )]
     protected override Task<ParseValue<TValue>> ParseValueFromStringAsync( string value )
     {
-        if ( !TryNormalizeInputValue( value, out string normalizedValue ) )
+        if ( !TryNormalizeInputValue( value, out var normalizedValue ) )
         {
             return Task.FromResult( new ParseValue<TValue>( false, default, null ) );
         }
 
         if ( SelectionMode != DateInputSelectionMode.Single )
         {
-            string delimiter = SelectionMode == DateInputSelectionMode.Multiple ? MULTIPLE_DELIMITER : CurrentRangeSeparator;
+            var delimiter = SelectionMode == DateInputSelectionMode.Multiple ? MULTIPLE_DELIMITER : CurrentRangeSeparator;
 
             try
             {
-                TValue readOnlyList = Parsers.ParseCsvDatesToReadOnlyList<TValue>( normalizedValue, delimiter, InputMode, GetCurrentDateTimeOffset() );
+                var readOnlyList = Parsers.ParseCsvDatesToReadOnlyList<TValue>( normalizedValue, delimiter, InputMode, GetCurrentDateTimeOffset() );
 
                 return Task.FromResult( new ParseValue<TValue>( true, readOnlyList, null ) );
             }
@@ -593,7 +585,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
         if ( Value is IEnumerable values )
         {
-            foreach ( object item in values )
+            foreach ( var item in values )
             {
                 if ( item is DateTimeOffset dateTimeOffsetItem && dateTimeOffsetItem != default )
                     return dateTimeOffsetItem.Offset;
@@ -644,15 +636,13 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     /// <inheritdoc/>
     [JSInvokable]
     public new virtual Task OnKeyUpHandler( KeyboardEventArgs eventArgs )
-    {
-        return KeyUp.InvokeAsync( eventArgs );
-    }
+        => KeyUp.InvokeAsync( eventArgs );
 
     /// <inheritdoc/>
     [JSInvokable]
     public new virtual async Task OnFocusHandler( FocusEventArgs eventArgs )
     {
-        bool pointerInitiatedFocus = pointerInteraction;
+        var pointerInitiatedFocus = pointerInteraction;
         pointerInteraction = false;
         inputFocused = true;
 
@@ -682,16 +672,12 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     /// <inheritdoc/>
     [JSInvokable]
     public new virtual Task OnFocusOutHandler( FocusEventArgs eventArgs )
-    {
-        return FocusOut.InvokeAsync( eventArgs );
-    }
+        => FocusOut.InvokeAsync( eventArgs );
 
     /// <inheritdoc/>
     [JSInvokable]
     public new virtual Task OnKeyPressHandler( KeyboardEventArgs eventArgs )
-    {
-        return KeyPress.InvokeAsync( eventArgs );
-    }
+        => KeyPress.InvokeAsync( eventArgs );
 
     /// <inheritdoc/>
     [JSInvokable]
@@ -744,8 +730,8 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             return;
         }
 
-        bool calendarWasVisible = CalendarVisible;
-        bool renderRequired = !calendarWasVisible || focusCalendarOnOpen != focusCalendar;
+        var calendarWasVisible = CalendarVisible;
+        var renderRequired = !calendarWasVisible || focusCalendarOnOpen != focusCalendar;
 
         InitializeNavigationTarget();
 
@@ -775,10 +761,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     /// Closes the calendar dropdown.
     /// </summary>
     /// <returns>A task that represents the asynchronous operation.</returns>
-    public ValueTask CloseAsync()
-    {
-        return CloseCalendarAsync( focusInput: false );
-    }
+    public ValueTask CloseAsync() => CloseCalendarAsync( focusInput: false );
 
     /// <summary>
     /// Shows/opens the calendar if its closed, hides/closes it otherwise.
@@ -797,16 +780,10 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     }
 
     /// <inheritdoc/>
-    public override Task Focus( bool scrollToElement = true )
-    {
-        return base.Focus( scrollToElement );
-    }
+    public override Task Focus( bool scrollToElement = true ) => base.Focus( scrollToElement );
 
     /// <inheritdoc/>
-    public override Task Select( bool focus = true )
-    {
-        return base.Select( focus );
-    }
+    public override Task Select( bool focus = true ) => base.Select( focus );
 
     private async ValueTask CloseCalendarAsync( bool focusInput )
     {
@@ -837,8 +814,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             inputText = FormatValueAsString( Value );
         }
 
-        IReadOnlyList<DateTime> selectedDates = GetSelectedDates();
-        DateTime navigationDate = selectedDates.FirstOrDefault();
+        var navigationDate = GetFirstSelectedDate();
 
         if ( navigationDate == default )
         {
@@ -857,7 +833,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     {
         if ( focusedDate == default )
         {
-            focusedDate = GetSelectedDates().FirstOrDefault();
+            focusedDate = GetFirstSelectedDate();
         }
 
         if ( focusedDate == default )
@@ -873,28 +849,34 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
     private DateTime GetInitialDate()
     {
-        DateTime initialDate = DatePickerDateUtilities.GetInitialDate( DefaultHour, DefaultMinute, Min, Max );
+        var initialDate = DatePickerDateUtilities.GetInitialDate( DefaultHour, DefaultMinute, Min, Max );
 
         return InputMode == DateInputMode.Week
             ? WeekDateFormat.GetWeekStart( initialDate )
             : initialDate;
     }
 
+    private DateTime GetFirstSelectedDate()
+    {
+        var dates = GetSelectedDates();
+        return dates.Count > 0 ? dates[0] : default;
+    }
+
     private IReadOnlyList<DateTime> GetSelectedDates()
     {
-        IReadOnlyList<DateTime> selectedDates = DatePickerDateUtilities.GetSelectedDates( Value, SelectionMode );
+        var selectedDates = DatePickerDateUtilities.GetSelectedDates( Value, SelectionMode );
 
         if ( InputMode != DateInputMode.Week )
             return selectedDates;
 
-        IEnumerable<DateTime> normalizedDates = selectedDates.Select( WeekDateFormat.GetWeekStart );
+        var normalizedDates = selectedDates.Select( WeekDateFormat.GetWeekStart );
 
         if ( SelectionMode == DateInputSelectionMode.Multiple )
         {
             normalizedDates = normalizedDates.Distinct();
         }
 
-        return normalizedDates.ToArray();
+        return [.. normalizedDates];
     }
 
     private bool TryNormalizeInputValue( string value, out string normalizedValue )
@@ -914,16 +896,16 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             return false;
         }
 
-        string delimiter = SelectionMode == DateInputSelectionMode.Multiple ? MULTIPLE_DELIMITER : CurrentRangeSeparator;
+        var delimiter = SelectionMode == DateInputSelectionMode.Multiple ? MULTIPLE_DELIMITER : CurrentRangeSeparator;
 
-        foreach ( string normalizedDate in normalizedValue.Split( delimiter, StringSplitOptions.None ) )
+        foreach ( var normalizedDate in normalizedValue.Split( delimiter, StringSplitOptions.None ) )
         {
-            if ( !DateTime.TryParseExact( normalizedDate, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date ) )
+            if ( !DateTime.TryParseExact( normalizedDate, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date ) )
             {
                 return false;
             }
 
-            bool disabled = InputMode switch
+            var disabled = InputMode switch
             {
                 DateInputMode.Month => IsMonthDisabled( date ),
                 DateInputMode.Week => IsWeekDisabled( date ),
@@ -967,8 +949,8 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         if ( DisableMobile || mobileDevice.HasValue )
             return;
 
-        string userAgent = await JSUtilitiesModule.GetUserAgent();
-        bool detectedMobileDevice = MobileDeviceDetector.IsMobile( userAgent );
+        var userAgent = await JSUtilitiesModule.GetUserAgent();
+        var detectedMobileDevice = MobileDeviceDetector.IsMobile( userAgent );
 
         if ( mobileDevice != detectedMobileDevice )
         {
@@ -996,7 +978,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         await JSUtilitiesModule.SetTextValue( ElementRef, inputText );
     }
 
-    private async Task CommitDatesAsync( IReadOnlyList<DateTime> dates )
+    private async Task CommitDatesAsync( List<DateTime> dates )
     {
         if ( dates.Count == 0 )
         {
@@ -1010,9 +992,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
         if ( InputMode == DateInputMode.Week )
         {
-            dates = dates
-                .Select( WeekDateFormat.GetWeekStart )
-                .ToArray();
+            dates = [.. dates.Select( WeekDateFormat.GetWeekStart )];
         }
 
         if ( SelectionMode == DateInputSelectionMode.Range
@@ -1020,12 +1000,12 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
              && dates.Count == 2
              && dates[0].Date == dates[1].Date )
         {
-            dates = new[] { dates[0] };
+            dates = [dates[0]];
         }
 
-        string delimiter = SelectionMode == DateInputSelectionMode.Multiple ? MULTIPLE_DELIMITER : CurrentRangeSeparator;
+        var delimiter = SelectionMode == DateInputSelectionMode.Multiple ? MULTIPLE_DELIMITER : CurrentRangeSeparator;
 
-        string normalizedValue = string.Join(
+        var normalizedValue = string.Join(
             delimiter,
             dates.Select( date => date.ToString( DateFormat, CultureInfo.InvariantCulture ) ) );
 
@@ -1042,7 +1022,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
              || ( InputMode == DateInputMode.Week ? IsWeekDisabled( selectedDate ) : IsDateDisabled( selectedDate ) ) )
             return;
 
-        DateTime date = ApplyCurrentTime( InputMode == DateInputMode.Week
+        var date = ApplyCurrentTime( InputMode == DateInputMode.Week
             ? WeekDateFormat.GetWeekStart( selectedDate )
             : selectedDate );
 
@@ -1051,7 +1031,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
         if ( SelectionMode == DateInputSelectionMode.Single )
         {
-            await CommitDatesAsync( new[] { date } );
+            await CommitDatesAsync( [date] );
             await CloseCalendarAsync( focusInput: true );
         }
         else if ( SelectionMode == DateInputSelectionMode.Range )
@@ -1062,7 +1042,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
                 hoveredRangeEnd = null;
                 hoveredWeekStart = null;
 
-                await CommitDatesAsync( new[] { date, date } );
+                await CommitDatesAsync( [date, date] );
                 await CloseCalendarAsync( focusInput: true );
             }
             else if ( !pendingRangeStart.HasValue )
@@ -1074,8 +1054,8 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             }
             else
             {
-                DateTime start = pendingRangeStart.Value;
-                DateTime end = date;
+                var start = pendingRangeStart.Value;
+                var end = date;
 
                 if ( end < start )
                 {
@@ -1086,14 +1066,14 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
                 hoveredRangeEnd = null;
                 hoveredWeekStart = null;
 
-                await CommitDatesAsync( new[] { start, end } );
+                await CommitDatesAsync( [start, end] );
                 await CloseCalendarAsync( focusInput: true );
             }
         }
         else
         {
-            List<DateTime> selectedDates = GetSelectedDates().ToList();
-            int existingIndex = selectedDates.FindIndex( item => item.Date == date.Date );
+            var selectedDates = GetSelectedDates().ToList();
+            var existingIndex = selectedDates.FindIndex( item => item.Date == date.Date );
 
             if ( existingIndex >= 0 )
             {
@@ -1127,7 +1107,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
     internal void PreviewRange( DateTime? date )
     {
-        bool stateChanged = false;
+        var stateChanged = false;
 
         if ( InputMode == DateInputMode.Week && date.HasValue )
         {
@@ -1159,7 +1139,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         if ( CalendarInteractionDisabled )
             return;
 
-        DateTime today = DateTime.Today
+        var today = DateTime.Today
             .AddHours( CurrentHour )
             .AddMinutes( CurrentMinute );
 
@@ -1179,7 +1159,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         pendingRangeStart = null;
         hoveredRangeEnd = null;
         hoveredWeekStart = null;
-        await CommitDatesAsync( Array.Empty<DateTime>() );
+        await CommitDatesAsync( [] );
 
         if ( !Inline )
         {
@@ -1238,7 +1218,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         if ( CalendarInteractionDisabled )
             return;
 
-        if ( int.TryParse( eventArgs?.Value?.ToString(), out int month ) && month is >= 1 and <= 12 )
+        if ( int.TryParse( eventArgs?.Value?.ToString(), out var month ) && month is >= 1 and <= 12 )
         {
             MoveFocusedMonth( month - visibleMonth.Month );
         }
@@ -1294,8 +1274,8 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             period,
             visibleMonth,
             focusedDate,
-            out DateTime targetVisibleMonth,
-            out DateTime targetFocusedDate ) )
+            out var targetVisibleMonth,
+            out var targetFocusedDate ) )
         {
             visibleMonth = targetVisibleMonth;
             focusedDate = targetFocusedDate;
@@ -1308,8 +1288,8 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         if ( eventArgs is null || CalendarInteractionDisabled )
             return;
 
-        bool monthMode = InputMode == DateInputMode.Month;
-        bool weekMode = InputMode == DateInputMode.Week;
+        var monthMode = InputMode == DateInputMode.Month;
+        var weekMode = InputMode == DateInputMode.Week;
 
         switch ( eventArgs.Key )
         {
@@ -1395,18 +1375,16 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     }
 
     internal Task OnCalendarControlKeyDownAsync( KeyboardEventArgs eventArgs )
-    {
-        return eventArgs?.Key is "Escape"
+        => eventArgs?.Key is "Escape"
             ? CloseCalendarAsync( focusInput: true ).AsTask()
             : Task.CompletedTask;
-    }
 
     private void MoveFocus( int amount, bool byMonth )
     {
-        if ( !DatePickerDateUtilities.TryMoveDate( focusedDate, amount, byMonth, out DateTime candidate ) )
+        if ( !DatePickerDateUtilities.TryMoveDate( focusedDate, amount, byMonth, out var candidate ) )
             return;
 
-        int attempts = 0;
+        var attempts = 0;
 
         while ( ( byMonth
             ? IsMonthDisabled( candidate )
@@ -1437,8 +1415,8 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             amount,
             IsYearDisabled,
             IsPeriodDisabled,
-            out DateTime targetVisibleMonth,
-            out DateTime targetFocusedDate ) )
+            out var targetVisibleMonth,
+            out var targetFocusedDate ) )
         {
             visibleMonth = targetVisibleMonth;
             focusedDate = targetFocusedDate;
@@ -1448,7 +1426,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
     private void MoveFocusedMonth( int months )
     {
-        if ( !TryGetNavigationMonth( months, out DateTime targetMonth ) )
+        if ( !TryGetNavigationMonth( months, out var targetMonth ) )
             return;
 
         visibleMonth = new DateTime( targetMonth.Year, targetMonth.Month, 1 );
@@ -1470,19 +1448,19 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             || !DatePickerDateUtilities.TryMoveDate( visibleMonth, months, byMonth: true, out targetMonth ) )
             return false;
 
-        DateTime periodStart = targetMonth;
+        var periodStart = targetMonth;
         DateTime periodEnd = new( targetMonth.Year, targetMonth.Month, DateTime.DaysInMonth( targetMonth.Year, targetMonth.Month ) );
 
         if ( InputMode == DateInputMode.Month )
         {
-            int startYear = CalendarView switch
+            var startYear = CalendarView switch
             {
                 DatePickerCalendarView.Year => DatePickerCalendarBuilder.GetDecadeStart( targetMonth.Year ),
                 DatePickerCalendarView.Decade => DatePickerCalendarBuilder.GetCenturyStart( targetMonth.Year ),
                 _ => targetMonth.Year,
             };
 
-            int endYear = Math.Min( startYear + ( CalendarView switch
+            var endYear = Math.Min( startYear + ( CalendarView switch
             {
                 DatePickerCalendarView.Year => 9,
                 DatePickerCalendarView.Decade => 99,
@@ -1499,7 +1477,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
     private void MoveFocusToWeekBoundary( bool beginning )
     {
-        int offset = ( 7 + (int)focusedDate.DayOfWeek - (int)CalendarFirstDayOfWeek ) % 7;
+        var offset = ( 7 + (int)focusedDate.DayOfWeek - (int)CalendarFirstDayOfWeek ) % 7;
 
         focusedDate = beginning
             ? focusedDate.AddDays( -offset )
@@ -1514,7 +1492,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         if ( CalendarInteractionDisabled )
             return;
 
-        if ( !int.TryParse( eventArgs?.Value?.ToString(), out int hour ) )
+        if ( !int.TryParse( eventArgs?.Value?.ToString(), out var hour ) )
             return;
 
         if ( TimeAs24hr )
@@ -1539,7 +1517,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         if ( CalendarInteractionDisabled )
             return;
 
-        if ( int.TryParse( eventArgs?.Value?.ToString(), out int minute ) )
+        if ( int.TryParse( eventArgs?.Value?.ToString(), out var minute ) )
         {
             await CommitTimeAsync( CurrentHour, Math.Clamp( minute, 0, 59 ) );
         }
@@ -1550,13 +1528,13 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         if ( CalendarInteractionDisabled )
             return Task.CompletedTask;
 
-        int hour = CurrentHour >= 12 ? CurrentHour - 12 : CurrentHour + 12;
+        var hour = CurrentHour >= 12 ? CurrentHour - 12 : CurrentHour + 12;
         return CommitTimeAsync( hour, CurrentMinute );
     }
 
     private async Task CommitTimeAsync( int hour, int minute )
     {
-        IReadOnlyList<DateTime> selectedDates = GetSelectedDates();
+        var selectedDates = GetSelectedDates();
 
         if ( selectedDates.Count == 0 )
         {
@@ -1585,7 +1563,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
             return;
         }
 
-        List<DateTime> updatedDates = selectedDates
+        var updatedDates = selectedDates
             .Select( date => ClampDateTime( new DateTime( date.Year, date.Month, date.Day, hour, minute, 0, date.Kind ) ) )
             .ToList();
 
@@ -1620,7 +1598,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
     private DateTime GetCurrentTimeSource()
     {
-        DateTime selectedDate = GetSelectedDates().FirstOrDefault();
+        var selectedDate = GetFirstSelectedDate();
 
         if ( selectedDate != default )
             return selectedDate;
@@ -1650,7 +1628,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         if ( InputMode == DateInputMode.Month )
             return IsMonthDisabled( date );
 
-        DateTime day = date.Date;
+        var day = date.Date;
 
         if ( Min.HasValue && day < Min.Value.Date )
             return true;
@@ -1672,9 +1650,9 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
     private bool IsWeekDisabled( DateTime date )
     {
-        DateTime weekStart = WeekDateFormat.GetWeekStart( date );
+        var weekStart = WeekDateFormat.GetWeekStart( date );
 
-        for ( int dayOffset = 0; dayOffset < 7; dayOffset++ )
+        for ( var dayOffset = 0; dayOffset < 7; dayOffset++ )
         {
             if ( !IsDateDisabled( weekStart.AddDays( dayOffset ) ) )
                 return false;
@@ -1713,7 +1691,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         if ( year is < 1 or > 9999 )
             return true;
 
-        for ( int month = 1; month <= 12; month++ )
+        for ( var month = 1; month <= 12; month++ )
         {
             if ( !IsMonthDisabled( new DateTime( year, month, 1 ) ) )
                 return false;
@@ -1724,10 +1702,10 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
 
     private bool IsPeriodDisabled( int startYear, int endYear )
     {
-        int validStartYear = Math.Max( startYear, DateTime.MinValue.Year );
-        int validEndYear = Math.Min( endYear, DateTime.MaxValue.Year );
+        var validStartYear = Math.Max( startYear, DateTime.MinValue.Year );
+        var validEndYear = Math.Min( endYear, DateTime.MaxValue.Year );
 
-        for ( int year = validStartYear; year <= validEndYear; year++ )
+        for ( var year = validStartYear; year <= validEndYear; year++ )
         {
             if ( !IsYearDisabled( year ) )
                 return false;
@@ -1790,9 +1768,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         => CalendarStateChanged?.Invoke();
 
     private Task HandleOutsidePointerAsync( DocumentEventArgs eventArgs )
-    {
-        return CloseCalendarAsync( focusInput: false ).AsTask();
-    }
+        => CloseCalendarAsync( focusInput: false ).AsTask();
 
     private ValueTask SynchronizeOutsidePointerSubscriptionAsync()
         => ObserverCoordinator.SynchronizeOutsideSubscriptionAsync(

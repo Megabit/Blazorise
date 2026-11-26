@@ -52,7 +52,7 @@ public partial class Autocomplete<TItem, TValue>
     /// <summary>
     /// Holds the filtered data based on the filter.
     /// </summary>
-    private List<TItem> filteredData = new();
+    private List<TItem> filteredData = [];
 
     /// <summary>
     /// Marks the autocomplete to reload entire data source based on the current filter settings.
@@ -353,7 +353,7 @@ public partial class Autocomplete<TItem, TValue>
         if ( request.CancellationToken.IsCancellationRequested )
             return default;
         else
-            return new( Data.ToList(), TotalItems ?? default );
+            return new( [.. Data], TotalItems ?? default );
     }
 
     private async Task SynchronizeSingle( bool selectedValueParamChanged, bool selectedTextParamChanged, bool dataParamChanged )
@@ -418,7 +418,7 @@ public partial class Autocomplete<TItem, TValue>
             }
             else
             {
-                string text = GetItemText( item );
+                var text = GetItemText( item );
                 var textAlsoChangedAndMatchesSelection = ( selectedTextParamChanged && text == SelectedText );
                 if ( text != SelectedText || textAlsoChangedAndMatchesSelection )
                 {
@@ -444,10 +444,10 @@ public partial class Autocomplete<TItem, TValue>
 
         if ( selectedTextsParamChanged && selectedTextsParam is not null && !Data.IsNullOrEmpty() && !selectedValuesParamChanged )
         {
-            values = Data.IntersectBy( SelectedTexts, e => GetItemText( e ) ).Select( e => GetItemValue( e ) ).ToList();
+            values = [.. Data.IntersectBy( SelectedTexts, e => GetItemText( e ) ).Select( e => GetItemValue( e ) )];
             if ( !FreeTyping )
             {
-                texts = Data.Select( e => GetItemText( e ) ).Intersect( SelectedTexts ).ToList();
+                texts = [.. Data.Select( e => GetItemText( e ) ).Intersect( SelectedTexts )];
             }
         }
 
@@ -455,7 +455,7 @@ public partial class Autocomplete<TItem, TValue>
 
         if ( shouldSyncTextsFromValues && selectedValuesParam is not null && !Data.IsNullOrEmpty() )
         {
-            texts = Data.IntersectBy( SelectedValues, e => GetItemValue( e ) ).Select( e => GetItemText( e ) ).ToList();
+            texts = [.. Data.IntersectBy( SelectedValues, e => GetItemValue( e ) ).Select( e => GetItemText( e ) )];
         }
 
         if ( values is not null && !SelectedValues.AreEqualOrdered( values ) )
@@ -627,7 +627,7 @@ public partial class Autocomplete<TItem, TValue>
     /// <returns>Returns awaitable task</returns>
     protected async Task OnTextKeyDownHandler( KeyboardEventArgs eventArgs )
     {
-        bool isPlainTabNavigation = eventArgs.Code == "Tab" && !eventArgs.AltKey && !eventArgs.CtrlKey && !eventArgs.MetaKey;
+        var isPlainTabNavigation = eventArgs.Code == "Tab" && !eventArgs.AltKey && !eventArgs.CtrlKey && !eventArgs.MetaKey;
 
         await OnKeyDownHandler( eventArgs );
 
@@ -733,25 +733,13 @@ public partial class Autocomplete<TItem, TValue>
         await SearchKeyDown.InvokeAsync( eventArgs );
     }
 
-    private Task OnTextKeyPressHandler( KeyboardEventArgs eventArgs )
-    {
-        return OnKeyPressHandler( eventArgs );
-    }
+    private Task OnTextKeyPressHandler( KeyboardEventArgs eventArgs ) => OnKeyPressHandler( eventArgs );
 
-    private Task OnTextKeyUpHandler( KeyboardEventArgs eventArgs )
-    {
-        return OnKeyUpHandler( eventArgs );
-    }
+    private Task OnTextKeyUpHandler( KeyboardEventArgs eventArgs ) => OnKeyUpHandler( eventArgs );
 
-    private Task OnTextFocusInHandler( FocusEventArgs eventArgs )
-    {
-        return OnFocusInHandler( eventArgs );
-    }
+    private Task OnTextFocusInHandler( FocusEventArgs eventArgs ) => OnFocusInHandler( eventArgs );
 
-    private Task OnTextFocusOutHandler( FocusEventArgs eventArgs )
-    {
-        return OnFocusOutHandler( eventArgs );
-    }
+    private Task OnTextFocusOutHandler( FocusEventArgs eventArgs ) => OnFocusOutHandler( eventArgs );
 
     /// <summary>
     /// Handles the search field onfocusin event.
@@ -837,10 +825,7 @@ public partial class Autocomplete<TItem, TValue>
         }
     }
 
-    private Task InvokeSearchChanged( string searchValue )
-    {
-        return SearchChanged.InvokeAsync( searchValue );
-    }
+    private Task InvokeSearchChanged( string searchValue ) => SearchChanged.InvokeAsync( searchValue );
 
     private async Task SelectedOrResetOnCommit()
     {
@@ -1109,7 +1094,7 @@ public partial class Autocomplete<TItem, TValue>
 
     private async Task AddMultipleValue( TValue value )
     {
-        SelectedValues ??= new();
+        SelectedValues ??= [];
 
         if ( !SelectedValues.Contains( value ) && value != null )
         {
@@ -1123,7 +1108,7 @@ public partial class Autocomplete<TItem, TValue>
 
     private Task AddMultipleText( string text )
     {
-        SelectedTexts ??= new();
+        SelectedTexts ??= [];
 
         if ( !string.IsNullOrEmpty( text ) && !SelectedTexts.Contains( FreeTyping ? text.Trim() : text ) )
         {
@@ -1167,12 +1152,10 @@ public partial class Autocomplete<TItem, TValue>
     /// <param name="value"></param>
     /// <returns></returns>
     public async Task AddMultipleTextAndValue( TValue value )
-    {
-        await Task.WhenAll(
+        => await Task.WhenAll(
             AddMultipleText( value ),
             AddMultipleValue( value )
         );
-    }
 
     /// <summary>
     /// Removes a Multiple Selection.
@@ -1220,10 +1203,7 @@ public partial class Autocomplete<TItem, TValue>
     }
 
     [UnconditionalSuppressMessage( "Trimming", "IL2026", Justification = "FilterData uses standard Queryable operators, which preserve their Enumerable counterparts for in-memory queries." )]
-    private void FilterData()
-    {
-        FilterData( Data?.AsQueryable() );
-    }
+    private void FilterData() => FilterData( Data?.AsQueryable() );
 
     private void FilterData( IQueryable<TItem> query )
     {
@@ -1263,11 +1243,11 @@ public partial class Autocomplete<TItem, TValue>
 
         if ( maxRowsLimit.HasValue )
         {
-            filteredData = query.Take( maxRowsLimit.Value ).ToList();
+            filteredData = [.. query.Take( maxRowsLimit.Value )];
         }
         else
         {
-            filteredData = query.ToList();
+            filteredData = [.. query];
         }
 
         dirtyFilter = false;
@@ -1354,10 +1334,7 @@ public partial class Autocomplete<TItem, TValue>
     /// Closes the <see cref="Autocomplete{TItem, TValue}"/> Dropdown.
     /// </summary>
     /// <returns></returns>
-    public Task Close()
-    {
-        return Close( CloseReason.UserClosing );
-    }
+    public Task Close() => Close( CloseReason.UserClosing );
 
     /// <summary>
     /// Closes the <see cref="Autocomplete{TItem, TValue}"/> Dropdown.
@@ -1398,10 +1375,7 @@ public partial class Autocomplete<TItem, TValue>
         }
     }
 
-    private void DirtyFilter()
-    {
-        dirtyFilter = true;
-    }
+    private void DirtyFilter() => dirtyFilter = true;
 
     private bool IsConfirmKey( KeyboardEventArgs eventArgs )
     {
@@ -1416,10 +1390,7 @@ public partial class Autocomplete<TItem, TValue>
             || activeItemNavigatedByKeyboard
             || ( FreeTyping && ActiveItemIndex >= 0 && FilteredData.Count == 1 );
 
-    private bool IsSuggestedActiveItem( TItem item )
-    {
-        return ( IsSuggestSelectedItems && IsSelectedItem( item ) );
-    }
+    private bool IsSuggestedActiveItem( TItem item ) => IsSuggestSelectedItems && IsSelectedItem( item );
 
     /// <summary>
     /// Gets whether the <typeparamref name="TValue"/> is selected.
@@ -1499,7 +1470,7 @@ public partial class Autocomplete<TItem, TValue>
         var items = GetItemsByText( text );
 
         return items.IsNullOrEmpty()
-            ? Array.Empty<TValue>()
+            ? []
             : items.Select( GetItemValue );
     }
 
@@ -1558,7 +1529,7 @@ public partial class Autocomplete<TItem, TValue>
     public IEnumerable<TItem> GetItemsByText( string text )
         => Data is not null
                ? Data.Where( x => TextField( x ).IsEqual( text ) )
-               : Array.Empty<TItem>();
+               : [];
 
     /// <summary>
     /// Gets a <typeparamref name="TValue"/> from <see cref="SelectedValues"/> by using the provided <see cref="TextField"/> and <see cref="ValueField"/>.
@@ -1584,24 +1555,20 @@ public partial class Autocomplete<TItem, TValue>
 
     private ItemContext<TItem, TValue> CreateItemContext( TItem item, TValue value, string text, int? index, bool isActive, bool isFocused, bool isDisabled )
     {
-        bool isCheckbox = SelectionMode == AutocompleteSelectionMode.Checkbox;
+        var isCheckbox = SelectionMode == AutocompleteSelectionMode.Checkbox;
 
         return new ItemContext<TItem, TValue>( item, value, text, index, isActive, isFocused, isDisabled, isCheckbox );
     }
 
     private ItemContext<TItem, TValue> GetNotFoundItemContext()
-    {
-        return CreateItemContext( default, default, Search, null, false, false, true );
-    }
+        => CreateItemContext( default, default, Search, null, false, false, true );
 
     private Color GetMultipleBadgeColor() => Disabled
         ? MultipleDisabledBadgeColor
         : MultipleBadgeColor;
 
     private bool GetItemDisabled( TItem item )
-    {
-        return DisabledItem is not null && DisabledItem.Invoke( item );
-    }
+        => DisabledItem is not null && DisabledItem.Invoke( item );
 
     #endregion
 
@@ -1734,11 +1701,11 @@ public partial class Autocomplete<TItem, TValue>
     /// </summary>
     protected string DropdownItemClassNames( ItemContext<TItem, TValue> context )
     {
-        bool isFocusedItem = context is not null && context.Focused;
-        string focusClass = ClassProvider.AutocompleteItemFocus( isFocusedItem );
-        string itemClass = Classes?.Item?.Invoke( context );
+        var isFocusedItem = context is not null && context.Focused;
+        var focusClass = ClassProvider.AutocompleteItemFocus( isFocusedItem );
+        var itemClass = Classes?.Item?.Invoke( context );
 
-        StringBuilder classBuilder = new StringBuilder();
+        var classBuilder = new StringBuilder();
         classBuilder.Append( "b-is-autocomplete-suggestion" );
 
         if ( !string.IsNullOrEmpty( focusClass ) )
@@ -1766,7 +1733,7 @@ public partial class Autocomplete<TItem, TValue>
     /// </summary>
     protected string DropdownItemStyleNames( ItemContext<TItem, TValue> context )
     {
-        string itemStyle = Styles?.Item?.Invoke( context );
+        var itemStyle = Styles?.Item?.Invoke( context );
 
         return string.IsNullOrWhiteSpace( itemStyle )
             ? null
@@ -1999,20 +1966,20 @@ public partial class Autocomplete<TItem, TValue>
     {
         get
         {
-            StringBuilder sb = new StringBuilder();
+            var sb = new StringBuilder();
 
-            string inputStyle = Styles?.Input;
+            var inputStyle = Styles?.Input;
             if ( !string.IsNullOrWhiteSpace( inputStyle ) )
             {
                 sb.Append( inputStyle.Trim() );
             }
 
-            string searchStyle = SearchStyle;
+            var searchStyle = SearchStyle;
             if ( !string.IsNullOrWhiteSpace( searchStyle ) )
             {
                 if ( sb.Length > 0 )
                 {
-                    if ( sb[sb.Length - 1] != ';' )
+                    if ( sb[^1] != ';' )
                         sb.Append( ';' );
 
                     sb.Append( ' ' );
@@ -2146,7 +2113,7 @@ public partial class Autocomplete<TItem, TValue>
     /// If the value has a printed representation, this attribute's value is the same as the char attribute.
     /// Otherwise, it's one of the key value strings specified in 'Key values'.
     /// </remarks>
-    [Parameter] public string[] ConfirmKey { get; set; } = new[] { "Enter", "NumpadEnter" };
+    [Parameter] public string[] ConfirmKey { get; set; } = ["Enter", "NumpadEnter"];
 
     /// <summary>
     /// Determines whether <see cref="Autocomplete{TItem, TValue}"/> auto preselects the first item displayed on the dropdown.
