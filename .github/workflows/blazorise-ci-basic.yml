@@ -1,6 +1,9 @@
 name: Blazorise Push CI
 
-on: [push]
+on:
+  push:
+    branches:
+      - '**'
 
 jobs:
   build:
