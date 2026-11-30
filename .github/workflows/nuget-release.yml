@@ -1,0 +1,279 @@
+name: NuGet Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuget-release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  build:
+    name: Build and test release packages
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        persist-credentials: false
+
+    - name: Resolve version and validate release tag
+      id: version
+      run: |
+        $versionProps = [xml](Get-Content -LiteralPath Build/Blazorise.Version.props -Raw)
+        $sourceVersion = $versionProps.Project.PropertyGroup.BlazoriseVersion.InnerText.Trim()
+
+        if ($env:GITHUB_REF_TYPE -eq 'tag')
+        {
+          if ($env:GITHUB_REF_NAME -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$')
+          {
+            throw 'Release tags must use vMAJOR.MINOR.PATCH with an optional prerelease suffix.'
+          }
+
+          $tagVersion = $env:GITHUB_REF_NAME.Substring(1)
+          if ($tagVersion -cne $sourceVersion)
+          {
+            throw "Tag version '$tagVersion' does not match Blazorise.Version.props version '$sourceVersion'."
+          }
+        }
+
+        "version=$sourceVersion" >> $env:GITHUB_OUTPUT
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: '11.0.100'
+
+    - name: Restore NuGet packages
+      run: dotnet restore Blazorise.slnx
+
+    - name: Build - Release
+      run: dotnet build Blazorise.slnx --configuration Release --no-restore -p:ContinuousIntegrationBuild=true
+
+    - name: Run unit tests
+      run: dotnet test ./Tests/Blazorise.Tests/Blazorise.Tests.csproj --configuration Release --no-restore --no-build --verbosity normal
+
+    - name: Run analyzer tests
+      run: dotnet test ./Tests/Blazorise.Analyzers.Tests/Blazorise.Analyzers.Tests.csproj --configuration Release --no-restore --no-build --verbosity normal
+
+    - name: Prepare E2E test dependencies
+      run: pwsh ./Tests/Blazorise.E2E.Tests/bin/Release/net11.0/playwright.ps1 install --with-deps
+
+    - name: Run E2E tests
+      run: dotnet test ./Tests/Blazorise.E2E.Tests/Blazorise.E2E.Tests.csproj --configuration Release --no-restore --no-build --verbosity normal
+
+    - name: Pack release projects
+      env:
+        RELEASE_VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        # Keep this explicit release list aligned with NuGet/dotnet-pack.bat.
+        $projects = @(
+            'Source/Blazorise/Blazorise.csproj'
+            'Source/Blazorise.AntDesign/Blazorise.AntDesign.csproj'
+            'Source/Blazorise.Bootstrap/Blazorise.Bootstrap.csproj'
+            'Source/Blazorise.Bootstrap5/Blazorise.Bootstrap5.csproj'
+            'Source/Blazorise.Bulma/Blazorise.Bulma.csproj'
+            'Source/Blazorise.FluentUI2/Blazorise.FluentUI2.csproj'
+            'Source/Blazorise.Material/Blazorise.Material.csproj'
+            'Source/Blazorise.Tailwind/Blazorise.Tailwind.csproj'
+            'Source/Extensions/Blazorise.Animate/Blazorise.Animate.csproj'
+            'Source/Extensions/Blazorise.Barcode/Blazorise.Barcode.csproj'
+            'Source/Extensions/Blazorise.Captcha.ReCaptcha/Blazorise.Captcha.ReCaptcha.csproj'
+            'Source/Extensions/Blazorise.Captcha/Blazorise.Captcha.csproj'
+            'Source/Extensions/Blazorise.Charts.Annotation/Blazorise.Charts.Annotation.csproj'
+            'Source/Extensions/Blazorise.Charts.DataLabels/Blazorise.Charts.DataLabels.csproj'
+            'Source/Extensions/Blazorise.Charts.Streaming/Blazorise.Charts.Streaming.csproj'
+            'Source/Extensions/Blazorise.Charts.Svg/Blazorise.Charts.Svg.csproj'
+            'Source/Extensions/Blazorise.Charts.Trendline/Blazorise.Charts.Trendline.csproj'
+            'Source/Extensions/Blazorise.Charts.Zoom/Blazorise.Charts.Zoom.csproj'
+            'Source/Extensions/Blazorise.Charts/Blazorise.Charts.csproj'
+            'Source/Extensions/Blazorise.CodeEditor/Blazorise.CodeEditor.csproj'
+            'Source/Extensions/Blazorise.Components/Blazorise.Components.csproj'
+            'Source/Extensions/Blazorise.Cropper/Blazorise.Cropper.csproj'
+            'Source/Extensions/Blazorise.DataGrid/Blazorise.DataGrid.csproj'
+            'Source/Extensions/Blazorise.FluentValidation/Blazorise.FluentValidation.csproj'
+            'Source/Extensions/Blazorise.Gantt/Blazorise.Gantt.csproj'
+            'Source/Extensions/Blazorise.LoadingIndicator/Blazorise.LoadingIndicator.csproj'
+            'Source/Extensions/Blazorise.LottieAnimation/Blazorise.LottieAnimation.csproj'
+            'Source/Extensions/Blazorise.Maps/Blazorise.Maps.csproj'
+            'Source/Extensions/Blazorise.Markdown/Blazorise.Markdown.csproj'
+            'Source/Extensions/Blazorise.Pdf/Blazorise.Pdf.csproj'
+            'Source/Extensions/Blazorise.PdfViewer/Blazorise.PdfViewer.csproj'
+            'Source/Extensions/Blazorise.PivotGrid/Blazorise.PivotGrid.csproj'
+            'Source/Extensions/Blazorise.QRCode/Blazorise.QRCode.csproj'
+            'Source/Extensions/Blazorise.Reporting.DataSources.Csv/Blazorise.Reporting.DataSources.Csv.csproj'
+            'Source/Extensions/Blazorise.Reporting.DataSources.Sql/Blazorise.Reporting.DataSources.Sql.csproj'
+            'Source/Extensions/Blazorise.Reporting.DataSources.WebApi/Blazorise.Reporting.DataSources.WebApi.csproj'
+            'Source/Extensions/Blazorise.Reporting/Blazorise.Reporting.csproj'
+            'Source/Extensions/Blazorise.Ribbon/Blazorise.Ribbon.csproj'
+            'Source/Extensions/Blazorise.RichTextEdit/Blazorise.RichTextEdit.csproj'
+            'Source/Extensions/Blazorise.Scheduler/Blazorise.Scheduler.csproj'
+            'Source/Extensions/Blazorise.Sidebar/Blazorise.Sidebar.csproj'
+            'Source/Extensions/Blazorise.SignaturePad/Blazorise.SignaturePad.csproj'
+            'Source/Extensions/Blazorise.Snackbar/Blazorise.Snackbar.csproj'
+            'Source/Extensions/Blazorise.SpinKit/Blazorise.SpinKit.csproj'
+            'Source/Extensions/Blazorise.Splitter/Blazorise.Splitter.csproj'
+            'Source/Extensions/Blazorise.TreeView/Blazorise.TreeView.csproj'
+            'Source/Extensions/Blazorise.Video/Blazorise.Video.csproj'
+            'Source/Extensions/Blazorise.Icons.AntDesign/Blazorise.Icons.AntDesign.csproj'
+            'Source/Extensions/Blazorise.Icons.Bootstrap/Blazorise.Icons.Bootstrap.csproj'
+            'Source/Extensions/Blazorise.Icons.FluentUI/Blazorise.Icons.FluentUI.csproj'
+            'Source/Extensions/Blazorise.Icons.FontAwesome/Blazorise.Icons.FontAwesome.csproj'
+            'Source/Extensions/Blazorise.Icons.Lucide/Blazorise.Icons.Lucide.csproj'
+            'Source/Extensions/Blazorise.Icons.Material/Blazorise.Icons.Material.csproj'
+            'Source/Helpers/Blazorise.Analyzers/Blazorise.Analyzers.csproj'
+            'Source/Helpers/Blazorise.Tests.bUnit/Blazorise.Tests.bUnit.csproj'
+            'Source/SourceGenerators/Blazorise.Generator.Features/Blazorise.Generator.Features.csproj'
+        )
+
+        foreach ($project in $projects)
+        {
+          # The analyzer includes its symbols in the main package, as in the local pack script.
+          $symbolArguments = @()
+          if ($project -ne 'Source/Helpers/Blazorise.Analyzers/Blazorise.Analyzers.csproj')
+          {
+            $symbolArguments = @('-p:IncludeSymbols=true', '-p:SymbolPackageFormat=snupkg')
+          }
+
+          dotnet pack $project --configuration Release --no-restore --no-build --output ./artifacts/packages -p:ContinuousIntegrationBuild=true @symbolArguments
+          if ($LASTEXITCODE -ne 0)
+          {
+            throw "Packing failed for '$project'."
+          }
+        }
+
+        $packages = @(Get-ChildItem -LiteralPath ./artifacts/packages -Filter '*.nupkg' -File)
+        if ($packages.Count -ne $projects.Count)
+        {
+          throw "Expected $($projects.Count) packages, but found $($packages.Count)."
+        }
+
+        foreach ($package in $packages)
+        {
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($package.FullName)
+          try
+          {
+            $nuspecEntries = @($archive.Entries | Where-Object { $_.FullName -like '*.nuspec' })
+            if ($nuspecEntries.Count -ne 1)
+            {
+              throw "Expected one nuspec in '$($package.Name)'."
+            }
+
+            $reader = [System.IO.StreamReader]::new($nuspecEntries[0].Open())
+            try
+            {
+              $nuspec = [xml]$reader.ReadToEnd()
+            }
+            finally
+            {
+              $reader.Dispose()
+            }
+
+            if ($nuspec.package.metadata.version -cne $env:RELEASE_VERSION)
+            {
+              throw "Package '$($package.Name)' does not match release version '$env:RELEASE_VERSION'."
+            }
+          }
+          finally
+          {
+            $archive.Dispose()
+          }
+        }
+
+        # Separate symbols so each staging upload handles exactly one file.
+        New-Item -ItemType Directory -Path ./artifacts/symbols -Force | Out-Null
+        Get-ChildItem -LiteralPath ./artifacts/packages -Filter '*.snupkg' -File | ForEach-Object {
+          Move-Item -LiteralPath $_.FullName -Destination ./artifacts/symbols
+        }
+
+    - name: Save release packages
+      uses: actions/upload-artifact@v4
+      with:
+        name: Blazorise-${{ steps.version.outputs.version }}
+        path: ./artifacts/
+        if-no-files-found: error
+        retention-days: 30
+
+  stage:
+    name: Stage packages on NuGet.org
+    # Manual runs build downloadable artifacts; only tag pushes stage a release.
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      STAGING_GROUP: blazorise-${{ needs.build.outputs.version }}
+
+    steps:
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: '11.0.100'
+
+    - name: Download release packages
+      uses: actions/download-artifact@v4
+      with:
+        name: Blazorise-${{ needs.build.outputs.version }}
+        path: ./artifacts/
+
+    - name: Check staging prerequisites
+      env:
+        NUGET_USER: ${{ secrets.NUGET_USER }}
+      run: |
+        if ([string]::IsNullOrWhiteSpace($env:NUGET_USER))
+        {
+          throw 'Set the NUGET_USER secret to the NuGet username associated with your Trusted Publishing policy.'
+        }
+
+        if (@(Get-ChildItem -LiteralPath ./artifacts/packages -Filter '*.nupkg' -File).Count -eq 0)
+        {
+          throw 'No release packages were downloaded.'
+        }
+
+        dotnet package stage push --help
+        if ($LASTEXITCODE -ne 0)
+        {
+          throw 'The installed SDK does not support NuGet staging uploads.'
+        }
+
+    # Configure the matching nuget.org policy with staging-only permissions.
+    # Request the short-lived key only after all build and preparation work finishes.
+    - name: Authenticate with NuGet
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
+    - name: Stage packages and symbols
+      env:
+        NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+      run: |
+        $packages = @(Get-ChildItem -LiteralPath ./artifacts/packages -Filter '*.nupkg' -File | Sort-Object Name)
+        $symbols = @(Get-ChildItem -LiteralPath ./artifacts/symbols -Filter '*.snupkg' -File | Sort-Object Name)
+
+        foreach ($package in ($packages + $symbols))
+        {
+          dotnet package stage push $package.FullName --source https://api.nuget.org/v3/index.json --api-key $env:NUGET_API_KEY --group $env:STAGING_GROUP
+          if ($LASTEXITCODE -ne 0)
+          {
+            throw "Staging failed for '$($package.Name)'. Inspect group '$env:STAGING_GROUP' on NuGet.org before retrying."
+          }
+        }
+
+        "Staging uploads completed for group **$env:STAGING_GROUP**." >> $env:GITHUB_STEP_SUMMARY
+        "Review package versions and validation results on NuGet.org, then manually promote the group when ready. Packages are not public yet." >> $env:GITHUB_STEP_SUMMARY
