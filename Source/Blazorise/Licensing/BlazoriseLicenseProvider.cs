@@ -114,6 +114,13 @@ public sealed class BlazoriseLicenseProvider
         this.jsRuntime = jsRuntime;
         this.versionProvider = versionProvider;
 
+        if ( string.IsNullOrWhiteSpace( options.ProductToken ) )
+        {
+            Result = BlazoriseLicenseResult.Unlicensed;
+            Initialization = Task.CompletedTask;
+            return;
+        }
+
         Initialization = Task.Run( InitializeAsync );
     }
 
@@ -123,12 +130,6 @@ public sealed class BlazoriseLicenseProvider
 
     private async Task InitializeAsync()
     {
-        if ( string.IsNullOrWhiteSpace( options.ProductToken ) )
-        {
-            Result = BlazoriseLicenseResult.Unlicensed;
-            return;
-        }
-
         try
         {
             if ( IsWebAssembly )

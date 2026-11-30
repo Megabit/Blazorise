@@ -188,19 +188,28 @@ public class BlazoriseLicenseTest
 
     [Theory]
     [InlineData( null, BlazoriseLicensePrintResult.None )]
+    [InlineData( " ", BlazoriseLicensePrintResult.None )]
     [InlineData( "not-a-product-token", BlazoriseLicensePrintResult.InvalidProductToken )]
     public async Task MissingOrMalformedToken_KeepsEvaluationLimits( string token, BlazoriseLicensePrintResult printResult )
     {
         var options = new BlazoriseOptions( null, configuredOptions => configuredOptions.ProductToken = token );
         var provider = new BlazoriseLicenseProvider( options, null, null );
 
-        await provider.Initialization;
+        var hasToken = !string.IsNullOrWhiteSpace( token );
+        if ( hasToken )
+        {
+            await provider.Initialization;
+        }
+        else
+        {
+            Assert.True( provider.Initialization.IsCompletedSuccessfully );
+        }
 
         Assert.Equal( BlazoriseLicenseResult.Unlicensed, provider.Result );
         Assert.Equal( printResult, provider.PrintResult );
         var checker = new BlazoriseLicenseChecker( provider );
-        Assert.Equal( token is not null, checker.ShowBanner() );
-        Assert.Equal( token is null, checker.ShowCompactBanner() );
+        Assert.Equal( hasToken, checker.ShowBanner() );
+        Assert.Equal( !hasToken, checker.ShowCompactBanner() );
         AssertEvaluationLimits( checker );
     }
 
