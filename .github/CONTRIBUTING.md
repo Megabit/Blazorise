@@ -5,7 +5,7 @@ Contributions to Blazorise are reviewed through GitHub pull requests. You can he
 ## Getting started
 
 1. Fork the repository and clone your fork.
-2. Install the .NET SDK used by [CI](workflows/blazorise-ci-basic.yml), currently `11.0.100`. An editor or IDE must support this SDK to build the solution.
+2. Install the .NET SDK used by [CI](workflows/build-test.yml), currently `11.0.100`. An editor or IDE must support this SDK to build the solution.
 3. Create a working branch from the appropriate target branch:
 
 | Change | PR target | Working branch example |
@@ -85,7 +85,7 @@ pwsh ./Tests/Blazorise.E2E.Tests/bin/Release/net11.0/playwright.ps1 install --wi
 dotnet test Tests/Blazorise.E2E.Tests/Blazorise.E2E.Tests.csproj -c Release --no-build
 ```
 
-See the [E2E guide](../Tests/Blazorise.E2E.Tests/ReadMe.md) for recording tests, using the test application, and debugging browser interactions. The [CI workflow](workflows/blazorise-ci-basic.yml) contains the full restore, build, and test sequence.
+See the [E2E guide](../Tests/Blazorise.E2E.Tests/ReadMe.md) for recording tests, using the test application, and debugging browser interactions. The [CI workflow](workflows/build-test.yml) contains the full restore, build, and test sequence.
 
 ## Submitting a PR
 
