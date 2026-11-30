@@ -51,16 +51,16 @@ public sealed class BlazoriseLicenseChecker
 
     internal bool ShowBanner()
     {
-        return !( blazoriseLicenseProvider.PrintResult == BlazoriseLicensePrintResult.Licensed
-            || blazoriseLicenseProvider.PrintResult == BlazoriseLicensePrintResult.Community
-            || blazoriseLicenseProvider.PrintResult == BlazoriseLicensePrintResult.CommunityExpired
-            || blazoriseLicenseProvider.PrintResult == BlazoriseLicensePrintResult.Trial );
+        return blazoriseLicenseProvider.PrintResult is BlazoriseLicensePrintResult.InvalidProductToken
+            or BlazoriseLicensePrintResult.InvalidProject
+            or BlazoriseLicensePrintResult.LicensedExpired
+            or BlazoriseLicensePrintResult.TrialExpired
+            or BlazoriseLicensePrintResult.CommunityExpired;
     }
 
     internal bool ShowCompactBanner()
     {
-        return blazoriseLicenseProvider.PrintResult == BlazoriseLicensePrintResult.Community
-            || blazoriseLicenseProvider.PrintResult == BlazoriseLicensePrintResult.CommunityExpired;
+        return blazoriseLicenseProvider.PrintResult is BlazoriseLicensePrintResult.None or BlazoriseLicensePrintResult.Community;
     }
 
     internal string GetPrintMessage()
@@ -81,7 +81,7 @@ public sealed class BlazoriseLicenseChecker
 
         if ( blazoriseLicenseProvider.PrintResult == BlazoriseLicensePrintResult.CommunityExpired )
         {
-            return "Your Community License for the Blazorise component library has expired. To continue using our library and receive updates, please renew your license at https://blazorise.com/acount. Thank you for your continued interest in Blazorise!";
+            return "Your Community license has expired. Community licenses cannot be renewed. See https://blazorise.com/pricing for current plans.";
         }
 
         if ( blazoriseLicenseProvider.PrintResult == BlazoriseLicensePrintResult.TrialExpired )
@@ -99,7 +99,12 @@ public sealed class BlazoriseLicenseChecker
             return "We've detected an invalid product token for your Blazorise component library. Please make sure your token is correct or visit https://blazorise.com/support for help. Protecting your software investment is important to us!";
         }
 
-        return "You are evaluating the Blazorise component library. Evaluation is free with no time limit and requires no registration or approval. Evaluation component limits and licensing notices apply. Choose Indie for an eligible project, Professional, or Enterprise at https://blazorise.com/pricing.";
+        if ( blazoriseLicenseProvider.PrintResult == BlazoriseLicensePrintResult.Trial )
+        {
+            return "Your Blazorise trial license is active.";
+        }
+
+        return "Blazorise · Free evaluation\nYou can try Blazorise for as long as you like. Some components limit how many items they display during evaluation. https://blazorise.com/docs/usage/licensing";
     }
 
     /// <summary>

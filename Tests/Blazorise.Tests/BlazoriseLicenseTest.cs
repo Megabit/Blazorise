@@ -143,7 +143,10 @@ public class BlazoriseLicenseTest
         Assert.Equal( printResult, provider.PrintResult );
         Assert.Null( provider.License );
         Assert.Null( provider.ProjectName );
-        AssertEvaluationLimits( new BlazoriseLicenseChecker( provider ) );
+        var checker = new BlazoriseLicenseChecker( provider );
+        Assert.True( checker.ShowBanner() );
+        Assert.False( checker.ShowCompactBanner() );
+        AssertEvaluationLimits( checker );
     }
 
     [Fact]
@@ -195,7 +198,10 @@ public class BlazoriseLicenseTest
 
         Assert.Equal( BlazoriseLicenseResult.Unlicensed, provider.Result );
         Assert.Equal( printResult, provider.PrintResult );
-        AssertEvaluationLimits( new BlazoriseLicenseChecker( provider ) );
+        var checker = new BlazoriseLicenseChecker( provider );
+        Assert.Equal( token is not null, checker.ShowBanner() );
+        Assert.Equal( token is null, checker.ShowCompactBanner() );
+        AssertEvaluationLimits( checker );
     }
 
     private static BlazoriseLicenseProvider CreateProvider( Assembly productAssembly = null )

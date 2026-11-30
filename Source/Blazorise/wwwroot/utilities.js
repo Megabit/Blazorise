@@ -725,12 +725,24 @@ export function log(showBanner, showCompactBanner, message, args) {
     }
 
     let cleanMessage = typeof message === "string" ? message.replace(/%c/g, "") : String(message);
+    // Compact notices can put their button label on the first line of the message.
+    const labelEnd = showCompactBanner ? cleanMessage.indexOf("\n") : -1;
+    const compactLabel = labelEnd > 0 ? cleanMessage.slice(0, labelEnd).trim() : "Community License";
+    if (labelEnd > 0) {
+        cleanMessage = cleanMessage.slice(labelEnd + 1);
+    }
+
     cleanMessage = cleanMessage
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+
+    const guideUrl = "https://blazorise.com/docs/usage/licensing";
+    if (showCompactBanner && cleanMessage.endsWith(guideUrl)) {
+        cleanMessage = cleanMessage.slice(0, -guideUrl.length) + `<a href="${guideUrl}">Read the licensing guide</a>`;
+    }
 
     let host = document.getElementById(HOST_ID);
     if (host && host.shadowRoot) {
@@ -739,7 +751,10 @@ export function log(showBanner, showCompactBanner, message, args) {
         const wrapperEl = host.shadowRoot.querySelector(".wrapper");
         if (wrapperEl) wrapperEl.classList.toggle("compact", showCompactBanner && !st.expanded);
         const compactButtonEl = host.shadowRoot.querySelector(".compact-trigger");
-        if (compactButtonEl) compactButtonEl.setAttribute("aria-expanded", st.expanded ? "true" : "false");
+        if (compactButtonEl) {
+            compactButtonEl.textContent = compactLabel;
+            compactButtonEl.setAttribute("aria-expanded", st.expanded ? "true" : "false");
+        }
         const dismissButtonEl = host.shadowRoot.querySelector(".dismiss");
         if (dismissButtonEl) dismissButtonEl.textContent = st.compactAvailable ? "Close" : "Dismiss";
         return;
@@ -781,6 +796,7 @@ export function log(showBanner, showCompactBanner, message, args) {
 }
 .wrapper.compact:hover { background: #6C63FF !important; }
 .msg { flex: 1 1 auto !important; }
+.msg a { color: inherit; text-decoration: underline; }
 .compact .msg,
 .compact .dismiss { display: none !important; }
 .btn {
@@ -830,7 +846,7 @@ export function log(showBanner, showCompactBanner, message, args) {
     const compactButton = document.createElement("button");
     compactButton.className = "compact-trigger";
     compactButton.type = "button";
-    compactButton.textContent = "Community License";
+    compactButton.textContent = compactLabel;
     compactButton.setAttribute("aria-controls", messageElement.id);
     compactButton.setAttribute("aria-expanded", "false");
 
