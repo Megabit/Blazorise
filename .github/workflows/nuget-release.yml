@@ -38,7 +38,7 @@ jobs:
 
         $version = $env:GITHUB_REF_NAME.Substring(1)
         $versionProps = [xml](Get-Content -LiteralPath Build/Blazorise.Version.props -Raw)
-        $sourceVersion = [string]$versionProps.Project.PropertyGroup.BlazoriseVersion
+        $sourceVersion = $versionProps.Project.PropertyGroup.BlazoriseVersion.InnerText.Trim()
 
         if ($version -cne $sourceVersion)
         {
