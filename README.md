@@ -70,15 +70,15 @@ Add these links inside the host page's `<head>` section:
 
 ```html
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-<link href="_content/Blazorise.Icons.FontAwesome/v6/css/all.min.css?v=2.4.3.0" rel="stylesheet">
+<link href="_content/Blazorise.Icons.FontAwesome/v6/css/all.min.css?v=2.4.4.0" rel="stylesheet">
 
-<link href="_content/Blazorise/blazorise.css?v=2.4.3.0" rel="stylesheet" />
-<link href="_content/Blazorise.Bootstrap5/blazorise.bootstrap5.css?v=2.4.3.0" rel="stylesheet" />
+<link href="_content/Blazorise/blazorise.css?v=2.4.4.0" rel="stylesheet" />
+<link href="_content/Blazorise.Bootstrap5/blazorise.bootstrap5.css?v=2.4.4.0" rel="stylesheet" />
 ```
 
 Replace older Bootstrap or FontAwesome stylesheet references supplied by your project template with these links.
 
-The `?v=2.4.3.0` query values correspond to Blazorise package version `2.4.2`. Use the four-part numeric version of your installed packages and update it when upgrading to refresh cached assets. Append `.0` to a three-part version or retain an existing fourth part. In Razor host files, you can inject `@inject Blazorise.IVersionProvider VersionProvider` and use `?v=@VersionProvider.Version` instead. Keep `@page` first in `_Host.cshtml`.
+The `?v=2.4.4.0` query values correspond to Blazorise package version `2.4.4`. Use the four-part numeric version of your installed packages and update it when upgrading to refresh cached assets. Append `.0` to a three-part version or retain an existing fourth part. In Razor host files, you can inject `@inject Blazorise.IVersionProvider VersionProvider` and use `?v=@VersionProvider.Version` instead. Keep `@page` first in `_Host.cshtml`.
 
 Blazorise loads its component JavaScript modules automatically. Keep your host's static asset setup enabled so package resources can be served. See the [integration guide](https://blazorise.com/docs/usage#javascript-resources) for troubleshooting and the [PWA guide](https://blazorise.com/docs/pwa) for offline support.
 
@@ -183,9 +183,13 @@ Add a page such as `Profile.razor` to your application's pages folder. This exam
 
 ## Licensing
 
-Blazorise is dual-licensed. Use is governed by [LICENSE.md](LICENSE.md) or a commercial license, depending on your scenario.
+Use is governed by [LICENSE.md](LICENSE.md) and the applicable license agreement.
 
-Commercial plans provide support and additional benefits according to the selected tier. [Themes](https://blazorise.com/themes) and [Blocks](https://blazorise.com/blocks) are available with Enterprise and Enterprise Plus. See [pricing and plan details](https://blazorise.com/pricing) for the current features and support terms.
+Professional and Enterprise are licensed per developer for unlimited projects, including internal business applications and client work. They include dedicated support and additional benefits according to the selected tier. [Themes](https://blazorise.com/themes) and [Blocks](https://blazorise.com/blocks) are available with Enterprise and Enterprise Plus. See [pricing and plan details](https://blazorise.com/pricing) for included features, support, and purchasing options.
+
+[Indie](https://blazorise.com/indie) is an annual license for one developer building one independently owned, registered project. The organization's total annual revenue must be below €25,000. It excludes client and agency work, dedicated support, and premium benefits. If the organization's total annual revenue reaches €25,000, an upgrade to Professional is required at the next renewal.
+
+Community is closed to new applicants. Existing Community licenses remain supported under their original terms.
 
 ## Local development
 

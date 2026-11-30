@@ -23,7 +23,7 @@ public class ComponentRenderingTest : BlazorisePageTest
     public async Task CanRenderButtonComponent()
     {
         await SelectTestComponent<ButtonOnlyComponent>();
-        var button = Page.GetByRole( AriaRole.Button );
+        var button = Page.GetByRole( AriaRole.Button, new() { Name = "hello primary", Exact = true } );
         await Expect( button ).ToHaveTextAsync( "hello primary" );
         await Expect( button ).ToHaveClassAsync( "btn btn-primary" );
     }
@@ -33,7 +33,7 @@ public class ComponentRenderingTest : BlazorisePageTest
     {
         await SelectTestComponent<ElementIdComponent>();
         var date = Page.GetByRole( AriaRole.Textbox );
-        var button = Page.GetByRole( AriaRole.Button );
+        var button = Page.GetByRole( AriaRole.Button, new() { Name = "Render again", Exact = true } );
 
         var idBefore = await date.GetAttributeAsync( "id" );
 

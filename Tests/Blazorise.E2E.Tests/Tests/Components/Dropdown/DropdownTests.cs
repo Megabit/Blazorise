@@ -9,7 +9,7 @@ public class DropdownTests : BlazorisePageTest
     {
         await SelectTestComponent<DropdownComponent>();
 
-        var button = Page.GetByRole( AriaRole.Button );
+        var button = Page.GetByRole( AriaRole.Button, new() { Name = "Dropdown", Exact = true } );
         var dropdown = Page.Locator( ".dropdown" );
         var dropdownMenu = Page.Locator( ".dropdown-menu" );
 
