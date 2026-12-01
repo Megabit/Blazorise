@@ -1,10 +1,13 @@
-name: Blazorise Push CI
+name: Build and Test
 
-on: [push]
+on:
+  push:
+    branches:
+      - '**'
 
 jobs:
   build:
-
+    name: Build and test Blazorise
     runs-on: ubuntu-latest
 
     steps:
