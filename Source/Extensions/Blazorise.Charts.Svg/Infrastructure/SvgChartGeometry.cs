@@ -79,10 +79,14 @@ internal static class SvgChartGeometry
         var step = NiceNumber( ( max - min ) / ( tickCount - 1 ), true );
         var niceMin = axis.Min ?? Math.Floor( min / step ) * step;
         var niceMax = axis.Max ?? Math.Ceiling( max / step ) * step;
+        var tolerance = step / 1000000;
         var ticks = new List<double>();
 
-        for ( var tick = niceMin; tick <= niceMax + step / 2; tick += step )
-            ticks.Add( Math.Abs( tick ) < step / 1000000 ? 0 : tick );
+        for ( var tick = niceMin; tick <= niceMax + tolerance; tick += step )
+        {
+            var snapToZero = niceMin <= 0 && niceMax >= 0 && Math.Abs( tick ) < tolerance;
+            ticks.Add( snapToZero ? 0 : Math.Min( tick, niceMax ) );
+        }
 
         return new()
         {
