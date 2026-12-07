@@ -16,6 +16,10 @@
     border: .0625rem solid var(--mui-outline-variant);
     overflow: visible;
 
+    > :is(.mui-card-header, .mui-card-body, .mui-card-footer, .mui-card-actions, .mui-card-img-top) {
+        @include inherit-outer-border-radius;
+    }
+
     .mui-card-header {
         font-size: 1.25rem;
         font-weight: 500;
@@ -77,8 +81,6 @@
         display: block;
         width: 100%;
         height: auto;
-        border-top-left-radius: inherit;
-        border-top-right-radius: inherit;
     }
 }
 

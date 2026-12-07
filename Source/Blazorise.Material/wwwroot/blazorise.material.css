@@ -3515,6 +3515,14 @@ body {
   border: 0.0625rem solid var(--mui-outline-variant);
   overflow: visible;
 }
+.mui-card > :is(.mui-card-header, .mui-card-body, .mui-card-footer, .mui-card-actions, .mui-card-img-top):first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.mui-card > :is(.mui-card-header, .mui-card-body, .mui-card-footer, .mui-card-actions, .mui-card-img-top):last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
 .mui-card .mui-card-header {
   font-size: 1.25rem;
   font-weight: 500;
@@ -3566,8 +3574,6 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
 }
 
 .mui-card.bg-primary {
@@ -7319,6 +7325,15 @@ body.modal-open {
 }
 .mui-modal-content > .focus-trap {
   display: contents;
+  border-radius: inherit;
+}
+.mui-modal-content > :is(.mui-modal-header, .mui-modal-body, .mui-modal-footer):first-child, .mui-modal-content > .focus-trap > :is(.mui-modal-header, .mui-modal-body, .mui-modal-footer):first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.mui-modal-content > :is(.mui-modal-header, .mui-modal-body, .mui-modal-footer):last-child, .mui-modal-content > .focus-trap > :is(.mui-modal-header, .mui-modal-body, .mui-modal-footer):last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
 }
 
 .mui-modal:is(.mui-modal-visible, .mui-modal-showing) > .mui-modal-content {
@@ -10615,6 +10630,14 @@ body.modal-open {
 }
 .mui-toast.mui-toast-animated.mui-toast-showing {
   animation: mui-toast-enter var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid);
+}
+.mui-toast > :is(.mui-toast-header, .mui-toast-body):first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.mui-toast > :is(.mui-toast-header, .mui-toast-body):last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
 }
 .mui-toast-header {
   display: flex;
