@@ -139,6 +139,10 @@
         animation: mui-toast-enter var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid);
     }
 
+    > :is(.mui-toast-header, .mui-toast-body) {
+        @include inherit-outer-border-radius;
+    }
+
     &-header {
         display: flex;
         align-items: center;
