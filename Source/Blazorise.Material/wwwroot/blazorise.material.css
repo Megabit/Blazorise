@@ -3540,6 +3540,14 @@ body {
   border: 0.0625rem solid var(--mui-outline-variant);
   overflow: visible;
 }
+.mui-card > :is(.mui-card-header, .mui-card-body, .mui-card-footer, .mui-card-actions, .mui-card-img-top):first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.mui-card > :is(.mui-card-header, .mui-card-body, .mui-card-footer, .mui-card-actions, .mui-card-img-top):last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
 .mui-card .mui-card-header {
   font-size: 1.25rem;
   font-weight: 500;
@@ -3591,8 +3599,6 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
 }
 
 .mui-card.bg-primary {
@@ -6096,15 +6102,13 @@ fieldset.mui-row > legend.mui-field-label-horizontal {
   outline: 0;
   z-index: 2;
 }
-.mui-input::-webkit-search-decoration, .mui-input::-webkit-search-cancel-button, .mui-input::-webkit-search-results-button, .mui-input::-webkit-search-results-decoration, .mui-input::-webkit-inner-spin-button, .mui-input::-webkit-outer-spin-button,
+.mui-input::-webkit-search-decoration, .mui-input::-webkit-search-results-button, .mui-input::-webkit-search-results-decoration, .mui-input::-webkit-inner-spin-button, .mui-input::-webkit-outer-spin-button,
 .mui-input-plaintext::-webkit-search-decoration,
-.mui-input-plaintext::-webkit-search-cancel-button,
 .mui-input-plaintext::-webkit-search-results-button,
 .mui-input-plaintext::-webkit-search-results-decoration,
 .mui-input-plaintext::-webkit-inner-spin-button,
 .mui-input-plaintext::-webkit-outer-spin-button,
 .mui-select::-webkit-search-decoration,
-.mui-select::-webkit-search-cancel-button,
 .mui-select::-webkit-search-results-button,
 .mui-select::-webkit-search-results-decoration,
 .mui-select::-webkit-inner-spin-button,
@@ -7363,6 +7367,15 @@ body.modal-open {
 }
 .mui-modal-content > .focus-trap {
   display: contents;
+  border-radius: inherit;
+}
+.mui-modal-content > :is(.mui-modal-header, .mui-modal-body, .mui-modal-footer):first-child, .mui-modal-content > .focus-trap > :is(.mui-modal-header, .mui-modal-body, .mui-modal-footer):first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.mui-modal-content > :is(.mui-modal-header, .mui-modal-body, .mui-modal-footer):last-child, .mui-modal-content > .focus-trap > :is(.mui-modal-header, .mui-modal-body, .mui-modal-footer):last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
 }
 
 .mui-modal:is(.mui-modal-visible, .mui-modal-showing) > .mui-modal-content {
@@ -10659,6 +10672,14 @@ body.modal-open {
 }
 .mui-toast.mui-toast-animated.mui-toast-showing {
   animation: mui-toast-enter var(--mui-toast-animation-duration) var(--mui-curve-decelerate-mid);
+}
+.mui-toast > :is(.mui-toast-header, .mui-toast-body):first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.mui-toast > :is(.mui-toast-header, .mui-toast-body):last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
 }
 .mui-toast-header {
   display: flex;

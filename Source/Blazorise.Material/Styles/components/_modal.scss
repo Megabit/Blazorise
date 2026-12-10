@@ -112,6 +112,14 @@ body.modal-open {
 
     &-content > .focus-trap {
         display: contents;
+        border-radius: inherit;
+    }
+
+    &-content,
+    &-content > .focus-trap {
+        > :is(.mui-modal-header, .mui-modal-body, .mui-modal-footer) {
+            @include inherit-outer-border-radius;
+        }
     }
 }
 
