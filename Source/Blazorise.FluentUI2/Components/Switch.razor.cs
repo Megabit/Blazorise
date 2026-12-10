@@ -40,15 +40,15 @@ public partial class Switch<TValue>
     {
         builder.Append( "fui-Switch" );
 
-        if ( ParentValidation?.Status == ValidationStatus.Error )
+        if ( ValidationStatus == ValidationStatus.Error )
         {
             builder.Append( "fui-Switch-error" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Warning )
+        else if ( ValidationStatus == ValidationStatus.Warning )
         {
             builder.Append( "fui-Switch-warning" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Success )
+        else if ( ValidationStatus == ValidationStatus.Success )
         {
             builder.Append( "fui-Switch-success" );
         }

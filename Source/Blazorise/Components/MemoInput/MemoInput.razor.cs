@@ -160,7 +160,7 @@ public partial class MemoInput : BaseBufferedTextInput<string, MemoInputClasses,
         builder.Append( ClassProvider.MemoInput( Plaintext ) );
         builder.Append( ClassProvider.MemoInputColor( Color ) );
         builder.Append( ClassProvider.MemoInputSize( ThemeSize ) );
-        builder.Append( ClassProvider.MemoInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.MemoInputValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

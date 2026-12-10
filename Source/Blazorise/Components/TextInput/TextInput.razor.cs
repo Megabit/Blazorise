@@ -41,7 +41,7 @@ public partial class TextInput : BaseBufferedTextInput<string, TextInputClasses,
         builder.Append( ClassProvider.TextInput( Plaintext ) );
         builder.Append( ClassProvider.TextInputColor( Color ) );
         builder.Append( ClassProvider.TextInputSize( ThemeSize ) );
-        builder.Append( ClassProvider.TextInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.TextInputValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

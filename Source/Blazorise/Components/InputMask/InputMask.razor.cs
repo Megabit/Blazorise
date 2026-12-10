@@ -79,7 +79,7 @@ public partial class InputMask : BaseBufferedTextInput<string>, IAsyncDisposable
         builder.Append( ClassProvider.InputMask( Plaintext ) );
         builder.Append( ClassProvider.InputMaskSize( ThemeSize ) );
         builder.Append( ClassProvider.InputMaskColor( Color ) );
-        builder.Append( ClassProvider.InputMaskValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.InputMaskValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

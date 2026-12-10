@@ -56,7 +56,7 @@ public partial class Radio<TValue> : BaseRadioComponent<TValue, RadioClasses, Ra
         builder.Append( ClassProvider.Radio( AsButton ) );
         builder.Append( ClassProvider.RadioSize( AsButton, ThemeSize ) );
         builder.Append( ClassProvider.RadioCursor( Cursor ) );
-        builder.Append( ClassProvider.RadioValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.RadioValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

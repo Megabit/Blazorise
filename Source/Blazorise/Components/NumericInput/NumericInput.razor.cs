@@ -96,7 +96,7 @@ public partial class NumericInput<TValue> : BaseBufferedTextInput<TValue, Numeri
         builder.Append( ClassProvider.NumericInput( Plaintext ) );
         builder.Append( ClassProvider.NumericInputSize( ThemeSize ) );
         builder.Append( ClassProvider.NumericInputColor( Color ) );
-        builder.Append( ClassProvider.NumericInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.NumericInputValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

@@ -63,7 +63,7 @@ public partial class RadioGroup<TValue> : BaseInputComponent<TValue>
     {
         builder.Append( ClassProvider.RadioGroup( Buttons, Orientation ) );
         builder.Append( ClassProvider.RadioGroupSize( Buttons, Orientation, ThemeSize ) );
-        builder.Append( ClassProvider.RadioGroupValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.RadioGroupValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

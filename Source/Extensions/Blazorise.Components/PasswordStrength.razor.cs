@@ -351,7 +351,7 @@ public partial class PasswordStrength : BaseTextInput<string>
 
     private string BuildInputClassNames()
     {
-        string validationClass = ClassProvider.TextInputValidation( ParentValidation?.Status ?? ValidationStatus.None );
+        var validationClass = ClassProvider.TextInputValidation( ValidationStatus );
         string inputClass = PasswordStrengthClasses?.Input;
 
         if ( string.IsNullOrWhiteSpace( validationClass ) )

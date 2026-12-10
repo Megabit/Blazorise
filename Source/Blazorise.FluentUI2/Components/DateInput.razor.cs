@@ -38,7 +38,7 @@ public partial class DateInput<TValue>
     {
         builder.Append( "fui-Input" );
 
-        if ( !Plaintext && !IsDisabled && ( ParentValidation?.Status ?? ValidationStatus.None ) == ValidationStatus.None )
+        if ( !Plaintext && !IsDisabled && ValidationStatus == ValidationStatus.None )
         {
             builder.Append( ClassProvider.DateInputColor( Color ) );
         }
@@ -48,15 +48,15 @@ public partial class DateInput<TValue>
             builder.Append( "fui-Input-plaintext" );
         }
 
-        if ( ParentValidation?.Status == ValidationStatus.Error )
+        if ( ValidationStatus == ValidationStatus.Error )
         {
             builder.Append( "fui-Input-error" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Warning )
+        else if ( ValidationStatus == ValidationStatus.Warning )
         {
             builder.Append( "fui-Input-warning" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Success )
+        else if ( ValidationStatus == ValidationStatus.Success )
         {
             builder.Append( "fui-Input-success" );
         }
@@ -78,7 +78,7 @@ public partial class DateInput<TValue>
     {
         builder.Append( "fui-Input__content" );
 
-        if ( !Plaintext && !IsDisabled && ( ParentValidation?.Status ?? ValidationStatus.None ) == ValidationStatus.None )
+        if ( !Plaintext && !IsDisabled && ValidationStatus == ValidationStatus.None )
         {
             builder.Append( ClassProvider.DateInputColor( Color ) );
         }

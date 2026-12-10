@@ -48,7 +48,7 @@ public partial class TimeInput<TValue> : BaseTextInput<TValue, TimeInputClasses,
         builder.Append( ClassProvider.TimeInput( Plaintext ) );
         builder.Append( ClassProvider.TimeInputSize( ThemeSize ) );
         builder.Append( ClassProvider.TimeInputColor( Color ) );
-        builder.Append( ClassProvider.TimeInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.TimeInputValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

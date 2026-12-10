@@ -256,7 +256,7 @@ public partial class TimePicker<TValue> : BaseTextInput<TValue, TimePickerClasse
         builder.Append( ClassProvider.TimePicker( Plaintext ) );
         builder.Append( ClassProvider.TimePickerSize( ThemeSize ) );
         builder.Append( ClassProvider.TimePickerColor( Color ) );
-        builder.Append( ClassProvider.TimePickerValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.TimePickerValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }
