@@ -6075,15 +6075,13 @@ fieldset.mui-row > legend.mui-field-label-horizontal {
   outline: 0;
   z-index: 2;
 }
-.mui-input::-webkit-search-decoration, .mui-input::-webkit-search-cancel-button, .mui-input::-webkit-search-results-button, .mui-input::-webkit-search-results-decoration, .mui-input::-webkit-inner-spin-button, .mui-input::-webkit-outer-spin-button,
+.mui-input::-webkit-search-decoration, .mui-input::-webkit-search-results-button, .mui-input::-webkit-search-results-decoration, .mui-input::-webkit-inner-spin-button, .mui-input::-webkit-outer-spin-button,
 .mui-input-plaintext::-webkit-search-decoration,
-.mui-input-plaintext::-webkit-search-cancel-button,
 .mui-input-plaintext::-webkit-search-results-button,
 .mui-input-plaintext::-webkit-search-results-decoration,
 .mui-input-plaintext::-webkit-inner-spin-button,
 .mui-input-plaintext::-webkit-outer-spin-button,
 .mui-select::-webkit-search-decoration,
-.mui-select::-webkit-search-cancel-button,
 .mui-select::-webkit-search-results-button,
 .mui-select::-webkit-search-results-decoration,
 .mui-select::-webkit-inner-spin-button,
