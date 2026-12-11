@@ -38,15 +38,15 @@ public partial class Check<TValue>
     {
         builder.Append( "fui-Checkbox" );
 
-        if ( ParentValidation?.Status == ValidationStatus.Error )
+        if ( ValidationStatus == ValidationStatus.Error )
         {
             builder.Append( "fui-Checkbox-error" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Warning )
+        else if ( ValidationStatus == ValidationStatus.Warning )
         {
             builder.Append( "fui-Checkbox-warning" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Success )
+        else if ( ValidationStatus == ValidationStatus.Success )
         {
             builder.Append( "fui-Checkbox-success" );
         }

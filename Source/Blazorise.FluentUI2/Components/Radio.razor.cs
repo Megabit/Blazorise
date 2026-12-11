@@ -49,15 +49,15 @@ public partial class Radio<TValue>
     {
         builder.Append( "fui-Radio" );
 
-        if ( ParentValidation?.Status == ValidationStatus.Error )
+        if ( ValidationStatus == ValidationStatus.Error )
         {
             builder.Append( "fui-Radio-error" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Warning )
+        else if ( ValidationStatus == ValidationStatus.Warning )
         {
             builder.Append( "fui-Radio-warning" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Success )
+        else if ( ValidationStatus == ValidationStatus.Success )
         {
             builder.Append( "fui-Radio-success" );
         }

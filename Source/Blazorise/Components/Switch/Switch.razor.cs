@@ -50,7 +50,7 @@ public partial class Switch<TValue> : BaseCheckComponent<TValue, SwitchClasses, 
         builder.Append( ClassProvider.SwitchSize( ThemeSize ) );
         builder.Append( ClassProvider.SwitchChecked( IsChecked ) );
         builder.Append( ClassProvider.SwitchCursor( Cursor ) );
-        builder.Append( ClassProvider.SwitchValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.SwitchValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

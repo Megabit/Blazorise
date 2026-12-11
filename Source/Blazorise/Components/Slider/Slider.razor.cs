@@ -50,7 +50,7 @@ public partial class Slider<TValue> : BaseInputComponent<TValue, SliderClasses, 
     protected override void BuildClasses( ClassBuilder builder )
     {
         builder.Append( ClassProvider.Slider() );
-        builder.Append( ClassProvider.SliderValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.SliderValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

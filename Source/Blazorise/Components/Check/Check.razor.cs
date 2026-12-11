@@ -54,7 +54,7 @@ public partial class Check<TValue> : BaseCheckComponent<TValue, CheckClasses, Ch
         builder.Append( ClassProvider.Check() );
         builder.Append( ClassProvider.CheckSize( ThemeSize ) );
         builder.Append( ClassProvider.CheckCursor( Cursor ) );
-        builder.Append( ClassProvider.CheckValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.CheckValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

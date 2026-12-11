@@ -29,6 +29,7 @@ public partial class FieldSet : BaseColumnComponent, IDisposable
         if ( ParentValidation is not null )
         {
             ParentValidation.ValidationStatusChanged += OnValidationStatusChanged;
+            ParentValidation.ValidationFeedbackChanged += OnValidationFeedbackChanged;
         }
 
         base.OnInitialized();
@@ -40,6 +41,7 @@ public partial class FieldSet : BaseColumnComponent, IDisposable
         if ( disposing && ParentValidation is not null )
         {
             ParentValidation.ValidationStatusChanged -= OnValidationStatusChanged;
+            ParentValidation.ValidationFeedbackChanged -= OnValidationFeedbackChanged;
         }
 
         base.Dispose( disposing );
@@ -50,7 +52,7 @@ public partial class FieldSet : BaseColumnComponent, IDisposable
     {
         builder.Append( ClassProvider.FieldSet() );
         builder.Append( ClassProvider.FieldSetHorizontal( Horizontal ) );
-        builder.Append( ClassProvider.FieldSetValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.FieldSetValidation( ParentValidation?.DisplayStatus ?? ValidationStatus.None ) );
 
         base.BuildClasses( builder );
     }
@@ -66,10 +68,15 @@ public partial class FieldSet : BaseColumnComponent, IDisposable
         {
             previousValidationStatus = eventArgs.Status;
 
-            DirtyClasses();
-
-            InvokeAsync( StateHasChanged );
+            OnValidationFeedbackChanged();
         }
+    }
+
+    private void OnValidationFeedbackChanged()
+    {
+        DirtyClasses();
+
+        InvokeAsync( StateHasChanged );
     }
 
     #endregion

@@ -38,15 +38,15 @@ public partial class Select<TValue>
     {
         builder.Append( "fui-Select" );
 
-        if ( ParentValidation?.Status == ValidationStatus.Error )
+        if ( ValidationStatus == ValidationStatus.Error )
         {
             builder.Append( "fui-Select-error" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Warning )
+        else if ( ValidationStatus == ValidationStatus.Warning )
         {
             builder.Append( "fui-Select-warning" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Success )
+        else if ( ValidationStatus == ValidationStatus.Success )
         {
             builder.Append( "fui-Select-success" );
         }

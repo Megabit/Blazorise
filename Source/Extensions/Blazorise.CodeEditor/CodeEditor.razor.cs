@@ -438,7 +438,7 @@ public partial class CodeEditor : BaseInputComponent<string>, IAsyncDisposable
     {
         builder.Append( "b-code-editor" );
         builder.Append( "b-code-editor-disabled", Disabled );
-        builder.Append( ClassProvider.MemoInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.MemoInputValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

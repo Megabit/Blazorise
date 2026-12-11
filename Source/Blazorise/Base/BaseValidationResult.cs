@@ -33,6 +33,11 @@ public abstract class BaseValidationResult : BaseComponent, IDisposable
         }
 
         base.OnInitialized();
+
+        if ( RepresentedStatus != ValidationStatus.None )
+        {
+            ParentValidation?.NotifyValidationMessageInitialized( this );
+        }
     }
 
     /// <inheritdoc/>
@@ -41,6 +46,11 @@ public abstract class BaseValidationResult : BaseComponent, IDisposable
         if ( disposing && ParentValidation is not null )
         {
             ParentValidation.ValidationStatusChanged -= OnValidationStatusChanged;
+
+            if ( RepresentedStatus != ValidationStatus.None )
+            {
+                ParentValidation.NotifyValidationMessageRemoved( this );
+            }
         }
 
         base.Dispose( disposing );
@@ -55,6 +65,12 @@ public abstract class BaseValidationResult : BaseComponent, IDisposable
     #endregion
 
     #region Properties
+
+    /// <summary>
+    /// Gets the validation status represented by this feedback component.
+    /// A value of <see cref="ValidationStatus.None"/> skips registration with the parent validation.
+    /// </summary>
+    internal virtual ValidationStatus RepresentedStatus => ValidationStatus.None;
 
     /// <inheritdoc/>
     protected override bool ShouldAutoGenerateId => true;

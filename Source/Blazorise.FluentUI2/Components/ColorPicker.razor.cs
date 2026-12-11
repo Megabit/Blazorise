@@ -46,15 +46,15 @@ public partial class ColorPicker
     {
         builder.Append( "fui-Input" );
 
-        if ( ParentValidation?.Status == ValidationStatus.Error )
+        if ( ValidationStatus == ValidationStatus.Error )
         {
             builder.Append( "fui-Input-error" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Warning )
+        else if ( ValidationStatus == ValidationStatus.Warning )
         {
             builder.Append( "fui-Input-warning" );
         }
-        else if ( ParentValidation?.Status == ValidationStatus.Success )
+        else if ( ValidationStatus == ValidationStatus.Success )
         {
             builder.Append( "fui-Input-success" );
         }

@@ -227,6 +227,16 @@ public abstract class BaseInputComponent<TValue, TClasses, TStyles> : BaseCompon
     {
         ParentAddons?.NotifyValidationFeedbackInitialized( this, ParentValidation, () => feedback );
 
+        if ( ParentValidation is not null )
+        {
+            ParentValidation.ValidationFeedbackChanged += OnValidationFeedbackChanged;
+
+            if ( UsesValidation )
+            {
+                ParentValidation.ValidationStatusChanged += OnValidationStatusChanged;
+            }
+        }
+
         if ( ThemeOptions is not null )
         {
             ThemeOptions.Changed += OnThemeOptionsChanged;
@@ -300,7 +310,7 @@ public abstract class BaseInputComponent<TValue, TClasses, TStyles> : BaseCompon
         {
             // To avoid leaking memory, it's important to detach any event handlers in Dispose()
             ParentValidation.ValidationStatusChanged -= OnValidationStatusChanged;
-            ParentValidation.ValidationMessageChanged -= OnValidationMessageChanged;
+            ParentValidation.ValidationFeedbackChanged -= OnValidationFeedbackChanged;
         }
 
         if ( ParentField is not null )
@@ -356,13 +366,6 @@ public abstract class BaseInputComponent<TValue, TClasses, TStyles> : BaseCompon
 
         // link to the parent component
         await ParentValidation.InitializeInput( this );
-
-        ParentValidation.ValidationStatusChanged += OnValidationStatusChanged;
-
-        if ( UseAutoAriaDescribedByAttribute )
-        {
-            ParentValidation.ValidationMessageChanged += OnValidationMessageChanged;
-        }
 
         validationInitialized = true;
     }
@@ -565,14 +568,11 @@ public abstract class BaseInputComponent<TValue, TClasses, TStyles> : BaseCompon
     }
 
     /// <summary>
-    /// Handler for validation message element id changes.
+    /// Refreshes validation styling and the accessible description when feedback changes.
     /// </summary>
-    private void OnValidationMessageChanged()
+    private void OnValidationFeedbackChanged()
     {
-        if ( paramAriaDescribedBy.Defined || !UseAutoAriaDescribedByAttribute )
-            return;
-
-        QueueRefresh();
+        QueueRefresh( dirtyClasses: true, dirtyStyles: true );
     }
 
     /// <summary>
@@ -721,6 +721,11 @@ public abstract class BaseInputComponent<TValue, TClasses, TStyles> : BaseCompon
     #endregion
 
     #region Properties
+
+    /// <summary>
+    /// Gets the validation status used for input styling.
+    /// </summary>
+    protected ValidationStatus ValidationStatus => ParentValidation?.DisplayStatus ?? ValidationStatus.None;
 
     /// <inheritdoc/>
     protected override bool ShouldAutoGenerateId => true;
