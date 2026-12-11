@@ -70,7 +70,7 @@ public partial class NumericPicker<TValue> : Blazorise.NumericPicker<TValue>
     {
         builder.Append( "mui-numeric" );
         builder.Append( ThemeSize != Blazorise.Size.Default ? $"mui-numeric-{ClassProvider.ToSize( ThemeSize )}" : null );
-        builder.Append( ClassProvider.NumericPickerValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.NumericPickerValidation( ValidationStatus ) );
         AppendWrapperUtilities( builder );
 
         if ( numericWrapperWidth != null )

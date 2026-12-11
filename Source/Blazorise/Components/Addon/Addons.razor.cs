@@ -42,7 +42,10 @@ public partial class Addons : BaseComponent, IDisposable
     protected override async Task OnInitializedAsync()
     {
         if ( ParentValidation is not null )
+        {
             ParentValidation.ValidationStatusChanged += OnValidationStatusChanged;
+            ParentValidation.ValidationFeedbackChanged += OnValidationFeedbackChanged;
+        }
 
         await base.OnInitializedAsync();
 
@@ -73,11 +76,13 @@ public partial class Addons : BaseComponent, IDisposable
             if ( ParentValidation is not null )
             {
                 ParentValidation.ValidationStatusChanged -= OnValidationStatusChanged;
+                ParentValidation.ValidationFeedbackChanged -= OnValidationFeedbackChanged;
             }
 
             foreach ( var registration in validationFeedbackRegistrations )
             {
                 registration.Validation.ValidationStatusChanged -= OnValidationStatusChanged;
+                registration.Validation.ValidationFeedbackChanged -= OnValidationFeedbackChanged;
             }
 
             validationFeedbackRegistrations.Clear();
@@ -140,6 +145,9 @@ public partial class Addons : BaseComponent, IDisposable
     /// <param name="sender">Object that raised the event.</param>
     /// <param name="eventArgs">Data about the <see cref="Validation"/> status change event.</param>
     protected void OnValidationStatusChanged( object sender, ValidationStatusChangedEventArgs eventArgs )
+        => OnValidationFeedbackChanged();
+
+    private void OnValidationFeedbackChanged()
     {
         DirtyClasses();
 
@@ -164,6 +172,7 @@ public partial class Addons : BaseComponent, IDisposable
             && !validationFeedbackRegistrations.Exists( x => ReferenceEquals( x.Validation, validation ) ) )
         {
             validation.ValidationStatusChanged += OnValidationStatusChanged;
+            validation.ValidationFeedbackChanged += OnValidationFeedbackChanged;
         }
 
         validationFeedbackRegistrations.Add( new( input, validation, getFeedback ) );
@@ -192,6 +201,7 @@ public partial class Addons : BaseComponent, IDisposable
             && !validationFeedbackRegistrations.Exists( x => ReferenceEquals( x.Validation, registration.Validation ) ) )
         {
             registration.Validation.ValidationStatusChanged -= OnValidationStatusChanged;
+            registration.Validation.ValidationFeedbackChanged -= OnValidationFeedbackChanged;
         }
 
         DirtyClasses();
@@ -278,13 +288,13 @@ public partial class Addons : BaseComponent, IDisposable
     {
         get
         {
-            var effectiveValidationStatus = ParentValidation?.Status;
+            var effectiveValidationStatus = ParentValidation?.DisplayStatus;
 
             foreach ( var registration in validationFeedbackRegistrations )
             {
                 effectiveValidationStatus = effectiveValidationStatus.HasValue
-                    ? ResolveValidationStatus( effectiveValidationStatus.Value, registration.Validation.Status )
-                    : registration.Validation.Status;
+                    ? ResolveValidationStatus( effectiveValidationStatus.Value, registration.Validation.DisplayStatus )
+                    : registration.Validation.DisplayStatus;
             }
 
             return effectiveValidationStatus ?? ValidationStatus.None;

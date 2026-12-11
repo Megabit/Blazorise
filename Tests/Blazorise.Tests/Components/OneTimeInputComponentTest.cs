@@ -211,6 +211,13 @@ public class OneTimeInputComponentTest : BunitContext
                 childBuilder.OpenComponent<OneTimeInput>( 0 );
                 childBuilder.AddAttribute( 1, nameof( OneTimeInput.Digits ), 4 );
                 childBuilder.AddAttribute( 2, nameof( OneTimeInput.Pattern ), "[0-9]{4}" );
+                childBuilder.AddAttribute( 3, nameof( OneTimeInput.Feedback ), (RenderFragment)( feedbackBuilder =>
+                {
+                    feedbackBuilder.OpenComponent<ValidationError>( 0 );
+                    feedbackBuilder.CloseComponent();
+                    feedbackBuilder.OpenComponent<ValidationSuccess>( 1 );
+                    feedbackBuilder.CloseComponent();
+                } ) );
                 childBuilder.CloseComponent();
             } ) );
             builder.CloseComponent();

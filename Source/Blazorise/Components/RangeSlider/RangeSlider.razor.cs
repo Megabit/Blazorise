@@ -166,7 +166,7 @@ public partial class RangeSlider<TValue> : BaseInputComponent<RangeSliderValue<T
     {
         builder.Append( ClassProvider.RangeSliderInput() );
         builder.Append( ClassProvider.RangeSliderStart() );
-        builder.Append( ClassProvider.RangeSliderValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.RangeSliderValidation( ValidationStatus ) );
     }
 
     /// <summary>
@@ -177,7 +177,7 @@ public partial class RangeSlider<TValue> : BaseInputComponent<RangeSliderValue<T
     {
         builder.Append( ClassProvider.RangeSliderInput() );
         builder.Append( ClassProvider.RangeSliderEnd() );
-        builder.Append( ClassProvider.RangeSliderValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.RangeSliderValidation( ValidationStatus ) );
     }
 
     /// <summary>

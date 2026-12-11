@@ -388,7 +388,7 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         builder.Append( ClassProvider.DatePicker( Plaintext ) );
         builder.Append( ClassProvider.DatePickerSize( ThemeSize ) );
         builder.Append( ClassProvider.DatePickerColor( Color ) );
-        builder.Append( ClassProvider.DatePickerValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.DatePickerValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

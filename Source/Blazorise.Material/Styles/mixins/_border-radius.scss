@@ -37,3 +37,15 @@
 @mixin border-bottom-start-radius($radius: $border-radius) {
     border-bottom-left-radius: $radius;
 }
+
+@mixin inherit-outer-border-radius {
+    &:first-child {
+        border-start-start-radius: inherit;
+        border-start-end-radius: inherit;
+    }
+
+    &:last-child {
+        border-end-start-radius: inherit;
+        border-end-end-radius: inherit;
+    }
+}

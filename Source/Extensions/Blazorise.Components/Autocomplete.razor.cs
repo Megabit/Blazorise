@@ -527,7 +527,7 @@ public partial class Autocomplete<TItem, TValue>
         builder.Append( "b-is-autocomplete" );
         builder.Append( "b-is-autocomplete-multipleselection", IsMultiple );
         builder.Append( "focus", TextFocused );
-        builder.Append( ClassProvider.TextInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.TextInputValidation( ValidationStatus ) );
     }
 
     private void BuildDropdownStyles( StyleBuilder builder )

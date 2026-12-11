@@ -61,7 +61,7 @@ public partial class DateInput<TValue> : BaseTextInput<TValue, DateInputClasses,
         builder.Append( ClassProvider.DateInput( Plaintext ) );
         builder.Append( ClassProvider.DateInputSize( ThemeSize ) );
         builder.Append( ClassProvider.DateInputColor( Color ) );
-        builder.Append( ClassProvider.DateInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.DateInputValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

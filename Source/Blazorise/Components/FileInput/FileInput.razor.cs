@@ -122,7 +122,7 @@ public partial class FileInput : BaseInputComponent<IFileEntry[], FileInputClass
     protected override void BuildClasses( ClassBuilder builder )
     {
         builder.Append( ClassProvider.FileInput() );
-        builder.Append( ClassProvider.FileInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.FileInputValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

@@ -371,7 +371,7 @@ public partial class RichTextEdit : BaseRichTextEditComponent, IAsyncDisposable
     protected override void BuildClasses( ClassBuilder builder )
     {
         builder.Append( "b-richtextedit" );
-        builder.Append( ClassProvider.MemoInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.MemoInputValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

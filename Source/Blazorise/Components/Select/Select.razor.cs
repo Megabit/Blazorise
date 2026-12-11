@@ -42,7 +42,7 @@ public partial class Select<TValue> : BaseInputComponent<TValue, SelectClasses, 
         builder.Append( ClassProvider.Select() );
         builder.Append( ClassProvider.SelectMultiple( Multiple ) );
         builder.Append( ClassProvider.SelectSize( ThemeSize ) );
-        builder.Append( ClassProvider.SelectValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.SelectValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

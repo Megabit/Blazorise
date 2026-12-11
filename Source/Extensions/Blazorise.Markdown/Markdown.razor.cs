@@ -541,7 +541,7 @@ public partial class Markdown : BaseOnScreenKeyboardInputComponent<string, Markd
     /// <inheritdoc/>
     protected override void BuildClasses( ClassBuilder builder )
     {
-        ValidationStatus validationStatus = ParentValidation?.Status ?? ValidationStatus.None;
+        var validationStatus = ValidationStatus;
 
         if ( validationStatus == ValidationStatus.Error )
         {
@@ -566,7 +566,7 @@ public partial class Markdown : BaseOnScreenKeyboardInputComponent<string, Markd
     /// </summary>
     protected virtual void BuildTextAreaElementClasses( ClassBuilder builder )
     {
-        builder.Append( ClassProvider.MemoInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.MemoInputValidation( ValidationStatus ) );
     }
 
     /// <inheritdoc />

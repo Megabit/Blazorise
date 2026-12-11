@@ -163,6 +163,63 @@ public class TextInputComponentTest : BunitContext
         Assert.Equal( string.Empty, validationError.TextContent.Trim() );
     }
 
+    [Fact]
+    public void AsyncValidatorSuccessShowsBorderWithOnlyErrorFeedback()
+    {
+        var comp = Render<Validation>( parameters => parameters
+            .Add( p => p.AsyncValidator, async ( args, cancellationToken ) =>
+            {
+                await Task.Yield();
+                cancellationToken.ThrowIfCancellationRequested();
+                ValidationRule.IsNotEmpty( args );
+            } )
+            .AddChildContent<TextInput>( input => input
+                .Add( p => p.Value, "valid" )
+                .Add( p => p.Feedback, (RenderFragment)( builder =>
+                {
+                    builder.OpenComponent<ValidationError>( 0 );
+                    builder.CloseComponent();
+                } ) ) ) );
+
+        comp.WaitForAssertion( () =>
+        {
+            Assert.Equal( ValidationStatus.Success, comp.Instance.Status );
+            Assert.Contains( "is-valid", comp.Find( "input" ).ClassList );
+        } );
+    }
+
+    [Fact]
+    public void PatternValidationSuccessBorderFollowsDeclaredFeedback()
+    {
+        var showSuccess = false;
+        RenderFragment feedback = builder =>
+        {
+            if ( showSuccess )
+            {
+                builder.OpenComponent<ValidationSuccess>( 0 );
+                builder.CloseComponent();
+            }
+        };
+
+        var comp = Render<Validation>( parameters => parameters
+            .Add( p => p.UsePattern, true )
+            .AddChildContent<TextInput>( input => input
+                .Add( p => p.Pattern, "[a-z]+" )
+                .Add( p => p.Value, "valid" )
+                .Add( p => p.Feedback, feedback ) ) );
+
+        Assert.Equal( ValidationStatus.Success, comp.Instance.Status );
+        Assert.DoesNotContain( "is-valid", comp.Find( "input" ).ClassList );
+
+        showSuccess = true;
+        comp.Render();
+        comp.WaitForAssertion( () => Assert.Contains( "is-valid", comp.Find( "input" ).ClassList ) );
+
+        showSuccess = false;
+        comp.Render();
+        comp.WaitForAssertion( () => Assert.DoesNotContain( "is-valid", comp.Find( "input" ).ClassList ) );
+    }
+
     [Theory]
     [InlineData( ValidationMode.Auto )]
     [InlineData( ValidationMode.Manual )]

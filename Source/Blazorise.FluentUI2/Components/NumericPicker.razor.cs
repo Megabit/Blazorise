@@ -70,12 +70,12 @@ public partial class NumericPicker<TValue> : Blazorise.NumericPicker<TValue>
     {
         builder.Append( "fui-SpinButton" );
 
-        if ( !Plaintext && !IsDisabled && ( ParentValidation?.Status ?? ValidationStatus.None ) == ValidationStatus.None )
+        if ( !Plaintext && !IsDisabled && ValidationStatus == ValidationStatus.None )
         {
             builder.Append( ClassProvider.NumericPickerColor( Color ) );
         }
 
-        builder.Append( ClassProvider.NumericPickerValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.NumericPickerValidation( ValidationStatus ) );
         AppendWrapperUtilities( builder );
 
         if ( IsShowStepButtons )

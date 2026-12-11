@@ -419,7 +419,7 @@ public partial class OneTimeInput : BaseInputComponent<string, OneTimeInputClass
     protected virtual void BuildSlotClasses( ClassBuilder builder )
     {
         builder.Append( "b-one-time-input-slot" );
-        builder.Append( ClassProvider.TextInputValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.TextInputValidation( ValidationStatus ) );
     }
 
     /// <summary>

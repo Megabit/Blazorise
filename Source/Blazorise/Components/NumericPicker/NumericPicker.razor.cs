@@ -302,7 +302,7 @@ public partial class NumericPicker<TValue> : BaseBufferedTextInput<TValue, Numer
         builder.Append( ClassProvider.NumericPicker( Plaintext ) );
         builder.Append( ClassProvider.NumericPickerSize( ThemeSize ) );
         builder.Append( ClassProvider.NumericPickerColor( Color ) );
-        builder.Append( ClassProvider.NumericPickerValidation( ParentValidation?.Status ?? ValidationStatus.None ) );
+        builder.Append( ClassProvider.NumericPickerValidation( ValidationStatus ) );
 
         base.BuildClasses( builder );
     }

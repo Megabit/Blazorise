@@ -72,14 +72,19 @@ public partial class Validation : ComponentBase, IValidation, IDisposable
     public event EventHandler<ValidationStatusChangedEventArgs> ValidationStatusChanged;
 
     /// <summary>
-    /// Raises every time the validation message element id changes.
+    /// Raises when a change to feedback or styling affects the rendered input.
     /// </summary>
-    internal event Action ValidationMessageChanged;
+    internal event Action ValidationFeedbackChanged;
 
     /// <summary>
     /// Holds the current validation message component.
     /// </summary>
     private BaseValidationResult validationMessageComponent;
+
+    /// <summary>
+    /// Holds the current success validation message component.
+    /// </summary>
+    private BaseValidationResult validationSuccessMessageComponent;
 
     /// <summary>
     /// Holds the current warning validation message component.
@@ -99,6 +104,19 @@ public partial class Validation : ComponentBase, IValidation, IDisposable
     #endregion
 
     #region Methods
+
+    /// <inheritdoc/>
+    public override async Task SetParametersAsync( ParameterView parameters )
+    {
+        var previousDisplayStatus = DisplayStatus;
+
+        await base.SetParametersAsync( parameters );
+
+        if ( previousDisplayStatus != DisplayStatus )
+        {
+            ValidationFeedbackChanged?.Invoke();
+        }
+    }
 
     /// <inheritdoc/>
     protected override Task OnInitializedAsync()
@@ -464,31 +482,17 @@ public partial class Validation : ComponentBase, IValidation, IDisposable
     internal void NotifyValidationMessageInitialized( BaseValidationResult validationMessage )
     {
         if ( validationMessage is null )
+        {
             return;
-
-        if ( validationMessage is ValidationWarning )
-        {
-            if ( ReferenceEquals( validationWarningMessageComponent, validationMessage ) )
-                return;
-
-            validationWarningMessageComponent = validationMessage;
-        }
-        else if ( validationMessage is ValidationError )
-        {
-            if ( ReferenceEquals( validationErrorMessageComponent, validationMessage ) )
-                return;
-
-            validationErrorMessageComponent = validationMessage;
-        }
-        else
-        {
-            if ( ReferenceEquals( validationMessageComponent, validationMessage ) )
-                return;
-
-            validationMessageComponent = validationMessage;
         }
 
-        ValidationMessageChanged?.Invoke();
+        ref var registeredMessage = ref GetValidationMessageComponent( validationMessage.RepresentedStatus );
+
+        if ( !ReferenceEquals( registeredMessage, validationMessage ) )
+        {
+            registeredMessage = validationMessage;
+            ValidationFeedbackChanged?.Invoke();
+        }
     }
 
     /// <summary>
@@ -497,28 +501,33 @@ public partial class Validation : ComponentBase, IValidation, IDisposable
     /// <param name="validationMessage">Validation message component.</param>
     internal void NotifyValidationMessageRemoved( BaseValidationResult validationMessage )
     {
-        var changed = false;
-
-        if ( ReferenceEquals( validationWarningMessageComponent, validationMessage ) )
+        if ( validationMessage is null )
         {
-            validationWarningMessageComponent = null;
-            changed = true;
+            return;
         }
 
-        if ( ReferenceEquals( validationErrorMessageComponent, validationMessage ) )
-        {
-            validationErrorMessageComponent = null;
-            changed = true;
-        }
+        ref var registeredMessage = ref GetValidationMessageComponent( validationMessage.RepresentedStatus );
 
-        if ( ReferenceEquals( validationMessageComponent, validationMessage ) )
+        if ( ReferenceEquals( registeredMessage, validationMessage ) )
         {
-            validationMessageComponent = null;
-            changed = true;
+            registeredMessage = null;
+            ValidationFeedbackChanged?.Invoke();
         }
+    }
 
-        if ( changed )
-            ValidationMessageChanged?.Invoke();
+    private ref BaseValidationResult GetValidationMessageComponent( ValidationStatus status )
+    {
+        switch ( status )
+        {
+            case ValidationStatus.Success:
+                return ref validationSuccessMessageComponent;
+            case ValidationStatus.Warning:
+                return ref validationWarningMessageComponent;
+            case ValidationStatus.Error:
+                return ref validationErrorMessageComponent;
+            default:
+                return ref validationMessageComponent;
+        }
     }
 
     #endregion
@@ -547,6 +556,11 @@ public partial class Validation : ComponentBase, IValidation, IDisposable
         ValidationStatus.Error => validationErrorMessageComponent?.ElementId ?? validationMessageComponent?.ElementId,
         _ => validationMessageComponent?.ElementId,
     };
+
+    internal ValidationStatus DisplayStatus
+        => Validator is not null || AsyncValidator is not null
+            ? Status
+            : GetValidationMessageComponent( Status )?.RepresentedStatus ?? ValidationStatus.None;
 
     /// <inheritdoc/>
     public FieldIdentifier FieldIdentifier => fieldIdentifier;

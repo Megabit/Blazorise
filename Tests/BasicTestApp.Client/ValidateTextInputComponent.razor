@@ -70,6 +70,7 @@
     <Validation UsePattern>
         <TextInput Pattern="[A-Za-z]{1}" @bind-Value="@textUsingPatternInitiallyBlank">
             <Feedback>
+                <ValidationSuccess />
                 <ValidationError>error</ValidationError>
             </Feedback>
         </TextInput>
@@ -80,6 +81,7 @@
     <Validation UsePattern>
         <TextInput Pattern="[A-Za-z]{1}" @bind-Value="@textUsingPatternInitiallyPopulated">
             <Feedback>
+                <ValidationSuccess />
                 <ValidationError>error</ValidationError>
             </Feedback>
         </TextInput>

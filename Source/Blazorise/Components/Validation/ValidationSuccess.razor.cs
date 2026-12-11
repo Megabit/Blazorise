@@ -33,6 +33,8 @@ public partial class ValidationSuccess : BaseValidationResult
 
     #region Properties
 
+    internal override ValidationStatus RepresentedStatus => ValidationStatus.Success;
+
     /// <summary>
     /// Shows the tooltip instead of label.
     /// </summary>

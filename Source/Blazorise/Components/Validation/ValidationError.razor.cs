@@ -28,19 +28,6 @@ public partial class ValidationError : BaseValidationResult, IDisposable
             : null;
 
         base.OnInitialized();
-
-        ParentValidation?.NotifyValidationMessageInitialized( this );
-    }
-
-    /// <inheritdoc/>
-    protected override void Dispose( bool disposing )
-    {
-        if ( disposing )
-        {
-            ParentValidation?.NotifyValidationMessageRemoved( this );
-        }
-
-        base.Dispose( disposing );
     }
 
     /// <inheritdoc/>
@@ -69,6 +56,8 @@ public partial class ValidationError : BaseValidationResult, IDisposable
     #endregion
 
     #region Properties
+
+    internal override ValidationStatus RepresentedStatus => ValidationStatus.Error;
 
     /// <summary>
     /// Custom error messages that will override a default content.
