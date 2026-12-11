@@ -119,7 +119,7 @@ Moreover, it preserves the exact expression of default values, not just the comp
 
 ## Where does SG see?
 
-If I add the sg project in docs project (that referenes Blazorise). It can pickup the types, but cannot "read"
+If I add the sg project in docs project (that references Blazorise). It can pickup the types, but cannot "read"
 the xml comment. 
 
 > SyntaxTree is not part of the compilation (Parameter 'syntaxTree')

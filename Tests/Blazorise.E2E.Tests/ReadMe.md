@@ -66,7 +66,7 @@ dotnet test`
 
 This will work even in headless mode.
 
-Insert at the beggining of the test:
+Insert at the beginning of the test:
 
 ```cs
 // Start tracing before creating / navigating a page.
