@@ -11147,6 +11147,15 @@ body.modal-open {
 .mui-dropdown.b-is-autocomplete .mui-dropdown-item.b-is-autocomplete-suggestion.focus {
   background-color: color-mix(in srgb, currentColor 10%, transparent);
 }
+.mui-dropdown.b-is-autocomplete:not(.b-is-autocomplete-multipleselection).is-valid > .mui-input {
+  border-color: var(--mui-success);
+}
+.mui-dropdown.b-is-autocomplete:not(.b-is-autocomplete-multipleselection).is-warning > .mui-input {
+  border-color: var(--mui-warning);
+}
+.mui-dropdown.b-is-autocomplete:not(.b-is-autocomplete-multipleselection).is-invalid > .mui-input {
+  border-color: var(--mui-error);
+}
 .mui-dropdown.b-is-autocomplete.b-is-autocomplete-multipleselection {
   --mui-autocomplete-radius: var(--mui-input-border-radius, 0.5rem);
   min-block-size: var(--mui-input-size, 2.5rem);
