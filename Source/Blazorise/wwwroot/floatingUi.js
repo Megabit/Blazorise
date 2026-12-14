@@ -29,18 +29,24 @@ export function createFloatingUiAutoUpdate(targetElement, menuElement, options, 
             menuElement.style.left = '';
             menuElement.style.top = '';
             menuElement.style.visibility = '';
+            delete menuElement.dataset.menuPlacement;
             completeInitialPosition();
 
             return;
         }
 
         try {
-            const { x, y, middlewareData } = await computePosition(targetElement, menuElement, { //https://floating-ui.com/docs/computePosition#anchoring
+            const { x, y, placement, middlewareData } = await computePosition(targetElement, menuElement, { //https://floating-ui.com/docs/computePosition#anchoring
                 placement: getPlacementDirection(options.direction, options.endAligned), //https://floating-ui.com/docs/computePosition#placement
                 strategy: options.strategy, //https://floating-ui.com/docs/computePosition#strategy
                 middleware: [flip(), shift({ padding: 0, limiter: limitShift() }), hide()] //https://floating-ui.com/docs/computePosition#middleware
             });
             const { referenceHidden, escaped } = middlewareData.hide ?? {};
+
+            if (menuElement.dataset.menuPlacement !== placement) {
+                menuElement.dataset.menuPlacement = placement;
+            }
+
             Object.assign(menuElement.style, {
                 left: `${x}px`,
                 top: `${y}px`,
