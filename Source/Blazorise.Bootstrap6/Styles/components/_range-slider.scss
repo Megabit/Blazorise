@@ -192,3 +192,38 @@
         }
     }
 }
+
+@if $enable-forced-colors {
+    @media (forced-colors: active) {
+        .range-slider {
+            > .range-slider-track {
+                outline: 1px solid CanvasText;
+            }
+
+            > .range-slider-range {
+                forced-color-adjust: none;
+                background-color: Highlight;
+            }
+
+            > .range-slider-input {
+                &::-webkit-slider-thumb {
+                    outline: 1px solid ButtonText;
+                }
+
+                &::-moz-range-thumb {
+                    outline: 1px solid ButtonText;
+                }
+
+                &:focus-visible::-webkit-slider-thumb {
+                    outline: 2px solid Highlight;
+                    outline-offset: 2px;
+                }
+
+                &:focus-visible::-moz-range-thumb {
+                    outline: 2px solid Highlight;
+                    outline-offset: 2px;
+                }
+            }
+        }
+    }
+}

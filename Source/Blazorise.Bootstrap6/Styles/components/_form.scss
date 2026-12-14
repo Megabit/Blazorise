@@ -48,7 +48,7 @@
 
     &.form-field-horizontal {
         display: flex;
-        gap: 0;
+        gap: var(--bs-gutter-y) var(--bs-gutter-x);
     }
 
     &.form-field-inline {

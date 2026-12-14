@@ -2,6 +2,8 @@
 @use "sass:math";
 @use "_vendors/bootstrap/config" as bootstrap;
 
+$enable-forced-colors: bootstrap.$enable-forced-colors !default;
+
 // Compatibility values for Blazorise APIs outside Bootstrap's native utility set.
 $provider-breakpoint-names: (xs: mobile, sm: tablet, md: desktop, lg: widescreen, xl: fullhd, 2xl: quadhd) !default;
 $provider-sizes: (25: 25%, 33: 33.333333%, 50: 50%, 66: 66.666667%, 75: 75%, 100: 100%, auto: auto) !default;

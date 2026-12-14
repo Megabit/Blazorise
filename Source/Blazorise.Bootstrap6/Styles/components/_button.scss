@@ -30,3 +30,13 @@
     --bs-spinner-width: .75em;
     --bs-spinner-height: .75em;
 }
+
+// Close icons follow the text of their surface, including custom header colors.
+.alert,
+.dialog-header,
+.drawer-header,
+.toast-header {
+    .btn-close {
+        --bs-btn-close-color: currentcolor;
+    }
+}

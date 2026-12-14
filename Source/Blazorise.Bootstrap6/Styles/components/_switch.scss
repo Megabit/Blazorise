@@ -28,5 +28,6 @@
     .switch:has(> .theme-#{$name}) {
         --bs-switch-checked-bg: #{$color};
         --bs-switch-checked-border-color: #{$color};
+        --bs-switch-checked-indicator-bg: var(--bs-#{$name}-contrast);
     }
 }

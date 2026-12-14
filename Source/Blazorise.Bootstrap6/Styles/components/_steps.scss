@@ -1,3 +1,5 @@
+@use "../variables" as *;
+
 // Bootstrap owns the stepper grid, circles, and connector tracks.
 .stepper-tabs {
     --bs-stepper-item-width: 7rem;
@@ -23,8 +25,10 @@
                 outline: var(--bs-focus-ring-width) solid var(--bs-theme-focus-ring, var(--bs-focus-ring-color));
                 outline-offset: var(--bs-focus-ring-offset);
 
-                @media (forced-colors: active) {
-                    outline-color: Highlight;
+                @if $enable-forced-colors {
+                    @media (forced-colors: active) {
+                        outline-color: Highlight;
+                    }
                 }
             }
         }
@@ -186,6 +190,30 @@
 
         &.active {
             display: block;
+        }
+    }
+}
+
+@if $enable-forced-colors {
+    @media (forced-colors: active) {
+        .stepper-tabs > .stepper-item {
+            &::before {
+                outline: 1px solid CanvasText;
+            }
+
+            &.active,
+            &.completed:not(.active) {
+                &::before {
+                    forced-color-adjust: none;
+                    background-color: Highlight;
+                    outline-color: Highlight;
+                }
+
+                .stepper-marker {
+                    forced-color-adjust: none;
+                    color: HighlightText;
+                }
+            }
         }
     }
 }

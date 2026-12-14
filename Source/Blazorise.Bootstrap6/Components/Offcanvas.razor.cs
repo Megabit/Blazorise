@@ -41,6 +41,9 @@ public partial class Offcanvas : Blazorise.Offcanvas
 
     #region Properties
 
+    /// <inheritdoc />
+    protected override bool ShouldAutoGenerateId => true;
+
     protected string BackdropString => ShowBackdrop ? "true" : "false";
 
     [Inject] public IJSModalModule JSModalModule { get; set; }

@@ -10,8 +10,16 @@
         overflow-y: scroll;
 
         .menu-item.focus {
-            color: #1e2125 !important;
-            background-color: #e9ecef;
+            color: var(--bs-menu-item-focus-color) !important;
+            background-color: var(--bs-menu-item-focus-bg);
+
+            @if $enable-forced-colors {
+                @media (forced-colors: active) {
+                    forced-color-adjust: none;
+                    color: HighlightText !important;
+                    background-color: Highlight;
+                }
+            }
         }
     }
 

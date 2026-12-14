@@ -347,7 +347,8 @@ public class Bootstrap6ThemeGenerator : ThemeGenerator
     {
         GenerateCssRule( sb, $".switch:has(> .theme-{variant})",
             ( "--bs-switch-checked-bg", $"var(--bs-{variant}-bg)" ),
-            ( "--bs-switch-checked-border-color", $"var(--bs-{variant}-bg)" ) );
+            ( "--bs-switch-checked-border-color", $"var(--bs-{variant}-bg)" ),
+            ( "--bs-switch-checked-indicator-bg", $"var(--bs-{variant}-contrast)" ) );
     }
 
     protected override void GenerateStepsStyles( StringBuilder sb, Theme theme, ThemeStepsOptions stepsOptions )
@@ -424,36 +425,18 @@ public class Bootstrap6ThemeGenerator : ThemeGenerator
 
     protected override void GenerateTableVariantStyles( StringBuilder sb, Theme theme, string variant, string inBackgroundColor, string inBorderColor )
     {
-        var backgroundColor = ParseColor( inBackgroundColor );
-        var stripedBackgroundColor = Darken( backgroundColor, 2.5f );
-        var hoverBackgroundColor = Darken( backgroundColor, 5 );
-        var activeBackgroundColor = Darken( backgroundColor, 5 );
-        var borderColor = ParseColor( inBorderColor );
-
-        var background = ToHex( backgroundColor );
+        var background = ToHex( ParseColor( inBackgroundColor ) );
         var color = ToHex( GetContrastColor( theme, background ) );
-        var stripedBackground = ToHex( stripedBackgroundColor );
-        var stripedColor = ToHex( GetContrastColor( theme, stripedBackground ) );
-        var hoverBackground = ToHex( hoverBackgroundColor );
-        var hoverColor = ToHex( GetContrastColor( theme, hoverBackground ) );
-        var activeBackground = ToHex( activeBackgroundColor );
-        var activeColor = ToHex( GetContrastColor( theme, activeBackground ) );
-        var border = ToHex( borderColor );
+        var border = ToHex( ParseColor( inBorderColor ) );
 
-        sb.Append( $".table .theme-{variant}" )
-            .Append( "{" )
-            .Append( $"--bs-table-color: {color};" )
-            .Append( $"--bs-table-bg: {background};" )
-            .Append( $"--bs-table-border-color: {border};" )
-            .Append( $"--bs-table-striped-bg: {stripedBackground};" )
-            .Append( $"--bs-table-striped-color: {stripedColor};" )
-            .Append( $"--bs-table-active-bg: {activeBackground};" )
-            .Append( $"--bs-table-active-color: {activeColor};" )
-            .Append( $"--bs-table-hover-bg: {hoverBackground};" )
-            .Append( $"--bs-table-hover-color: {hoverColor};" )
-            .Append( "color: var(--bs-table-color);" )
-            .Append( "border-color: var(--bs-table-border-color);" )
-            .AppendLine( "}" );
+        // Native table states mix the foreground using their own background factors.
+        GenerateCssRule( sb, $".table .theme-{variant}",
+            ( "--bs-theme-bg-subtle", background ),
+            ( "--bs-theme-fg", color ),
+            ( "--bs-theme-border", border ),
+            ( "--bs-table-bg", background ),
+            ( "--bs-table-color", color ),
+            ( "--bs-table-border-color", border ) );
     }
 
     protected override void GenerateCardStyles( StringBuilder sb, Theme theme, ThemeCardOptions options )
@@ -490,14 +473,11 @@ public class Bootstrap6ThemeGenerator : ThemeGenerator
         {
             var borderRadius = GetBorderRadius( theme, options?.BorderRadius, Var( ThemeVariables.BorderRadius ) );
 
-            sb.Append( ".nav-tabs .nav-link" ).Append( "{" )
-                .Append( $"border-top-left-radius: {borderRadius};" )
-                .Append( $"border-top-right-radius: {borderRadius};" )
-                .AppendLine( "}" );
+            GenerateCssRule( sb, ".nav-tabs",
+                ( "--bs-nav-tabs-border-radius", borderRadius ) );
 
-            sb.Append( ".nav-pills .nav-link" ).Append( "{" )
-                .Append( $"border-radius: {borderRadius};" )
-                .AppendLine( "}" );
+            GenerateCssRule( sb, ".nav-pills",
+                ( "--bs-nav-pills-link-border-radius", borderRadius ) );
         }
 
         if ( !string.IsNullOrEmpty( theme.ColorOptions?.Primary ) )

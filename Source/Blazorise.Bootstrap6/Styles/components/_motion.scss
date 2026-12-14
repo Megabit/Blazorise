@@ -198,7 +198,7 @@
         transition: motion-transition(opacity var(--bs-transition-fade-duration) var(--bs-transition-fade-timing));
     }
 
-    .collapse {
+    .collapse:not(.collapse-instant) {
         transition-timing-function: var(--bs-transition-collapse-timing);
         transition-duration: motion-duration(var(--bs-transition-collapse-duration));
         transition-property: var(--bs-transition-collapse-property);

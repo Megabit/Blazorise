@@ -1,4 +1,5 @@
 @use "../mixins" as *;
+@use "../variables" as *;
 
 .form-file {
     display: grid;
@@ -95,5 +96,43 @@
 .b-file-picker {
     > .input-group {
         flex-wrap: nowrap;
+    }
+}
+
+@if $enable-forced-colors {
+    @media (forced-colors: active) {
+        .form-file {
+            > input[type=file] {
+                // Preserve the hidden native filename behind the localized text.
+                forced-color-adjust: none;
+                background-color: Canvas;
+                border-color: ButtonText;
+
+                &:focus-visible {
+                    outline: 2px solid Highlight;
+                }
+            }
+
+            > .form-file-button {
+                color: ButtonText;
+                background-color: ButtonFace;
+                border-inline-end-color: ButtonText;
+            }
+
+            > .form-file-text {
+                color: CanvasText;
+            }
+
+            &:has(> input:disabled) {
+                > input[type=file] {
+                    border-color: GrayText;
+                }
+
+                > .form-file-button,
+                > .form-file-text {
+                    color: GrayText;
+                }
+            }
+        }
     }
 }

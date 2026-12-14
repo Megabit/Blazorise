@@ -35,24 +35,4 @@
     .alert-link {
         color: inherit;
     }
-
-    .btn-close {
-        color: inherit;
-        background-image: none;
-        filter: none;
-
-        &:hover,
-        &:focus {
-            color: inherit;
-        }
-
-        &::before {
-            content: "";
-            display: block;
-            width: 100%;
-            height: 100%;
-            background-color: currentColor;
-            mask: var(--bs-btn-close-icon) center / 1em auto no-repeat;
-        }
-    }
 }

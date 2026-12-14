@@ -10,3 +10,8 @@
 .card[data-animation-duration] > .collapsing {
     transition-duration: motion-duration(var(--bs-collapse-animation-duration, .2s));
 }
+
+// Explicit instant mode also wins over Blazorise's duration overrides.
+.collapse-instant {
+    transition: none;
+}

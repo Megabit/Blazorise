@@ -4,7 +4,6 @@
 
   <PropertyGroup>
     <PackageTags>blazorise blazor components bootstrap bootstrap6 experimental</PackageTags>
-    <Description>Experimental Blazorise provider for Bootstrap 6.0.0-alpha.1.</Description>
   </PropertyGroup>
 
   <ItemGroup>

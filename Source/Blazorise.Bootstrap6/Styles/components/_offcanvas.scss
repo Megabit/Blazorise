@@ -1,30 +1,3 @@
-@mixin drawer-hidden-transform {
-    &.drawer-start:not(.drawer-fullscreen) {
-        transform: translateX(calc(-100% - var(--bs-drawer-inset)));
-
-        &:dir(rtl) {
-            transform: translateX(calc(100% + var(--bs-drawer-inset)));
-        }
-    }
-
-    &.drawer-end:not(.drawer-fullscreen) {
-        transform: translateX(calc(100% + var(--bs-drawer-inset)));
-
-        &:dir(rtl) {
-            transform: translateX(calc(-100% - var(--bs-drawer-inset)));
-        }
-    }
-
-    &.drawer-top:not(.drawer-fullscreen) {
-        transform: translateY(calc(-100% - var(--bs-drawer-inset)));
-    }
-
-    &.drawer-bottom,
-    &.drawer-fullscreen {
-        transform: translateY(calc(100% + var(--bs-drawer-inset)));
-    }
-}
-
 // Bootstrap declares drawer dimensions outside its layers, so size overrides must match.
 .drawer {
     &.drawer-size-sm {
@@ -54,24 +27,6 @@
         &[data-backdrop="false"]::backdrop {
             background: transparent;
             backdrop-filter: none;
-        }
-
-        &:not(.drawer-instant) {
-            &.hiding {
-                @include drawer-hidden-transform;
-                visibility: hidden;
-
-                &::backdrop {
-                    background: transparent;
-                    backdrop-filter: blur(0);
-                }
-            }
-
-            @starting-style {
-                &[open]:not(.hiding) {
-                    @include drawer-hidden-transform;
-                }
-            }
         }
 
         .drawer-footer {
