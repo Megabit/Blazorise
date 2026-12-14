@@ -23,6 +23,18 @@ else
 
 </article>
 
+@if ( pageModel is not null )
+{
+    <aside class="b-visual-container b-guide-callout" aria-labelledby="article-guide-title">
+        <Div>
+            <Paragraph Class="b-newsletter-signup-eyebrow">FREE DEVELOPER GUIDE &middot; 11-PAGE PDF</Paragraph>
+            <Heading Size="HeadingSize.Is2" ElementId="article-guide-title">Building a Blazor application?</Heading>
+            <Paragraph Margin="Margin.Is0">Get practical advice on reusable components, complex forms, and keeping large data grids responsive.</Paragraph>
+        </Div>
+        <Anchor To="guides/building-blazor-uis-that-last?from=article" Class="b-visual-button b-visual-button-primary">Get the free guide</Anchor>
+    </aside>
+}
+
 @code {
     [Parameter] public string Permalink { get; set; } = string.Empty;
 

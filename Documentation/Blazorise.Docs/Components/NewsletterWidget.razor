@@ -1,127 +1,174 @@
 ﻿@using Blazorise.Docs.Services
-@using Microsoft.Extensions.Configuration
-@using Microsoft.Extensions.DependencyInjection
+@using Blazorise.Docs.Options
 @using Microsoft.Extensions.Logging
-@using System.Text.Json
-@if ( Small )
-{
-    <Row>
-        <Column>
-            @if ( ShowHeading )
+@using Microsoft.Extensions.Options
+@inject IOptions<BrevoApiOptions> BrevoOptions
+@inject IBrevoApiClient BrevoApiClient
+@inject ILogger<NewsletterWidget> Logger
+@inject IJSRuntime JSRuntime
+
+<Div Class="@( Small ? "b-newsletter-signup b-newsletter-compact" : "b-newsletter-signup" )">
+    <Div Class="b-newsletter-signup-intro">
+        <Paragraph Class="b-newsletter-signup-eyebrow">FREE DEVELOPER GUIDE &middot; 11-PAGE PDF</Paragraph>
+        <Heading Size="@( IsGuidePage ? HeadingSize.Is1 : HeadingSize.Is2 )" ElementId="guide-title">Building Blazor UIs That Last</Heading>
+        @if ( Small )
+        {
+            <Paragraph>See how to split complex forms, design reusable components, and keep large grids responsive.</Paragraph>
+        }
+        else
+        {
+            <Paragraph>What belongs in a Razor component? When should a grid switch to server-side filtering? Learn how to make these decisions as your Blazor app grows.</Paragraph>
+            <UnorderedList>
+                <UnorderedListItem>Reuse components across pages.</UnorderedListItem>
+                <UnorderedListItem>Keep validation in sync across complex forms.</UnorderedListItem>
+                <UnorderedListItem>Review your UI with a ten-question checklist.</UnorderedListItem>
+            </UnorderedList>
+        }
+        @if ( !IsGuidePage )
+        {
+            <Anchor To="@PreviewUrl">Read two examples from the guide</Anchor>
+        }
+        <Div Class="b-newsletter-signup-form" ElementId="guide-signup">
+            @if ( isSubscribed )
             {
-                <Heading Size="HeadingSize.Is5">
-                    Be the first to get updates
-                </Heading>
-            }
-            <Validations @ref="@validationsRef" Mode="ValidationMode.Manual" ValidateOnLoad>
-                <Validation Validator="ValidationRule.IsEmail">
-                    <Field>
-                        <FieldBody>
-                            <Addons>
-                                <Addon AddonType="AddonType.Body">
-                                    <TextInput Role="TextRole.Email" Placeholder="Email Address" @bind-Value="@email">
-                                        <Feedback>
-                                            <ValidationError TextSize="TextSize.Rem( 0.85 )">Please complete this required field.</ValidationError>
-                                        </Feedback>
-                                    </TextInput>
-                                </Addon>
-                                <Addon AddonType="AddonType.End">
-                                    <Button Color="Color.Primary" Clicked="@OnSubscribeClicked">Subscribe</Button>
-                                </Addon>
-                            </Addons>
-                        </FieldBody>
-                    </Field>
-                </Validation>
-            </Validations>
-            @if ( emailSent )
-            {
-                <Alert Color="Color.Success" Visible TextSize="TextSize.Rem( 0.85 )">
+                <Alert Color="Color.Success" Visible aria-live="polite">
                     <AlertDescription>
-                        Thank you for subscribing.
+                        Thanks for subscribing! New subscribers receive the guide in their welcome email.
                     </AlertDescription>
                 </Alert>
             }
-        </Column>
-    </Row>
-}
-else
-{
-    <Row>
-        <Column>
-            <Card Shadow="Shadow.Default">
-                <CardBody>
-                    @if ( ShowHeading )
-                    {
-                        <Heading Size="HeadingSize.Is5">
-                            Be the first to get updates
-                        </Heading>
-                    }
-                    <Validations @ref="@validationsRef" Mode="ValidationMode.Manual" ValidateOnLoad>
+            else
+            {
+                <Paragraph>Join the Blazorise newsletter and get the free PDF in your welcome email. We'll also send release news and practical tips. Unsubscribe anytime.</Paragraph>
+                <Validations @ref="@validations" Mode="ValidationMode.Manual" ValidateOnLoad="false">
+                    <Div Class="b-newsletter-signup-entry">
                         <Validation Validator="ValidationRule.IsEmail">
-                            <Field>
-                                <FieldBody>
-                                    <TextInput Role="TextRole.Email" Placeholder="Email Address" @bind-Value="@email">
-                                        <Feedback>
-                                            <ValidationError TextSize="TextSize.Rem( 0.8 )">Please complete this required field.</ValidationError>
-                                        </Feedback>
-                                    </TextInput>
-                                </FieldBody>
+                            <Field Margin="Margin.Is0">
+                                <FieldLabel For="newsletter-email" Display="Display.Block" Margin="Margin.Is2.FromBottom" TextWeight="TextWeight.SemiBold">Email address</FieldLabel>
+                                <TextInput ElementId="newsletter-email" Role="TextRole.Email" Placeholder="you@example.com" @bind-Value="@email" autocomplete="email" Disabled="@isSubmitting">
+                                    <Feedback>
+                                        <ValidationError>Enter a valid email address.</ValidationError>
+                                    </Feedback>
+                                </TextInput>
                             </Field>
-                            <Paragraph TextSize="TextSize.Rem( 0.8 )">
-                                Blazorise needs the contact information you provide to contact you about our products and services. You may unsubscribe from these communications at anytime. For information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, check out our <Anchor To="privacy" Title="Link to Privacy Policy">Privacy Policy</Anchor>.
-                            </Paragraph>
-
-                            <Button Color="Color.Primary" Clicked="@OnSubscribeClicked" Block>Stay up to date</Button>
                         </Validation>
-                    </Validations>
-                    @if ( emailSent )
-                    {
-                        <Alert Color="Color.Success" Visible TextSize="TextSize.Rem( 0.8 )" Margin="Margin.Is3.FromTop.Is0.FromBottom">
-                            <AlertDescription>
-                                Thank you for subscribing.
-                            </AlertDescription>
-                        </Alert>
-                    }
-                </CardBody>
-            </Card>
-        </Column>
-    </Row>
-}
-@code {
-    Validations validationsRef;
-    string email;
-    bool emailSent;
+                        <Button Color="Color.Primary" Clicked="@OnSubscribeClicked" Disabled="@isSubmitting" Class="b-newsletter-signup-submit">
+                            @( isSubmitting ? "Subscribing..." : "Get the free guide" )
+                        </Button>
+                    </Div>
+                    <Div Class="b-newsletter-signup-consent" Margin="Margin.Is3.FromTop">
+                        <Validation Validator="ValidationRule.IsChecked">
+                            <Field Margin="Margin.Is2.FromBottom">
+                                <Check @bind-Value="@termsAgreed" Disabled="@isSubmitting">
+                                    <ChildContent>
+                                        I agree to the <Anchor To="terms">Terms &amp; Conditions</Anchor> and <Anchor To="privacy">Privacy Policy</Anchor>.
+                                    </ChildContent>
+                                    <Feedback>
+                                        <ValidationError>Please agree to the terms and privacy policy.</ValidationError>
+                                    </Feedback>
+                                </Check>
+                            </Field>
+                        </Validation>
+                        @if ( !string.IsNullOrWhiteSpace( BrevoOptions.Value.MarketingOptInAttribute ) )
+                        {
+                            <Check TValue="bool" @bind-Value="@marketingAgreed" Disabled="@isSubmitting">I'd also like to receive product deals and special offers.</Check>
+                        }
+                    </Div>
+                </Validations>
+                @if ( hasError )
+                {
+                    <Alert Color="Color.Danger" Visible Margin="Margin.Is3.FromTop" role="alert">
+                        <AlertDescription>We couldn't complete your signup. Please try again in a few minutes.</AlertDescription>
+                    </Alert>
+                }
+            }
+        </Div>
+    </Div>
+    <GuideCover />
+</Div>
 
-    [Parameter] public bool ShowHeading { get; set; } = true;
+@code {
+    private Validations validations;
+
+    private string email;
+
+    private bool termsAgreed;
+
+    private bool marketingAgreed;
+
+    private bool isSubscribed;
+
+    private bool isSubmitting;
+
+    private bool hasError;
+
+    [Parameter, EditorRequired] public string Placement { get; set; }
 
     [Parameter] public bool Small { get; set; }
 
-    [Inject] public ILogger<NewsletterWidget> Logger { get; set; }
+    [Parameter] public bool IsGuidePage { get; set; }
 
-    [Inject] public IBrevoApiClient BrevoApiClient { get; set; }
+    private string PreviewUrl => $"guides/building-blazor-uis-that-last?from={Placement}#guide-preview";
 
-    async Task OnSubscribeClicked()
+    private async Task OnSubscribeClicked()
     {
-        emailSent = false;
+        if ( isSubmitting || isSubscribed )
+        {
+            return;
+        }
+
+        hasError = false;
+
+        if ( !await validations.ValidateAll()
+            || isSubmitting
+            || isSubscribed )
+        {
+            return;
+        }
+
+        isSubmitting = true;
 
         try
         {
-            if ( await validationsRef.ValidateAll() )
+            var attributes = marketingAgreed
+                ? new Dictionary<string, object> { [BrevoOptions.Value.MarketingOptInAttribute] = true }
+                : null;
+
+            var response = await BrevoApiClient.CreateContactAsync( email.Trim(), attributes, [2] );
+
+            if ( response is null )
             {
-                var response = await BrevoApiClient.CreateContactAsync(email, null, [2]);
-
-                if ( response != null )
-                {
-                    email = null;
-                    emailSent = true;
-                }
-
-                await validationsRef.ClearAll();
+                hasError = true;
+                return;
             }
+
+            isSubscribed = true;
+            email = null;
+
+            await TrackSignupAsync( response.Id > 0 );
         }
-        catch ( Exception exc )
+        catch ( Exception exception )
         {
-            Logger.LogError( exc.Message );
+            Logger.LogError( exception, "Newsletter signup failed." );
+            hasError = true;
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+
+    private async Task TrackSignupAsync( bool isNewContact )
+    {
+        try
+        {
+            var props = new { placement = Placement, contact = isNewContact ? "new" : "existing" };
+
+            await JSRuntime.InvokeVoidAsync( "plausible", "Newsletter signup", new { props } );
+        }
+        catch ( Exception exception )
+        {
+            Logger.LogDebug( exception, "Newsletter analytics unavailable." );
         }
     }
 }
