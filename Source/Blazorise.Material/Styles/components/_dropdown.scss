@@ -1,52 +1,3 @@
-// Share the interpolated scale with the contents so their size stays constant.
-@property --mui-dropdown-expansion {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 1;
-}
-
-@keyframes mui-dropdown-expand {
-    from {
-        --mui-dropdown-expansion: 0.35;
-    }
-
-    to {
-        --mui-dropdown-expansion: 1;
-    }
-
-    from, to {
-        overflow: hidden;
-        scale: 1 var(--mui-dropdown-expansion);
-    }
-}
-
-@keyframes mui-dropdown-collapse {
-    from {
-        --mui-dropdown-expansion: 1;
-    }
-
-    to {
-        --mui-dropdown-expansion: 0.35;
-    }
-
-    from, to {
-        overflow: hidden;
-        scale: 1 var(--mui-dropdown-expansion);
-    }
-}
-
-@keyframes mui-dropdown-content-expand {
-    from, to {
-        scale: 1 calc(1 / var(--mui-dropdown-expansion));
-    }
-}
-
-@keyframes mui-dropdown-content-collapse {
-    from, to {
-        scale: 1 calc(1 / var(--mui-dropdown-expansion));
-    }
-}
-
 .mui-dropdown {
     position: relative;
     display: inline-flex;
@@ -58,21 +9,10 @@
         opacity: 0.5;
     }
 
-    &.dropup {
-        > .mui-dropdown-menu {
-            transform-origin: center bottom;
-        }
-    }
-
     &-menu {
         --mui-dropdown-radius: 1rem;
         --mui-dropdown-padding: 0.25rem;
         --mui-dropdown-item-edge-radius: calc(var(--mui-dropdown-radius) - var(--mui-dropdown-padding));
-        --mui-dropdown-expansion: 1;
-        animation-name: mui-dropdown-collapse;
-        animation-duration: var(--mui-duration-fast);
-        animation-timing-function: var(--mui-curve-accelerate-min);
-        transform-origin: center top;
         opacity: 0;
         pointer-events: none;
         display: none;
@@ -96,20 +36,22 @@
         flex-direction: column;
         gap: 0.125rem;
         transition-property: opacity, display;
-        transition-duration: var(--mui-duration-fast);
-        transition-timing-function: var(--mui-curve-accelerate-min);
         transition-behavior: allow-discrete;
 
+        @include mui-dropdown-motion;
+        @include mui-dropdown-placement;
+
+        .mui-dropdown.dropup > &:not([data-menu-placement]) {
+            @include mui-dropdown-up;
+        }
+
         &-active {
-            animation-name: mui-dropdown-expand;
-            animation-duration: var(--mui-duration-slow);
-            animation-timing-function: var(--mui-curve-decelerate-min);
             display: flex;
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
-            transition-duration: var(--mui-duration-faster), var(--mui-duration-slow);
-            transition-timing-function: var(--mui-curve-decelerate-min);
+
+            @include mui-dropdown-enter;
 
             @starting-style {
                 opacity: 0;
@@ -215,49 +157,34 @@
             background-color: var(--mui-outline-variant);
             margin: 0.25rem 0;
         }
-        // Transforms must end with the animation so fixed submenus can escape the scroll container.
-        > .mui-dropdown-item,
-        > .mui-dropdown-header,
-        > * {
-            animation-name: mui-dropdown-content-collapse;
-            animation-duration: inherit;
-            animation-timing-function: inherit;
-        }
+        // Only stagger top-level rows. Live autocomplete results must appear immediately.
+        &-active:not(.b-is-autocomplete > *, .mui-dropdown-menu *) {
+            > :is(.mui-dropdown-item, .mui-dropdown-header, .mui-dropdown-divider, .mui-dropdown) {
+                @include mui-dropdown-item-enter;
+            }
 
-        &-active {
-            > .mui-dropdown-item,
-            > .mui-dropdown-header,
-            > * {
-                animation-name: mui-dropdown-content-expand;
+            &[data-menu-placement^='top'],
+            .mui-dropdown.dropup > &:not([data-menu-placement]) {
+                > :is(.mui-dropdown-item, .mui-dropdown-header, .mui-dropdown-divider, .mui-dropdown) {
+                    @include mui-dropdown-stagger(nth-last-child);
+                }
             }
         }
         // Submenus fade at their final size while the parent menu stays in place.
         .mui-dropdown-menu {
             animation-name: none;
             transition-duration: var(--mui-duration-fast);
-
-            > .mui-dropdown-item,
-            > .mui-dropdown-header,
-            > * {
-                animation-name: none;
-            }
         }
-        // Keep an opening submenu outside its ancestors' clipping areas.
+        // A submenu can open before its parent finishes revealing the trigger.
         &:has(.mui-dropdown-menu-active) {
-            &,
-            > * {
-                scale: none !important;
+            clip-path: none !important;
+
+            > .mui-dropdown-active {
+                opacity: 1 !important;
             }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            transition: none !important;
-
-            &,
-            > * {
-                animation: none !important;
-            }
-        }
+        @include mui-dropdown-reduced-motion;
     }
 }
 
@@ -268,6 +195,10 @@
 }
 
 .mui-dropdown[data-animation-duration] {
+    > .mui-dropdown-menu {
+        --mui-dropdown-enter-duration: var(--mui-dropdown-animation-duration);
+    }
+
     > .mui-dropdown-menu,
     > .mui-dropdown-toggle,
     > .mui-dropdown-toggle::after {

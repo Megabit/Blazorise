@@ -51,35 +51,42 @@ public class BrevoApiClient : IBrevoApiClient
     #region Methods
 
     public async Task<BrevoContactCreateResponse> CreateContactAsync(
-            string email,
-            Dictionary<string, object> attributes = null,
-            List<int> listIds = null,
-            CancellationToken cancellationToken = default )
+        string email,
+        Dictionary<string, object> attributes = null,
+        List<int> listIds = null,
+        CancellationToken cancellationToken = default )
     {
         var body = new Dictionary<string, object>
         {
-            ["email"] = email
+            ["email"] = email,
         };
 
         if ( attributes is not null )
+        {
             body["attributes"] = attributes;
+        }
+
         if ( listIds is not null )
+        {
             body["listIds"] = listIds;
+            body["updateEnabled"] = true;
+        }
 
         var json = JsonSerializer.Serialize( body );
         using var content = new StringContent( json, Encoding.UTF8, "application/json" );
         using var response = await httpClient.PostAsync( "contacts", content, cancellationToken );
-        var payload = await response.Content.ReadAsStringAsync( cancellationToken );
 
         if ( !response.IsSuccessStatusCode )
         {
             return default;
         }
 
-        var result = JsonSerializer.Deserialize<BrevoContactCreateResponse>( payload, JsonOpts )
-                     ?? new BrevoContactCreateResponse();
+        // Brevo can return an empty success response when adding an existing contact to a list.
+        var payload = await response.Content.ReadAsStringAsync( cancellationToken );
 
-        return result;
+        return string.IsNullOrWhiteSpace( payload )
+            ? new BrevoContactCreateResponse()
+            : JsonSerializer.Deserialize<BrevoContactCreateResponse>( payload, JsonOpts );
     }
 
     #endregion

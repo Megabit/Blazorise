@@ -352,21 +352,21 @@ internal sealed class SvgChartSeriesRendererContext
 
         builder.OpenElement( sequence++, "g" );
         builder.SetKey( seriesKey );
-        builder.AddAttribute( sequence++, "class", string.IsNullOrWhiteSpace( series.Class ) ? className : $"{className} {series.Class}" );
-        builder.AddAttribute( sequence++, "style", series.Style );
-        var visibilitySequence = sequence++;
-        var ariaHiddenSequence = sequence++;
+
+        // A keyed group can move when earlier series disappear. Keep its attributes and content at stable sequences.
+        builder.AddAttribute( 0, "class", string.IsNullOrWhiteSpace( series.Class ) ? className : $"{className} {series.Class}" );
+        builder.AddAttribute( 1, "style", series.Style );
 
         if ( hidden )
         {
-            builder.AddAttribute( visibilitySequence, "visibility", "hidden" );
-            builder.AddAttribute( ariaHiddenSequence, "aria-hidden", "true" );
+            builder.AddAttribute( 2, "visibility", "hidden" );
+            builder.AddAttribute( 3, "aria-hidden", "true" );
         }
 
-        builder.OpenComponent<TContent>( sequence++ );
-        builder.AddAttribute( sequence++, nameof( SvgChartSeriesContentBase.Context ), this );
-        builder.AddAttribute( sequence++, nameof( SvgChartSeriesContentBase.Series ), series );
-        builder.AddAttribute( sequence++, nameof( SvgChartSeriesContentBase.Hidden ), hidden );
+        builder.OpenComponent<TContent>( 4 );
+        builder.AddAttribute( 5, nameof( SvgChartSeriesContentBase.Context ), this );
+        builder.AddAttribute( 6, nameof( SvgChartSeriesContentBase.Series ), series );
+        builder.AddAttribute( 7, nameof( SvgChartSeriesContentBase.Hidden ), hidden );
         builder.CloseComponent();
 
         builder.CloseElement();

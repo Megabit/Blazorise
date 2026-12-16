@@ -57,6 +57,20 @@
         }
     }
 
+    &.b-is-autocomplete:not(.b-is-autocomplete-multipleselection) {
+        &.is-valid > .mui-input {
+            border-color: var(--mui-success);
+        }
+
+        &.is-warning > .mui-input {
+            border-color: var(--mui-warning);
+        }
+
+        &.is-invalid > .mui-input {
+            border-color: var(--mui-error);
+        }
+    }
+
     &.b-is-autocomplete.b-is-autocomplete-multipleselection {
         --mui-autocomplete-radius: var(--mui-input-border-radius, 0.5rem);
         min-block-size: var(--mui-input-size, 2.5rem);

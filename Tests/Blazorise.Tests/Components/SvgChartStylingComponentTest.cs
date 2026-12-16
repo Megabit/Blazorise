@@ -59,6 +59,36 @@ public class SvgChartStylingComponentTest : BunitContext
     }
 
     [Fact]
+    public void SeriesStyling_SurvivesRemovalOfEarlierRenderedSeries()
+    {
+        var data = new SvgChartData<double?>
+        {
+            Labels = ["A", "B"],
+            Series =
+            [
+                new() { Name = "Actual", Class = "actual", Style = "opacity:0.6", Values = [1, 2] },
+                new() { Name = "Forecast", Class = "forecast", Values = [2, 1] },
+                new() { Name = "Lower", Order = 0, Values = [1, 1] },
+                new() { Name = "Upper", Order = 0, Values = [2, 2] },
+            ],
+        };
+
+        var component = Render<SvgChart<double?>>( parameters => parameters
+            .Add( chart => chart.Type, SvgChartType.Scatter )
+            .Add( chart => chart.Data, data ) );
+
+        Assert.Equal( 4, component.FindAll( ".svg-chart-points" ).Count );
+
+        data.Series.RemoveRange( 2, 2 );
+        data.Series[1].Hidden = true;
+        component.Render( parameters => parameters.Add( chart => chart.Data, data ) );
+
+        Assert.Equal( 2, component.FindAll( ".svg-chart-points" ).Count );
+        Assert.Equal( "opacity:0.6", component.Find( ".svg-chart-points.actual" ).GetAttribute( "style" ) );
+        Assert.Equal( 2, component.FindAll( ".svg-chart-points.forecast[visibility=hidden] .svg-chart-scatter" ).Count );
+    }
+
+    [Fact]
     public void ChartParts_UseGeneratedStylesAndClearCustomStyling()
     {
         var customClass = "custom";
