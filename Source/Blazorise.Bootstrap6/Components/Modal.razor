@@ -1,6 +1,10 @@
 @inherits Blazorise.Modal
 <CascadingValue Value="@this" IsFixed>
     <CascadingValue Value="@State">
+        @if ( ShouldRenderBackdrop )
+        {
+            <_ModalBackdrop ElementId="@BackdropElementId" Animated="@Animated" AnimationDuration="@AnimationDuration" />
+        }
         <dialog @ref="@ElementRef" id="@ElementId" class="@ClassNames" style="@StyleNames" aria-modal="@(EffectiveFocusTrap ? AriaModal : null)" aria-labelledby="@AriaLabelledBy" aria-describedby="@AriaDescribedBy" data-modal="@ModalString" data-backdrop="@BackdropString" @attributes="@Attributes">
             @if ( ShouldRenderContent )
             {

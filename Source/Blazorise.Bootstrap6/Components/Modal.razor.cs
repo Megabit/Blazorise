@@ -41,6 +41,10 @@ public partial class Modal : Blazorise.Modal
 
     protected bool EffectiveFocusTrap => paramFocusTrap.Defined ? FocusTrap : Options?.ModalFocusTrap ?? true;
 
+    protected bool ShouldRenderBackdrop => !EffectiveFocusTrap && ShowBackdrop && ( IsVisible || State.Hiding );
+
+    protected string BackdropElementId => $"{ElementId}-backdrop";
+
     protected string ModalString => EffectiveFocusTrap ? "true" : "false";
 
     protected string BackdropString => ShowBackdrop ? "true" : "false";
