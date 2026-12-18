@@ -429,8 +429,10 @@ public class Bootstrap6ThemeGenerator : ThemeGenerator
         var color = ToHex( GetContrastColor( theme, background ) );
         var border = ToHex( ParseColor( inBorderColor ) );
 
-        // Native table states mix the foreground using their own background factors.
-        GenerateCssRule( sb, $".table .theme-{variant}",
+        var section = ".table > :is(thead, tbody, tfoot)";
+        var selector = $"{section}.theme-{variant}, {section} > tr.theme-{variant}, {section} > tr > :is(th, td).theme-{variant}";
+
+        GenerateCssRule( sb, selector,
             ( "--bs-theme-bg-subtle", background ),
             ( "--bs-theme-fg", color ),
             ( "--bs-theme-border", border ),

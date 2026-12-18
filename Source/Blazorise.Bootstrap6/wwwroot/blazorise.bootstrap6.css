@@ -3514,8 +3514,18 @@
     background: transparent;
     backdrop-filter: none;
   }
-  .dialog.dialog-nonmodal[data-backdrop=true] {
-    box-shadow: 0 0 0 100vmax var(--bs-dialog-backdrop-bg);
+  .dialog-backdrop {
+    --bs-transition-fade-duration: var(--modal-animation-duration);
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--bs-z-dialog) - 1);
+    background-color: var(--bs-dialog-backdrop-bg, light-dark(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.65)));
+    backdrop-filter: blur(var(--bs-dialog-backdrop-blur, 8px));
+  }
+  @starting-style {
+    .dialog-backdrop {
+      opacity: 0;
+    }
   }
   .form-numeric {
     --bs-numeric-handler-width: 1.5rem;
@@ -4470,13 +4480,17 @@
   .table-fixed-header .table thead tr th.dropdown-table-fixed-header-visible {
     z-index: 11;
   }
-  table.table tbody tr:not(.table-group).selected {
-    background-color: var(--bs-primary-base);
+  table.table > tbody > tr.selected:not(.table-group) > * {
+    --bs-table-bg-state: var(--bs-theme-bg, var(--bs-primary-bg));
+    --bs-table-color-state: var(--bs-theme-contrast, var(--bs-primary-contrast));
   }
-  table.table tbody tr.table-group {
+  table.table > tbody > tr.table-group {
     cursor: pointer;
-    background-color: var(--b-theme-light, var(--bs-light-base, #f5f5f5));
-    font-weight: 700;
+    font-weight: var(--bs-font-weight-bold);
+  }
+  table.table > tbody > tr.table-group > * {
+    --bs-table-bg-state: var(--bs-bg-2);
+    --bs-table-color-state: var(--bs-fg-body);
   }
   table.table .table-caption-top {
     caption-side: top;
@@ -4490,6 +4504,10 @@
   tr.table-row-selectable:focus[tabindex="0"] {
     outline: none;
   }
+  .table-fixed-header > .table > thead > tr > th,
+  .table-fixed-columns > .table > thead > tr > th[data-fixed-position] {
+    position: sticky !important;
+  }
   .table-fixed-header {
     overflow-y: auto;
   }
@@ -4502,7 +4520,6 @@
   }
   .table-fixed-header > .table > thead > tr > th {
     border-top: none;
-    position: sticky;
     z-index: 10;
   }
   .table-fixed-header > .table > thead > tr:nth-child(1) > th {

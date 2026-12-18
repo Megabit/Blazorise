@@ -7,15 +7,20 @@
 }
 
 table.table {
-    tbody {
-        tr:not(.table-group).selected {
-            background-color: var(--bs-primary-base);
+    > tbody {
+        > tr.selected:not(.table-group) > * {
+            --bs-table-bg-state: var(--bs-theme-bg, var(--bs-primary-bg));
+            --bs-table-color-state: var(--bs-theme-contrast, var(--bs-primary-contrast));
         }
 
-        tr.table-group {
+        > tr.table-group {
             cursor: pointer;
-            background-color: var(--b-theme-light, var(--bs-light-base, #f5f5f5));
-            font-weight: 700;
+            font-weight: var(--bs-font-weight-bold);
+
+            > * {
+                --bs-table-bg-state: var(--bs-bg-2);
+                --bs-table-color-state: var(--bs-fg-body);
+            }
         }
     }
 
@@ -42,6 +47,11 @@ tr {
     }
 }
 
+.table-fixed-header > .table > thead > tr > th,
+.table-fixed-columns > .table > thead > tr > th[data-fixed-position] {
+    position: sticky !important;
+}
+
 .table-fixed-header {
     overflow-y: auto;
 
@@ -55,7 +65,6 @@ tr {
 
         > thead > tr > th {
             border-top: none;
-            position: sticky;
             z-index: 10;
         }
 
