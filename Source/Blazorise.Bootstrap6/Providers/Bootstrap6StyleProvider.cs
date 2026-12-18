@@ -192,9 +192,7 @@ public class Bootstrap6StyleProvider : StyleProvider
     #region Toast
 
     public override string ToastAnimationDuration( bool animated, int animationDuration )
-        => animated
-            ? $"transition-duration: {animationDuration}ms"
-            : "transition-duration: unset";
+        => $"--bs-toast-transition-duration: {( animated ? animationDuration : 0 )}ms";
 
     private string ThemeColorStyle( Color color )
     {
