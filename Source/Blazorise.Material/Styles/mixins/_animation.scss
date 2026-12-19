@@ -9,6 +9,93 @@
     animation-delay: 0s !important;
 }
 
+@keyframes mui-dropdown-expand {
+    from {
+        clip-path: inset(var(--mui-dropdown-enter-inset) round var(--mui-dropdown-radius));
+    }
+
+    to {
+        clip-path: var(--mui-dropdown-open-clip);
+    }
+}
+
+@keyframes mui-dropdown-collapse {
+    from {
+        clip-path: var(--mui-dropdown-open-clip);
+    }
+
+    to {
+        clip-path: inset(var(--mui-dropdown-exit-inset) round var(--mui-dropdown-radius));
+    }
+}
+
+@keyframes mui-dropdown-item-enter {
+    from {
+        opacity: 0;
+    }
+}
+
+// Floating UI positions the menu itself or, for bar dropdowns, its container.
+@mixin mui-dropdown-placement {
+    --mui-dropdown-enter-inset: 0 0 100% 0;
+    --mui-dropdown-exit-inset: 0 0 65% 0;
+
+    &[data-menu-placement^='top'] {
+        @include mui-dropdown-up;
+    }
+
+    &[data-menu-placement^='left'] {
+        --mui-dropdown-enter-inset: 0 0 0 100%;
+        --mui-dropdown-exit-inset: 0 0 0 65%;
+    }
+
+    &[data-menu-placement^='right'] {
+        --mui-dropdown-enter-inset: 0 100% 0 0;
+        --mui-dropdown-exit-inset: 0 65% 0 0;
+    }
+}
+
+@mixin mui-dropdown-up {
+    --mui-dropdown-enter-inset: 100% 0 0 0;
+    --mui-dropdown-exit-inset: 65% 0 0 0;
+}
+
+@mixin mui-dropdown-motion {
+    --mui-dropdown-enter-duration: var(--mui-duration-ultra-slow);
+    // Extend the fully open clip beyond the surface to reveal its shadow.
+    --mui-dropdown-open-clip: inset(-1rem round calc(var(--mui-dropdown-radius) + 1rem));
+    animation-name: mui-dropdown-collapse;
+    animation-duration: motion-duration(var(--mui-duration-fast));
+    animation-timing-function: var(--mui-curve-accelerate-min);
+    transition-duration: motion-duration(var(--mui-duration-fast));
+    transition-timing-function: var(--mui-curve-accelerate-min);
+}
+
+@mixin mui-dropdown-enter {
+    animation-name: mui-dropdown-expand;
+    animation-duration: motion-duration(var(--mui-dropdown-enter-duration));
+    animation-timing-function: var(--mui-curve-decelerate-max);
+    transition-duration: motion-duration(var(--mui-duration-ultra-fast), var(--mui-dropdown-enter-duration));
+    transition-timing-function: var(--mui-curve-decelerate-min);
+}
+
+// Start every row by the midpoint of the reveal, even in long menus.
+@mixin mui-dropdown-stagger($selector) {
+    animation-delay: motion-duration(calc(var(--mui-dropdown-enter-duration) * .5));
+
+    @for $i from 1 through 5 {
+        &:#{$selector}(#{$i}) {
+            animation-delay: motion-duration(calc(var(--mui-dropdown-enter-duration) * #{$i - 1} / 10));
+        }
+    }
+}
+
+@mixin mui-dropdown-item-enter {
+    animation: mui-dropdown-item-enter motion-duration(calc(var(--mui-dropdown-enter-duration) * .5)) ease-out backwards;
+
+    @include mui-dropdown-stagger(nth-child);
+}
+
 // Remove the entire occupied space, including provider and utility spacing.
 @mixin visibility-collapsed {
     height: 0 !important;

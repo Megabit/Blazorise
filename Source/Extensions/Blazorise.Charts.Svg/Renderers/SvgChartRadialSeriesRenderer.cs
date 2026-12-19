@@ -36,8 +36,6 @@ internal sealed class SvgChartRadialSeriesContent : SvgChartSeriesContentBase
     /// <inheritdoc />
     protected override void BuildRenderTree( RenderTreeBuilder builder )
     {
-        var sequence = 0;
-
         if ( Context is null || Series is null )
         {
             return;
@@ -47,6 +45,7 @@ internal sealed class SvgChartRadialSeriesContent : SvgChartSeriesContentBase
 
         foreach ( var segment in segments )
         {
+            var sequence = 0;
             var point = CreatePoint( segment, seriesIndex, Series.Name );
 
             builder.OpenElement( sequence++, "path" );

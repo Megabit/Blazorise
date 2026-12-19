@@ -1,0 +1,80 @@
+@page "/guides/building-blazor-uis-that-last"
+@inject NavigationManager NavigationManager
+
+<Seo Canonical="/guides/building-blazor-uis-that-last" Title="Building Blazor UIs That Last | Free Blazorise Developer Guide" Description="Preview the free 11-page Blazor guide to reusable components, data grids, validation, and rendering performance. Get the PDF with the Blazorise newsletter." />
+
+<Div Class="b-visual b-guide-page">
+    <section class="b-visual-section b-visual-newsletter" aria-labelledby="guide-title">
+        <Div Class="b-visual-container">
+            <NewsletterWidget Placement="@Placement" IsGuidePage />
+        </Div>
+    </section>
+    <section class="b-visual-container b-visual-section" aria-labelledby="guide-topics">
+        <Heading Size="HeadingSize.Is2" ElementId="guide-topics">Decisions worth making early</Heading>
+        <Paragraph Class="b-guide-lead">
+            This guide is for Blazor developers and team leads starting a business application or reviewing a UI that's grown across dozens of pages.
+        </Paragraph>
+        <Div Class="b-guide-topics">
+            <Div>
+                <Heading Size="HeadingSize.Is3">Where should state live?</Heading>
+                <Paragraph>Separate page workflows from reusable components and decide who owns each change.</Paragraph>
+            </Div>
+            <Div>
+                <Heading Size="HeadingSize.Is3">What should you build yourself?</Heading>
+                <Paragraph>Weigh the cost of maintaining a custom component against the flexibility of a library.</Paragraph>
+            </Div>
+            <Div>
+                <Heading Size="HeadingSize.Is3">What happens at 100,000 rows?</Heading>
+                <Paragraph>Decide when to move filtering and sorting to the server and how to load just the rows users need.</Paragraph>
+            </Div>
+            <Div>
+                <Heading Size="HeadingSize.Is3">How do you split a form?</Heading>
+                <Paragraph>Keep billing and shipping sections in sync and show server errors next to the right fields.</Paragraph>
+            </Div>
+            <Div>
+                <Heading Size="HeadingSize.Is3">Can everyone use the UI?</Heading>
+                <Paragraph>Plan for narrow screens, keyboard navigation, and where focus goes when a dialog closes.</Paragraph>
+            </Div>
+            <Div>
+                <Heading Size="HeadingSize.Is3">What's slowing down a render?</Heading>
+                <Paragraph>Use profiling to distinguish time spent in .NET from browser layout and network delays.</Paragraph>
+            </Div>
+        </Div>
+    </section>
+    <section class="b-visual-container" aria-labelledby="guide-preview">
+        <Heading Size="HeadingSize.Is2" ElementId="guide-preview">Inside the guide</Heading>
+        <Div Class="b-guide-previews">
+            <Div>
+                <Paragraph Class="b-newsletter-signup-eyebrow">PAGE 04 &nbsp; / &nbsp; COMPONENT DESIGN</Paragraph>
+                <Heading Size="HeadingSize.Is3">A customer picker that travels well</Heading>
+                <Paragraph>
+                    Imagine using the same customer picker on an order form and a support ticket. Give it a list of customers through a parameter and let it report the selection through <Code>EventCallback</Code>.
+                </Paragraph>
+                <Paragraph>Each page can load its own data and decide what happens after a selection. The picker only needs to know how to display the choices.</Paragraph>
+            </Div>
+            <Div>
+                <Paragraph Class="b-newsletter-signup-eyebrow">PAGE 05 &nbsp; / &nbsp; DATA GRIDS</Paragraph>
+                <Heading Size="HeadingSize.Is3">Why did the results disappear?</Heading>
+                <Paragraph>
+                    A user filters a grid on page eight. The new results fit on two pages. If the grid still asks for page eight, it looks as though nothing matched.
+                </Paragraph>
+                <Paragraph>Reset the page when the filter changes. Apply the filter to the full query, use a stable sort order, then request the first page.</Paragraph>
+            </Div>
+        </Div>
+    </section>
+    <Div Class="b-visual-container b-guide-callout">
+        <Div>
+            <Heading Size="HeadingSize.Is2">Bring the checklist to your next review</Heading>
+            <Paragraph Margin="Margin.Is0">The guide ends with ten questions to help your team spot maintenance problems early.</Paragraph>
+        </Div>
+        <Anchor To="@SignupUrl" Class="b-visual-button b-visual-button-primary">Get the free guide</Anchor>
+    </Div>
+</Div>
+
+@code {
+    [SupplyParameterFromQuery( Name = "from" )] private string Source { get; set; }
+
+    private string SignupUrl => new Uri( NavigationManager.Uri ).GetLeftPart( UriPartial.Query ) + "#guide-signup";
+
+    private string Placement => Source is "resources" or "footer" or "docs" or "article" or "home" or "blog" ? $"guide-{Source}" : "guide";
+}

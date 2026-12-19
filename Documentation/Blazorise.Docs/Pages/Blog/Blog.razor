@@ -64,7 +64,11 @@
                     }
                 </Column>
                 <Column ColumnSize="ColumnSize.Is4.OnDesktop">
-                    <NewsletterWidget />
+                    <Card Margin="Margin.Is4.FromBottom">
+                        <CardBody>
+                            <NewsletterWidget Placement="blog" Small />
+                        </CardBody>
+                    </Card>
 
                     <LatestBlogItems BlogItems="@BlogEntries" />
                 </Column>

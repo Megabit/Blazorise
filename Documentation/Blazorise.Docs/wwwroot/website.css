@@ -216,23 +216,81 @@
     border-block: 1px solid var(--b-visual-line);
     background: linear-gradient(115deg, rgba(147, 23, 225, .08), transparent 65%), var(--b-visual-panel);
 }
-.b-newsletter-signup { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); }
+.b-newsletter-signup { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); }
 .b-newsletter-signup-eyebrow { margin: 0 0 1rem; color: #8425b1; font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
-.b-newsletter-signup-intro > p:last-child { max-width: 36ch; margin: 1.25rem 0 0; color: var(--b-visual-muted); }
-.b-newsletter-signup-form { min-width: 0; }
+.b-newsletter-signup h1 { font-size: var(--b-visual-display); line-height: 1.04; letter-spacing: -.055em; }
+.b-newsletter-signup h1, .b-newsletter-signup h2 { font-weight: 700; margin-bottom: 1rem; }
+.b-newsletter-signup-form { margin-top: 1.5rem; min-width: 0; scroll-margin-top: 3rem; }
+.b-newsletter-signup-form p { color: var(--b-visual-muted); font-size: 1rem; }
 .b-newsletter-signup-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 1rem; }
 .b-newsletter-signup-entry .form-label { font-size: 1rem; line-height: 1.5rem; }
 .b-newsletter-signup-entry .form-control { min-height: 3.25rem; font-size: 1rem; }
 .b-newsletter-signup-submit { min-height: 3.25rem; margin-top: 2rem; padding-inline: 1.25rem; }
-.b-newsletter-signup-consent { color: var(--b-visual-muted); font-size: 1rem; line-height: 1.6; }
+.b-newsletter-signup-consent { color: var(--b-visual-muted); font-size: .9rem; line-height: 1.6; }
 .b-newsletter-signup-consent a { color: inherit; }
 .b-newsletter-signup-form .invalid-feedback { font-size: 1rem; }
+.b-newsletter-compact { display: flex; flex-direction: column-reverse; gap: .75rem; font-size: 1rem; }
+.b-newsletter-signup-intro { min-width: 0; width: 100%; }
+.b-newsletter-compact h2 { font-size: 1.6rem; }
+.b-newsletter-compact .b-newsletter-signup-entry { grid-template-columns: minmax(0, 1fr); }
+.b-newsletter-compact .b-newsletter-signup-submit { margin-top: 0; }
+.b-newsletter-compact .b-guide-cover { width: 7rem; }
+
+/* The cover scales as a single sheet, including the type and the two pages behind it. */
+.b-guide-cover { position: relative; isolation: isolate; container-type: inline-size; width: min(81%, 21rem); margin: 1.5rem auto; }
+.b-guide-cover::before, .b-guide-cover::after, .b-guide-sheet {
+    background: white;
+    border: 1px solid #e4dbe9;
+    border-radius: 1cqw;
+    box-shadow: 0 1rem 2rem rgba(51, 22, 76, .13);
+}
+.b-guide-cover::before, .b-guide-cover::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.b-guide-cover::before { transform: translateX(5%) rotate(9deg); }
+.b-guide-cover::after { transform: translateX(2%) rotate(2deg); }
+.b-guide-sheet {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    aspect-ratio: 1 / 1.414;
+    padding: 8%;
+    transform: rotate(-5deg);
+    color: #7627c9;
+    font: 700 2.2cqw/1.3 Inter, sans-serif;
+    letter-spacing: .04em;
+}
+.b-guide-sheet img { width: 11%; margin-bottom: 6cqw; }
+.b-guide-sheet strong { margin-block: 8cqw 4cqw; color: #24212d; font-size: 8.6cqw; line-height: 1.13; letter-spacing: -.055em; }
+.b-guide-subtitle { font-size: 4.7cqw; letter-spacing: -.03em; }
+.b-guide-contents { counter-reset: topic; width: 100%; margin-block: auto; padding-block: 4cqw; border-block: 1px solid #e4dbe9; color: #38323e; font-size: 2.5cqw; line-height: 2.16; font-weight: 400; letter-spacing: 0; }
+.b-guide-contents span { display: block; counter-increment: topic; }
+.b-guide-contents span::before { content: counter(topic, decimal-leading-zero); margin-right: 3cqw; color: #7627c9; font-weight: 700; }
+
+.b-guide-lead { max-width: 65ch; color: var(--b-visual-muted); }
+.b-guide-topics, .b-guide-previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.5rem; }
+.b-guide-topics > div { border-top: 1px solid var(--b-visual-line); padding-top: 1.25rem; }
+.b-guide-topics h3, .b-guide-previews h3 { font-size: 1.35rem; font-weight: 600; }
+.b-guide-topics p, .b-guide-previews p:last-child { margin-bottom: 0; }
+.b-guide-topics p { color: var(--b-visual-muted); }
+.b-guide-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.b-guide-previews > div { padding: clamp(1.25rem, 4vw, 3rem); background: var(--b-visual-panel); border: 1px solid var(--b-visual-line); border-top: .25rem solid var(--b-visual-violet); overflow-wrap: anywhere; }
+#guide-preview { scroll-margin-top: 3rem; }
+.b-guide-callout { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 3rem; background: linear-gradient(115deg, rgba(147, 23, 225, .09), transparent); }
+.b-guide-page .b-guide-callout { margin-top: var(--b-visual-section); }
+.b-guide-callout h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+.b-guide-callout .b-visual-button { flex-shrink: 0; padding-inline: 1.5rem; }
 [data-bs-theme="dark"] .b-community-connect-intro h2 span,
 [data-bs-theme="dark"] .b-newsletter-signup-eyebrow { color: #dfa8ff; }
 @media (max-width: 991.98px) {
-    .b-community-connect, .b-newsletter-signup { grid-template-columns: minmax(0, 1fr); }
+    .b-community-connect { grid-template-columns: minmax(0, 1fr); }
     .b-community-connect-intro h2 { max-width: 22ch; }
-    .b-community-connect-intro > p, .b-newsletter-signup-intro > p:last-child { max-width: 48ch; }
+    .b-community-connect-intro > p { max-width: 48ch; }
+    .b-newsletter-signup:not(.b-newsletter-compact) { display: flex; flex-direction: column-reverse; gap: .75rem; }
+    .b-newsletter-signup .b-guide-cover { width: 8rem; }
+    .b-guide-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .b-guide-callout { flex-direction: column; align-items: start; }
+}
+@media (max-width: 767.98px) {
+    .b-guide-topics, .b-guide-previews { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 575.98px) {
     .b-community-connect-links { grid-template-columns: minmax(0, 1fr); gap: .5rem; }

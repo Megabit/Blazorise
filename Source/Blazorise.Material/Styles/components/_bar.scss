@@ -11,10 +11,6 @@
 }
 
 @mixin mui-bar-popout-menu {
-    display: none;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
     flex-direction: column;
     gap: 0.125rem;
     inline-size: 100%;
@@ -28,7 +24,17 @@
     border: 1px solid var(--mui-bar-outline);
     background-color: var(--mui-bar-menu-bg);
     box-shadow: var(--mui-elevate2);
-    transition: motion-transition(opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal));
+}
+
+@mixin mui-bar-dropdown-visible {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    @starting-style {
+        opacity: 0;
+    }
 }
 
 .mui-bar {
@@ -298,26 +304,20 @@
         border: 1px solid var(--mui-bar-outline);
         background-color: var(--mui-bar-menu-bg);
         box-shadow: var(--mui-elevate2);
-        transition: motion-transition(opacity var(--mui-duration-normal), visibility 0s linear var(--mui-duration-normal));
+        transition-property: opacity, display, visibility;
+        transition-duration: motion-duration(var(--mui-duration-fast));
+        transition-behavior: allow-discrete;
     }
 }
 
 .mui-bar-dropdown-menu:is(.mui-bar-dropdown-menu-show, [data-visible=true]) {
-    display: flex;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition-delay: 0s;
+    @include mui-bar-dropdown-visible;
 }
 
 .mui-bar {
     &-dropdown[data-visible=true] > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu,
     &-dropdown-show[data-visible=true] > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu {
-        display: flex;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transition-delay: 0s;
+        @include mui-bar-dropdown-visible;
     }
 }
 
@@ -327,6 +327,57 @@
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
+    }
+}
+
+// Floating UI removes the placement when a responsive bar switches to inline layout.
+.mui-bar-dropdown:not(.mui-bar-dropdown-submenu) {
+    > .mui-bar-dropdown-menu-container[data-menu-placement] {
+        @include mui-dropdown-placement;
+
+        > .mui-bar-dropdown-menu {
+            --mui-dropdown-radius: var(--mui-bar-dropdown-radius);
+
+            @include mui-dropdown-motion;
+
+            &[data-visible=true] {
+                @include mui-dropdown-enter;
+
+                > :is(.mui-bar-dropdown-item, .mui-bar-label, .mui-bar-dropdown-divider, .mui-bar-dropdown) {
+                    @include mui-dropdown-item-enter;
+                }
+            }
+            // A flyout may open by hover or keyboard before the reveal completes.
+            &:has(> .mui-bar-dropdown-submenu:is([data-visible=true], :hover, :focus-within)) {
+                clip-path: none !important;
+
+                > .mui-bar-dropdown-submenu:is([data-visible=true], :hover, :focus-within) {
+                    opacity: 1 !important;
+                }
+            }
+        }
+
+        &[data-menu-placement^='top'] > .mui-bar-dropdown-menu[data-visible=true] {
+            > :is(.mui-bar-dropdown-item, .mui-bar-label, .mui-bar-dropdown-divider, .mui-bar-dropdown) {
+                @include mui-dropdown-stagger(nth-last-child);
+            }
+        }
+    }
+
+    > .mui-bar-dropdown-menu-container:not([data-menu-placement]) {
+        display: grid;
+        grid-template-rows: minmax(0, 0fr);
+        align-items: start;
+        overflow: clip;
+        transition: motion-transition(grid-template-rows var(--mui-duration-slow) var(--mui-curve-easy-ease));
+
+        > .mui-bar-dropdown-menu {
+            transition-duration: motion-duration(var(--mui-duration-slow));
+        }
+    }
+
+    &[data-visible=true] > .mui-bar-dropdown-menu-container:not([data-menu-placement]) {
+        grid-template-rows: minmax(0, 1fr);
     }
 }
 
@@ -877,11 +928,7 @@
         }
 
         .mui-bar-dropdown > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu:is(.mui-bar-dropdown-menu-show, [data-visible=true]) {
-            display: flex;
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-            transition-delay: 0s;
+            @include mui-bar-dropdown-visible;
         }
 
         .mui-bar-dropdown > .mui-bar-dropdown-menu-container.mui-bar-dropdown-menu-right {
@@ -902,11 +949,7 @@
         .mui-bar-dropdown-menu > .mui-bar-dropdown:hover > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu,
         .mui-bar-dropdown-menu > .mui-bar-dropdown:focus-within > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu,
         .mui-bar-dropdown-menu > .mui-bar-dropdown[data-visible=true] > .mui-bar-dropdown-menu-container > .mui-bar-dropdown-menu {
-            display: flex;
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-            transition-delay: 0s;
+            @include mui-bar-dropdown-visible;
         }
 
         .mui-bar-dropdown-menu > .mui-bar-dropdown > .mui-bar-dropdown-menu-container.mui-bar-dropdown-menu-right {
