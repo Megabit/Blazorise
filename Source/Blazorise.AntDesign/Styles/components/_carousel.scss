@@ -94,7 +94,7 @@
         outline: none;
         cursor: pointer;
         z-index: 1;
-        transition: opacity var(--ant-motion-duration-slow);
+        transition: motion-transition(opacity var(--ant-motion-duration-slow));
         font-size: 0;
 
         &:hover,
@@ -157,7 +157,7 @@
             height: var(--ant-carousel-dot-height);
             margin-inline: calc(var(--ant-carousel-dot-gap) / 2);
             vertical-align: top;
-            transition: width var(--ant-motion-duration-mid);
+            transition: motion-transition(width var(--ant-motion-duration-mid));
 
             button {
                 width: 100%;
@@ -169,7 +169,7 @@
                 border-radius: 999px;
                 outline: none;
                 cursor: pointer;
-                transition: background-color var(--ant-motion-duration-mid), width var(--ant-motion-duration-mid);
+                transition: motion-transition(background-color var(--ant-motion-duration-mid), width var(--ant-motion-duration-mid));
             }
 
             &.slick-active {
@@ -185,6 +185,6 @@
 
 .ant-carousel[data-animation-duration] {
     > .slick-slider > .slick-list > .slick-track {
-        @include component-animation-duration(var(--ant-carousel-animation-duration));
+        @include component-transition-duration(var(--ant-carousel-animation-duration));
     }
 }

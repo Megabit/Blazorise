@@ -1,11 +1,42 @@
-﻿hr {
-    &.divider {
-        &.divider-text {
-            position: unset;
+﻿hr.divider {
+    margin: #{$hr-margin-y} 0;
+    border: 0;
+    border-block-start: var(--b-divider-thickness, var(--#{$prefix}border-width)) solid var(--b-divider-color, var(--#{$prefix}border-color));
+    height: auto;
+    background: transparent;
+    opacity: 1;
 
-            &::before {
-                top: unset;
-            }
+    &.divider-dashed {
+        border-block-start-style: dashed;
+    }
+
+    &.divider-dotted {
+        border-block-start-style: dotted;
+    }
+
+    &.divider-text[data-content]:not([data-content=""]) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        overflow: visible;
+        color: var(--b-divider-color, var(--#{$prefix}secondary-color));
+        background-image: linear-gradient(var(--b-divider-color, var(--#{$prefix}border-color)), var(--b-divider-color, var(--#{$prefix}border-color)));
+        background-position: center;
+        background-size: 100% var(--b-divider-thickness, var(--#{$prefix}border-width));
+        background-repeat: no-repeat;
+
+        &::before {
+            content: attr(data-content);
+            min-width: 0;
+            padding-inline: #{$spacer * .5};
+            color: inherit;
+            font-size: var(--b-divider-font-size, #{$font-size-sm});
+            font-weight: #{$font-weight-normal};
+            line-height: var(--#{$prefix}body-line-height);
+            text-align: center;
+            overflow-wrap: anywhere;
+            background-color: var(--#{$prefix}card-bg, var(--#{$prefix}body-bg));
         }
     }
 }

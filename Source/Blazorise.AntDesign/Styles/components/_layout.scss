@@ -28,7 +28,7 @@
         background: var(--ant-color-bg-mask);
 
         &::before {
-            animation: ant-layout-spinner 1s linear infinite;
+            animation: motion-loading-animation(ant-layout-spinner 1s linear infinite);
             border: solid var(--ant-line-width-bold) var(--ant-color-border-secondary);
             border-bottom-color: var(--b-theme-primary);
             border-radius: 50%;

@@ -1,0 +1,33 @@
+@use "sass:map";
+@use "../variables" as *;
+
+@each $status, $color in $provider-validation {
+    .switch:has(> .is-#{$status}) {
+        --bs-switch-border-color: var(--bs-#{$color}-border);
+        --bs-switch-checked-bg: var(--bs-#{$color}-bg);
+        --bs-switch-checked-border-color: var(--bs-#{$color}-border);
+
+        ~ .#{$status}-feedback, ~ .#{$status}-tooltip {
+            display: block;
+        }
+    }
+}
+
+@each $size, $values in $provider-switch-sizes {
+    .switch:has(> .switch-#{$size}) {
+        --bs-switch-height: #{map.get($values, size)};
+        --bs-switch-margin-block: #{map.get($values, margin-block)};
+
+        + label {
+            font-size: map.get($values, font-size);
+        }
+    }
+}
+
+@each $name, $color in $theme-colors {
+    .switch:has(> .theme-#{$name}) {
+        --bs-switch-checked-bg: #{$color};
+        --bs-switch-checked-border-color: #{$color};
+        --bs-switch-checked-indicator-bg: var(--bs-#{$name}-contrast);
+    }
+}

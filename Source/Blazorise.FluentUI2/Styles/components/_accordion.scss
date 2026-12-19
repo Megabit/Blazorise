@@ -41,7 +41,7 @@
                 font-weight: var(--fontWeightRegular);
                 font-size: var(--fontSizeBase300);
                 font-family: var(--fontFamilyBase);
-                transition: background-color var(--durationFaster) var(--curveEasyEase), color var(--durationFaster) var(--curveEasyEase);
+                transition: motion-transition(background-color var(--durationFaster) var(--curveEasyEase), color var(--durationFaster) var(--curveEasyEase));
 
                 &:hover {
                     background-color: var(--colorSubtleBackgroundHover);
@@ -61,11 +61,10 @@
                     padding-inline-end: var(--spacingHorizontalS);
                     display: flex;
 
-
                     > svg {
                         display: inline;
                         line-height: 0;
-                        transition: transform var(--durationGentle) ease-out;
+                        transition: motion-transition(transform var(--durationGentle) ease-out);
                     }
                 }
 
@@ -83,7 +82,7 @@
         .fui-AccordionPanel {
             display: grid;
             grid-template-rows: 0fr;
-            transition: grid-template-rows var(--durationGentle) var(--curveEasyEase);
+            transition: motion-transition(grid-template-rows var(--durationGentle) var(--curveEasyEase));
             margin-inline: var(--spacingHorizontalM);
             margin-bottom: 0px;
             margin-top: 0px;
@@ -109,12 +108,8 @@
     > .fui-AccordionHeader .fui-AccordionHeader__button,
     > .fui-AccordionHeader .fui-AccordionHeader__button::after,
     > .fui-AccordionHeader .fui-AccordionHeader__expandIcon > svg {
-        transition-duration: var(--fui-accordion-animation-duration);
+        transition-duration: motion-duration(var(--fui-accordion-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }
 
@@ -123,11 +118,7 @@
     > .fui-AccordionPanel > .card-body,
     > .fui-AccordionHeader,
     > .fui-AccordionHeader .fui-AccordionHeader__expandIcon > svg {
-        transition-duration: var(--fui-collapse-animation-duration);
+        transition-duration: motion-duration(var(--fui-collapse-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }

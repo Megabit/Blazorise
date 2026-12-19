@@ -1,0 +1,42 @@
+@use "sass:list";
+@use "../variables" as *;
+
+@each $size, $values in $provider-component-sizes {
+    @if not list.index($provider-native-button-sizes, $size) {
+        .btn-#{$size},
+        .btn-group-#{$size} > :is(.btn, .btn-solid, .btn-outline, .btn-text),
+        .btn-group-vertical-#{$size} > :is(.btn, .btn-solid, .btn-outline, .btn-text) {
+            @each $property, $value in $values {
+                --bs-btn-#{$property}: #{$value};
+            }
+        }
+    }
+}
+
+// Radio groups use orientation-specific size classes.
+@each $size in $provider-native-button-sizes {
+    .btn-group-vertical-#{$size} > :is(.btn, .btn-solid, .btn-outline, .btn-text) {
+        --bs-btn-gap: var(--bs-btn-input-#{$size}-gap);
+        --bs-btn-min-height: var(--bs-btn-input-#{$size}-min-height);
+        --bs-btn-padding-y: var(--bs-btn-input-#{$size}-padding-y);
+        --bs-btn-padding-x: var(--bs-btn-input-#{$size}-padding-x);
+        --bs-btn-font-size: var(--bs-btn-input-#{$size}-font-size);
+        --bs-btn-line-height: var(--bs-btn-input-#{$size}-line-height);
+        --bs-btn-border-radius: var(--bs-btn-input-#{$size}-border-radius);
+    }
+}
+
+.spinner-border-sm {
+    --bs-spinner-width: .75em;
+    --bs-spinner-height: .75em;
+}
+
+// Close icons follow the text of their surface, including custom header colors.
+.alert,
+.dialog-header,
+.drawer-header,
+.toast-header {
+    .btn-close {
+        --bs-btn-close-color: currentcolor;
+    }
+}

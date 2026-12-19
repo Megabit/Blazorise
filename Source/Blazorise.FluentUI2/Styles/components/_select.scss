@@ -14,7 +14,7 @@
         border-top-right-radius: 0px;
         background-image: linear-gradient( 0deg, var(--colorCompoundBrandStroke) 0%, var(--colorCompoundBrandStroke) 50%, transparent 50%, transparent 100% );
         transition-timing-function: var(--curveAccelerateMid);
-        transition-duration: var(--durationUltraFast);
+        transition-duration: motion-duration(var(--durationUltraFast));
         transition-property: transform;
         transform: scaleX(0);
         border-bottom-right-radius: var(--borderRadiusMedium);
@@ -27,7 +27,7 @@
     &:focus-within::after {
         transform: scaleX(1);
         transition-property: transform;
-        transition-duration: var(--durationNormal);
+        transition-duration: motion-duration(var(--durationNormal));
         transition-timing-function: var(--curveDecelerateMid);
     }
 

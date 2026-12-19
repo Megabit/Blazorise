@@ -26,7 +26,7 @@
     }
 
     &.is-active.fade {
-        animation-duration: var(--modal-animation-duration, 300ms);
+        animation-duration: motion-duration(var(--modal-animation-duration, 300ms));
         animation-fill-mode: both;
         animation-name: fadeIn;
     }

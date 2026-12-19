@@ -71,3 +71,7 @@ textarea[data-autosize='true'] {
         opacity: 0.75;
     }
 }
+
+input.peer[type="checkbox"] + .after\:transition-all::after {
+    transition-duration: motion-duration(var(--tw-duration, var(--default-transition-duration, 150ms)));
+}

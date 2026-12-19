@@ -13,13 +13,7 @@
 
     @if $enable-transitions {
         @if nth($transition, 1) != null {
-            transition: $transition;
-        }
-
-        @if $enable-reduced-motion and nth($transition, 1) != null and nth($transition, 1) != none {
-            @media (prefers-reduced-motion: reduce) {
-                transition: none;
-            }
+            transition: motion-transition($transition);
         }
     }
 }

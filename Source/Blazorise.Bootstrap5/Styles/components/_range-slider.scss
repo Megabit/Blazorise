@@ -66,7 +66,7 @@
             border-radius: $form-range-thumb-border-radius;
             background-color: var(--bs-primary, #{$form-range-thumb-bg});
             box-shadow: none;
-            transition: $form-range-thumb-transition;
+            transition: motion-transition($form-range-thumb-transition);
             pointer-events: auto;
             cursor: pointer;
             -webkit-appearance: none;
@@ -101,7 +101,7 @@
             border-radius: $form-range-thumb-border-radius;
             background-color: var(--bs-primary, #{$form-range-thumb-bg});
             box-shadow: none;
-            transition: $form-range-thumb-transition;
+            transition: motion-transition($form-range-thumb-transition);
             pointer-events: auto;
             cursor: pointer;
         }
@@ -157,13 +157,6 @@
 
             &::-moz-range-thumb:active {
                 background-color: tint-color($danger, 70%);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            &::-webkit-slider-thumb,
-            &::-moz-range-thumb {
-                transition: none;
             }
         }
     }

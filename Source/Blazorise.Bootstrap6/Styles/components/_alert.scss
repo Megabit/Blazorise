@@ -1,0 +1,38 @@
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.alert[data-animation-duration] {
+    @include component-transition-duration(var(--bs-alert-animation-duration));
+}
+
+.alert {
+    position: relative;
+    display: block;
+
+    &.alert-dismissible {
+        padding-inline-end: 3rem;
+
+        > .btn-close {
+            position: absolute;
+            inset-block-start: 1rem;
+            inset-inline-end: 1rem;
+        }
+    }
+
+    @include visibility-transition($transition-fade);
+}
+
+.alert.alert-custom {
+    background-color: color-mix(in srgb, var(--bs-alert-bg) 15%, var(--bs-bg-body));
+    --bs-alert-border-color: color-mix(in srgb, var(--bs-alert-bg) 35%, var(--bs-bg-body));
+    --bs-alert-color: color-mix(in srgb, var(--bs-alert-bg) 40%, var(--bs-fg-body));
+
+    @supports (color: contrast-color(white)) {
+        --bs-alert-color: color-mix(in srgb, var(--bs-alert-bg) 30%, contrast-color(color-mix(in srgb, var(--bs-alert-bg) 15%, var(--bs-bg-body))));
+    }
+
+    .alert-link {
+        color: inherit;
+    }
+}

@@ -172,14 +172,12 @@
     }
 
     &.is-animated {
-        @media (prefers-reduced-motion: no-preference) {
-            .step-item > .step-connector::before {
-                transition: background-color $speed-slow ease;
-            }
+        .step-item > .step-connector::before {
+            transition: motion-transition(background-color $speed-slow ease);
+        }
 
-            .step-marker {
-                transition: background-color $speed-slow ease, border-color $speed-slow ease, color $speed-slow ease;
-            }
+        .step-marker {
+            transition: motion-transition(background-color $speed-slow ease, border-color $speed-slow ease, color $speed-slow ease);
         }
     }
 }

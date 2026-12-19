@@ -1,0 +1,18 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+@each $breakpoint, $width in $grid-breakpoints {
+    @include media-breakpoint-up($breakpoint) {
+        $prefix: "";
+        @if $width != 0 {
+            $prefix: if($breakpoint == 2xl, "\\32 xl\\:", "#{$breakpoint}\\:");
+        }
+
+        @each $size, $value in $provider-spacing {
+            .#{$prefix}m-n#{$size} { margin: -$value; }
+            @each $side, $property in $provider-spacing-sides {
+                .#{$prefix}m#{$side}-n#{$size} { margin-#{$property}: -$value; }
+            }
+        }
+    }
+}

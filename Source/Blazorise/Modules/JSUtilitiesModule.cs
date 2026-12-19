@@ -28,6 +28,19 @@ public class JSUtilitiesModule : BaseJSModule, IJSUtilitiesModule
 
     #region Methods
 
+    /// <inheritdoc />
+    public virtual ValueTask InitializeAccessibility( ReducedMotionMode reducedMotion )
+    {
+        var reducedMotionString = reducedMotion switch
+        {
+            ReducedMotionMode.Always => "always",
+            ReducedMotionMode.Never => "never",
+            _ => "system",
+        };
+
+        return InvokeVoidAsync( "initializeAccessibility", reducedMotionString );
+    }
+
     /// <inheritdoc/>
     public virtual ValueTask AddClass( ElementReference elementRef, string classname )
         => InvokeSafeVoidAsync( "addClass", elementRef, classname );

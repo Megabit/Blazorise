@@ -39,7 +39,7 @@
             border-bottom-color: var(--mui-primary);
             border-radius: 50%;
             transform: translate3d(-50%, -50%, 0);
-            animation: mui-layout-spinner 1s linear infinite;
+            animation: motion-loading-animation(mui-layout-spinner 1s linear infinite);
         }
     }
 

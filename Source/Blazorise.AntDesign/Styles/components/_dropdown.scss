@@ -52,7 +52,7 @@
 .ant-dropdown-overlay {
     --ant-dropdown-menu-closed-scale: 1 0.8;
     transition-property: display;
-    transition-duration: var(--ant-motion-duration-mid);
+    transition-duration: motion-duration(var(--ant-motion-duration-mid));
     transition-behavior: allow-discrete;
 
     > .ant-dropdown-menu {
@@ -60,7 +60,7 @@
         scale: none;
         transform-origin: top left;
         transition-property: opacity, scale;
-        transition-duration: inherit;
+        transition-duration: motion-duration(inherit);
         transition-timing-function: var(--ant-motion-ease-out-quint);
 
         @starting-style {
@@ -99,13 +99,6 @@
     &.ant-dropdown-menu-submenu-placement-leftTop {
         > .ant-dropdown-menu {
             transform-origin: top right;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        &,
-        > .ant-dropdown-menu {
-            transition: none !important;
         }
     }
 }
@@ -211,6 +204,6 @@
     > .ant-dropdown-overlay > .ant-dropdown-menu,
     > .ant-dropdown-menu-submenu-popup,
     > .ant-dropdown-menu-submenu-title > .ant-dropdown-menu-submenu-arrow {
-        @include component-animation-duration(var(--ant-dropdown-animation-duration));
+        @include component-transition-duration(var(--ant-dropdown-animation-duration));
     }
 }

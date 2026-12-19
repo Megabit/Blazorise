@@ -1,0 +1,5 @@
+.breadcrumb-item + .breadcrumb-item::before {
+    content: "/";
+    align-self: center;
+    color: var(--bs-breadcrumb-divider-color);
+}

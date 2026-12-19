@@ -32,19 +32,19 @@
         display: none;
 
         &-fade {
-            transition-duration: var(--modal-animation-duration, var(--durationGentle));
+            transition-duration: motion-duration(var(--modal-animation-duration, var(--durationGentle)));
             transition-timing-function: var(--curveLinear);
             transition-property: opacity;
         }
 
         &-show {
-            animation: fadein var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards;
+            animation: motion-animation(fadein var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards);
             display: block;
             opacity: 1;
         }
 
         &-hide {
-            animation: fadeaway var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards;
+            animation: motion-animation(fadeaway var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards);
             display: none;
         }
     }
@@ -86,17 +86,17 @@
     &-fade {
         transition-timing-function: var(--curveDecelerateMid);
         transition-property: opacity, transform, box-shadow;
-        transition-duration: var(--modal-animation-duration, var(--durationGentle));
+        transition-duration: motion-duration(var(--modal-animation-duration, var(--durationGentle)));
     }
 
     &-show {
-        animation: fadein var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards;
+        animation: motion-animation(fadein var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards);
         display: block;
         opacity: 1;
     }
 
     &-hide {
-        animation: fadeaway var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards;
+        animation: motion-animation(fadeaway var(--modal-animation-duration, var(--durationGentle)) cubic-bezier(0, 0, 0, 1) forwards);
         display: none;
     }
 

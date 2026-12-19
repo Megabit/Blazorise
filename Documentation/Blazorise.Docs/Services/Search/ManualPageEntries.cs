@@ -186,6 +186,7 @@ public static class ManualPageEntries
     new( "docs/usage/ant-design", "Ant Design Usage" ),
     new( "docs/usage/bootstrap4", "Bootstrap 4 Usage" ),
     new( "docs/usage/bootstrap5", "Bootstrap 5 Usage" ),
+    new( "docs/usage/bootstrap6", "Bootstrap 6 Preview" ),
     new( "docs/usage/bulma", "Bulma Usage" ),
     new( "docs/usage/material", "Material Usage" ),
     new( "docs/helpers/colors", "Color Utilities" ),

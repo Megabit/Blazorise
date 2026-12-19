@@ -1,0 +1,26 @@
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.b-layout {
+    &-header {
+        &-fixed {
+            z-index: $zindex-fixed;
+        }
+    }
+
+    &-footer {
+        &-fixed {
+            z-index: $zindex-fixed;
+        }
+    }
+
+    &-sider-content {
+        z-index: $zindex-fixed + 1;
+    }
+
+    &-header:not(.b-layout-header-fixed) > .navbar[data-mode=horizontal] .menu[data-visible=true],
+    &-header-fixed:has(> .navbar[data-mode=horizontal] .menu[data-visible=true]) {
+        z-index: $zindex-fixed + 2;
+    }
+}

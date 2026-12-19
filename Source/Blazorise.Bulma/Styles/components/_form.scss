@@ -310,3 +310,17 @@ fieldset.columns > legend.field-label {
 fieldset.columns > legend.field-label ~ .column {
     padding-top: 0;
 }
+
+.input,
+.textarea,
+.select select,
+.select:not(.is-multiple):not(.is-loading)::after,
+.file-cta,
+.file-name {
+    animation-duration: motion-loading-duration(500ms);
+}
+
+.control.is-loading::after,
+.select.is-loading::after {
+    animation-duration: motion-loading-duration(500ms);
+}

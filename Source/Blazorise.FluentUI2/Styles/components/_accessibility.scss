@@ -20,46 +20,6 @@
     outline-offset: 2px;
 }
 
-@media screen and (prefers-reduced-motion: reduce) {
-    :where(
-        .fui-Button,
-        .fui-AccordionHeader__expandIcon > svg,
-        .fui-AccordionPanel,
-        .fui-Input::after,
-        .fui-Textarea::after,
-        .fui-Select::after,
-        .fui-Dropdown::after,
-        .fui-SpinButton::after,
-        .fui-MenuPopover,
-        .fui-DialogSurface,
-        .fui-DialogSurface__backdrop,
-        .fui-OverlayDrawer,
-        .fui-OverlayDrawer__backdrop,
-        .fui-Switch__indicator,
-        .fui-Switch__indicator__icon,
-        .fui-Tab,
-        .fui-Tab-active::after,
-        .fui-Tooltip__content
-    ) {
-        transition-duration: .01ms !important;
-    }
-
-    :where(
-        .fui-Carousel__item-next,
-        .fui-Carousel__item-prev,
-        .fui-DialogSurface,
-        .fui-DialogSurface__backdrop,
-        .fui-OverlayDrawer,
-        .fui-OverlayDrawer__backdrop,
-        .fui-SkeletonItem::after,
-        .fui-Toast,
-        .fui-ToastContainer
-    ) {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-    }
-}
-
 @media (forced-colors: active) {
     :where(
         .fui-Button,

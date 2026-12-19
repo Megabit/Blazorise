@@ -101,8 +101,8 @@
 
     &.fui-ToastContainer-hide {
         animation-name: toast-exit-1, toast-exit-2;
-        animation-delay: 0ms, var(--fui-toast-animation-duration);
-        animation-duration: var(--fui-toast-animation-duration), calc(var(--fui-toast-animation-duration) / 2);
+        animation-delay: motion-duration(0ms, var(--fui-toast-animation-duration));
+        animation-duration: motion-duration(var(--fui-toast-animation-duration), calc(var(--fui-toast-animation-duration) / 2));
         opacity: 0;
     }
 
@@ -112,8 +112,8 @@
 
     &.fui-ToastContainer-show {
         animation-name: toast-enter-1, toast-enter-2;
-        animation-delay: 0ms, calc(var(--fui-toast-animation-duration) / 2);
-        animation-duration: calc(var(--fui-toast-animation-duration) / 2), var(--fui-toast-animation-duration);
+        animation-delay: motion-duration(0ms, calc(var(--fui-toast-animation-duration) / 2));
+        animation-duration: motion-duration(calc(var(--fui-toast-animation-duration) / 2), var(--fui-toast-animation-duration));
         opacity: 1;
     }
 
@@ -139,7 +139,7 @@
         font-weight: var(--fontWeightSemibold);
         color: var(--colorNeutralForeground1);
         background-color: var(--colorNeutralBackground1);
-        animation-duration: var(--fui-toast-animation-duration);
+        animation-duration: motion-duration(var(--fui-toast-animation-duration));
         animation-play-state: paused;
 
         &.fui-Toast-showing {

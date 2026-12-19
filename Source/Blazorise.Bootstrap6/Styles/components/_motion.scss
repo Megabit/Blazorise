@@ -1,0 +1,243 @@
+@use "../mixins" as *;
+
+@include motion-policy;
+
+// Native framework motion is scoped to the element that animates.
+// Restore the native Bootstrap 6 transitions that are only emitted for no-preference.
+@layer custom {
+    .form-control {
+        transition-timing-function: var(--bs-control-transition-timing);
+        transition-duration: motion-duration(var(--bs-control-transition-duration));
+        transition-property: var(--bs-control-transition-property);
+    }
+
+    .form-control::file-selector-button {
+        transition-timing-function: var(--bs-control-transition-timing);
+        transition-duration: motion-duration(var(--bs-control-transition-duration));
+        transition-property: var(--bs-control-transition-property);
+    }
+
+    .check {
+        transition: motion-transition(background-color var(--bs-control-transition-duration) var(--bs-control-transition-timing), border-color var(--bs-control-transition-duration) var(--bs-control-transition-timing));
+    }
+
+    .check::before {
+        transition: motion-transition(opacity var(--bs-control-transition-duration) var(--bs-control-transition-timing), transform var(--bs-control-transition-duration) var(--bs-control-transition-timing));
+    }
+
+    .radio {
+        transition: motion-transition(color var(--bs-control-transition-duration) var(--bs-control-transition-timing), background-color var(--bs-control-transition-duration) var(--bs-control-transition-timing), border-color var(--bs-control-transition-duration) var(--bs-control-transition-timing));
+    }
+
+    .radio::before {
+        transition: motion-transition(opacity var(--bs-control-transition-duration) var(--bs-control-transition-timing), transform var(--bs-control-transition-duration) var(--bs-control-transition-timing));
+    }
+
+    .switch {
+        transition: motion-transition(background-color var(--bs-switch-transition-duration) var(--bs-switch-transition-timing));
+    }
+
+    .switch::before {
+        transition: motion-transition(inset-inline-start var(--bs-switch-transition-duration) var(--bs-switch-transition-timing));
+    }
+
+    .form-range-input::-webkit-slider-thumb {
+        transition-timing-function: var(--bs-range-thumb-transition-timing);
+        transition-duration: motion-duration(var(--bs-range-thumb-transition-duration));
+        -webkit-transition-property: var(--bs-range-thumb-transition-property);
+        transition-property: var(--bs-range-thumb-transition-property);
+    }
+
+    .form-range-input::-moz-range-thumb {
+        transition-timing-function: var(--bs-range-thumb-transition-timing);
+        transition-duration: motion-duration(var(--bs-range-thumb-transition-duration));
+        -moz-transition-property: var(--bs-range-thumb-transition-property);
+        transition-property: var(--bs-range-thumb-transition-property);
+    }
+
+    .form-floating > label {
+        transition-timing-function: var(--bs-form-floating-transition-timing);
+        transition-duration: motion-duration(var(--bs-form-floating-transition-duration));
+        transition-property: var(--bs-form-floating-transition-property);
+    }
+
+    .btn,
+    .btn-link,
+    .btn-icon,
+    .btn-solid,
+    .btn-outline,
+    .btn-subtle,
+    .btn-text {
+        transition-timing-function: var(--bs-btn-transition-timing);
+        transition-duration: motion-duration(var(--bs-btn-transition-duration));
+        transition-property: var(--bs-btn-transition-property);
+    }
+
+    .accordion-header {
+        transition-timing-function: var(--bs-accordion-transition-timing);
+        transition-duration: motion-duration(var(--bs-accordion-transition-duration));
+        transition-property: var(--bs-accordion-transition-property);
+    }
+
+    .accordion-header .accordion-icon {
+        transition: motion-transition(var(--bs-accordion-btn-icon-transition));
+    }
+
+    .accordion-item {
+        interpolate-size: allow-keywords;
+    }
+
+    .accordion-item::details-content {
+        transition-timing-function: var(--bs-accordion-panel-transition-timing);
+        transition-duration: motion-duration(var(--bs-accordion-panel-transition-duration));
+        transition-property: var(--bs-accordion-panel-transition-property);
+        transition-behavior: allow-discrete;
+    }
+
+    .alert:not(.alert-instant) {
+        transition-timing-function: var(--bs-alert-transition-timing);
+        transition-duration: motion-duration(var(--bs-alert-transition-duration));
+        transition-property: var(--bs-alert-transition-property);
+    }
+
+    .avatar-stack .avatar {
+        transition: motion-transition(var(--bs-avatar-stack-transition));
+    }
+
+    .breadcrumb-link {
+        transition: motion-transition(0.1s text-decoration-color ease-in-out);
+    }
+
+    .carousel-inner {
+        scroll-behavior: var(--bs-reduced-motion-scroll-behavior, smooth);
+    }
+
+    .carousel-fade .carousel-item {
+        transition: motion-transition(opacity var(--bs-carousel-fade-duration) var(--bs-carousel-fade-timing), visibility 0s linear var(--bs-carousel-fade-duration));
+    }
+
+    .carousel-fade .carousel-item.active {
+        transition: motion-transition(opacity var(--bs-carousel-fade-duration) var(--bs-carousel-fade-timing));
+    }
+
+    .carousel-indicators [data-bs-target] {
+        transition: motion-transition(opacity var(--bs-carousel-indicator-opacity-duration) var(--bs-carousel-indicator-opacity-timing), width var(--bs-carousel-indicator-width-duration) var(--bs-carousel-indicator-width-timing));
+    }
+
+    .dialog:not(.dialog-instant) {
+        transition-timing-function: var(--bs-dialog-transition-timing);
+        transition-duration: motion-duration(var(--bs-dialog-transition-duration));
+        transition-property: var(--bs-dialog-transition-property);
+    }
+
+    .dialog:not(.dialog-instant)::backdrop {
+        transition: motion-transition(background-color var(--bs-dialog-transition-duration) var(--bs-dialog-transition-timing), backdrop-filter var(--bs-dialog-transition-duration) var(--bs-dialog-transition-timing), display var(--bs-dialog-transition-duration) allow-discrete, overlay var(--bs-dialog-transition-duration) allow-discrete);
+    }
+
+    .menu {
+        transition-timing-function: var(--bs-menu-transition-timing);
+        transition-duration: motion-duration(var(--bs-menu-transition-duration));
+        transition-property: var(--bs-menu-transition-property);
+        transition-behavior: allow-discrete;
+    }
+
+    .nav-link {
+        transition-timing-function: var(--bs-nav-link-transition-timing);
+        transition-duration: motion-duration(var(--bs-nav-link-transition-duration));
+        transition-property: var(--bs-nav-link-transition-property);
+    }
+
+    .tab-content > .tab-pane:not(.tab-pane-instant) {
+        transition-timing-function: var(--bs-tab-pane-transition-timing);
+        transition-duration: motion-duration(var(--bs-tab-pane-transition-duration));
+        transition-property: var(--bs-tab-pane-transition-property);
+    }
+
+    .navbar-toggler {
+        transition: motion-transition(var(--bs-navbar-toggler-transition));
+    }
+
+    .drawer:not(.drawer-instant) {
+        transition-timing-function: var(--bs-drawer-transition-timing);
+        transition-duration: motion-duration(var(--bs-drawer-transition-duration));
+        transition-property: var(--bs-drawer-transition-property);
+    }
+
+    .drawer:not(.drawer-instant)::backdrop {
+        transition: motion-transition(background-color var(--bs-drawer-transition-duration) var(--bs-drawer-transition-timing), backdrop-filter var(--bs-drawer-transition-duration) var(--bs-drawer-transition-timing), display var(--bs-drawer-transition-duration) allow-discrete, overlay var(--bs-drawer-transition-duration) allow-discrete);
+    }
+
+    .page-link {
+        transition: motion-transition(color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+    }
+
+    .popover:not(.popover-instant) {
+        transition-timing-function: var(--bs-popover-transition-timing);
+        transition-duration: motion-duration(var(--bs-popover-transition-duration));
+        transition-property: var(--bs-popover-transition-property);
+    }
+
+    .progress-bar {
+        transition: motion-transition(var(--bs-progress-bar-transition));
+    }
+
+    .toast:not(.toast-instant) {
+        transition-timing-function: var(--bs-toast-transition-timing);
+        transition-duration: motion-duration(var(--bs-toast-transition-duration));
+        transition-property: var(--bs-toast-transition-property);
+        transition-behavior: allow-discrete;
+    }
+
+    .tooltip:not(.tooltip-instant) {
+        transition-timing-function: var(--bs-tooltip-transition-timing);
+        transition-duration: motion-duration(var(--bs-tooltip-transition-duration));
+        transition-property: var(--bs-tooltip-transition-property);
+    }
+
+    .fade {
+        transition: motion-transition(opacity var(--bs-transition-fade-duration) var(--bs-transition-fade-timing));
+    }
+
+    .collapse:not(.collapse-instant) {
+        transition-timing-function: var(--bs-transition-collapse-timing);
+        transition-duration: motion-duration(var(--bs-transition-collapse-duration));
+        transition-property: var(--bs-transition-collapse-property);
+        transition-behavior: allow-discrete;
+        interpolate-size: allow-keywords;
+    }
+
+    .hover-lift {
+        transition: motion-transition(transform var(--bs-hover-lift-transition-duration) var(--bs-hover-lift-transition-timing), box-shadow var(--bs-hover-lift-transition-duration) var(--bs-hover-lift-transition-timing));
+    }
+
+    .icon-link > .bi {
+        transition: motion-transition(var(--bs-icon-link-icon-transition));
+    }
+
+    .placeholder-pulse .placeholder,
+    .placeholder-glow .placeholder {
+        animation: motion-animation(placeholder-pulse 2s ease-in-out infinite);
+    }
+
+    .placeholder-wave {
+        mask-image: linear-gradient(110deg, rgb(0, 0, 0, var(--bs-placeholder-wave-opacity-min)) 35%, rgb(0, 0, 0, var(--bs-placeholder-wave-opacity-max)) 50%, rgb(0, 0, 0, var(--bs-placeholder-wave-opacity-min)) 65%);
+        animation: motion-animation(placeholder-wave 1.6s linear infinite);
+    }
+
+    .progress-bar-animated {
+        animation: var(--bs-reduced-motion-animation, var(--bs-progress-bar-animation));
+    }
+
+    .spinner-border,
+    .spinner-grow {
+        --bs-spinner-animation-speed: #{motion-loading-duration(1s)};
+    }
+
+    .animation-shake {
+        animation: motion-animation(animation-shake .82s cubic-bezier(.36, .07, .19, .97) both);
+    }
+
+    .animation-pop {
+        animation: motion-animation(animation-pop .3s cubic-bezier(.34, 1.56, .64, 1) both);
+    }
+}

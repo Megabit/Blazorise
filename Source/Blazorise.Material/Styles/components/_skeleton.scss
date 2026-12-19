@@ -24,18 +24,11 @@
         inset: 0;
         transform: translateX(-100%);
         background-image: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--mui-skeleton-highlight) 72%, transparent) 50%, transparent 100%);
-        animation: mui-skeleton-wave 1.8s ease-in-out infinite;
+        animation: motion-animation(mui-skeleton-wave 1.8s ease-in-out infinite);
     }
 
     &-pulse .mui-skeleton-item {
-        animation: mui-skeleton-pulse 1.25s ease-in-out infinite;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .mui-skeleton-wave .mui-skeleton-item::after,
-    .mui-skeleton-pulse .mui-skeleton-item {
-        animation: none;
+        animation: motion-animation(mui-skeleton-pulse 1.25s ease-in-out infinite);
     }
 }
 

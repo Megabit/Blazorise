@@ -1,0 +1,7 @@
+@typeparam TValue
+@inherits Blazorise.Slider<TValue>
+<div class="form-range" style="@RangeStyleNames">
+    <input @ref="@ElementRef" id="@ElementId" type="range" aria-orientation="@OrientationString" name="@NameAttributeValue" class="@ClassNames" style="@StyleNames" disabled="@IsDisabled" readonly="@ReadOnly" step="@StepString" min="@(MinDefined ? MinString : null)" max="@(MaxDefined ? MaxString : null)" tabindex="@TabIndex" aria-invalid="@ResolvedAriaInvalid" aria-required="@ResolvedAriaRequired" aria-describedby="@ResolvedAriaDescribedBy" aria-labelledby="@ExplicitAriaLabelledBy" @bind-value="@CurrentValueAsString" @bind-value:event="oninput" @onkeydown="@OnKeyDownHandler" @onkeypress="@OnKeyPressHandler" @onkeyup="@OnKeyUpHandler" @onblur="@OnBlurHandler" @onfocus="@OnFocusHandler" @onfocusin="@OnFocusInHandler" @onfocusout="@OnFocusOutHandler" @attributes="@Attributes">
+</div>
+@ChildContent
+@Feedback

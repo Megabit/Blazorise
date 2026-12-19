@@ -33,7 +33,7 @@
 }
 
 .dropdown-menu.show {
-    animation-duration: 0.3s;
+    animation-duration: motion-duration(0.3s);
     animation-fill-mode: both;
     animation-name: fadeIn;
 }
@@ -170,6 +170,10 @@
     > .dropdown-menu,
     > .dropdown-toggle,
     > .dropdown-toggle::after {
-        @include component-animation-duration(var(--bs-dropdown-animation-duration));
+        @include component-transition-duration(var(--bs-dropdown-animation-duration));
     }
+}
+
+.dropdown[data-animation-duration] > .dropdown-menu {
+    @include component-animation-duration(var(--bs-dropdown-animation-duration));
 }

@@ -205,7 +205,7 @@
         font-size: var(--fontSizeBase200);
         line-height: 1;
         cursor: pointer;
-        transition: background-color var(--durationUltraFast) var(--curveEasyEase), color var(--durationUltraFast) var(--curveEasyEase);
+        transition: motion-transition(background-color var(--durationUltraFast) var(--curveEasyEase), color var(--durationUltraFast) var(--curveEasyEase));
 
         > i,
         > span,

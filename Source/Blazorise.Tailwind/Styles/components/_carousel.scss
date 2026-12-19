@@ -22,10 +22,14 @@
 
 .b-carousel[data-animation-duration] {
     > .b-carousel-slides > .b-carousel-slide {
-        @include component-animation-duration(var(--tw-carousel-animation-duration));
+        @include component-transition-duration(var(--tw-carousel-animation-duration));
     }
 
     &.b-carousel-fade > .b-carousel-slides > .b-carousel-slide-active:is(.b-carousel-slide-start, .b-carousel-slide-end) {
-        @include component-animation-duration(0s, var(--tw-carousel-animation-duration));
+        @include component-transition-duration(0s, var(--tw-carousel-animation-duration));
     }
+}
+
+.b-carousel-slide {
+    transition-duration: motion-duration(var(--tw-duration, 700ms));
 }

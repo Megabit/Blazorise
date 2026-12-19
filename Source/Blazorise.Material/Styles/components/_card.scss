@@ -11,7 +11,7 @@
     display: flex;
     flex-direction: column;
     position: relative;
-    transition: transform var(--mui-duration-slow), border-radius var(--mui-duration-slow), padding var(--mui-duration-slow);
+    transition: motion-transition(transform var(--mui-duration-slow), border-radius var(--mui-duration-slow), padding var(--mui-duration-slow));
     box-shadow: var(--mui-elevate1);
     border: .0625rem solid var(--mui-outline-variant);
     overflow: visible;

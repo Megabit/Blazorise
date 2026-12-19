@@ -45,7 +45,7 @@
 
         opacity: 1;
         transition-property: opacity;
-        transition-duration: var(--ant-motion-duration-mid);
+        transition-duration: motion-duration(var(--ant-motion-duration-mid));
         transition-timing-function: var(--ant-motion-ease-out-quint);
 
         @starting-style {
@@ -53,11 +53,7 @@
         }
 
         &[data-animation-duration] {
-            @include component-animation-duration(var(--ant-dropdown-animation-duration));
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            transition: none;
+            @include component-transition-duration(var(--ant-dropdown-animation-duration));
         }
 
         @supports (position-anchor: --ant-color-picker-anchor) and (anchor-scope: --ant-color-picker-anchor) {

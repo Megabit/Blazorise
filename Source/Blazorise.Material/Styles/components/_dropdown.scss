@@ -101,7 +101,7 @@
             margin: 0 !important;
             cursor: pointer;
             border-radius: 0.25rem;
-            transition: border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal);
+            transition: motion-transition(border-radius var(--mui-duration-normal), background-color var(--mui-duration-normal));
         }
 
         > .mui-dropdown-item:hover,
@@ -173,7 +173,7 @@
         // Submenus fade at their final size while the parent menu stays in place.
         .mui-dropdown-menu {
             animation-name: none;
-            transition-duration: var(--mui-duration-fast);
+            transition-duration: motion-duration(var(--mui-duration-fast));
         }
         // A submenu can open before its parent finishes revealing the trigger.
         &:has(.mui-dropdown-menu-active) {
@@ -183,8 +183,6 @@
                 opacity: 1 !important;
             }
         }
-
-        @include mui-dropdown-reduced-motion;
     }
 }
 
@@ -197,11 +195,12 @@
 .mui-dropdown[data-animation-duration] {
     > .mui-dropdown-menu {
         --mui-dropdown-enter-duration: var(--mui-dropdown-animation-duration);
+        @include component-animation-duration(var(--mui-dropdown-animation-duration));
     }
 
     > .mui-dropdown-menu,
     > .mui-dropdown-toggle,
     > .mui-dropdown-toggle::after {
-        @include component-animation-duration(var(--mui-dropdown-animation-duration));
+        @include component-transition-duration(var(--mui-dropdown-animation-duration));
     }
 }

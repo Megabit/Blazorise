@@ -1,5 +1,5 @@
 .notification[data-animation-duration] {
-    @include component-animation-duration(var(--bulma-alert-animation-duration));
+    @include component-transition-duration(var(--bulma-alert-animation-duration));
 }
 
 .notification {

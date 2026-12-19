@@ -15,7 +15,7 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: transform var(--offcanvas-animation-duration, var(--mui-duration-slower)) var(--mui-curve-decelerate-mid), opacity var(--offcanvas-animation-duration, var(--mui-duration-slower)) var(--mui-curve-decelerate-mid), visibility 0s linear var(--offcanvas-animation-duration, var(--mui-duration-slower));
+    transition: motion-transition(transform var(--offcanvas-animation-duration, var(--mui-duration-slower)) var(--mui-curve-decelerate-mid), opacity var(--offcanvas-animation-duration, var(--mui-duration-slower)) var(--mui-curve-decelerate-mid), visibility 0s linear var(--offcanvas-animation-duration, var(--mui-duration-slower)));
 }
 
 .mui-offcanvas {
@@ -115,7 +115,7 @@
         color: var(--mui-on-surface-variant);
         background-color: transparent;
         cursor: pointer;
-        transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-radius var(--mui-duration-normal));
     }
 
     &-header > .mui-button-close::before {
@@ -175,7 +175,7 @@
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transition: opacity var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower))) linear, visibility 0s linear var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower)));
+        transition: motion-transition(opacity var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower))) linear, visibility 0s linear var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower))));
     }
 }
 
@@ -191,7 +191,7 @@
 
 .mui-offcanvas {
     &-backdrop.mui-offcanvas-backdrop-showing {
-        animation: mui-offcanvas-backdrop-fade-in var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower))) linear;
+        animation: motion-animation(mui-offcanvas-backdrop-fade-in var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, var(--mui-duration-slower))) linear);
     }
 
     &-backdrop.mui-offcanvas-backdrop-hiding {

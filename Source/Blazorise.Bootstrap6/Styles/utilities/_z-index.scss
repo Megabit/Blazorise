@@ -1,0 +1,10 @@
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// Override component defaults while allowing inline modal stacking and numeric values.
+@each $name, $value in $z-index-values {
+    .z-#{$name}.z-#{$name} {
+        z-index: $value;
+    }
+}

@@ -3,6 +3,7 @@ using System;
 using Blazorise.Captcha.ReCaptcha;
 using Blazorise.CodeEditor;
 using Blazorise.Components;
+using Blazorise.Demo.Services;
 using Blazorise.Demo.Setup;
 using Blazorise.FluentValidation;
 using Blazorise.LoadingIndicator;
@@ -68,6 +69,7 @@ public static class Config
             } )
             .AddBlazoriseRouterTabs();
 
+        services.AddScoped<DemoMotionService>();
         services.AddScoped<PersonValidator>();
         services.AddScoped<IValidator<Person>>( serviceProvider => serviceProvider.GetRequiredService<PersonValidator>() );
 

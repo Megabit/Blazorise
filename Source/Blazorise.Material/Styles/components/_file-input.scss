@@ -58,7 +58,7 @@
         font-size: 0.75rem;
         font-weight: 500;
         white-space: nowrap;
-        transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), opacity var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal), opacity var(--mui-duration-normal));
     }
 
     .mui-file-selection {

@@ -21,8 +21,8 @@
 
     &-pulse {
         > .skeleton-line {
-            animation-duration: 2s;
-            animation-iteration-count: infinite;
+            animation-duration: motion-duration(2s);
+            animation-iteration-count: var(--bulma-reduced-motion-iterations, infinite);
             animation-name: skeleton-wave-pulse;
             animation-timing-function: cubic-bezier(.4,0,.6,1);
             background-color: hsl(221, 14%, 86%);
@@ -39,8 +39,8 @@
                 background-image: linear-gradient(to right, hsl(221, 14%, 86%) 0%, hsl(0, 0%, 90.2%) 50%, hsl(221, 14%, 86%) 100%);
                 animation-name: skeleton-wave-anim;
                 animation-timing-function: ease-in-out;
-                animation-duration: 3s;
-                animation-iteration-count: infinite;
+                animation-duration: motion-duration(3s);
+                animation-iteration-count: var(--bulma-reduced-motion-iterations, infinite);
                 position: absolute;
                 display: block;
                 content: "";

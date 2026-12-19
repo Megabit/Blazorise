@@ -1,0 +1,5 @@
+@inherits Blazorise.BarToggler
+<button @ref="@ElementRef" id="@ElementId" type="button" class="@ClassNames" style="@StyleNames" aria-label="Toggle navigation" @onclick="@OnClickHandler" @attributes="@Attributes">
+    <span class="@IconClassNames" aria-hidden="true"></span>
+    @ChildContent
+</button>

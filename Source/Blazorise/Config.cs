@@ -31,6 +31,7 @@ public static class Config
     {
         serviceCollection.AddScoped<IComponentActivator, ComponentActivator>();
         serviceCollection.AddScoped<IComponentDisposer, ComponentDisposer>();
+        serviceCollection.AddScoped<BlazoriseInitializer>();
 
         // Shared component context. Must be defined as scoped as we want to make it available for the user session.
         serviceCollection.AddScoped<IModalSharedContext, ModalSharedContext>();

@@ -1,6 +1,8 @@
 @import "variables";
 @import "functions";
 @import "mixins";
+@import "mixins/motion";
+@include motion-policy;
 @import "mixins/animation";
 @import "mixins/breakpoints";
 @import "themes";
@@ -73,7 +75,6 @@
 @import "utilities/spacing";
 @import "utilities/text";
 @import "utilities/visibility";
-
 
 @import "extensions/autocomplete";
 @import "extensions/datagrid";

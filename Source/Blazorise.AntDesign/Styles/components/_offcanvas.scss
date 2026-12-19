@@ -17,13 +17,13 @@
         background: var(--ant-color-bg-mask);
         opacity: 0;
         pointer-events: auto;
-        transition: opacity var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, 300ms)) var(--ant-motion-ease-in-out);
+        transition: motion-transition(opacity var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, 300ms)) var(--ant-motion-ease-in-out));
     }
 
     &-content-wrapper {
         position: absolute;
         pointer-events: auto;
-        transition: transform var(--offcanvas-animation-duration, 300ms) var(--ant-motion-ease-in-out);
+        transition: motion-transition(transform var(--offcanvas-animation-duration, 300ms) var(--ant-motion-ease-in-out));
         will-change: transform;
 
         &-hidden {
@@ -176,13 +176,13 @@
 
     &.ant-offcanvas-opening {
         > .ant-drawer-mask {
-            animation: ant-offcanvas-mask-in var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, 300ms)) var(--ant-motion-ease-in-out) both;
+            animation: motion-animation(ant-offcanvas-mask-in var(--offcanvas-backdrop-animation-duration, var(--offcanvas-animation-duration, 300ms)) var(--ant-motion-ease-in-out) both);
         }
     }
 
     @each $placement in $drawer-placements {
         &-#{$placement}.ant-offcanvas-opening > .ant-drawer-content-wrapper {
-            animation: ant-offcanvas-#{$placement}-in var(--offcanvas-animation-duration, 300ms) var(--ant-motion-ease-in-out) both;
+            animation: motion-animation(ant-offcanvas-#{$placement}-in var(--offcanvas-animation-duration, 300ms) var(--ant-motion-ease-in-out) both);
         }
     }
 
@@ -199,7 +199,7 @@
         background: transparent;
         border: 0;
         cursor: pointer;
-        transition: color var(--ant-motion-duration-mid), background-color var(--ant-motion-duration-mid);
+        transition: motion-transition(color var(--ant-motion-duration-mid), background-color var(--ant-motion-duration-mid));
 
         &:hover {
             color: var(--ant-color-icon-hover);
@@ -223,4 +223,16 @@
             --b-ant-drawer-size: 100vh;
         }
     }
+}
+
+.ant-drawer-content-wrapper {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
+}
+
+.ant-drawer-close {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}
+
+.ant-drawer-mask {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
 }

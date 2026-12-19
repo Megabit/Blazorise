@@ -47,7 +47,7 @@
     margin: 0;
     text-transform: none;
     border-radius: 0.5rem;
-    transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal);
+    transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal), border-color var(--mui-duration-normal));
     user-select: none;
     gap: 0.5rem;
     letter-spacing: normal;

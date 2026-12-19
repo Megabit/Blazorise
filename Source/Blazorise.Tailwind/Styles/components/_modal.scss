@@ -3,15 +3,14 @@
 
     &.b-modal-fade {
         &.flex {
-            animation: modal-slidein var(--modal-animation-duration, 300ms) linear;
+            animation: motion-animation(modal-slidein var(--modal-animation-duration, 300ms) linear);
         }
 
         &:not(.flex) {
-            animation: modal-slideaway var(--modal-animation-duration, 300ms) linear;
+            animation: motion-animation(modal-slideaway var(--modal-animation-duration, 300ms) linear);
         }
     }
 }
-
 
 @keyframes modal-slidein {
     0% {

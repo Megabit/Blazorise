@@ -98,7 +98,18 @@ function hasScroll(element) {
 }
 
 function scrollClick(event) {
-    return hasScroll(event.target) && event.target.clientWidth < event.clientX;
+    const element = event.target;
+    if (!hasScroll(element)) {
+        return false;
+    }
+
+    const rect = element.getBoundingClientRect();
+    const clientLeft = rect.left + element.clientLeft;
+    const clientRight = clientLeft + element.clientWidth;
+
+    return event.clientX >= rect.left && event.clientX < rect.right
+        && event.clientY >= rect.top && event.clientY < rect.bottom
+        && (event.clientX < clientLeft || event.clientX >= clientRight);
 }
 
 export function registerClosableComponent(dotnetAdapter, element) {

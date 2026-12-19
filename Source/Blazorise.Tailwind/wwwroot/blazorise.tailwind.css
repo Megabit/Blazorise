@@ -87,6 +87,7 @@
     --font-weight-extrabold: 800;
     --tracking-tight: -0.025em;
     --leading-tight: 1.25;
+    --leading-normal: 1.5;
     --radius-sm: 0.25rem;
     --radius-md: 0.375rem;
     --radius-lg: 0.5rem;
@@ -737,6 +738,9 @@
   .my-2 {
     margin-block: calc(var(--spacing) * 2);
   }
+  .my-4 {
+    margin-block: calc(var(--spacing) * 4);
+  }
   .my-6 {
     margin-block: calc(var(--spacing) * 6);
   }
@@ -1253,6 +1257,9 @@
   }
   .min-w-full {
     min-width: 100%;
+  }
+  .flex-1 {
+    flex: 1;
   }
   .flex-auto {
     flex: auto;
@@ -1926,6 +1933,10 @@
     border-top-style: var(--tw-border-style);
     border-top-width: 2px;
   }
+  .border-t-\[length\:var\(--tw-divider-thickness\)\] {
+    border-top-style: var(--tw-border-style);
+    border-top-width: var(--tw-divider-thickness);
+  }
   .\!border-r {
     border-right-style: var(--tw-border-style) !important;
     border-right-width: 1px !important;
@@ -2046,6 +2057,14 @@
     border-left-style: var(--tw-border-style);
     border-left-width: 2px;
   }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+  .border-dotted {
+    --tw-border-style: dotted;
+    border-style: dotted;
+  }
   .border-none {
     --tw-border-style: none;
     border-style: none;
@@ -2098,6 +2117,9 @@
   }
   .border-\[color\:var\(--tw-button-bg\)\] {
     border-color: var(--tw-button-bg);
+  }
+  .border-current {
+    border-color: currentcolor;
   }
   .border-danger-100 {
     border-color: var(--color-danger-100);
@@ -2821,6 +2843,9 @@
   .text-\[0\.75em\] {
     font-size: 0.75em;
   }
+  .text-\[length\:var\(--tw-divider-text-size\)\] {
+    font-size: var(--tw-divider-text-size);
+  }
   .text-md {
     font-size: var(--text-md);
   }
@@ -2835,6 +2860,10 @@
   .leading-none {
     --tw-leading: 1;
     line-height: 1;
+  }
+  .leading-normal {
+    --tw-leading: var(--leading-normal);
+    line-height: var(--leading-normal);
   }
   .leading-tight {
     --tw-leading: var(--leading-tight);
@@ -2874,6 +2903,9 @@
   .break-normal {
     overflow-wrap: normal;
     word-break: normal;
+  }
+  .\[overflow-wrap\:anywhere\] {
+    overflow-wrap: anywhere;
   }
   .break-words {
     overflow-wrap: break-word;
@@ -3000,6 +3032,12 @@
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in srgb,var(--tw-list-group-bg) 40%,var(--color-gray-900));
     }
+  }
+  .text-\[color\:var\(--b-divider-color\,var\(--color-gray-200\)\)\] {
+    color: var(--b-divider-color,var(--color-gray-200));
+  }
+  .text-\[color\:var\(--b-divider-color\,var\(--color-gray-900\)\)\] {
+    color: var(--b-divider-color,var(--color-gray-900));
   }
   .text-\[color\:var\(--tw-button-bg\)\] {
     color: var(--tw-button-bg);
@@ -5007,11 +5045,6 @@
   .supports-\[color\:contrast-color\(white\)\]\:text-\[color\:contrast-color\(var\(--tw-table-fill\)\)\] {
     @supports (color:contrast-color(white)) {
       color: contrast-color(var(--tw-table-fill));
-    }
-  }
-  .motion-reduce\:transition-none {
-    @media (prefers-reduced-motion: reduce) {
-      transition-property: none;
     }
   }
   .\32 xl\:order-0 {
@@ -9386,6 +9419,16 @@
       }
     }
   }
+  .dark\:text-\[color\:var\(--b-divider-color\,var\(--color-gray-700\)\)\] {
+    @media (prefers-color-scheme: dark) {
+      color: var(--b-divider-color,var(--color-gray-700));
+    }
+  }
+  .dark\:text-\[color\:var\(--b-divider-color\,var\(--color-white\)\)\] {
+    @media (prefers-color-scheme: dark) {
+      color: var(--b-divider-color,var(--color-white));
+    }
+  }
   .dark\:text-blue-600 {
     @media (prefers-color-scheme: dark) {
       color: var(--color-blue-600);
@@ -12090,6 +12133,32 @@
 :root {
   --b-bar-horizontal-height: 88px;
 }
+:root {
+  --tw-reduced-motion-duration: initial;
+  --tw-reduced-motion-transition: initial;
+  --tw-reduced-motion-animation: initial;
+  --tw-reduced-motion-iterations: initial;
+  --tw-reduced-motion-scroll-behavior: initial;
+  --tw-reduced-motion-loading-duration: initial;
+}
+:root[data-reduced-motion=always] {
+  --tw-reduced-motion-duration: 0s;
+  --tw-reduced-motion-transition: none;
+  --tw-reduced-motion-animation: none;
+  --tw-reduced-motion-iterations: 1;
+  --tw-reduced-motion-scroll-behavior: auto;
+  --tw-reduced-motion-loading-duration: 1.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduced-motion=always], [data-reduced-motion=never]) {
+    --tw-reduced-motion-duration: 0s;
+    --tw-reduced-motion-transition: none;
+    --tw-reduced-motion-animation: none;
+    --tw-reduced-motion-iterations: 1;
+    --tw-reduced-motion-scroll-behavior: auto;
+    --tw-reduced-motion-loading-duration: 1.5s;
+  }
+}
 body:before {
   display: none;
   visibility: hidden;
@@ -12138,47 +12207,23 @@ body:before {
 }
 .b-accordion-body, .b-collapse-body {
   transition-property: height;
-  transition-duration: var(--tw-duration, var(--default-transition-duration, 150ms));
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-duration, var(--default-transition-duration, 150ms)));
   transition-timing-function: var(--tw-ease, var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1)));
 }
-@media (prefers-reduced-motion: reduce) {
-  .b-accordion-body, .b-collapse-body {
-    transition-duration: 0s;
-  }
-}
 .b-accordion[data-animation-duration] > .b-accordion-item, .b-accordion[data-animation-duration] > .b-accordion-item > .b-accordion-body, .b-accordion[data-animation-duration] > .b-accordion-item > .b-accordion-body > div, .b-accordion[data-animation-duration] > .b-accordion-item > .b-accordion-header, .b-accordion[data-animation-duration] > .b-accordion-item > .b-accordion-header .b-accordion-button, .b-accordion[data-animation-duration] > .b-accordion-item > .b-accordion-header .b-accordion-button::after {
-  transition-duration: var(--tw-accordion-animation-duration);
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-accordion-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .b-accordion[data-animation-duration] > .b-accordion-item, .b-accordion[data-animation-duration] > .b-accordion-item > .b-accordion-body, .b-accordion[data-animation-duration] > .b-accordion-item > .b-accordion-body > div, .b-accordion[data-animation-duration] > .b-accordion-item > .b-accordion-header, .b-accordion[data-animation-duration] > .b-accordion-item > .b-accordion-header .b-accordion-button, .b-accordion[data-animation-duration] > .b-accordion-item > .b-accordion-header .b-accordion-button::after {
-    transition-duration: 0s;
-  }
 }
 .b-collapse[data-animation-duration] > .b-collapse-body, .b-collapse[data-animation-duration] > .b-collapse-body > div, .b-collapse[data-animation-duration] > .b-collapse-header {
-  transition-duration: var(--tw-collapse-animation-duration);
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-collapse-animation-duration));
   transition-delay: 0s;
 }
-@media (prefers-reduced-motion: reduce) {
-  .b-collapse[data-animation-duration] > .b-collapse-body, .b-collapse[data-animation-duration] > .b-collapse-body > div, .b-collapse[data-animation-duration] > .b-collapse-header {
-    transition-duration: 0s;
-  }
-}
 .b-alert[data-animation-duration] {
-  transition-duration: var(--tw-alert-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--tw-alert-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .b-alert[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-alert-animation-duration)) !important;
+  transition-delay: var(--tw-reduced-motion-duration, 0s) !important;
 }
 .b-alert[data-visible] {
-  transition: opacity var(--tw-duration, var(--default-transition-duration, 150ms)) var(--default-transition-timing-function, ease);
+  transition: var(--tw-reduced-motion-transition, opacity var(--tw-duration, var(--default-transition-duration, 150ms)) var(--default-transition-timing-function, ease));
   transition-property: opacity, display;
   transition-behavior: allow-discrete;
   opacity: 1 !important;
@@ -12223,13 +12268,6 @@ body:before {
 }
 .b-alert[data-visible][data-animation-duration="0"] {
   transition: none !important;
-  animation: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .b-alert[data-visible] {
-    transition: none !important;
-    animation: none !important;
-  }
 }
 .tw-addons > .tw-addon-body > input, .tw-addons > .tw-addon-body > textarea, .tw-addons > .tw-addon-body > select, .tw-addons > .tw-addon-body > .tw-datepicker, .tw-addons > .tw-addon-body > .tw-file-control, .tw-addons > .tw-addon-body > .tw-numeric, .tw-addons > .tw-addon-body > .tw-timepicker, .tw-addons > .tw-addon-body > .tw-color-picker-container {
   position: relative;
@@ -12312,7 +12350,7 @@ body:before {
   font-weight: var(--tw-bar-font-weight, var(--b-bar-font-weight, inherit));
 }
 .b-bar-horizontal .b-bar-dropdown > .b-bar-dropdown-toggle > .b-bar-dropdown-toggle-arrow {
-  transition: transform 200ms ease-out;
+  transition: var(--tw-reduced-motion-transition, transform 200ms ease-out);
 }
 .b-bar-horizontal .b-bar-dropdown > .b-bar-dropdown-toggle[aria-expanded=true] > svg.b-bar-dropdown-toggle-arrow {
   transform: rotate(180deg);
@@ -12399,38 +12437,18 @@ body:before {
 .b-carousel-fade .b-carousel-slide-active.b-carousel-slide-start, .b-carousel-fade .b-carousel-slide-active.b-carousel-slide-end {
   z-index: 0;
   opacity: 0;
-  transition: opacity 0s 0.6s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .b-carousel-fade .b-carousel-slide-active.b-carousel-slide-start, .b-carousel-fade .b-carousel-slide-active.b-carousel-slide-end {
-    transition: none;
-  }
+  transition: var(--tw-reduced-motion-transition, opacity 0s 0.6s);
 }
 .b-carousel[data-animation-duration] > .b-carousel-slides > .b-carousel-slide {
-  transition-duration: var(--tw-carousel-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--tw-carousel-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .b-carousel[data-animation-duration] > .b-carousel-slides > .b-carousel-slide {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-carousel-animation-duration)) !important;
+  transition-delay: var(--tw-reduced-motion-duration, 0s) !important;
 }
 .b-carousel[data-animation-duration].b-carousel-fade > .b-carousel-slides > .b-carousel-slide-active:is(.b-carousel-slide-start, .b-carousel-slide-end) {
-  transition-duration: 0s !important;
-  transition-delay: var(--tw-carousel-animation-duration) !important;
-  animation-duration: 0s !important;
-  animation-delay: 0s !important;
+  transition-duration: var(--tw-reduced-motion-duration, 0s) !important;
+  transition-delay: var(--tw-reduced-motion-duration, var(--tw-carousel-animation-duration)) !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .b-carousel[data-animation-duration].b-carousel-fade > .b-carousel-slides > .b-carousel-slide-active:is(.b-carousel-slide-start, .b-carousel-slide-end) {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+.b-carousel-slide {
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-duration, 700ms));
 }
 .tw-context-menu {
   display: contents;
@@ -12963,7 +12981,7 @@ body:before {
   font-size: 0.75rem;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: var(--tw-reduced-motion-transition, background-color 0.15s ease, color 0.15s ease);
 }
 .tw-datepicker-time-button + .tw-datepicker-time-button {
   border-block-start: 1px solid var(--color-gray-200, var(--btw-color-gray-200));
@@ -13005,6 +13023,10 @@ body:before {
 }
 .dark .tw-datepicker-time-button:disabled {
   color: var(--color-gray-600, var(--btw-color-gray-600));
+}
+.divider {
+  --tw-divider-thickness: var(--b-divider-thickness, 1px);
+  --tw-divider-text-size: var(--b-divider-font-size, var(--text-sm));
 }
 .tw-timepicker {
   position: relative;
@@ -13188,7 +13210,7 @@ body:before {
   font-size: 0.75rem;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: var(--tw-reduced-motion-transition, background-color 0.15s ease, color 0.15s ease);
 }
 .tw-timepicker-button + .tw-timepicker-button {
   border-block-start: 1px solid var(--color-gray-200, var(--btw-color-gray-200));
@@ -13253,7 +13275,7 @@ body:before {
   opacity: 0;
   pointer-events: none;
   transition-property: opacity, display;
-  transition-duration: var(--tw-duration, var(--default-transition-duration, 150ms));
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-duration, var(--default-transition-duration, 150ms)));
   transition-timing-function: var(--default-transition-timing-function, ease);
   transition-behavior: allow-discrete;
 }
@@ -13266,16 +13288,11 @@ body:before {
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .b-dropdown > .b-dropdown-menu {
-    transition: none !important;
-  }
-}
 .b-dropdown.b-dropdown-disabled.b-is-autocomplete {
   background-color: var(--b-theme-light, #f5f5f5);
 }
 .b-dropdown .b-dropdown-toggle-arrow {
-  transition: transform 200ms ease-out;
+  transition: var(--tw-reduced-motion-transition, transform 200ms ease-out);
 }
 .b-dropdown > .b-dropdown-toggle[aria-expanded=true] > svg.b-dropdown-toggle-arrow {
   transform: rotate(180deg);
@@ -13403,17 +13420,8 @@ body:before {
   box-shadow: none;
 }
 .b-dropdown[data-animation-duration] > .b-dropdown-menu, .b-dropdown[data-animation-duration] > .b-dropdown-toggle > .b-dropdown-toggle-arrow {
-  transition-duration: var(--tw-dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--tw-dropdown-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .b-dropdown[data-animation-duration] > .b-dropdown-menu, .b-dropdown[data-animation-duration] > .b-dropdown-toggle > .b-dropdown-toggle-arrow {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-dropdown-animation-duration)) !important;
+  transition-delay: var(--tw-reduced-motion-duration, 0s) !important;
 }
 .tw-input:where(:not(textarea)), .tw-file-input:where(:not(textarea)) {
   height: calc(var(--spacing) * 10);
@@ -13482,6 +13490,9 @@ textarea[data-autosize=true] {
 }
 .tw-file-control:has(> input:disabled) .tw-file-content {
   opacity: 0.75;
+}
+input.peer[type=checkbox] + .after\:transition-all::after {
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-duration, var(--default-transition-duration, 150ms)));
 }
 .tw-dock-layout {
   --tw-dock-split-gap: .25rem;
@@ -13941,14 +13952,17 @@ textarea[data-autosize=true] {
   top: calc(7rem + var(--tw-dock-compass-gap) * 4);
   height: 1rem;
 }
+.tw-offcanvas-start, .tw-offcanvas-end, .tw-offcanvas-top, .tw-offcanvas-bottom {
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-duration, var(--default-transition-duration, 150ms)));
+}
 .b-modal {
   display: none;
 }
 .b-modal.b-modal-fade.flex {
-  animation: modal-slidein var(--modal-animation-duration, 300ms) linear;
+  animation: modal-slidein var(--tw-reduced-motion-duration, var(--modal-animation-duration, 300ms)) linear;
 }
 .b-modal.b-modal-fade:not(.flex) {
-  animation: modal-slideaway var(--modal-animation-duration, 300ms) linear;
+  animation: modal-slideaway var(--tw-reduced-motion-duration, var(--modal-animation-duration, 300ms)) linear;
 }
 @keyframes modal-slidein {
   0% {
@@ -14013,7 +14027,7 @@ textarea[data-autosize=true] {
   font-size: 0.75rem;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: var(--tw-reduced-motion-transition, background-color 0.15s ease, color 0.15s ease);
 }
 .tw-numeric-button > i, .tw-numeric-button > span, .tw-numeric-button > svg {
   width: 1em;
@@ -14237,10 +14251,10 @@ textarea[data-autosize=true] {
   background-size: 1rem 1rem;
 }
 .bg-striped-animated {
-  animation: 1s linear infinite progress-bar-stripes;
+  animation: var(--tw-reduced-motion-duration, 1s) linear var(--tw-reduced-motion-iterations, infinite) progress-bar-stripes;
 }
 .progress-bar-indeterminate {
-  animation: progress 1s infinite linear;
+  animation: progress var(--tw-reduced-motion-duration, 1s) var(--tw-reduced-motion-iterations, infinite) linear;
   transform-origin: 0% 50%;
 }
 @keyframes progress {
@@ -14381,12 +14395,16 @@ textarea[data-autosize=true] {
 .b-skeleton.animate-wave {
   mask-image: linear-gradient(130deg, #000 55%, rgba(0, 0, 0, 0.8) 75%, #000 95%);
   mask-size: 200% 100%;
-  animation: skeleton-wave-anim 2s linear infinite;
+  animation: skeleton-wave-anim var(--tw-reduced-motion-duration, 2s) linear var(--tw-reduced-motion-iterations, infinite);
 }
 @keyframes skeleton-wave-anim {
   100% {
     mask-position: -200% 0%;
   }
+}
+.b-skeleton.animate-pulse {
+  animation-duration: var(--tw-reduced-motion-duration, 2s);
+  animation-iteration-count: var(--tw-reduced-motion-iterations, infinite);
 }
 .b-table .b-table-resizer {
   position: absolute;
@@ -14472,10 +14490,10 @@ td:focus {
   }
 }
 .b-toast.b-toast-fade.flex {
-  animation: toast-slidein var(--toast-animation-duration, 300ms) linear;
+  animation: toast-slidein var(--tw-reduced-motion-duration, var(--toast-animation-duration, 300ms)) linear;
 }
 .b-toast.b-toast-fade:not(.flex) {
-  animation: toast-slideaway var(--toast-animation-duration, 300ms) linear;
+  animation: toast-slideaway var(--tw-reduced-motion-duration, var(--toast-animation-duration, 300ms)) linear;
 }
 @keyframes toast-slidein {
   0% {
@@ -14557,8 +14575,8 @@ td:focus {
   visibility: var(--tw-tooltip-state-visibility);
   pointer-events: none;
   transition-property: opacity, scale, translate, filter, visibility, display;
-  transition-duration: var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), 0ms, 0ms;
-  transition-delay: var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-visibility-delay), var(--tw-tooltip-state-visibility-delay);
+  transition-duration: var(--tw-reduced-motion-duration, var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), 0ms, 0ms);
+  transition-delay: var(--tw-reduced-motion-duration, var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-visibility-delay), var(--tw-tooltip-state-visibility-delay));
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1), linear, linear;
   transition-behavior: allow-discrete;
 }
@@ -14734,11 +14752,6 @@ td:focus {
 [data-tooltip-placement^=right] > .tw-tooltip-surface > .tw-tooltip-arrow {
   top: calc(50% - 4px);
   left: -3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .tw-tooltip-content {
-    transition-duration: 0ms;
-  }
 }
 .b-paragraph, .b-card-text, .b-lead {
   --tw-text-opacity: 1;

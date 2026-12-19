@@ -1,0 +1,30 @@
+@use "variables" as *;
+
+// Bootstrap 6 omits the light, dark, and link semantic palettes exposed by Blazorise.
+:root, :host {
+    @each $name, $color in $provider-extra-colors {
+        --bs-#{$name}-base: #{$color};
+        --bs-#{$name}-bg: #{$color};
+        --bs-#{$name}-fg: #{$color};
+        --bs-#{$name}-fg-emphasis: #{$color};
+        --bs-#{$name}-bg-subtle: color-mix(in oklch, #{$color} 12%, var(--bs-bg-body));
+        --bs-#{$name}-bg-muted: color-mix(in oklch, #{$color} 25%, var(--bs-bg-body));
+        --bs-#{$name}-border: color-mix(in oklch, #{$color} 45%, var(--bs-bg-body));
+        --bs-#{$name}-contrast: #{if($name == light, "var(--bs-black)", "var(--bs-white)")};
+        --bs-#{$name}-focus-ring: color-mix(in oklch, #{$color} 50%, transparent);
+    }
+}
+
+@each $name, $color in $provider-extra-colors {
+    .theme-#{$name} {
+        @each $role in base, bg, fg, fg-emphasis, bg-subtle, bg-muted, border, contrast, focus-ring {
+            --bs-theme-#{$role}: var(--bs-#{$name}-#{$role});
+        }
+    }
+}
+
+.theme-custom {
+    @supports (color: contrast-color(white)) {
+        --bs-theme-custom-contrast: contrast-color(var(--bs-theme-bg));
+    }
+}

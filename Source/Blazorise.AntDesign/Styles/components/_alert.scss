@@ -55,7 +55,7 @@
 }
 
 .ant-alert[data-animation-duration] {
-    @include component-animation-duration(var(--ant-alert-animation-duration));
+    @include component-transition-duration(var(--ant-alert-animation-duration));
 }
 
 .ant-alert {
@@ -86,4 +86,13 @@
             color: inherit;
         }
     }
+}
+
+.ant-alert-motion-leave {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
+}
+
+.ant-alert-close-icon .anticon-close,
+.ant-alert-close-text {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
 }

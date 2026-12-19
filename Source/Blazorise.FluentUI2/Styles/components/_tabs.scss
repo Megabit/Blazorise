@@ -61,7 +61,7 @@
         line-height: var(--lineHeightBase300);
         font-size: var(--fontSizeBase300);
         font-family: var(--fontFamilyBase);
-        transition: background-color var(--durationFaster) var(--curveEasyEase), color var(--durationFaster) var(--curveEasyEase);
+        transition: motion-transition(background-color var(--durationFaster) var(--curveEasyEase), color var(--durationFaster) var(--curveEasyEase));
 
         &.fui-Tab-top {
             &::before {
@@ -158,7 +158,7 @@
                 transform: translateX(var(--fui-Tab__indicator--offset)) scaleX(var(--fui-Tab__indicator--scale));
                 transform-origin: left center;
                 transition-timing-function: var(--curveDecelerateMax);
-                transition-duration: var(--durationSlow);
+                transition-duration: motion-duration(var(--durationSlow));
                 transition-property: transform;
                 background-color: var(--colorCompoundBrandStroke);
                 z-index: 1;

@@ -70,10 +70,14 @@
     }
 
     .ant-notification-notice-pure-panel.ant-toast-opening {
-        animation: ant-toast-in var(--toast-animation-duration, 300ms) both;
+        animation: motion-animation(ant-toast-in var(--toast-animation-duration, 300ms) both);
     }
 
     .ant-notification-notice-pure-panel.ant-toast-closing {
-        animation: ant-toast-out var(--toast-animation-duration, 300ms) both;
+        animation: motion-animation(ant-toast-out var(--toast-animation-duration, 300ms) both);
     }
+}
+
+.ant-notification-notice-close {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
 }

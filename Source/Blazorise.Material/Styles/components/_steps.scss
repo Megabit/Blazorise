@@ -84,7 +84,7 @@
         font-size: 0.875rem;
         font-weight: 500;
         line-height: 1;
-        transition: background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), color var(--mui-duration-normal), box-shadow var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), color var(--mui-duration-normal), box-shadow var(--mui-duration-normal));
         z-index: 1;
     }
 }
@@ -200,7 +200,7 @@
 
     &-panel.mui-step-panel-active {
         display: block;
-        animation: mui-step-panel-fade-in var(--mui-duration-normal) var(--mui-curve-decelerate-min);
+        animation: motion-animation(mui-step-panel-fade-in var(--mui-duration-normal) var(--mui-curve-decelerate-min));
     }
 }
 

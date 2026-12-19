@@ -23,7 +23,7 @@
         background-color: var(--mui-accordion-bg);
         color: var(--mui-accordion-color);
         overflow: hidden;
-        transition: background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), border-color var(--mui-duration-normal), box-shadow var(--mui-duration-normal));
     }
 
     &-item + .mui-accordion-item {
@@ -109,7 +109,7 @@
         text-align: start;
         cursor: pointer;
         user-select: none;
-        transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal));
     }
 
     &-header .mui-accordion-toggle::after {
@@ -122,7 +122,7 @@
         border-inline-start: 0;
         color: var(--mui-on-surface-variant);
         transform: rotate(45deg);
-        transition: transform var(--mui-duration-normal), color var(--mui-duration-normal);
+        transition: motion-transition(transform var(--mui-duration-normal), color var(--mui-duration-normal));
         flex: 0 0 auto;
     }
 
@@ -155,14 +155,14 @@
         opacity: 0;
         visibility: hidden;
         overflow: hidden;
-        transition: grid-template-rows var(--mui-duration-slow) var(--mui-curve-easy-ease), opacity var(--mui-duration-fast), visibility 0s linear var(--mui-duration-fast);
+        transition: motion-transition(grid-template-rows var(--mui-duration-slow) var(--mui-curve-easy-ease), opacity var(--mui-duration-fast), visibility 0s linear var(--mui-duration-fast));
     }
 
     &-body.show {
         grid-template-rows: 1fr;
         opacity: 1;
         visibility: visible;
-        transition: grid-template-rows var(--mui-duration-slow) var(--mui-curve-easy-ease), opacity var(--mui-duration-fast), visibility 0s;
+        transition: motion-transition(grid-template-rows var(--mui-duration-slow) var(--mui-curve-easy-ease), opacity var(--mui-duration-fast), visibility 0s);
     }
 
     &-body-content {
@@ -194,12 +194,8 @@
     > .mui-accordion-header,
     > .mui-accordion-header .mui-accordion-toggle,
     > .mui-accordion-header .mui-accordion-toggle::after {
-        transition-duration: var(--mui-accordion-animation-duration);
+        transition-duration: motion-duration(var(--mui-accordion-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }
 
@@ -207,11 +203,7 @@
     > .mui-collapse-body,
     > .mui-collapse-body > .mui-collapse-body-content,
     > .mui-collapse-header {
-        transition-duration: var(--mui-collapse-animation-duration);
+        transition-duration: motion-duration(var(--mui-collapse-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }

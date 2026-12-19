@@ -69,8 +69,8 @@
     visibility: var(--tw-tooltip-state-visibility);
     pointer-events: none;
     transition-property: opacity, scale, translate, filter, visibility, display;
-    transition-duration: var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), 0ms, 0ms;
-    transition-delay: var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-visibility-delay), var(--tw-tooltip-state-visibility-delay);
+    transition-duration: motion-duration(var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), var(--tw-tooltip-fade-duration, 0ms), 0ms, 0ms);
+    transition-delay: motion-duration(var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-opacity-delay), var(--tw-tooltip-state-visibility-delay), var(--tw-tooltip-state-visibility-delay));
     transition-timing-function: cubic-bezier(.4, 0, .2, 1), cubic-bezier(.4, 0, .2, 1), cubic-bezier(.4, 0, .2, 1), cubic-bezier(.4, 0, .2, 1), linear, linear;
     transition-behavior: allow-discrete;
 
@@ -287,11 +287,5 @@
             top: calc(50% - 4px);
             left: -3px;
         }
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tw-tooltip-content {
-        transition-duration: 0ms;
     }
 }

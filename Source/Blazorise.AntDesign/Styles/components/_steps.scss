@@ -45,7 +45,7 @@
         background: var(--ant-color-bg-container);
         border: var(--ant-line-width) var(--ant-line-type) var(--ant-color-primary-border);
         border-radius: 50%;
-        transition: all var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+        transition: motion-transition(all var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
     }
 
     .ant-steps-item-icon-number,

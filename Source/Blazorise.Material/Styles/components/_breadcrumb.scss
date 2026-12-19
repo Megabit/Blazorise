@@ -70,7 +70,7 @@
         padding-inline: 0.5rem;
         color: var(--mui-primary);
         text-decoration: none;
-        transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal));
     }
 
     > .mui-breadcrumb-item > .mui-breadcrumb-link:hover {

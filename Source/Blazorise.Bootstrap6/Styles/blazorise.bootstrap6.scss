@@ -1,0 +1,77 @@
+// Keep provider corrections below application utilities in Bootstrap’s native layer order.
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
+
+// Motion policy includes native transition declarations and reduced-motion overrides.
+@import "components/motion";
+
+// Card compatibility also restores margins from before Bootstrap's component layer.
+@import "components/card";
+
+// Border widths and border utilities retain their respective cascade layers.
+@import "utilities/border";
+
+// Drawer dimensions override Bootstrap's unlayered defaults.
+@import "components/offcanvas";
+
+@layer custom {
+    @import "colors";
+    @import "components/accordion";
+    @import "components/alert";
+    @import "components/badge";
+    @import "components/bar";
+    @import "components/breadcrumb";
+    @import "components/button";
+    @import "components/carousel";
+    @import "components/check";
+    @import "components/collapse";
+    @import "components/color-picker";
+    @import "components/context-menu";
+    @import "components/date-picker";
+    @import "components/divider";
+    @import "components/dock-layout";
+    @import "components/dropdown";
+    @import "components/figure";
+    @import "components/file";
+    @import "components/form";
+    @import "components/jumbotron";
+    @import "components/layout";
+    @import "components/link";
+    @import "components/list-group";
+    @import "components/media";
+    @import "components/modal";
+    @import "components/numeric-picker";
+    @import "components/pagination";
+    @import "components/progress";
+    @import "components/property-grid";
+    @import "components/radio";
+    @import "components/range-slider";
+    @import "components/rating";
+    @import "components/resizer";
+    @import "components/slider";
+    @import "components/steps";
+    @import "components/switch";
+    @import "components/table";
+    @import "components/tabs";
+    @import "components/time-picker";
+    @import "components/tooltip";
+    @import "extensions/autocomplete";
+    @import "extensions/markdown";
+    @import "extensions/one-time-input";
+    @import "extensions/reporting";
+    @import "extensions/richtextedit";
+    @import "extensions/snackbar";
+    @import "utilities/animations";
+    @import "utilities/cursor";
+    @import "utilities/list";
+    @import "utilities/z-index";
+}
+
+@layer utilities {
+    @import "utilities/background";
+    @import "utilities/breakpoints";
+    @import "utilities/flex";
+    @import "utilities/grid";
+    @import "utilities/sizing";
+    @import "utilities/spacing";
+    @import "utilities/text";
+}

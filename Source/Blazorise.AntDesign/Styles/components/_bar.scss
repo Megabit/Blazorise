@@ -9,10 +9,10 @@
         top: 50%;
         right: 0;
         width: 10px;
-        -webkit-transition: -webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-        transition: -webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-        transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-        transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), -webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+        -webkit-transition: motion-transition(-webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1));
+        transition: motion-transition(-webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1));
+        transition: motion-transition(transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1));
+        transition: motion-transition(transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), -webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1));
 
         &::before,
         &::after {
@@ -22,10 +22,10 @@
             background-image: -webkit-gradient(linear, left top, right top, from(var(--ant-color-text-secondary)), to(var(--ant-color-text-secondary)));
             background-image: linear-gradient(to right, var(--ant-color-text-secondary), var(--ant-color-text-secondary));
             border-radius: 2px;
-            -webkit-transition: background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), top 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), -webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-            transition: background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), top 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), -webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-            transition: background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), top 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-            transition: background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), top 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), -webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+            -webkit-transition: motion-transition(background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), top 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), -webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1));
+            transition: motion-transition(background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), top 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), -webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1));
+            transition: motion-transition(background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), top 0.3s cubic-bezier(0.645, 0.045, 0.355, 1));
+            transition: motion-transition(background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), top 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), -webkit-transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1));
             content: '';
         }
 
@@ -58,7 +58,6 @@
         }
     }
 }
-
 
 .ant-menu-submenu-open.ant-menu-submenu-horizontal > .ant-menu-submenu-title .ant-menu-submenu-arrow {
     -webkit-transform: translateY(-2px);
@@ -326,18 +325,17 @@
         @include ant-legacy-vertical-menu( var(--b-bar-item-light-active-color, var(--ant-color-text-light-solid)), var(--b-bar-item-light-active-background, var(--ant-color-primary)), var(--b-bar-item-light-hover-color, var(--ant-menu-item-color)), var(--b-bar-item-light-hover-background, var(--ant-control-item-bg-hover)) );
     }
 
-
     &.ant-menu-inline-collapsed:not(.ant-menu-vertical),
     &.ant-menu-vertical-collapsed {
         width: 0;
         min-width: 0;
-        transition: width 200ms ease-in-out, min-width 200ms ease-in-out, visibility 100ms;
+        transition: motion-transition(width 200ms ease-in-out, min-width 200ms ease-in-out, visibility 100ms);
         visibility: hidden;
     }
 }
 
 .ant-menu-submenu.ant-menu-submenu-open .ant-menu-submenu {
-    animation-duration: 0.3s;
+    animation-duration: motion-duration(0.3s);
     animation-fill-mode: both;
     animation-name: fadeIn;
 }
@@ -633,7 +631,7 @@
         width: calc(var(--ant-font-size) * 5 / 7);
         color: currentcolor;
         transform: translateY(-50%);
-        transition: transform var(--ant-motion-duration-slow), opacity var(--ant-motion-duration-slow);
+        transition: motion-transition(transform var(--ant-motion-duration-slow), opacity var(--ant-motion-duration-slow));
 
         &::before,
         &::after {
@@ -642,7 +640,7 @@
             height: calc((var(--ant-font-size) * 5 / 7) * 0.15);
             background-color: currentcolor;
             border-radius: var(--ant-border-radius);
-            transition: background-color var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), transform var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), top var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out);
+            transition: motion-transition(background-color var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), transform var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), top var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out));
             content: "";
         }
 
@@ -938,7 +936,7 @@
     line-height: var(--ant-menu-brand-height);
     cursor: pointer;
     border-radius: 0;
-    transition: color var(--ant-motion-duration-mid), background-color var(--ant-motion-duration-mid);
+    transition: motion-transition(color var(--ant-motion-duration-mid), background-color var(--ant-motion-duration-mid));
     z-index: 2;
 }
 

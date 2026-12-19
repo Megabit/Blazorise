@@ -9,12 +9,12 @@
     background-size: 1rem 1rem;
 
     &-animated {
-        animation: 1s linear infinite progress-bar-stripes;
+        animation: motion-animation(1s linear infinite progress-bar-stripes);
     }
 }
 
 .progress-bar-indeterminate {
-    animation: progress 1s infinite linear;
+    animation: motion-animation(progress 1s infinite linear);
     transform-origin: 0% 50%;
 }
 

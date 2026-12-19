@@ -61,7 +61,7 @@
             transform: translate3d(0, 0, 0);
             border-radius: $switch-radius;
             background: $switch-paddle-background;
-            transition: $switch-paddle-transition;
+            transition: motion-transition($switch-paddle-transition);
             content: '';
         }
     }
@@ -140,7 +140,6 @@
     border-radius: valid-radius($radius-value);
 }
 
-
 @mixin border-top-radius($radius) {
     border-top-left-radius: valid-radius($radius);
     border-top-right-radius: valid-radius($radius);
@@ -182,7 +181,6 @@
 @mixin gradient-striped($color: rgba($white, .15), $angle: 45deg) {
     background-image: linear-gradient($angle, $color 25%, transparent 25%, transparent 50%, $color 50%, $color 75%, transparent 75%, transparent);
 }
-
 
 @mixin caret-down() {
     border-top: $caret-width solid;

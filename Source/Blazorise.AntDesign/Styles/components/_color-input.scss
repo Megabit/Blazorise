@@ -37,7 +37,7 @@
     border: var(--ant-line-width) solid var(--ant-color-border);
     border-radius: var(--ant-border-radius);
     cursor: pointer;
-    transition: all var(--ant-motion-duration-mid);
+    transition: motion-transition(all var(--ant-motion-duration-mid));
 
     .ant-color-picker-color-block,
     .ant-color-picker-color-block-inner {

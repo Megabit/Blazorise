@@ -123,7 +123,7 @@
         border: var(--ant-line-width) solid var(--ant-select-multi-item-border-color);
         border-radius: var(--ant-select-multi-item-border-radius);
         box-sizing: border-box;
-        transition: height var(--ant-motion-duration-slow), line-height var(--ant-motion-duration-slow), padding var(--ant-motion-duration-slow);
+        transition: motion-transition(height var(--ant-motion-duration-slow), line-height var(--ant-motion-duration-slow), padding var(--ant-motion-duration-slow));
     }
 
     .ant-select-selection-item-content {
@@ -197,4 +197,16 @@
 
 @each $name, $properties in $control-sizes {
     @include select-size($name, $properties);
+}
+
+.ant-select,
+.ant-select-selection-item,
+.ant-select-input,
+.ant-select-dropdown .ant-select-item {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
+}
+
+.ant-select-clear,
+.ant-select-content-value {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
 }

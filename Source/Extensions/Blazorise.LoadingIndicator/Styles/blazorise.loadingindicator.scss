@@ -48,5 +48,5 @@
 }
 
 .b-loading-indicator-blazorise {
-    animation: b-loading-indicator-blazorise-flipper 1200ms linear infinite;
+    animation: b-loading-indicator-blazorise-flipper var(--b-reduced-motion-duration, 1200ms) linear var(--b-reduced-motion-iterations, infinite);
 }

@@ -5,12 +5,8 @@
     > .accordion-header,
     > .accordion-header .accordion-button,
     > .accordion-header .accordion-button::after {
-        transition-duration: var(--bs-accordion-animation-duration);
+        transition-duration: motion-duration(var(--bs-accordion-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }
 
@@ -20,11 +16,7 @@
     > .collapse > .card-body,
     > .collapsing > .card-body,
     > .card-header {
-        transition-duration: var(--bs-collapse-animation-duration);
+        transition-duration: motion-duration(var(--bs-collapse-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }

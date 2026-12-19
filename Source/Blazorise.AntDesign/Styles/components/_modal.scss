@@ -52,7 +52,7 @@
     &.ant-modal-closing {
         .ant-modal-wrap .ant-modal,
         .ant-modal-mask {
-            animation-duration: var(--modal-animation-duration, 300ms);
+            animation-duration: motion-duration(var(--modal-animation-duration, 300ms));
             animation-fill-mode: both;
         }
     }
@@ -80,4 +80,13 @@
     100% {
         opacity: 0;
     }
+}
+
+.ant-modal-close {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}
+
+.ant-modal,
+.ant-modal-mask {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
 }
