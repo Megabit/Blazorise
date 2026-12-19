@@ -345,3 +345,13 @@
         }
     }
 }
+
+.ant-form-item-extra,
+.ant-form-item-feedback-icon {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}
+
+.ant-form-show-help,
+.ant-form-show-help-item {
+    --ant-motion-duration-fast: var(--ant-reduced-motion-duration, var(--ant-motion-duration-fast-normal));
+}

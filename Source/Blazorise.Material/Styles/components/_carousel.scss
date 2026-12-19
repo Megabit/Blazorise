@@ -33,7 +33,7 @@
         margin-right: -100%;
         backface-visibility: hidden;
         transform: translateX(0);
-        transition: transform var(--mui-carousel-transition-duration) var(--mui-curve-easy-ease), opacity var(--mui-carousel-transition-duration) var(--mui-curve-easy-ease);
+        transition: motion-transition(transform var(--mui-carousel-transition-duration) var(--mui-curve-easy-ease), opacity var(--mui-carousel-transition-duration) var(--mui-curve-easy-ease));
     }
 
     & > .mui-carousel-slides > .mui-carousel-slide > * {
@@ -81,7 +81,7 @@
 .mui-carousel.mui-carousel-fade > .mui-carousel-slides > .mui-carousel-slide.mui-carousel-slide-active:is(.mui-carousel-slide-start, .mui-carousel-slide-end) {
     z-index: 0;
     opacity: 0;
-    transition: opacity 0s var(--mui-carousel-transition-duration);
+    transition: motion-transition(opacity 0s var(--mui-carousel-transition-duration));
 }
 
 .mui-carousel {
@@ -111,7 +111,7 @@
         background-color: color-mix(in srgb, var(--mui-surface-bright) 82%, transparent);
         box-shadow: var(--mui-elevate1);
         cursor: pointer;
-        transition: inline-size var(--mui-duration-normal), background-color var(--mui-duration-normal), transform var(--mui-duration-normal);
+        transition: motion-transition(inline-size var(--mui-duration-normal), background-color var(--mui-duration-normal), transform var(--mui-duration-normal));
     }
 
     & > .mui-carousel-indicators > .mui-carousel-indicator:hover {
@@ -147,7 +147,7 @@
         cursor: pointer;
         user-select: none;
         transform: translateY(-50%);
-        transition: background-color var(--mui-duration-normal), color var(--mui-duration-normal), box-shadow var(--mui-duration-normal), transform var(--mui-duration-normal);
+        transition: motion-transition(background-color var(--mui-duration-normal), color var(--mui-duration-normal), box-shadow var(--mui-duration-normal), transform var(--mui-duration-normal));
     }
 
     & > .mui-carousel-control:hover {
@@ -202,10 +202,10 @@
 
 .mui-carousel[data-animation-duration] {
     > .mui-carousel-slides > .mui-carousel-slide {
-        @include component-animation-duration(var(--mui-carousel-transition-duration));
+        @include component-transition-duration(var(--mui-carousel-transition-duration));
     }
 
     &.mui-carousel-fade > .mui-carousel-slides > .mui-carousel-slide-active:is(.mui-carousel-slide-start, .mui-carousel-slide-end) {
-        @include component-animation-duration(0s, var(--mui-carousel-transition-duration));
+        @include component-transition-duration(0s, var(--mui-carousel-transition-duration));
     }
 }

@@ -1,0 +1,20 @@
+@use "sass:map";
+@use "../variables" as *;
+
+.page-item:not(.disabled) .page-link {
+    cursor: pointer;
+}
+
+@each $size, $values in $provider-component-sizes {
+    .pagination-#{$size} {
+        @each $property, $value in $values {
+            @if $property != gap and $property != line-height {
+                --bs-pagination-#{$property}: #{$value};
+            }
+        }
+
+        .page-link {
+            line-height: map.get($values, line-height);
+        }
+    }
+}

@@ -312,7 +312,7 @@
             font-weight: 400;
             line-height: 1;
             cursor: pointer;
-            transition: background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+            transition: motion-transition(background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
 
             &:hover:not(:disabled),
             &:focus-visible {
@@ -345,7 +345,7 @@
             font-weight: 400;
             line-height: 1;
             cursor: pointer;
-            transition: background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+            transition: motion-transition(background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
 
             &:hover:not(:disabled),
             &:focus-visible {
@@ -464,7 +464,7 @@
         font-weight: 400;
         line-height: 1;
         text-align: center;
-        transition: background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+        transition: motion-transition(background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
 
         &::-webkit-inner-spin-button,
         &::-webkit-outer-spin-button {
@@ -509,7 +509,7 @@
         font-size: var(--ant-font-size-sm);
         line-height: 1;
         cursor: pointer;
-        transition: background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+        transition: motion-transition(background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
 
         + .ant-picker-time-button {
             border-block-start: var(--ant-line-width) var(--ant-line-type) var(--ant-input-number-handle-border-color);

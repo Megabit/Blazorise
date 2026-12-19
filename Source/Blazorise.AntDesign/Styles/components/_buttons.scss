@@ -80,7 +80,7 @@
         display: inline-flex;
         align-items: center;
         animation-name: antBadgeLoadingCircle;
-        animation-duration: 1s;
+        animation-duration: motion-loading-duration(1s);
         animation-iteration-count: infinite;
         animation-timing-function: linear;
     }

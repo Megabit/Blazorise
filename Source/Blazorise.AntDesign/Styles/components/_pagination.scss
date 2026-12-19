@@ -90,7 +90,7 @@
             box-sizing: border-box;
             outline: none;
             cursor: pointer;
-            transition: all var(--ant-motion-duration-mid);
+            transition: motion-transition(all var(--ant-motion-duration-mid));
 
             .anticon {
                 font-size: var(--ant-font-size);
@@ -131,4 +131,12 @@
             background-color: var(--ant-pagination-item-active-bg-disabled);
         }
     }
+}
+
+.ant-pagination-item-link {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}
+
+.ant-pagination-item {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
 }

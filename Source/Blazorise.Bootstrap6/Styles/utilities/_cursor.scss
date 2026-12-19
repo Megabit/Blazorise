@@ -1,0 +1,13 @@
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+@each $cursor in $provider-cursors {
+    .check-#{$cursor}, .switch-input-#{$cursor}, .form-check-label-#{$cursor} {
+        cursor: $cursor;
+    }
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}

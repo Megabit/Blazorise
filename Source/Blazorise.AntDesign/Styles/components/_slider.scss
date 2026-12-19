@@ -23,7 +23,7 @@
         visibility: hidden;
         opacity: 0;
         transform: translate(-50%, calc(-100% - var(--ant-margin-xs)));
-        transition: opacity var(--ant-motion-duration-fast) var(--ant-motion-ease-out), visibility var(--ant-motion-duration-fast) var(--ant-motion-ease-out);
+        transition: motion-transition(opacity var(--ant-motion-duration-fast) var(--ant-motion-ease-out), visibility var(--ant-motion-duration-fast) var(--ant-motion-ease-out));
         pointer-events: none;
         z-index: 10;
 
@@ -143,4 +143,15 @@
         --ant-slider-handle-active-color: var(--ant-color-error);
         --ant-slider-dot-active-border-color: var(--ant-color-error);
     }
+}
+
+.ant-slider-rail,
+.ant-slider-track,
+.ant-slider-tracks,
+.ant-slider-handle::after {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}
+
+.ant-slider-dot {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
 }

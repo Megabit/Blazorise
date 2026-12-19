@@ -129,3 +129,13 @@
 @each $name, $text-color in $card-background-variants {
     @include ant-card-bg-variant($name, $text-color);
 }
+
+.ant-card-hoverable,
+.ant-card-grid,
+.ant-card-actions > li > span > .anticon {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}
+
+.ant-card-actions > li > span {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}

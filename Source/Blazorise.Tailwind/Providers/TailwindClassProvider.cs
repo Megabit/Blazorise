@@ -254,7 +254,7 @@ public class TailwindClassProvider : ClassProvider
         else
         {
             builder.Append( "absolute top-full start-0 z-50 mt-1 max-w-[calc(100vw-1rem)] max-h-[calc(100vh-1rem)] shadow-lg " );
-            builder.Append( "opacity-100 starting:opacity-0 transition-opacity data-[animation-duration]:[transition-duration:var(--tw-dropdown-animation-duration)] motion-reduce:transition-none " );
+            builder.Append( "opacity-100 starting:opacity-0 transition-opacity data-[animation-duration]:[transition-duration:var(--tw-dropdown-animation-duration)] " );
             builder.Append( "supports-[(position-anchor:--tw-color-picker-anchor)_and_(anchor-scope:--tw-color-picker-anchor)]:fixed " );
             builder.Append( "supports-[(position-anchor:--tw-color-picker-anchor)_and_(anchor-scope:--tw-color-picker-anchor)]:[position-anchor:--tw-color-picker-anchor] " );
             builder.Append( "supports-[(position-anchor:--tw-color-picker-anchor)_and_(anchor-scope:--tw-color-picker-anchor)]:inset-auto " );
@@ -2741,9 +2741,15 @@ public class TailwindClassProvider : ClassProvider
 
     #region Divider
 
-    public override string Divider() => "divider";
+    public override string Divider() => "divider w-full my-4 text-[color:var(--b-divider-color,var(--color-gray-200))] dark:text-[color:var(--b-divider-color,var(--color-gray-700))]";
 
-    public override string DividerType( DividerType dividerType ) => $"{Divider()}-{ToDividerType( dividerType )}";
+    public override string DividerType( DividerType dividerType ) => dividerType switch
+    {
+        Blazorise.DividerType.Dashed => "border-0 border-t-[length:var(--tw-divider-thickness)] border-dashed border-current",
+        Blazorise.DividerType.Dotted => "border-0 border-t-[length:var(--tw-divider-thickness)] border-dotted border-current",
+        Blazorise.DividerType.TextContent => "flex items-center gap-3 border-0",
+        _ => "border-0 border-t-[length:var(--tw-divider-thickness)] border-solid border-current",
+    };
 
     #endregion
 

@@ -79,7 +79,7 @@
         height: calc(var(--ant-picker-time-cell-height) + var(--ant-padding-xs));
         border-radius: var(--ant-border-radius-sm);
         background: transparent;
-        transition: background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+        transition: motion-transition(background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
 
         &:hover,
         &:focus-within,
@@ -149,7 +149,7 @@
         font-weight: 400;
         line-height: 1;
         cursor: pointer;
-        transition: background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+        transition: motion-transition(background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
 
         &:hover:not(:disabled),
         &:focus-visible,
@@ -195,7 +195,7 @@
         font-size: var(--ant-font-size-sm);
         line-height: 1;
         cursor: pointer;
-        transition: background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+        transition: motion-transition(background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out), color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out));
 
         + .ant-time-picker-button {
             border-block-start: var(--ant-line-width) var(--ant-line-type) var(--ant-input-number-handle-border-color);

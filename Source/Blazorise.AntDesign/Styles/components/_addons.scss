@@ -39,7 +39,7 @@
             background: var(--ant-input-addon-bg);
             border: var(--ant-line-width) var(--ant-line-type) var(--ant-color-border);
             border-radius: var(--ant-addons-border-radius);
-            transition: all var(--ant-motion-duration-mid);
+            transition: motion-transition(all var(--ant-motion-duration-mid));
             overflow: visible;
             white-space: nowrap;
 

@@ -1,0 +1,27 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+@each $breakpoint, $width in $grid-breakpoints {
+    @include media-breakpoint-up($breakpoint) {
+        $prefix: "";
+        @if $width != 0 {
+            $prefix: if($breakpoint == 2xl, "\\32 xl\\:", "#{$breakpoint}\\:");
+        }
+
+        @each $name, $value in $provider-sizes {
+            .#{$prefix}w-#{$name} { width: $value; }
+            .#{$prefix}h-#{$name} { height: $value; }
+            .#{$prefix}max-w-#{$name} { max-width: $value; }
+            .#{$prefix}max-h-#{$name} { max-height: $value; }
+            .#{$prefix}min-w-#{$name} { min-width: $value; }
+            .#{$prefix}min-h-#{$name} { min-height: $value; }
+
+            @if $name != auto {
+                .#{$prefix}vw-#{$name} { width: #{$name}vw; }
+                .#{$prefix}vh-#{$name} { height: #{$name}vh; }
+                .#{$prefix}min-vw-#{$name} { min-width: #{$name}vw; }
+                .#{$prefix}min-vh-#{$name} { min-height: #{$name}vh; }
+            }
+        }
+    }
+}

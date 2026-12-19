@@ -1,0 +1,28 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+@each $breakpoint, $width in $grid-breakpoints {
+    @include media-breakpoint-up($breakpoint) {
+        $prefix: "";
+        @if $width != 0 {
+            $prefix: if($breakpoint == 2xl, "\\32 xl\\:", "#{$breakpoint}\\:");
+        }
+
+        @each $name, $value in $provider-font-sizes {
+            .#{$prefix}fs-#{$name} { font-size: $value; }
+        }
+    }
+}
+
+@each $name, $color in $provider-extra-colors {
+    .fg-#{$name} { color: var(--bs-#{$name}-fg); }
+    .fg-emphasis-#{$name} { color: var(--bs-#{$name}-fg-emphasis); }
+}
+
+.fg-muted { color: var(--bs-fg-3); }
+.fg-emphasis-body { color: var(--bs-fg-1); }
+.fg-black-50 { color: rgb(0 0 0 / 50%); }
+.fg-white-50 { color: rgb(255 255 255 / 50%); }
+.text-justify { text-align: justify; }
+.text-decoration-overline { text-decoration: overline; }
+.text-decoration-inherit { text-decoration: inherit; }

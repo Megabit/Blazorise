@@ -1,0 +1,12 @@
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.figure {
+    @each $dimension in $figure-dimensions {
+        &.figure-is-#{$dimension}x#{$dimension} {
+            height: $dimension * 1px;
+            width: $dimension * 1px;
+        }
+    }
+}

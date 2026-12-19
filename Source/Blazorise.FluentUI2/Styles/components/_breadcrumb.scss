@@ -113,7 +113,7 @@
         padding-top: var(--spacingHorizontalSNudge);
         text-decoration-line: none;
         text-wrap: nowrap;
-        transition-duration: var(--durationFaster);
+        transition-duration: motion-duration(var(--durationFaster));
         transition-property: background, border, color;
         transition-timing-function: var(--curveEasyEase);
         vertical-align: middle;

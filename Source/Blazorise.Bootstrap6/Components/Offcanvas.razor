@@ -1,0 +1,8 @@
+@inherits Blazorise.Offcanvas
+<CascadingValue Value="@this" IsFixed>
+    <CascadingValue Value="@State">
+        <dialog @ref="@ElementRef" id="@ElementId" class="@ClassNames" style="@StyleNames" aria-modal="@(ShowBackdrop ? AriaModal : null)" aria-labelledby="@AriaLabelledBy" aria-describedby="@AriaDescribedBy" data-modal="@BackdropString" data-backdrop="@BackdropString" @attributes="@Attributes">
+            @ChildContent
+        </dialog>
+    </CascadingValue>
+</CascadingValue>

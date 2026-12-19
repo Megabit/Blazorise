@@ -6,11 +6,7 @@
 
 .collapse,
 .card > .is-clipped {
-    transition: height var(--bulma-duration, #{$duration}) var(--bulma-easing, #{$easing});
-
-    @media (prefers-reduced-motion: reduce) {
-        transition-duration: 0s;
-    }
+    transition: motion-transition(height var(--bulma-duration, #{$duration}) var(--bulma-easing, #{$easing}));
 }
 
 .accordion {
@@ -66,12 +62,8 @@
     > .card-header,
     > .card-header .accordion-toggle,
     > .card-header .accordion-toggle::after {
-        transition-duration: var(--bulma-accordion-animation-duration);
+        transition-duration: motion-duration(var(--bulma-accordion-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }
 
@@ -81,11 +73,7 @@
     > .collapse > .card-content,
     > .is-clipped > .card-content,
     > .card-header {
-        transition-duration: var(--bulma-collapse-animation-duration);
+        transition-duration: motion-duration(var(--bulma-collapse-animation-duration));
         transition-delay: 0s;
-
-        @media (prefers-reduced-motion: reduce) {
-            transition-duration: 0s;
-        }
     }
 }

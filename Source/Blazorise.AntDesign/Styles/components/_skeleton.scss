@@ -33,7 +33,7 @@
 
     &.ant-skeleton-pulse {
         .ant-skeleton-section .ant-skeleton-paragraph li {
-            animation: ant-skeleton-pulse 1.4s ease-in-out infinite;
+            animation: motion-animation(ant-skeleton-pulse 1.4s ease-in-out infinite);
         }
     }
 
@@ -44,7 +44,7 @@
             content: "";
             transform: translateX(-100%);
             background-image: linear-gradient( 90deg, transparent 0%, var(--ant-skeleton-gradient-from-color) 50%, transparent 100% );
-            animation: ant-skeleton-wave 1.6s linear infinite;
+            animation: motion-animation(ant-skeleton-wave 1.6s linear infinite);
         }
     }
 }

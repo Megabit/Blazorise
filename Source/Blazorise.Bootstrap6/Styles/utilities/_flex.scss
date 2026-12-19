@@ -1,0 +1,15 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+@each $breakpoint, $width in $grid-breakpoints {
+    @include media-breakpoint-up($breakpoint) {
+        $prefix: "";
+        @if $width != 0 {
+            $prefix: if($breakpoint == 2xl, "\\32 xl\\:", "#{$breakpoint}\\:");
+        }
+
+        .#{$prefix}flex-basis-0 { flex-basis: 0; }
+        .#{$prefix}flex-basis-auto { flex-basis: auto; }
+        .#{$prefix}flex-basis-full { flex-basis: 100%; }
+    }
+}

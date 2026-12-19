@@ -1,0 +1,34 @@
+@page "/docs/usage/bootstrap6"
+
+<Seo Canonical="/docs/usage/bootstrap6" Title="Blazorise Bootstrap 6 Preview" Description="Evaluate the experimental Bootstrap 6 provider with existing Blazorise components." />
+
+<DocsPageTitle Path="Usage/Bootstrap 6">Blazorise Bootstrap 6 Preview</DocsPageTitle>
+
+<DocsPageLead>
+    Evaluate Bootstrap 6 styling while keeping Blazorise component parameters, bindings, and events.
+</DocsPageLead>
+
+<Alert Color="Color.Warning" Visible>
+    <AlertDescription>
+        The Bootstrap 6 provider is experimental. Its appearance and behavior may change as Bootstrap 6 evolves.
+    </AlertDescription>
+</Alert>
+
+<DocsPageSectionTitle>Install and register</DocsPageSectionTitle>
+<DocsPageSection>
+    <DocsPageSectionHeader>
+        Use <Code>Blazorise.Bootstrap6</Code> from the same Blazorise version as the core package.
+        Register one CSS provider per application and install the icon package used below.
+    </DocsPageSectionHeader>
+    <DocsPageSectionSource Code="Bootstrap6GuideRegistrationExample" />
+</DocsPageSection>
+
+<DocsPageSectionTitle>Add static files</DocsPageSectionTitle>
+<DocsPageSection>
+    <DocsPageSectionHeader>
+        Add these stylesheets to your application's head in this order, replacing its previous Bootstrap and provider styles.
+        Add <Code>@@using Blazorise</Code> to <Code>_Imports.razor</Code>.
+        Bootstrap's JavaScript bundle is not required.
+    </DocsPageSectionHeader>
+    <DocsPageSectionSource Code="Bootstrap6GuideSourceFilesExample" />
+</DocsPageSection>

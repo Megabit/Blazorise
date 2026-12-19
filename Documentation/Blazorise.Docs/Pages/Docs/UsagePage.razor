@@ -62,6 +62,35 @@
 </DocsPageParagraph>
 
 <DocsPageSectionTitle>
+    Reduced motion
+</DocsPageSectionTitle>
+
+<DocsPageParagraph>
+    Animations can help users notice changes, but movement can also be distracting or uncomfortable. Reduced motion makes the interface easier to use
+    for people who prefer fewer visual effects, while keeping component state changes visible.
+</DocsPageParagraph>
+
+<DocsPageParagraph>
+    This is useful in applications where users spend long periods reading, entering data, or moving between panels and dialogs.
+    A shared setting gives these interactions consistent motion behavior across Blazorise components and CSS providers.
+</DocsPageParagraph>
+
+<UnorderedList>
+    <UnorderedListItem><Code>System</Code> follows the browser's reduced-motion preference. Use it to adapt the interface to each user's accessibility preferences.</UnorderedListItem>
+    <UnorderedListItem><Code>Always</Code> reduces motion for everyone. Use it when your application calls for a quieter interface regardless of individual browser settings.</UnorderedListItem>
+    <UnorderedListItem><Code>Never</Code>, the default, allows normal animations regardless of the browser preference. Use it to retain the usual component animation behavior.</UnorderedListItem>
+</UnorderedList>
+
+<DocsPageParagraph>
+    Choose the mode during service registration inside <Code>AddBlazorise( options =&gt; ... )</Code>.
+    For example, <Code>options.AccessibilityOptions.ReducedMotion = ReducedMotionMode.System</Code> follows the user's preference.
+</DocsPageParagraph>
+
+<DocsPageParagraph>
+    You can still disable an individual component's animation with <Code>Animated="false"</Code> or <Code>AnimationDuration="0"</Code>, where supported, in every mode.
+</DocsPageParagraph>
+
+<DocsPageSectionTitle>
     Supported CSS Providers
 </DocsPageSectionTitle>
 

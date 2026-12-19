@@ -1,0 +1,56 @@
+// Blazorise owns visibility and interaction; Bootstrap supplies visual tokens.
+.dialog {
+    @starting-style {
+        &:not(.dialog-instant)[open]:not(.hiding) {
+            opacity: 0;
+
+            &.dialog-slide-down {
+                transform: translateY(-3rem);
+            }
+
+            &.dialog-slide-up {
+                transform: translateY(3rem);
+            }
+        }
+    }
+
+    &-instant {
+        &, &::backdrop {
+            transition-duration: 0s;
+        }
+    }
+
+    &.dialog-top {
+        margin-block-start: var(--bs-dialog-margin);
+    }
+
+    > .dialog-content {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+        border-radius: inherit;
+
+        > .focus-trap {
+            display: contents;
+        }
+    }
+
+    &[data-backdrop="false"]::backdrop {
+        background: transparent;
+        backdrop-filter: none;
+    }
+
+    &-backdrop {
+        --bs-transition-fade-duration: var(--modal-animation-duration);
+        position: fixed;
+        inset: 0;
+        z-index: calc(var(--bs-z-dialog) - 1);
+        background-color: var(--bs-dialog-backdrop-bg, light-dark(rgba(0, 0, 0, .5), rgba(0, 0, 0, .65)));
+        backdrop-filter: blur(var(--bs-dialog-backdrop-blur, 8px));
+
+        @starting-style {
+            opacity: 0;
+        }
+    }
+}

@@ -1,0 +1,160 @@
+@use "sass:map";
+@use "sass:math";
+@use "_vendors/bootstrap/config" as bootstrap;
+
+$enable-forced-colors: bootstrap.$enable-forced-colors !default;
+
+// Compatibility values for Blazorise APIs outside Bootstrap's native utility set.
+$provider-breakpoint-names: (xs: mobile, sm: tablet, md: desktop, lg: widescreen, xl: fullhd, 2xl: quadhd) !default;
+$provider-sizes: (25: 25%, 33: 33.333333%, 50: 50%, 66: 66.666667%, 75: 75%, 100: 100%, auto: auto) !default;
+$provider-font-sizes: (xs: .75rem, sm: .875rem, md: 1.125rem, lg: 1.25rem, xl: 1.5rem, 1: 2.5rem, 2: 2rem, 3: 1.75rem, 4: 1.5rem, 5: 1.25rem, 6: 1rem) !default;
+// Only sizes missing from native form controls, input groups, and pagination.
+// Medium interpolates between native Default and Large; ExtraLarge extends the same scale.
+$provider-component-sizes: (
+    xs: (
+        gap: var(--bs-btn-input-xs-gap),
+        min-height: var(--bs-btn-input-xs-min-height),
+        padding-y: var(--bs-btn-input-xs-padding-y),
+        padding-x: var(--bs-btn-input-xs-padding-x),
+        font-size: var(--bs-btn-input-xs-font-size),
+        line-height: var(--bs-btn-input-xs-line-height),
+        border-radius: var(--bs-btn-input-xs-border-radius),
+    ),
+    md: (
+        gap: calc((var(--bs-btn-input-gap) + var(--bs-btn-input-lg-gap)) / 2),
+        min-height: calc((var(--bs-btn-input-min-height) + var(--bs-btn-input-lg-min-height)) / 2),
+        padding-y: calc((var(--bs-btn-input-padding-y) + var(--bs-btn-input-lg-padding-y)) / 2),
+        padding-x: calc((var(--bs-btn-input-padding-x) + var(--bs-btn-input-lg-padding-x)) / 2),
+        font-size: calc((var(--bs-btn-input-font-size) + var(--bs-btn-input-lg-font-size)) / 2),
+        line-height: calc((var(--bs-btn-input-line-height) + var(--bs-btn-input-lg-line-height)) / 2),
+        border-radius: calc((var(--bs-btn-input-border-radius) + var(--bs-btn-input-lg-border-radius)) / 2),
+    ),
+    xl: (
+        gap: calc(2 * var(--bs-btn-input-lg-gap) - var(--bs-btn-input-gap)),
+        min-height: calc(2 * var(--bs-btn-input-lg-min-height) - var(--bs-btn-input-min-height)),
+        padding-y: calc(2 * var(--bs-btn-input-lg-padding-y) - var(--bs-btn-input-padding-y)),
+        padding-x: calc(2 * var(--bs-btn-input-lg-padding-x) - var(--bs-btn-input-padding-x)),
+        font-size: calc(2 * var(--bs-btn-input-lg-font-size) - var(--bs-btn-input-font-size)),
+        line-height: calc(2 * var(--bs-btn-input-lg-line-height) - var(--bs-btn-input-line-height)),
+        border-radius: calc(2 * var(--bs-btn-input-lg-border-radius) - var(--bs-btn-input-border-radius)),
+    ),
+) !default;
+$provider-native-button-sizes: xs, sm, lg !default;
+$provider-toggle-sizes: (
+    xs: (size: .875rem, margin-block: .125rem, font-size: var(--bs-font-size-xs)),
+    md: (size: 1.375rem, margin-block: .25rem, font-size: calc((var(--bs-body-font-size) + var(--bs-font-size-lg)) / 2)),
+    xl: (size: 1.75rem, margin-block: .5rem, font-size: var(--bs-font-size-xl)),
+) !default;
+// Switch size classes are on the input; Bootstrap expects them on the wrapper.
+$provider-switch-sizes: map.merge((
+    sm: (size: 1rem, margin-block: .125rem, font-size: var(--bs-font-size-sm)),
+    lg: (size: 1.5rem, margin-block: .375rem, font-size: var(--bs-font-size-lg)),
+), $provider-toggle-sizes) !default;
+$provider-progress-sizes: (xs: .25rem, sm: .5rem, md: 1.25rem, lg: 1.5rem, xl: 1.75rem) !default;
+$provider-extra-colors: (light: var(--bs-gray-100), dark: var(--bs-gray-900), link: var(--bs-primary-base)) !default;
+$provider-border-sides: (top: block-start, end: inline-end, bottom: block-end, start: inline-start) !default;
+$provider-spacing: (1: .25rem, 3: .5rem, 5: 1rem, 7: 1.5rem, 12: 3rem) !default;
+$provider-spacing-sides: (t: top, b: bottom, s: inline-start, e: inline-end, x: inline, y: block) !default;
+$provider-cursors: pointer, default, crosshair, text, move, not-allowed !default;
+$provider-validation: (valid: success, invalid: danger, warning: warning) !default;
+
+
+// Provider-local defaults. Visual values resolve through Bootstrap 6 tokens.
+$transition-fade: opacity .15s linear !default;
+$grid-breakpoints: bootstrap.$breakpoints !default;
+$breakpoint-observer-breakpoints: $grid-breakpoints !default;
+$bar-initial-breakpoints: ("sm\\:navbar-expand": sm, "md\\:navbar-expand": md, "lg\\:navbar-expand": lg, "xl\\:navbar-expand": xl, "\\32 xl\\:navbar-expand": 2xl) !default;
+$grid-gutter-width: bootstrap.$grid-gutter-x !default;
+$card-group-margin: math.div($grid-gutter-width, 2) !default;
+$card-deck-margin: $card-group-margin !default;
+$input-btn-padding-x: var(--bs-btn-input-padding-x) !default;
+$input-padding-x: $input-btn-padding-x !default;
+$input-border-radius: var(--bs-radius-5) !default;
+$zindex-popover: 1070 !default;
+$dropdown-min-width: 10rem !default;
+$dropdown-link-color: var(--bs-fg-body) !default;
+$dropdown-border-radius: var(--bs-radius-7) !default;
+$dropdown-link-hover-color: var(--bs-fg-1) !default;
+$dropdown-link-hover-bg: var(--bs-bg-2) !default;
+$dropdown-link-active-color: var(--bs-primary-contrast) !default;
+$dropdown-link-active-bg: var(--bs-primary-bg) !default;
+$dropdown-link-disabled-color: var(--bs-fg-3) !default;
+$prefix: "bs-" !default;
+$border-radius: var(--bs-radius-5) !default;
+$box-shadow: var(--bs-box-shadow) !default;
+$font-weight-normal: 400 !default;
+$spacer: bootstrap.$spacer !default;
+$font-weight-bold: 700 !default;
+$primary: var(--bs-primary-base) !default;
+$focus-ring-width: var(--bs-focus-ring-width) !default;
+$focus-ring-opacity: .25 !default;
+$btn-transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out !default;
+$figure-dimensions: 16 24 32 48 64 96 128 256 512 !default;
+$jumbotron-padding: 2rem !default;
+$jumbotron-color: var(--bs-fg-body) !default;
+$jumbotron-bg: var(--bs-bg-2) !default;
+$border-radius-lg: var(--bs-radius-7) !default;
+$theme-colors: (primary: var(--bs-primary-base), secondary: var(--bs-secondary-base), success: var(--bs-success-base), info: var(--bs-info-base), warning: var(--bs-warning-base), danger: var(--bs-danger-base), light: var(--bs-gray-100), dark: var(--bs-gray-900), link: var(--bs-link-color)) !default;
+$zindex-fixed: 1030 !default;
+$input-btn-focus-width: var(--bs-focus-ring-width) !default;
+$gray-600: var(--bs-fg-3) !default;
+$font-size-sm: .875rem !default;
+$border-width: 1px !default;
+$border-color: var(--bs-border-color) !default;
+$font-weight-semibold: 600 !default;
+$gray-100: var(--bs-bg-1) !default;
+$form-range-track-height: .5rem !default;
+$form-range-track-border-radius: 1rem !default;
+$gray-200: var(--bs-bg-3) !default;
+$form-range-thumb-bg: var(--bs-primary-bg) !default;
+$body-bg: var(--bs-bg-body) !default;
+$form-range-track-cursor: pointer !default;
+$form-range-thumb-width: 1rem !default;
+$form-range-thumb-height: 1rem !default;
+$form-range-thumb-border: 0 !default;
+$form-range-thumb-border-radius: 1rem !default;
+$form-range-thumb-transition: background-color .15s ease-in-out !default;
+$form-range-thumb-active-bg: var(--bs-primary-bg-muted) !default;
+$success: var(--bs-success-base) !default;
+$warning: var(--bs-warning-base) !default;
+$danger: var(--bs-danger-base) !default;
+$body-color: var(--bs-fg-body) !default;
+$theme-colors-text: () !default;
+$theme-colors-bg-subtle: () !default;
+$theme-colors-border-subtle: () !default;
+$white: var(--bs-white) !default;
+$zindex-dropdown: 1000 !default;
+$zindex-tooltip: 1080 !default;
+$tooltip-max-width: 200px !default;
+$tooltip-padding-x: .5rem !default;
+$tooltip-padding-y: .25rem !default;
+$tooltip-font-size: .875rem !default;
+$tooltip-color: var(--bs-bg-body) !default;
+$tooltip-bg: var(--bs-fg-body) !default;
+$tooltip-border-radius: var(--bs-radius-5) !default;
+$tooltip-opacity: .9 !default;
+$tooltip-arrow-width: .8rem !default;
+$tooltip-arrow-height: .4rem !default;
+$input-border-width: 1px !default;
+$input-border-color: var(--bs-border-color) !default;
+$form-feedback-valid-color: var(--bs-success-fg) !default;
+$form-feedback-invalid-color: var(--bs-danger-fg) !default;
+$input-focus-width: var(--bs-focus-ring-width) !default;
+$input-btn-padding-x-xs: map.get($provider-component-sizes, xs, padding-x) !default;
+$input-padding-x-xs: $input-btn-padding-x-xs !default;
+$input-btn-padding-x-sm: var(--bs-btn-input-sm-padding-x) !default;
+$input-padding-x-sm: $input-btn-padding-x-sm !default;
+$input-btn-padding-x-md: map.get($provider-component-sizes, md, padding-x) !default;
+$input-padding-x-md: $input-btn-padding-x-md !default;
+$input-btn-padding-x-lg: var(--bs-btn-input-lg-padding-x) !default;
+$input-padding-x-lg: $input-btn-padding-x-lg !default;
+$input-btn-padding-x-xl: map.get($provider-component-sizes, xl, padding-x) !default;
+$input-padding-x-xl: $input-btn-padding-x-xl !default;
+$zindex-modal: 1055 !default;
+$z-index-values: (n3: -3, n2: -2, dropdown: 1000, sticky: 1020, fixed: 1030, sidebar-backdrop: 1034, sidebar: 1035, offcanvas-backdrop: 1040, offcanvas: 1045, modal-backdrop: 1050, modal: 1055, popover: 1070, tooltip: 1080, toast: 1090, snackbar: 1070, on-screen-keyboard: 1155) !default;
+
+@each $name, $color in $theme-colors {
+    $theme-colors-text: map.set($theme-colors-text, $name, var(--bs-#{$name}-fg-emphasis));
+    $theme-colors-bg-subtle: map.set($theme-colors-bg-subtle, $name, var(--bs-#{$name}-bg-subtle));
+    $theme-colors-border-subtle: map.set($theme-colors-border-subtle, $name, var(--bs-#{$name}-border));
+}

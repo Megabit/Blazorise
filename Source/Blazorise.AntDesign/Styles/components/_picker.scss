@@ -5,7 +5,7 @@
     line-height: 1;
     border: var(--ant-line-width) var(--ant-line-type) var(--ant-color-border);
     border-radius: var(--ant-border-radius);
-    transition: border var(--ant-motion-duration-mid), box-shadow var(--ant-motion-duration-mid), background-color var(--ant-motion-duration-mid);
+    transition: motion-transition(border var(--ant-motion-duration-mid), box-shadow var(--ant-motion-duration-mid), background-color var(--ant-motion-duration-mid));
     display: inline-flex;
     align-items: center;
     width: 100%;

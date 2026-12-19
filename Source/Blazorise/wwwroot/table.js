@@ -1,4 +1,4 @@
-import { getRequiredElement } from "./utilities.js?v=__BLAZORISE_VERSION__";
+import { getRequiredElement, prefersReducedMotion } from "./utilities.js?v=__BLAZORISE_VERSION__";
 
 export function initializeTableFixedHeader(element, elementId) {
     element = getRequiredElement(element, elementId);
@@ -65,7 +65,7 @@ export function fixedHeaderScrollTableToPixels(element, elementId, pixels) {
 
         element.parentElement.scroll({
             top: pixels,
-            behavior: "smooth"
+            behavior: prefersReducedMotion() ? "instant" : "smooth"
         });
     }
 }
@@ -94,9 +94,9 @@ export function fixedHeaderScrollTableToRow(element, elementId, row) {
     });
 
     if (rowRect.top < visibleTop) {
-        container.scrollBy({ top: rowRect.top - visibleTop, behavior: "smooth" });
+        container.scrollBy({ top: rowRect.top - visibleTop, behavior: prefersReducedMotion() ? "instant" : "smooth" });
     } else if (rowRect.bottom > viewportBottom) {
-        container.scrollBy({ top: rowRect.bottom - viewportBottom, behavior: "smooth" });
+        container.scrollBy({ top: rowRect.bottom - viewportBottom, behavior: prefersReducedMotion() ? "instant" : "smooth" });
     }
 }
 

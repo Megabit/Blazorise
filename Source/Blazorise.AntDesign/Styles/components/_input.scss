@@ -95,3 +95,18 @@ textarea.ant-input[data-autosize='true'] {
         }
     }
 }
+
+.ant-input {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
+}
+
+.ant-input-affix-wrapper {
+    --ant-motion-duration-mid: var(--ant-reduced-motion-duration, var(--ant-motion-duration-mid-normal));
+}
+
+.ant-input-affix-wrapper .ant-input-clear-icon,
+.ant-input-affix-wrapper .ant-input-password-icon,
+.ant-input-group-addon {
+    --ant-motion-duration-slow: var(--ant-reduced-motion-duration, var(--ant-motion-duration-slow-normal));
+}

@@ -15,8 +15,8 @@ Edit the relevant handwritten `.razor`, `.snippet`, or `.csharp` sources. When a
 
 ## Write the page and examples
 
-- In documentation page introductions, including `DocsPageLead` and opening paragraphs, focus on why the feature is useful, the problems it solves, and representative use cases. Keep implementation steps, configuration details, exhaustive capability lists, and API explanations in the examples and API sections instead of front-loading them in the introduction.
-
+- In documentation prose, including page introductions, feature descriptions, and explanations accompanying code blocks, prioritize why a feature is useful, the problems it solves, and when to use it. Give less space to how it works, while retaining enough practical guidance to use it correctly.
+- Keep code-block examples concise and focused on a representative use case. Explain the purpose and expected result of the example instead of narrating each line. Include the configuration and usage details needed to apply it; leave exhaustive API details and internal implementation mechanics to dedicated sections when needed.
 - Follow the repository's Razor component and utility-parameter conventions in examples.
 - Read the shared [C# formatting examples](../blazorise-components/references/csharp-formatting.md) when editing C# samples or handwritten helpers.
 

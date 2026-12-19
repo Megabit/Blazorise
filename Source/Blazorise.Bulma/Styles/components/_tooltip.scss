@@ -75,8 +75,8 @@
     visibility: var(--bulma-tooltip-state-visibility);
     pointer-events: none;
     transition-property: opacity, scale, translate, filter, visibility, display;
-    transition-duration: var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), 0ms, 0ms;
-    transition-delay: var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-visibility-delay), var(--bulma-tooltip-state-visibility-delay);
+    transition-duration: motion-duration(var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), var(--bulma-tooltip-fade-duration, 0ms), 0ms, 0ms);
+    transition-delay: motion-duration(var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-opacity-delay), var(--bulma-tooltip-state-visibility-delay), var(--bulma-tooltip-state-visibility-delay));
     transition-timing-function: cubic-bezier(.2, 0, 0, 1), cubic-bezier(.2, 0, 0, 1), cubic-bezier(.2, 0, 0, 1), cubic-bezier(.2, 0, 0, 1), linear, linear;
     transition-behavior: allow-discrete;
 
@@ -301,11 +301,5 @@
     [data-tooltip-placement^='right'] > .bulma-tooltip-surface > .bulma-tooltip-arrow {
         right: -3px;
         left: auto;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .bulma-tooltip-content {
-        transition-duration: 0ms;
     }
 }

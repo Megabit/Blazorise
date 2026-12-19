@@ -1,0 +1,95 @@
+// Resolve the policy once. An initial custom property uses the component's native fallback.
+@mixin motion-policy {
+    :root {
+        --bulma-duration-normal: var(--bulma-duration);
+
+        --bulma-reduced-motion-duration: initial;
+        --bulma-reduced-motion-transition: initial;
+        --bulma-reduced-motion-animation: initial;
+        --bulma-reduced-motion-iterations: initial;
+        --bulma-reduced-motion-scroll-behavior: initial;
+        --bulma-reduced-motion-loading-duration: initial;
+    }
+
+    :root[data-reduced-motion="always"] {
+        @include motion-policy-reduced;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :root:not([data-reduced-motion="always"], [data-reduced-motion="never"]) {
+            @include motion-policy-reduced;
+        }
+    }
+}
+
+@mixin motion-policy-reduced {
+    --bulma-reduced-motion-duration: 0s;
+    --bulma-reduced-motion-transition: none;
+    --bulma-reduced-motion-animation: none;
+    --bulma-reduced-motion-iterations: 1;
+    --bulma-reduced-motion-scroll-behavior: auto;
+    --bulma-reduced-motion-loading-duration: 1.5s;
+}
+
+@function motion-duration($duration...) {
+    @return var(--bulma-reduced-motion-duration, #{$duration});
+}
+
+@function motion-loading-duration($duration...) {
+    @return var(--bulma-reduced-motion-loading-duration, #{$duration});
+}
+
+@function motion-transition($transition...) {
+    @return var(--bulma-reduced-motion-transition, #{$transition});
+}
+
+// Preserve animation names and fill modes so finite animations still reach their final state.
+@function motion-animation($animations...) {
+    @return motion-animation-value($animations);
+}
+
+@function motion-loading-animation($animations...) {
+    @return motion-animation-value($animations, true);
+}
+
+@function motion-animation-value($animation, $loading: false) {
+    @if type-of($animation) == list or type-of($animation) == arglist {
+        $result: ();
+
+        @each $value in $animation {
+            $result: append($result, motion-animation-value($value, $loading), list-separator($animation));
+        }
+
+        @return $result;
+    }
+
+    @if type-of($animation) == number {
+        @if unit($animation) == "s" or unit($animation) == "ms" {
+            @if $loading {
+                @return motion-loading-duration($animation);
+            }
+
+            @return motion-duration($animation);
+        }
+    }
+
+    @if type-of($animation) == string or type-of($animation) == calculation {
+        $value: inspect($animation);
+
+        @if str-index($value, "var(") == 1 or str-index($value, "calc(") == 1 {
+            @if str-index($value, "duration") or str-index($value, "delay") or str-index($value, "speed") {
+                @if $loading {
+                    @return motion-loading-duration($animation);
+                }
+
+                @return motion-duration($animation);
+            }
+        }
+    }
+
+    @if $animation == infinite and not $loading {
+        @return var(--bulma-reduced-motion-iterations, infinite);
+    }
+
+    @return $animation;
+}

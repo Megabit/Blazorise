@@ -43,7 +43,7 @@
 
     &:after {
         transition-timing-function: var(--curveAccelerateMid);
-        transition-duration: var(--durationUltraFast);
+        transition-duration: motion-duration(var(--durationUltraFast));
         transition-property: transform;
         transform: scaleX(0);
         clip-path: inset(calc(100% - 2px) 0px 0px);
@@ -63,7 +63,7 @@
 
     &:focus-within::after {
         transition-timing-function: var(--curveDecelerateMid);
-        transition-duration: var(--durationNormal);
+        transition-duration: motion-duration(var(--durationNormal));
         transition-property: transform;
         transform: scaleX(1);
     }
@@ -426,7 +426,7 @@
         translate: var(--fui-positioning-slide-distance-x) var(--fui-positioning-slide-distance-y);
         pointer-events: none;
         transition-property: none;
-        transition-duration: var(--durationSlower);
+        transition-duration: motion-duration(var(--durationSlower));
         transition-timing-function: var(--curveDecelerateMid);
         padding-bottom: 4px;
         box-shadow: var(--shadow16);
@@ -473,10 +473,6 @@
                 opacity: 0;
                 translate: var(--fui-positioning-slide-distance-x) var(--fui-positioning-slide-distance-y);
             }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            transition: none !important;
         }
 
         &-position-strategy {
@@ -632,6 +628,6 @@
     > .fui-MenuPopover,
     > .fui-MenuButton > .fui-MenuButton__menuIcon,
     > .fui-MenuButton > .fui-MenuButton__menuIcon > svg {
-        @include component-animation-duration(var(--fui-dropdown-animation-duration));
+        @include component-transition-duration(var(--fui-dropdown-animation-duration));
     }
 }

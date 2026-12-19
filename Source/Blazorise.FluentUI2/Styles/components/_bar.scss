@@ -300,11 +300,10 @@
         z-index: var(--zIndexNavigation);
 
         &:not(.fui-NavDrawer-initial) {
-            transition:
-                inline-size var(--durationNormal) var(--curveEasyEase),
+            transition: motion-transition(inline-size var(--durationNormal) var(--curveEasyEase),
                 min-inline-size var(--durationNormal) var(--curveEasyEase),
                 max-inline-size var(--durationNormal) var(--curveEasyEase),
-                visibility var(--durationFast) var(--curveEasyEase);
+                visibility var(--durationFast) var(--curveEasyEase));
         }
     }
 
@@ -396,7 +395,7 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         cursor: pointer;
-        transition: background-color var(--durationFaster) var(--curveLinear);
+        transition: motion-transition(background-color var(--durationFaster) var(--curveLinear));
 
         &:hover {
             color: var(--fui-nav-foreground-hover);
@@ -560,10 +559,9 @@
             justify-content: center;
             pointer-events: none;
             transform-origin: center;
-            transition:
-                opacity var(--durationNormal) var(--curveEasyEase),
+            transition: motion-transition(opacity var(--durationNormal) var(--curveEasyEase),
                 scale var(--durationNormal) var(--curveEasyEase),
-                filter var(--durationNormal) var(--curveEasyEase);
+                filter var(--durationNormal) var(--curveEasyEase));
 
             > *,
             svg {
@@ -733,10 +731,9 @@
         font: inherit;
         cursor: pointer;
         z-index: 2;
-        transition:
-            inline-size var(--durationFast) var(--curveEasyEase),
+        transition: motion-transition(inline-size var(--durationFast) var(--curveEasyEase),
             color var(--durationFast) var(--curveEasyEase),
-            background-color var(--durationFast) var(--curveEasyEase);
+            background-color var(--durationFast) var(--curveEasyEase));
 
         &:hover {
             color: var(--fui-nav-foreground-hover);
@@ -804,7 +801,7 @@
             display: grid;
             grid-template-rows: 0fr;
             inline-size: 100%;
-            transition: grid-template-rows var(--durationNormal) var(--curveEasyEase);
+            transition: motion-transition(grid-template-rows var(--durationNormal) var(--curveEasyEase));
         }
 
         .fui-NavSubItemGroupContainer[data-visible="true"] {
@@ -848,9 +845,8 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transition:
-                opacity var(--durationFast) var(--curveDecelerateMid),
-                visibility var(--durationFast) var(--curveDecelerateMid);
+            transition: motion-transition(opacity var(--durationFast) var(--curveDecelerateMid),
+                visibility var(--durationFast) var(--curveDecelerateMid));
         }
 
         .fui-NavCategory > .fui-NavSubItemGroupContainer > :is(.fui-NavSubItemGroup-open, [data-visible="true"]),
@@ -1017,21 +1013,6 @@
     }
 }
 
-@media screen and (prefers-reduced-motion: reduce) {
-    :where(
-        .fui-NavDrawer,
-        .fui-NavItem,
-        .fui-NavCategoryItem,
-        .fui-NavSubItem,
-        .fui-NavSubItemGroupContainer,
-        .fui-NavSubItemGroup,
-        .fui-NavCategoryItem__expandIconLayer,
-        .fui-NavDrawer__toggler
-    ) {
-        transition-duration: .01ms !important;
-    }
-}
-
 @media (forced-colors: active) {
     .fui-NavDrawer {
         color: CanvasText;
@@ -1066,7 +1047,6 @@
         }
     }
 }
-
 
 // Fluent horizontal app navigation. Fluent Nav is vertical-only, so horizontal Bar
 // composes the same interaction tokens with Fluent toolbar and menu patterns.
@@ -1151,7 +1131,7 @@
         text-decoration: none;
         white-space: nowrap;
         cursor: pointer;
-        transition: background-color var(--durationFaster) var(--curveLinear);
+        transition: motion-transition(background-color var(--durationFaster) var(--curveLinear));
 
         &:visited {
             color: var(--fui-horizontal-nav-foreground);
@@ -1285,7 +1265,7 @@
         border-radius: var(--borderRadiusMedium);
         font: inherit;
         cursor: pointer;
-        transition: background-color var(--durationFaster) var(--curveLinear);
+        transition: motion-transition(background-color var(--durationFaster) var(--curveLinear));
 
         &:hover {
             background-color: var(--fui-horizontal-nav-background-hover);
@@ -1316,7 +1296,7 @@
         inline-size: var(--spacingHorizontalXL);
         block-size: var(--spacingVerticalXL);
         margin-inline-start: var(--spacingHorizontalXXS);
-        transition: rotate var(--durationFaster) var(--curveEasyEase);
+        transition: motion-transition(rotate var(--durationFaster) var(--curveEasyEase));
 
         > svg {
             inline-size: var(--spacingHorizontalXL);
@@ -1399,7 +1379,7 @@
         border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
         border-radius: var(--borderRadiusMedium);
         box-shadow: var(--shadow16);
-        animation-duration: var(--durationFaster);
+        animation-duration: motion-duration(var(--durationFaster));
         animation-timing-function: var(--curveDecelerateMid);
         z-index: var(--zIndexDropdown);
 
@@ -1437,7 +1417,7 @@
         text-decoration: none;
         cursor: pointer;
         user-select: none;
-        transition: background-color var(--durationFaster) var(--curveLinear);
+        transition: motion-transition(background-color var(--durationFaster) var(--curveLinear));
 
         &:hover,
         &[aria-expanded="true"] {
@@ -1494,21 +1474,6 @@
 .fui-NavigationBar[dir="rtl"] {
     .fui-NavigationBar__toggleIcon--submenu {
         scale: -1 1;
-    }
-}
-
-@media screen and (prefers-reduced-motion: reduce) {
-    :where(
-        .fui-NavigationBar,
-        .fui-NavigationBar__link,
-        .fui-NavigationBar__dropdown-toggle,
-        .fui-NavigationBar__dropdown-menu,
-        .fui-NavigationBar__dropdown-item,
-        .fui-NavigationBar__toggleIcon,
-        .fui-NavigationBar__toggler
-    ) {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
     }
 }
 

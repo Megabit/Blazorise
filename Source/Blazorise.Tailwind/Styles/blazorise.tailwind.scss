@@ -1,5 +1,7 @@
 @import "variables";
 @import "mixins";
+@import "mixins/motion";
+@include motion-policy;
 @import "mixins/animation";
 @import "mixins/breakpoints";
 
@@ -13,10 +15,12 @@
 @import "components/carousel";
 @import "components/context-menu";
 @import "components/date-picker";
+@import "components/divider";
 @import "components/time-picker";
 @import "components/dropdown";
 @import "components/form";
 @import "components/dock-layout";
+@import "components/offcanvas";
 @import "components/modal";
 @import "components/numeric-picker";
 @import "components/pagination";

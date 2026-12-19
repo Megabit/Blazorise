@@ -16,7 +16,7 @@
             z-index: 1;
             color: var(--colorNeutralForegroundOnBrand);
             background-color: var(--colorBackgroundOverlay);
-            transition: background-color var(--durationFaster) var(--curveEasyEase);
+            transition: motion-transition(background-color var(--durationFaster) var(--curveEasyEase));
             border-top-width: 0px;
             border-radius: var(--borderRadiusMedium);
             outline-width: 0px;
@@ -86,14 +86,14 @@
                     animation-name: carousel-slide-next;
                     animation-timing-function: cubic-bezier(0, 0, 0, 1);
                     animation-fill-mode: forwards;
-                    animation-duration: 200ms;
+                    animation-duration: motion-duration(200ms);
                 }
 
                 &-prev {
                     animation-name: carousel-slide-prev;
                     animation-timing-function: cubic-bezier(0, 0, 0, 1);
                     animation-fill-mode: forwards;
-                    animation-duration: 200ms;
+                    animation-duration: motion-duration(200ms);
                 }
 
                 > img {

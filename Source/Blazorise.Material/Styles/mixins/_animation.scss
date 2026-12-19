@@ -1,15 +1,12 @@
 // Explicit component timing takes precedence over provider state rules and utility classes.
-@mixin component-animation-duration($duration, $transition-delay: 0s) {
-    transition-duration: $duration !important;
-    transition-delay: $transition-delay !important;
-    animation-duration: $duration !important;
-    animation-delay: 0s !important;
+@mixin component-transition-duration($duration, $transition-delay: 0s) {
+    transition-duration: motion-duration($duration) !important;
+    transition-delay: motion-duration($transition-delay) !important;
+}
 
-    @media (prefers-reduced-motion: reduce) {
-        transition-duration: 0s !important;
-        transition-delay: 0s !important;
-        animation-duration: 0s !important;
-    }
+@mixin component-animation-duration($duration) {
+    animation-duration: motion-duration($duration) !important;
+    animation-delay: 0s !important;
 }
 
 @keyframes mui-dropdown-expand {
@@ -68,46 +65,35 @@
     // Extend the fully open clip beyond the surface to reveal its shadow.
     --mui-dropdown-open-clip: inset(-1rem round calc(var(--mui-dropdown-radius) + 1rem));
     animation-name: mui-dropdown-collapse;
-    animation-duration: var(--mui-duration-fast);
+    animation-duration: motion-duration(var(--mui-duration-fast));
     animation-timing-function: var(--mui-curve-accelerate-min);
-    transition-duration: var(--mui-duration-fast);
+    transition-duration: motion-duration(var(--mui-duration-fast));
     transition-timing-function: var(--mui-curve-accelerate-min);
 }
 
 @mixin mui-dropdown-enter {
     animation-name: mui-dropdown-expand;
-    animation-duration: var(--mui-dropdown-enter-duration);
+    animation-duration: motion-duration(var(--mui-dropdown-enter-duration));
     animation-timing-function: var(--mui-curve-decelerate-max);
-    transition-duration: var(--mui-duration-ultra-fast), var(--mui-dropdown-enter-duration);
+    transition-duration: motion-duration(var(--mui-duration-ultra-fast), var(--mui-dropdown-enter-duration));
     transition-timing-function: var(--mui-curve-decelerate-min);
 }
 
 // Start every row by the midpoint of the reveal, even in long menus.
 @mixin mui-dropdown-stagger($selector) {
-    animation-delay: calc(var(--mui-dropdown-enter-duration) * .5);
+    animation-delay: motion-duration(calc(var(--mui-dropdown-enter-duration) * .5));
 
     @for $i from 1 through 5 {
         &:#{$selector}(#{$i}) {
-            animation-delay: calc(var(--mui-dropdown-enter-duration) * #{$i - 1} / 10);
+            animation-delay: motion-duration(calc(var(--mui-dropdown-enter-duration) * #{$i - 1} / 10));
         }
     }
 }
 
 @mixin mui-dropdown-item-enter {
-    animation: mui-dropdown-item-enter calc(var(--mui-dropdown-enter-duration) * .5) ease-out backwards;
+    animation: mui-dropdown-item-enter motion-duration(calc(var(--mui-dropdown-enter-duration) * .5)) ease-out backwards;
 
     @include mui-dropdown-stagger(nth-child);
-}
-
-@mixin mui-dropdown-reduced-motion {
-    @media (prefers-reduced-motion: reduce) {
-        transition: none !important;
-
-        &,
-        > * {
-            animation: none !important;
-        }
-    }
 }
 
 // Remove the entire occupied space, including provider and utility spacing.
@@ -125,7 +111,7 @@
 // Discrete display transitions retain layout until the exit effect finishes.
 @mixin visibility-transition($transition, $properties: (opacity, display)) {
     &[data-visible] {
-        transition: $transition;
+        transition: motion-transition($transition);
         transition-property: $properties;
         transition-behavior: allow-discrete;
         opacity: 1 !important;
@@ -159,12 +145,6 @@
 
         &[data-animation-duration="0"] {
             transition: none !important;
-            animation: none !important;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            transition: none !important;
-            animation: none !important;
         }
     }
 }

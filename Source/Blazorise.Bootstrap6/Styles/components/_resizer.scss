@@ -1,0 +1,124 @@
+@use "sass:map";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.resizer {
+    --bs-resizer-hit-area: .5rem;
+    --bs-resizer-gutter-background: var(--bs-bg-3, #f8f9fa);
+    --bs-resizer-gutter-border: var(--bs-border-color, #dee2e6);
+    --bs-resizer-grip-color: var(--bs-fg-3, #6c757d);
+    position: absolute;
+    z-index: 10;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    user-select: none;
+    touch-action: none;
+    outline: none;
+
+    &-vertical {
+        top: 0;
+        bottom: 0;
+        width: var(--bs-resizer-hit-area);
+        cursor: col-resize;
+    }
+
+    &-horizontal {
+        right: 0;
+        left: 0;
+        height: var(--bs-resizer-hit-area);
+        cursor: row-resize;
+    }
+
+    &-top {
+        top: 0;
+    }
+
+    &-bottom {
+        bottom: 0;
+    }
+
+    &-start {
+        inset-inline-start: 0;
+    }
+
+    &-end {
+        inset-inline-end: 0;
+    }
+
+    &-gutter {
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+        }
+
+        &::before {
+            inset: 0;
+            box-sizing: border-box;
+            background: var(--bs-resizer-gutter-background);
+        }
+
+        &::after {
+            top: 50%;
+            left: 50%;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--bs-resizer-grip-color);
+            transform: translate(-50%, -50%);
+        }
+
+        &:hover,
+        &.resizer-focused,
+        &.resizer-resizing {
+            --bs-resizer-gutter-background: color-mix(in oklch, var(--bs-primary-base) 12%, transparent);
+            --bs-resizer-gutter-border: var(--bs-primary-base, #0d6efd);
+            --bs-resizer-grip-color: var(--bs-primary-base, #0d6efd);
+        }
+    }
+
+    &-disabled {
+        pointer-events: none;
+        opacity: .5;
+    }
+
+    &-target-resizing {
+        transition: none !important;
+    }
+
+    &-focused.resizer-vertical:not(.resizer-gutter) {
+        background: linear-gradient(var(--bs-primary-base, #0d6efd) 0 0) center / 2px 100% no-repeat;
+    }
+
+    &-focused.resizer-horizontal:not(.resizer-gutter) {
+        background: linear-gradient(var(--bs-primary-base, #0d6efd) 0 0) center / 100% 2px no-repeat;
+    }
+
+    &-gutter.resizer-vertical {
+        &::before {
+            border-inline: 1px solid var(--bs-resizer-gutter-border);
+        }
+
+        &::after {
+            box-shadow: 0 -5px 0 var(--bs-resizer-grip-color), 0 5px 0 var(--bs-resizer-grip-color);
+        }
+    }
+
+    &-gutter.resizer-horizontal {
+        &::before {
+            border-block: 1px solid var(--bs-resizer-gutter-border);
+        }
+
+        &::after {
+            box-shadow: -5px 0 0 var(--bs-resizer-grip-color), 5px 0 0 var(--bs-resizer-grip-color);
+        }
+    }
+
+    @media (pointer: coarse) {
+        & {
+            --bs-resizer-hit-area: 1rem;
+        }
+    }
+}

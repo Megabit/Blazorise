@@ -1,0 +1,46 @@
+@use "../variables" as *;
+
+@each $name, $color in $theme-colors {
+    .form-range:has(> .theme-#{$name}) {
+        --bs-range-track-fill-bg: #{$color};
+        --bs-range-thumb-bg: #{$color};
+    }
+}
+
+@each $status, $color in $provider-validation {
+    .form-range:has(> .is-#{$status}) {
+        ~ .#{$status}-feedback, ~ .#{$status}-tooltip {
+            display: block;
+        }
+    }
+}
+
+.form-range:has(> [aria-orientation="vertical"]) {
+    display: inline-block;
+    width: var(--bs-range-thumb-width);
+}
+
+.form-range-input[aria-orientation="vertical"] {
+    width: var(--bs-range-thumb-width);
+    height: 10rem;
+    padding: 0;
+    writing-mode: vertical-lr;
+    direction: rtl;
+
+    &::-webkit-slider-runnable-track {
+        width: var(--bs-range-track-height);
+        height: 100%;
+        background-image: linear-gradient(to top, var(--bs-range-track-fill-bg) calc(var(--bs-range-fill, 0) * 100%), transparent calc(var(--bs-range-fill, 0) * 100%));
+    }
+
+    &::-webkit-slider-thumb {
+        margin-block: 0;
+        margin-inline-start: calc((var(--bs-range-track-height) - var(--bs-range-thumb-width)) / 2);
+    }
+
+    &::-moz-range-track {
+        width: var(--bs-range-track-height);
+        height: 100%;
+        background-image: linear-gradient(to top, var(--bs-range-track-fill-bg) calc(var(--bs-range-fill, 0) * 100%), transparent calc(var(--bs-range-fill, 0) * 100%));
+    }
+}

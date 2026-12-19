@@ -81,8 +81,8 @@ $mui-tooltip-arrow-height: .5rem;
     visibility: var(--mui-tooltip-state-visibility);
     pointer-events: none;
     transition-property: opacity, scale, translate, filter, visibility, display;
-    transition-duration: var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), 0ms, 0ms;
-    transition-delay: var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-visibility-delay), var(--mui-tooltip-state-visibility-delay);
+    transition-duration: motion-duration(var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), var(--mui-tooltip-fade-duration, 0ms), 0ms, 0ms);
+    transition-delay: motion-duration(var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-opacity-delay), var(--mui-tooltip-state-visibility-delay), var(--mui-tooltip-state-visibility-delay));
     transition-timing-function: cubic-bezier(.2, 0, 0, 1), cubic-bezier(.2, 0, 0, 1), cubic-bezier(.2, 0, 0, 1), cubic-bezier(.2, 0, 0, 1), linear, linear;
     transition-behavior: allow-discrete;
 
@@ -348,11 +348,5 @@ $mui-tooltip-arrow-height: .5rem;
         right: -$mui-tooltip-arrow-height;
         left: auto;
         clip-path: polygon(0 0, 100% 50%, 0 100%);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .mui-tooltip-content {
-        transition-duration: 0ms;
     }
 }

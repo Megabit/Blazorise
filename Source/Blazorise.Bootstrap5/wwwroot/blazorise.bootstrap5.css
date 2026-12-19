@@ -2,6 +2,172 @@
   --b-bar-horizontal-height: 60px;
 }
 
+:root {
+  --bs-reduced-motion-progress-start: initial;
+  --bs-reduced-motion-progress-width: initial;
+  --bs-reduced-motion-duration: initial;
+  --bs-reduced-motion-transition: initial;
+  --bs-reduced-motion-animation: initial;
+  --bs-reduced-motion-iterations: initial;
+  --bs-reduced-motion-scroll-behavior: initial;
+  --bs-reduced-motion-loading-duration: initial;
+}
+
+:root[data-reduced-motion=always] {
+  --bs-reduced-motion-progress-start: 25%;
+  --bs-reduced-motion-progress-width: 50%;
+  --bs-reduced-motion-duration: 0s;
+  --bs-reduced-motion-transition: none;
+  --bs-reduced-motion-animation: none;
+  --bs-reduced-motion-iterations: 1;
+  --bs-reduced-motion-scroll-behavior: auto;
+  --bs-reduced-motion-loading-duration: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduced-motion=always], [data-reduced-motion=never]) {
+    --bs-reduced-motion-progress-start: 25%;
+    --bs-reduced-motion-progress-width: 50%;
+    --bs-reduced-motion-duration: 0s;
+    --bs-reduced-motion-transition: none;
+    --bs-reduced-motion-animation: none;
+    --bs-reduced-motion-iterations: 1;
+    --bs-reduced-motion-scroll-behavior: auto;
+    --bs-reduced-motion-loading-duration: 1.5s;
+  }
+}
+.form-control {
+  transition: var(--bs-reduced-motion-transition, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.btn {
+  transition: var(--bs-reduced-motion-transition, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.fade {
+  transition: var(--bs-reduced-motion-transition, opacity 0.15s linear);
+}
+
+.collapsing {
+  transition: var(--bs-reduced-motion-transition, height 0.35s ease);
+}
+
+.modal.fade .modal-dialog {
+  transition: var(--bs-reduced-motion-transition, transform 0.3s ease-out);
+}
+
+.carousel-item {
+  transition: var(--bs-reduced-motion-transition, transform 0.6s ease-in-out);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  transition: var(--bs-reduced-motion-transition, opacity 0.15s ease);
+}
+
+.progress-bar-animated {
+  animation: var(--bs-reduced-motion-duration, 1s) linear var(--bs-reduced-motion-iterations, infinite) progress-bar-stripes;
+}
+
+.form-control::file-selector-button {
+  transition: var(--bs-reduced-motion-transition, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.form-select {
+  transition: var(--bs-reduced-motion-transition, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.form-switch .form-check-input {
+  transition: var(--bs-reduced-motion-transition, background-position 0.15s ease-in-out);
+}
+
+.form-floating > label {
+  transition: var(--bs-reduced-motion-transition, opacity 0.1s ease-in-out, transform 0.1s ease-in-out);
+}
+
+.collapsing.collapse-horizontal {
+  transition: var(--bs-reduced-motion-transition, width 0.35s ease);
+}
+
+.nav-link {
+  transition: var(--bs-reduced-motion-transition, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out);
+}
+
+.navbar-toggler {
+  transition: var(--bs-reduced-motion-transition, var(--bs-navbar-toggler-transition));
+}
+
+.accordion-button {
+  transition: var(--bs-reduced-motion-transition, var(--bs-accordion-transition));
+}
+
+.accordion-button::after {
+  transition: var(--bs-reduced-motion-transition, var(--bs-accordion-btn-icon-transition));
+}
+
+.page-link {
+  transition: var(--bs-reduced-motion-transition, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.progress-bar {
+  transition: var(--bs-reduced-motion-transition, var(--bs-progress-bar-transition));
+}
+
+.carousel-fade .active.carousel-item-start,
+.carousel-fade .active.carousel-item-end {
+  transition: var(--bs-reduced-motion-transition, opacity 0s 0.6s);
+}
+
+.carousel-indicators [data-bs-target] {
+  transition: var(--bs-reduced-motion-transition, opacity 0.6s ease);
+}
+
+.spinner-border,
+.spinner-grow {
+  --bs-spinner-animation-speed: var(--bs-reduced-motion-loading-duration, 0.75s);
+}
+
+.offcanvas {
+  transition: var(--bs-reduced-motion-transition, var(--bs-offcanvas-transition));
+}
+
+.icon-link > .bi {
+  transition: var(--bs-reduced-motion-transition, 0.2s ease-in-out transform);
+}
+
+.form-range::-webkit-slider-thumb {
+  transition: var(--bs-reduced-motion-transition, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.form-range::-moz-range-thumb {
+  transition: var(--bs-reduced-motion-transition, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+@media (max-width: 575.98px) {
+  .offcanvas-sm {
+    transition: var(--bs-reduced-motion-transition, var(--bs-offcanvas-transition));
+  }
+}
+@media (max-width: 767.98px) {
+  .offcanvas-md {
+    transition: var(--bs-reduced-motion-transition, var(--bs-offcanvas-transition));
+  }
+}
+@media (max-width: 991.98px) {
+  .offcanvas-lg {
+    transition: var(--bs-reduced-motion-transition, var(--bs-offcanvas-transition));
+  }
+}
+@media (max-width: 1199.98px) {
+  .offcanvas-xl {
+    transition: var(--bs-reduced-motion-transition, var(--bs-offcanvas-transition));
+  }
+}
+@media (max-width: 1399.98px) {
+  .offcanvas-xxl {
+    transition: var(--bs-reduced-motion-transition, var(--bs-offcanvas-transition));
+  }
+}
 body:before {
   display: none;
   visibility: hidden;
@@ -42,18 +208,8 @@ body:before {
 .accordion[data-animation-duration] > .accordion-item > .accordion-header,
 .accordion[data-animation-duration] > .accordion-item > .accordion-header .accordion-button,
 .accordion[data-animation-duration] > .accordion-item > .accordion-header .accordion-button::after {
-  transition-duration: var(--bs-accordion-animation-duration);
+  transition-duration: var(--bs-reduced-motion-duration, var(--bs-accordion-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .accordion[data-animation-duration] > .accordion-item,
-  .accordion[data-animation-duration] > .accordion-item > .accordion-collapse,
-  .accordion[data-animation-duration] > .accordion-item > .accordion-collapse > .accordion-body,
-  .accordion[data-animation-duration] > .accordion-item > .accordion-header,
-  .accordion[data-animation-duration] > .accordion-item > .accordion-header .accordion-button,
-  .accordion[data-animation-duration] > .accordion-item > .accordion-header .accordion-button::after {
-    transition-duration: 0s;
-  }
 }
 
 .card[data-animation-duration] > .collapse,
@@ -61,35 +217,17 @@ body:before {
 .card[data-animation-duration] > .collapse > .card-body,
 .card[data-animation-duration] > .collapsing > .card-body,
 .card[data-animation-duration] > .card-header {
-  transition-duration: var(--bs-collapse-animation-duration);
+  transition-duration: var(--bs-reduced-motion-duration, var(--bs-collapse-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .card[data-animation-duration] > .collapse,
-  .card[data-animation-duration] > .collapsing,
-  .card[data-animation-duration] > .collapse > .card-body,
-  .card[data-animation-duration] > .collapsing > .card-body,
-  .card[data-animation-duration] > .card-header {
-    transition-duration: 0s;
-  }
 }
 
 .alert[data-animation-duration] {
-  transition-duration: var(--bs-alert-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--bs-alert-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .alert[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--bs-reduced-motion-duration, var(--bs-alert-animation-duration)) !important;
+  transition-delay: var(--bs-reduced-motion-duration, 0s) !important;
 }
 
 .alert[data-visible] {
-  transition: opacity 0.15s linear;
+  transition: var(--bs-reduced-motion-transition, opacity 0.15s linear);
   transition-property: opacity, display;
   transition-behavior: allow-discrete;
   opacity: 1 !important;
@@ -134,13 +272,6 @@ body:before {
 }
 .alert[data-visible][data-animation-duration="0"] {
   transition: none !important;
-  animation: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .alert[data-visible] {
-    transition: none !important;
-    animation: none !important;
-  }
 }
 
 .alert.alert-custom {
@@ -174,30 +305,12 @@ body:before {
 }
 
 .carousel[data-animation-duration] > .carousel-inner > .carousel-item {
-  transition-duration: var(--bs-carousel-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--bs-carousel-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .carousel[data-animation-duration] > .carousel-inner > .carousel-item {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--bs-reduced-motion-duration, var(--bs-carousel-animation-duration)) !important;
+  transition-delay: var(--bs-reduced-motion-duration, 0s) !important;
 }
 .carousel[data-animation-duration].carousel-fade > .carousel-inner > .carousel-item.active:is(.carousel-item-start, .carousel-item-end) {
-  transition-duration: 0s !important;
-  transition-delay: var(--bs-carousel-animation-duration) !important;
-  animation-duration: 0s !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .carousel[data-animation-duration].carousel-fade > .carousel-inner > .carousel-item.active:is(.carousel-item-start, .carousel-item-end) {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--bs-reduced-motion-duration, 0s) !important;
+  transition-delay: var(--bs-reduced-motion-duration, var(--bs-carousel-animation-duration)) !important;
 }
 
 .badge-close {
@@ -320,21 +433,12 @@ body:before {
 }
 
 .alert[data-animation-duration] {
-  transition-duration: var(--bs-alert-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--bs-alert-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .alert[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--bs-reduced-motion-duration, var(--bs-alert-animation-duration)) !important;
+  transition-delay: var(--bs-reduced-motion-duration, 0s) !important;
 }
 
 .alert[data-visible] {
-  transition: opacity 0.15s linear;
+  transition: var(--bs-reduced-motion-transition, opacity 0.15s linear);
   transition-property: opacity, display;
   transition-behavior: allow-discrete;
   opacity: 1 !important;
@@ -379,13 +483,6 @@ body:before {
 }
 .alert[data-visible][data-animation-duration="0"] {
   transition: none !important;
-  animation: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .alert[data-visible] {
-    transition: none !important;
-    animation: none !important;
-  }
 }
 
 .alert.alert-custom {
@@ -519,7 +616,7 @@ body:before {
   user-select: none;
 }
 .navbar[data-mode^=vertical]:not(.navbar-initial) {
-  transition: width 200ms ease-in-out, min-width 200ms ease-in-out;
+  transition: var(--bs-reduced-motion-transition, width 200ms ease-in-out, min-width 200ms ease-in-out);
 }
 .navbar[data-mode^=vertical] > .navbar-toggler:not(.position-fixed) {
   height: var(--b-vertical-bar-brand-height, 64px);
@@ -550,7 +647,7 @@ body:before {
   cursor: pointer;
 }
 .navbar[data-mode^=vertical] > .navbar-toggler.position-fixed:not(.navbar-initial) {
-  transition: width 200ms ease-in-out, left 200ms ease-in-out;
+  transition: var(--bs-reduced-motion-transition, width 200ms ease-in-out, left 200ms ease-in-out);
 }
 .navbar[data-mode^=vertical] > .navbar-toggler.position-fixed > * {
   margin: auto;
@@ -649,7 +746,7 @@ body:before {
   font-size: var(--bs-navbar-font-size, var(--b-bar-font-size, 1rem));
   font-weight: var(--bs-navbar-font-weight, var(--b-bar-font-weight, 500));
   border-radius: var(--bs-border-radius, 0.375rem);
-  transition: font-size 150ms ease-in;
+  transition: var(--bs-reduced-motion-transition, font-size 150ms ease-in);
 }
 .navbar[data-mode^=vertical] .navbar-collapse > .navbar-nav > .nav-item > .dropdown[data-visible] > .dropdown-toggle,
 .navbar[data-mode^=vertical] .dropdown[data-visible] > .dropdown-menu-container > .dropdown-menu .dropdown-toggle {
@@ -703,7 +800,7 @@ body:before {
 .navbar[data-mode^=vertical] .dropdown[data-visible] > .dropdown-menu-container > .dropdown-menu .dropdown-item {
   position: relative;
   color: inherit;
-  transition: background 100ms ease-in-out, color 100ms ease-in-out;
+  transition: var(--bs-reduced-motion-transition, background 100ms ease-in-out, color 100ms ease-in-out);
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -747,7 +844,7 @@ body:before {
 .navbar[data-mode^=vertical] .dropdown[data-visible] > .dropdown-toggle .position-absolute {
   pointer-events: none;
   transform-origin: center;
-  transition: opacity 180ms ease, transform 180ms ease;
+  transition: var(--bs-reduced-motion-transition, opacity 180ms ease, transform 180ms ease);
 }
 .navbar[data-mode^=vertical].navbar-dark {
   --b-bar-background: var(--b-bar-dark-background, #001529);
@@ -921,7 +1018,7 @@ body:before {
 .navbar[data-mode=vertical-small]:not(.navbar-initial),
 .navbar[data-mode=vertical-inline][data-collapse=small]:not(.navbar-initial),
 .navbar[data-mode=vertical-popout][data-collapse=small]:not(.navbar-initial) {
-  transition: width 200ms ease-in-out, min-width 200ms ease-in-out;
+  transition: var(--bs-reduced-motion-transition, width 200ms ease-in-out, min-width 200ms ease-in-out);
 }
 .navbar[data-mode=vertical-small] > .navbar-toggler:not(.position-fixed),
 .navbar[data-mode=vertical-inline][data-collapse=small] > .navbar-toggler:not(.position-fixed),
@@ -1094,7 +1191,7 @@ body:before {
   font-size: 0;
   border-radius: 0;
   border-bottom: 1px solid var(--b-bar-border-color, var(--bs-border-color, rgba(0, 0, 0, 0.175)));
-  transition: font-size 100ms ease-out;
+  transition: var(--bs-reduced-motion-transition, font-size 100ms ease-out);
 }
 .navbar[data-mode=vertical-small] .navbar-collapse > .navbar-nav > .nav-item > .nav-link:after,
 .navbar[data-mode=vertical-small] .navbar-collapse > .navbar-nav > .nav-item > .dropdown > .nav-link:after,
@@ -1238,7 +1335,7 @@ body:before {
 .navbar[data-mode=vertical-inline][data-collapse=hide]:not(.navbar-initial),
 .navbar[data-mode=vertical-popout][data-collapse=hide]:not(.navbar-initial),
 .navbar[data-mode=vertical-small][data-collapse=hide]:not(.navbar-initial) {
-  transition: width 200ms ease-in-out, min-width 200ms ease-in-out, visibility 100ms;
+  transition: var(--bs-reduced-motion-transition, width 200ms ease-in-out, min-width 200ms ease-in-out, visibility 100ms);
 }
 .navbar[data-mode=vertical-inline][data-collapse=hide] > .navbar-toggler:not(.position-fixed),
 .navbar[data-mode=vertical-popout][data-collapse=hide] > .navbar-toggler:not(.position-fixed),
@@ -2004,7 +2101,7 @@ input[type=button].btn-block {
   font-size: 0.75rem;
   line-height: 1;
   cursor: pointer;
-  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: var(--bs-reduced-motion-transition, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
 }
 .datepicker-time-button + .datepicker-time-button {
   border-block-start: var(--bs-border-width) solid var(--bs-border-color);
@@ -2205,7 +2302,7 @@ input[type=button].btn-block {
   font-size: 0.75rem;
   line-height: 1;
   cursor: pointer;
-  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: var(--bs-reduced-motion-transition, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
 }
 .timepicker-button + .timepicker-button {
   border-block-start: var(--bs-border-width) solid var(--bs-border-color);
@@ -2226,11 +2323,43 @@ input[type=button].btn-block {
   cursor: not-allowed;
 }
 
-hr.divider.divider-text {
-  position: unset;
+hr.divider {
+  margin: 1rem 0;
+  border: 0;
+  border-block-start: var(--b-divider-thickness, var(--bs-border-width)) solid var(--b-divider-color, var(--bs-border-color));
+  height: auto;
+  background: transparent;
+  opacity: 1;
 }
-hr.divider.divider-text::before {
-  top: unset;
+hr.divider.divider-dashed {
+  border-block-start-style: dashed;
+}
+hr.divider.divider-dotted {
+  border-block-start-style: dotted;
+}
+hr.divider.divider-text[data-content]:not([data-content=""]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  overflow: visible;
+  color: var(--b-divider-color, var(--bs-secondary-color));
+  background-image: linear-gradient(var(--b-divider-color, var(--bs-border-color)), var(--b-divider-color, var(--bs-border-color)));
+  background-position: center;
+  background-size: 100% var(--b-divider-thickness, var(--bs-border-width));
+  background-repeat: no-repeat;
+}
+hr.divider.divider-text[data-content]:not([data-content=""])::before {
+  content: attr(data-content);
+  min-width: 0;
+  padding-inline: 0.5rem;
+  color: inherit;
+  font-size: var(--b-divider-font-size, 0.875rem);
+  font-weight: 400;
+  line-height: var(--bs-body-line-height);
+  text-align: center;
+  overflow-wrap: anywhere;
+  background-color: var(--bs-card-bg, var(--bs-body-bg));
 }
 
 .dock-layout {
@@ -2719,7 +2848,7 @@ hr.divider.divider-text::before {
 }
 
 .dropdown-menu.show {
-  animation-duration: 0.3s;
+  animation-duration: var(--bs-reduced-motion-duration, 0.3s);
   animation-fill-mode: both;
   animation-name: fadeIn;
 }
@@ -2920,19 +3049,13 @@ hr.divider.divider-text::before {
 .dropdown[data-animation-duration] > .dropdown-menu,
 .dropdown[data-animation-duration] > .dropdown-toggle,
 .dropdown[data-animation-duration] > .dropdown-toggle::after {
-  transition-duration: var(--bs-dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--bs-dropdown-animation-duration) !important;
-  animation-delay: 0s !important;
+  transition-duration: var(--bs-reduced-motion-duration, var(--bs-dropdown-animation-duration)) !important;
+  transition-delay: var(--bs-reduced-motion-duration, 0s) !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .dropdown[data-animation-duration] > .dropdown-menu,
-  .dropdown[data-animation-duration] > .dropdown-toggle,
-  .dropdown[data-animation-duration] > .dropdown-toggle::after {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+
+.dropdown[data-animation-duration] > .dropdown-menu {
+  animation-duration: var(--bs-reduced-motion-duration, var(--bs-dropdown-animation-duration)) !important;
+  animation-delay: 0s !important;
 }
 
 .figure.figure-is-16x16 {
@@ -3747,27 +3870,13 @@ input[type=color].form-control-color,
   box-shadow: var(--bs-box-shadow);
   font-family: inherit;
   text-align: start;
-  animation-duration: 0.3s;
+  animation-duration: var(--bs-reduced-motion-duration, 0.3s);
   animation-fill-mode: both;
   animation-name: fadeIn;
 }
 .form-control-color-picker-menu[data-animation-duration] {
-  transition-duration: var(--bs-dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--bs-dropdown-animation-duration) !important;
+  animation-duration: var(--bs-reduced-motion-duration, var(--bs-dropdown-animation-duration)) !important;
   animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .form-control-color-picker-menu[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .form-control-color-picker-menu {
-    animation: none;
-  }
 }
 @supports (position-anchor: --bootstrap5-color-picker-anchor) and (anchor-scope: --bootstrap5-color-picker-anchor) {
   .form-control-color-picker-menu {
@@ -4016,7 +4125,7 @@ input[type=color].form-control-color,
   border-radius: 1rem;
   background-color: var(--bs-primary, #0d6efd);
   box-shadow: none;
-  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: var(--bs-reduced-motion-transition, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
   pointer-events: auto;
   cursor: pointer;
   -webkit-appearance: none;
@@ -4047,7 +4156,7 @@ input[type=color].form-control-color,
   border-radius: 1rem;
   background-color: var(--bs-primary, #0d6efd);
   box-shadow: none;
-  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: var(--bs-reduced-motion-transition, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
   pointer-events: auto;
   cursor: pointer;
 }
@@ -4086,11 +4195,6 @@ input[type=color].form-control-color,
 }
 .range-slider > .range-slider-input.is-invalid::-moz-range-thumb:active {
   background-color: rgb(244.5, 194.4, 199.2);
-}
-@media (prefers-reduced-motion: reduce) {
-  .range-slider > .range-slider-input::-webkit-slider-thumb, .range-slider > .range-slider-input::-moz-range-thumb {
-    transition: none;
-  }
 }
 .range-slider > .range-slider-tooltip {
   top: 0;
@@ -4334,29 +4438,35 @@ li.list-group-item-action {
   flex: 1;
 }
 
+.placeholder-glow .placeholder,
+.placeholder-wave {
+  animation-duration: var(--bs-reduced-motion-duration, 2s);
+  animation-iteration-count: var(--bs-reduced-motion-iterations, infinite);
+}
+
 .modal.show {
   display: block;
 }
 .modal.show .modal-dialog:not(.modal-dialog-centered) {
-  animation: modal-slidein var(--modal-animation-duration, 300ms) ease-out;
+  animation: modal-slidein var(--bs-reduced-motion-duration, var(--modal-animation-duration, 300ms)) ease-out;
 }
 .modal.show .modal-dialog.modal-dialog-centered {
-  animation: modal-slidein, modal-slidein-centered var(--modal-animation-duration, 300ms) ease-out;
+  animation: modal-slidein, modal-slidein-centered var(--bs-reduced-motion-duration, var(--modal-animation-duration, 300ms)) ease-out;
 }
 .modal:not(.show) {
   display: none;
-  animation: modal-slideaway var(--modal-animation-duration, 300ms) linear;
+  animation: modal-slideaway var(--bs-reduced-motion-duration, var(--modal-animation-duration, 300ms)) linear;
 }
 .modal:not(.show) .modal-dialog:not(.modal-dialog-centered) {
-  animation: modal-slideaway var(--modal-animation-duration, 300ms) ease-out;
+  animation: modal-slideaway var(--bs-reduced-motion-duration, var(--modal-animation-duration, 300ms)) ease-out;
 }
 .modal:not(.show) .modal-dialog.modal-dialog-centered {
-  animation: modal-slideaway, modal-slideaway-centered var(--modal-animation-duration, 300ms) ease-out;
+  animation: modal-slideaway, modal-slideaway-centered var(--bs-reduced-motion-duration, var(--modal-animation-duration, 300ms)) ease-out;
 }
 
 .modal-backdrop.fade {
   transition-property: opacity;
-  transition-duration: var(--modal-animation-duration, 300ms);
+  transition-duration: var(--bs-reduced-motion-duration, var(--modal-animation-duration, 300ms));
   transition-timing-function: linear;
 }
 
@@ -4639,19 +4749,21 @@ li.list-group-item-action {
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
+  left: var(--bs-reduced-motion-progress-start, 0);
+  width: var(--bs-reduced-motion-progress-width, auto);
   bottom: 0;
   background-color: inherit;
-  animation: animation-indeterminate 2s ease infinite;
+  animation: animation-indeterminate var(--bs-reduced-motion-duration, 2s) ease var(--bs-reduced-motion-iterations, infinite);
 }
 .progress-indeterminate .progress-bar:after, .progress-linear .progress-bar:after {
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
+  left: var(--bs-reduced-motion-progress-start, 0);
+  width: var(--bs-reduced-motion-progress-width, auto);
   bottom: 0;
   background-color: inherit;
-  animation: animation-indeterminate-short 2s ease 0.5s infinite;
+  animation: animation-indeterminate-short var(--bs-reduced-motion-duration, 2s) ease var(--bs-reduced-motion-duration, 0.5s) var(--bs-reduced-motion-iterations, infinite);
 }
 
 @keyframes animation-indeterminate {
@@ -5603,8 +5715,8 @@ td:focus {
   visibility: var(--bs-tooltip-state-visibility);
   pointer-events: none;
   transition-property: opacity, scale, translate, filter, visibility, display;
-  transition-duration: var(--bs-tooltip-fade-duration, 0ms), var(--bs-tooltip-fade-duration, 0ms), var(--bs-tooltip-fade-duration, 0ms), var(--bs-tooltip-fade-duration, 0ms), 0ms, 0ms;
-  transition-delay: var(--bs-tooltip-state-opacity-delay), var(--bs-tooltip-state-opacity-delay), var(--bs-tooltip-state-opacity-delay), var(--bs-tooltip-state-opacity-delay), var(--bs-tooltip-state-visibility-delay), var(--bs-tooltip-state-visibility-delay);
+  transition-duration: var(--bs-reduced-motion-duration, var(--bs-tooltip-fade-duration, 0ms), var(--bs-tooltip-fade-duration, 0ms), var(--bs-tooltip-fade-duration, 0ms), var(--bs-tooltip-fade-duration, 0ms), 0ms, 0ms);
+  transition-delay: var(--bs-reduced-motion-duration, var(--bs-tooltip-state-opacity-delay), var(--bs-tooltip-state-opacity-delay), var(--bs-tooltip-state-opacity-delay), var(--bs-tooltip-state-opacity-delay), var(--bs-tooltip-state-visibility-delay), var(--bs-tooltip-state-visibility-delay));
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1), linear, linear;
   transition-behavior: allow-discrete;
 }
@@ -5859,11 +5971,6 @@ td:focus {
     border-width: calc(var(--bs-tooltip-arrow-width) * 0.5) 0 calc(var(--bs-tooltip-arrow-width) * 0.5) var(--bs-tooltip-arrow-height);
     border-right-color: transparent;
     border-left-color: var(--bs-tooltip-bg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tooltip {
-    transition-duration: 0ms;
   }
 }
 .snackbar {

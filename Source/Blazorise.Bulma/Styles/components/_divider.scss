@@ -1,0 +1,42 @@
+hr.divider {
+    margin: var(--bulma-hr-margin);
+    border: 0;
+    border-block-start: var(--b-divider-thickness, var(--bulma-hr-height)) solid var(--b-divider-color, var(--bulma-hr-background-color));
+    height: auto;
+    background: transparent;
+    opacity: 1;
+
+    &.divider-dashed {
+        border-block-start-style: dashed;
+    }
+
+    &.divider-dotted {
+        border-block-start-style: dotted;
+    }
+
+    &.divider-text[data-content]:not([data-content=""]) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        overflow: visible;
+        color: var(--b-divider-color, var(--bulma-text));
+        background-image: linear-gradient(var(--b-divider-color, var(--bulma-hr-background-color)), var(--b-divider-color, var(--bulma-hr-background-color)));
+        background-position: center;
+        background-size: 100% var(--b-divider-thickness, var(--bulma-hr-height));
+        background-repeat: no-repeat;
+
+        &::before {
+            content: attr(data-content);
+            min-width: 0;
+            padding-inline: .75em;
+            color: inherit;
+            font-size: var(--b-divider-font-size, var(--bulma-small-font-size));
+            font-weight: var(--bulma-weight-normal);
+            line-height: var(--bulma-body-line-height);
+            text-align: center;
+            overflow-wrap: anywhere;
+            background-color: var(--bulma-card-background-color, var(--bulma-scheme-main));
+        }
+    }
+}

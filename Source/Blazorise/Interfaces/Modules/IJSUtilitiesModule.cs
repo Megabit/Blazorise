@@ -11,6 +11,13 @@ namespace Blazorise.Modules;
 public interface IJSUtilitiesModule : IBaseJSModule
 {
     /// <summary>
+    /// Applies the application's reduced-motion policy to the browser document.
+    /// </summary>
+    /// <param name="reducedMotion">The configured reduced-motion mode.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    ValueTask InitializeAccessibility( ReducedMotionMode reducedMotion );
+
+    /// <summary>
     /// Adds a classname to the specified element.
     /// </summary>
     /// <param name="elementRef">Reference to the rendered element.</param>

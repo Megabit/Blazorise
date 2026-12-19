@@ -1,0 +1,28 @@
+@use "../mixins" as *;
+
+.accordion-collapse.collapsing {
+    transition-duration: motion-duration(var(--bs-accordion-panel-transition-duration, .35s));
+}
+
+.accordion-item.active > .accordion-heading > .accordion-toggle::after {
+    transform: rotate(-180deg);
+}
+
+// Preserve Blazorise's accordion button semantics and shared collapse transitions.
+.accordion-heading {
+    margin: 0;
+}
+
+.accordion-toggle {
+    border: 0;
+
+    &:not(.collapsed) {
+        color: var(--bs-accordion-active-color);
+        background: var(--bs-accordion-active-bg);
+    }
+}
+
+.accordion-collapse,
+.accordion-collapse > .accordion-body {
+    transition-duration: motion-duration(var(--bs-accordion-panel-transition-duration, .2s));
+}

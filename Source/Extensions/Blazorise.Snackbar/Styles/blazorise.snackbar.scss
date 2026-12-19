@@ -1,8 +1,8 @@
 ﻿@import "colors";
 @import "variables";
+@import "motion";
 @import "mixins";
 @import "functions";
-
 
 $primary: ( background: var(--b-snackbar-background-primary, #cce5ff), color: var(--b-snackbar-text-primary, #004085), button: var(--b-snackbar-button-primary, #ff4081), button-hover: var(--b-snackbar-button-hover-primary, #ff80ab) );
 $secondary: ( background: var(--b-snackbar-background-secondary, #e2e3e5), color: var(--b-snackbar-text-secondary, #383d41), button: var(--b-snackbar-button-secondary, #ff4081), button-hover: var(--b-snackbar-button-hover-secondary, #ff80ab) );
@@ -47,7 +47,7 @@ $snackbar-padding-y-multi: 1.25rem !default;
     bottom: 0;
     left: 0;
     transform: translateY(100%);
-    transition: opacity 0s $transition-duration-mobile-leaving, transform $transition-duration-mobile-leaving $transition-timing-function-acceleration;
+    transition: motion-transition(opacity 0s $transition-duration-mobile-leaving, transform $transition-duration-mobile-leaving $transition-timing-function-acceleration);
     width: 100%;
     z-index: map-get($snackbar-elevation-shadow, elevation);
 
@@ -61,15 +61,11 @@ $snackbar-padding-y-multi: 1.25rem !default;
     }
 
     @include media-breakpoint-up(sm) {
-        transition: opacity 0s $transition-duration-tablet-leaving, transform $transition-duration-tablet-leaving $transition-timing-function-acceleration;
+        transition: motion-transition(opacity 0s $transition-duration-tablet-leaving, transform $transition-duration-tablet-leaving $transition-timing-function-acceleration);
     }
 
     @include media-breakpoint-up(lg) {
-        transition: opacity 0s $transition-duration-desktop-leaving, transform $transition-duration-desktop-leaving $transition-timing-function-acceleration;
-    }
-
-    @media screen and (prefers-reduced-motion: reduce) {
-        transition: none;
+        transition: motion-transition(opacity 0s $transition-duration-desktop-leaving, transform $transition-duration-desktop-leaving $transition-timing-function-acceleration);
     }
 
     &.snackbar-show {
@@ -291,29 +287,29 @@ $snackbar-padding-y-multi: 1.25rem !default;
 .snackbar-stack-top .snackbar.snackbar-show,
 .snackbar-stack-top-start .snackbar.snackbar-show,
 .snackbar-stack-top-end .snackbar.snackbar-show {
-    transition: all var(--stack-transition-duration, 1000);
-    animation: showTop var(--stack-animation-duration, 500) forwards;
+    transition: motion-transition(all var(--stack-transition-duration, 1000));
+    animation: motion-animation(showTop var(--stack-animation-duration, 500) forwards);
 }
 
 .snackbar-stack-top .snackbar-hide,
 .snackbar-stack-top-start .snackbar-hide,
 .snackbar-stack-top-end .snackbar-hide {
-    transition: all var(--stack-transition-duration, 1000);
-    animation: hideTop var(--stack-animation-duration, 500) backwards;
+    transition: motion-transition(all var(--stack-transition-duration, 1000));
+    animation: motion-animation(hideTop var(--stack-animation-duration, 500) backwards);
 }
 
 .snackbar-stack-bottom .snackbar.snackbar-show,
 .snackbar-stack-bottom-start .snackbar.snackbar-show,
 .snackbar-stack-bottom-end .snackbar.snackbar-show {
-    transition: all var(--stack-transition-duration, 1000);
-    animation: showBottom var(--stack-animation-duration, 500) forwards;
+    transition: motion-transition(all var(--stack-transition-duration, 1000));
+    animation: motion-animation(showBottom var(--stack-animation-duration, 500) forwards);
 }
 
 .snackbar-stack-bottom .snackbar-hide,
 .snackbar-stack-bottom-start .snackbar-hide,
 .snackbar-stack-bottom-end .snackbar-hide {
-    transition: all var(--stack-transition-duration, 1000);
-    animation: hideBottom var(--stack-animation-duration, 500) backwards;
+    transition: motion-transition(all var(--stack-transition-duration, 1000));
+    animation: motion-animation(hideBottom var(--stack-animation-duration, 500) backwards);
 }
 
 @keyframes showTop {
@@ -395,4 +391,3 @@ $snackbar-padding-y-multi: 1.25rem !default;
         left: 0;
     }
 }
-

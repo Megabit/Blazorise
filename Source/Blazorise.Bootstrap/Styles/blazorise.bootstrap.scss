@@ -5,7 +5,10 @@
 @import "functions";
 @import "variables";
 @import "mixins/breakpoints";
+@import "mixins/motion";
+@include motion-policy;
 @import "mixins/animation";
+@import "components/motion";
 
 @import "components/accordion";
 @import "components/alert";
@@ -16,6 +19,7 @@
 @import "components/button";
 @import "components/context-menu";
 @import "components/date-picker";
+@import "components/divider";
 @import "components/time-picker";
 @import "components/dock-layout";
 @import "components/dropdown";

@@ -1,0 +1,29 @@
+@typeparam TValue
+@inherits Blazorise.NumericPicker<TValue>
+@if ( IsShowStepButtons )
+{
+    <div class="@NumericWrapperClassNames" style="@NumericWrapperStyleNames">
+        @InputTemplate
+        <div class="@ButtonsClassNames" style="@Styles?.Buttons">
+            <Blazorise.Button Clicked="@OnSpinUpClicked" Class="@ButtonUpClassNames" Style="@Styles?.ButtonUp" Ghost="true" Disabled="@( IsDisabled || ReadOnly )" TabIndex="-1">
+                <Icon Name="IconName.ChevronUp" />
+            </Blazorise.Button>
+            <Blazorise.Button Clicked="@OnSpinDownClicked" Class="@ButtonDownClassNames" Style="@Styles?.ButtonDown" Ghost="true" Disabled="@( IsDisabled || ReadOnly )" TabIndex="-1">
+                <Icon Name="IconName.ChevronDown" />
+            </Blazorise.Button>
+        </div>
+    </div>
+}
+else
+{
+    @InputTemplate
+}
+@ChildContent
+@Feedback
+@code
+{
+    protected RenderFragment InputTemplate => __builder =>
+    {
+        <input @ref="@ElementRef" id="@ElementId" name="@NameAttributeValue" inputmode="@InputMode" class="@ClassNames" style="@StyleNames" placeholder="@Placeholder" disabled="@IsDisabled" readonly="@ReadOnly" size="@VisibleCharacters" step="@StepString" pattern="@Pattern" tabindex="@TabIndex" aria-invalid="@AriaInvalid" aria-required="@ResolvedAriaRequired" aria-describedby="@AriaDescribedBy" aria-labelledby="@AriaLabelledBy" @onkeydown="@OnKeyDownHandler" @onkeypress="@OnKeyPressHandler" @onkeyup="@OnKeyUpHandler" @onblur="@OnBlurHandler" @onfocus="@OnFocusHandler" @onfocusin="@OnFocusInHandler" @onfocusout="@OnFocusOutHandler" @attributes="@Attributes" />
+    };
+}

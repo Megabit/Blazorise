@@ -84,6 +84,7 @@ jobs:
             'Source/Blazorise.AntDesign/Blazorise.AntDesign.csproj'
             'Source/Blazorise.Bootstrap/Blazorise.Bootstrap.csproj'
             'Source/Blazorise.Bootstrap5/Blazorise.Bootstrap5.csproj'
+            'Source/Blazorise.Bootstrap6/Blazorise.Bootstrap6.csproj'
             'Source/Blazorise.Bulma/Blazorise.Bulma.csproj'
             'Source/Blazorise.FluentUI2/Blazorise.FluentUI2.csproj'
             'Source/Blazorise.Material/Blazorise.Material.csproj'

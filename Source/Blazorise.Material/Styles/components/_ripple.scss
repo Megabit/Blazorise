@@ -14,7 +14,7 @@
     opacity: 0.16;
     background-color: color-mix(in srgb, currentColor 82%, transparent);
     will-change: transform, opacity;
-    animation: mui-ripple-animation 550ms var(--mui-curve-decelerate-mid);
+    animation: motion-animation(mui-ripple-animation 550ms var(--mui-curve-decelerate-mid));
 }
 
 @keyframes mui-ripple-animation {

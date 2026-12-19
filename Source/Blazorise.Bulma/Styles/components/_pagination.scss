@@ -5,3 +5,9 @@
         }
     }
 }
+
+.pagination-previous,
+.pagination-next,
+.pagination-link {
+    --bulma-duration: var(--bulma-reduced-motion-duration, var(--bulma-duration-normal));
+}

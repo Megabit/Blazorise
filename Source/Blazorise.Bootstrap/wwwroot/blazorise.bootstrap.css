@@ -36,6 +36,117 @@ body:before {
     content: "quadhd";
   }
 }
+:root {
+  --reduced-motion-progress-start: initial;
+  --reduced-motion-progress-width: initial;
+  --reduced-motion-duration: initial;
+  --reduced-motion-transition: initial;
+  --reduced-motion-animation: initial;
+  --reduced-motion-iterations: initial;
+  --reduced-motion-scroll-behavior: initial;
+  --reduced-motion-loading-duration: initial;
+}
+
+:root[data-reduced-motion=always] {
+  --reduced-motion-progress-start: 25%;
+  --reduced-motion-progress-width: 50%;
+  --reduced-motion-duration: 0s;
+  --reduced-motion-transition: none;
+  --reduced-motion-animation: none;
+  --reduced-motion-iterations: 1;
+  --reduced-motion-scroll-behavior: auto;
+  --reduced-motion-loading-duration: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduced-motion=always], [data-reduced-motion=never]) {
+    --reduced-motion-progress-start: 25%;
+    --reduced-motion-progress-width: 50%;
+    --reduced-motion-duration: 0s;
+    --reduced-motion-transition: none;
+    --reduced-motion-animation: none;
+    --reduced-motion-iterations: 1;
+    --reduced-motion-scroll-behavior: auto;
+    --reduced-motion-loading-duration: 1.5s;
+  }
+}
+.form-control {
+  transition: var(--reduced-motion-transition, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.btn {
+  transition: var(--reduced-motion-transition, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.fade {
+  transition: var(--reduced-motion-transition, opacity 0.15s linear);
+}
+
+.collapsing {
+  transition: var(--reduced-motion-transition, height 0.35s ease);
+}
+
+.modal.fade .modal-dialog {
+  transition: var(--reduced-motion-transition, transform 0.3s ease-out);
+}
+
+.carousel-item {
+  transition: var(--reduced-motion-transition, transform 0.6s ease-in-out);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  transition: var(--reduced-motion-transition, opacity 0.15s ease);
+}
+
+.progress-bar-animated {
+  animation: var(--reduced-motion-duration, 1s) linear var(--reduced-motion-iterations, infinite) progress-bar-stripes;
+}
+
+.custom-switch .custom-control-label::after {
+  transition: var(--reduced-motion-transition, transform 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.custom-control-label::before,
+.custom-file-label,
+.custom-select {
+  transition: var(--reduced-motion-transition, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.badge {
+  transition: var(--reduced-motion-transition, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.progress-bar {
+  transition: var(--reduced-motion-transition, width 0.6s ease);
+}
+
+.carousel-fade .active.carousel-item-left,
+.carousel-fade .active.carousel-item-right {
+  transition: var(--reduced-motion-transition, opacity 0s 0.6s);
+}
+
+.carousel-indicators li {
+  transition: var(--reduced-motion-transition, opacity 0.6s ease);
+}
+
+.spinner-border,
+.spinner-grow {
+  animation-duration: var(--reduced-motion-loading-duration, 0.75s);
+}
+
+.custom-range::-webkit-slider-thumb {
+  transition: var(--reduced-motion-transition, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.custom-range::-moz-range-thumb {
+  transition: var(--reduced-motion-transition, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
+.custom-range::-ms-thumb {
+  transition: var(--reduced-motion-transition, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
+}
+
 .accordion[data-animation-duration] > .card,
 .accordion[data-animation-duration] > .card > .collapse,
 .accordion[data-animation-duration] > .card > .collapse > .card-body,
@@ -44,20 +155,8 @@ body:before {
 .accordion[data-animation-duration] > .card > .card-header,
 .accordion[data-animation-duration] > .card > .card-header .btn,
 .accordion[data-animation-duration] > .card > .card-header .btn::after {
-  transition-duration: var(--accordion-animation-duration);
+  transition-duration: var(--reduced-motion-duration, var(--accordion-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .accordion[data-animation-duration] > .card,
-  .accordion[data-animation-duration] > .card > .collapse,
-  .accordion[data-animation-duration] > .card > .collapse > .card-body,
-  .accordion[data-animation-duration] > .card > .collapsing,
-  .accordion[data-animation-duration] > .card > .collapsing > .card-body,
-  .accordion[data-animation-duration] > .card > .card-header,
-  .accordion[data-animation-duration] > .card > .card-header .btn,
-  .accordion[data-animation-duration] > .card > .card-header .btn::after {
-    transition-duration: 0s;
-  }
 }
 
 .card[data-animation-duration] > .collapse,
@@ -65,35 +164,17 @@ body:before {
 .card[data-animation-duration] > .collapse > .card-body,
 .card[data-animation-duration] > .collapsing > .card-body,
 .card[data-animation-duration] > .card-header {
-  transition-duration: var(--collapse-animation-duration);
+  transition-duration: var(--reduced-motion-duration, var(--collapse-animation-duration));
   transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .card[data-animation-duration] > .collapse,
-  .card[data-animation-duration] > .collapsing,
-  .card[data-animation-duration] > .collapse > .card-body,
-  .card[data-animation-duration] > .collapsing > .card-body,
-  .card[data-animation-duration] > .card-header {
-    transition-duration: 0s;
-  }
 }
 
 .alert[data-animation-duration] {
-  transition-duration: var(--alert-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--alert-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .alert[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--reduced-motion-duration, var(--alert-animation-duration)) !important;
+  transition-delay: var(--reduced-motion-duration, 0s) !important;
 }
 
 .alert[data-visible] {
-  transition: opacity 0.15s linear;
+  transition: var(--reduced-motion-transition, opacity 0.15s linear);
   transition-property: opacity, display;
   transition-behavior: allow-discrete;
   opacity: 1 !important;
@@ -138,13 +219,6 @@ body:before {
 }
 .alert[data-visible][data-animation-duration="0"] {
   transition: none !important;
-  animation: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .alert[data-visible] {
-    transition: none !important;
-    animation: none !important;
-  }
 }
 
 .alert.alert-custom {
@@ -169,30 +243,12 @@ body:before {
 }
 
 .carousel[data-animation-duration] > .carousel-inner > .carousel-item {
-  transition-duration: var(--carousel-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--carousel-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .carousel[data-animation-duration] > .carousel-inner > .carousel-item {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--reduced-motion-duration, var(--carousel-animation-duration)) !important;
+  transition-delay: var(--reduced-motion-duration, 0s) !important;
 }
 .carousel[data-animation-duration].carousel-fade > .carousel-inner > .carousel-item.active:is(.carousel-item-left, .carousel-item-right) {
-  transition-duration: 0s !important;
-  transition-delay: var(--carousel-animation-duration) !important;
-  animation-duration: 0s !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .carousel[data-animation-duration].carousel-fade > .carousel-inner > .carousel-item.active:is(.carousel-item-left, .carousel-item-right) {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--reduced-motion-duration, 0s) !important;
+  transition-delay: var(--reduced-motion-duration, var(--carousel-animation-duration)) !important;
 }
 
 .badge-close {
@@ -314,21 +370,12 @@ body:before {
 }
 
 .alert[data-animation-duration] {
-  transition-duration: var(--alert-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--alert-animation-duration) !important;
-  animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .alert[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+  transition-duration: var(--reduced-motion-duration, var(--alert-animation-duration)) !important;
+  transition-delay: var(--reduced-motion-duration, 0s) !important;
 }
 
 .alert[data-visible] {
-  transition: opacity 0.15s linear;
+  transition: var(--reduced-motion-transition, opacity 0.15s linear);
   transition-property: opacity, display;
   transition-behavior: allow-discrete;
   opacity: 1 !important;
@@ -373,13 +420,6 @@ body:before {
 }
 .alert[data-visible][data-animation-duration="0"] {
   transition: none !important;
-  animation: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .alert[data-visible] {
-    transition: none !important;
-    animation: none !important;
-  }
 }
 
 .alert.alert-custom {
@@ -1365,7 +1405,7 @@ label.btn.btn-custom:has(input:focus-visible) {
   font-size: 0.75rem;
   line-height: 1;
   cursor: pointer;
-  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: var(--reduced-motion-transition, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
 }
 .datepicker-time-button + .datepicker-time-button {
   border-block-start: 1px solid #dee2e6;
@@ -1384,6 +1424,45 @@ label.btn.btn-custom:has(input:focus-visible) {
 .datepicker-time-button:disabled {
   color: #6c757d;
   cursor: not-allowed;
+}
+
+hr.divider {
+  margin: 1rem 0;
+  border: 0;
+  border-block-start: var(--b-divider-thickness, 1px) solid var(--b-divider-color, rgba(0, 0, 0, 0.1));
+  height: auto;
+  background: transparent;
+  opacity: 1;
+}
+hr.divider.divider-dashed {
+  border-block-start-style: dashed;
+}
+hr.divider.divider-dotted {
+  border-block-start-style: dotted;
+}
+hr.divider.divider-text[data-content]:not([data-content=""]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  overflow: visible;
+  color: var(--b-divider-color, #6c757d);
+  background-image: linear-gradient(var(--b-divider-color, rgba(0, 0, 0, 0.1)), var(--b-divider-color, rgba(0, 0, 0, 0.1)));
+  background-position: center;
+  background-size: 100% var(--b-divider-thickness, 1px);
+  background-repeat: no-repeat;
+}
+hr.divider.divider-text[data-content]:not([data-content=""])::before {
+  content: attr(data-content);
+  min-width: 0;
+  padding-inline: 0.5rem;
+  color: inherit;
+  font-size: var(--b-divider-font-size, 0.875rem);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background-color: #fff;
 }
 
 .timepicker {
@@ -1566,7 +1645,7 @@ label.btn.btn-custom:has(input:focus-visible) {
   font-size: 0.75rem;
   line-height: 1;
   cursor: pointer;
-  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: var(--reduced-motion-transition, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
 }
 .timepicker-button + .timepicker-button {
   border-block-start: 1px solid #dee2e6;
@@ -2073,7 +2152,7 @@ label.btn.btn-custom:has(input:focus-visible) {
 }
 
 .dropdown-menu.show {
-  animation-duration: 0.3s;
+  animation-duration: var(--reduced-motion-duration, 0.3s);
   animation-fill-mode: both;
   animation-name: fadeIn;
 }
@@ -2262,19 +2341,13 @@ label.btn.btn-custom:has(input:focus-visible) {
 .dropdown[data-animation-duration] > .dropdown-menu,
 .dropdown[data-animation-duration] > .dropdown-toggle,
 .dropdown[data-animation-duration] > .dropdown-toggle::after {
-  transition-duration: var(--dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--dropdown-animation-duration) !important;
-  animation-delay: 0s !important;
+  transition-duration: var(--reduced-motion-duration, var(--dropdown-animation-duration)) !important;
+  transition-delay: var(--reduced-motion-duration, 0s) !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .dropdown[data-animation-duration] > .dropdown-menu,
-  .dropdown[data-animation-duration] > .dropdown-toggle,
-  .dropdown[data-animation-duration] > .dropdown-toggle::after {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
+
+.dropdown[data-animation-duration] > .dropdown-menu {
+  animation-duration: var(--reduced-motion-duration, var(--dropdown-animation-duration)) !important;
+  animation-delay: 0s !important;
 }
 
 .figure.figure-is-16x16 {
@@ -3040,27 +3113,13 @@ input[readonly=readonly][type=range]::-ms-thumb {
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.175);
   font-family: inherit;
   text-align: start;
-  animation-duration: 0.3s;
+  animation-duration: var(--reduced-motion-duration, 0.3s);
   animation-fill-mode: both;
   animation-name: fadeIn;
 }
 .form-control-color-picker-menu[data-animation-duration] {
-  transition-duration: var(--dropdown-animation-duration) !important;
-  transition-delay: 0s !important;
-  animation-duration: var(--dropdown-animation-duration) !important;
+  animation-duration: var(--reduced-motion-duration, var(--dropdown-animation-duration)) !important;
   animation-delay: 0s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .form-control-color-picker-menu[data-animation-duration] {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-    animation-duration: 0s !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .form-control-color-picker-menu {
-    animation: none;
-  }
 }
 @supports (position-anchor: --bootstrap-color-picker-anchor) and (anchor-scope: --bootstrap-color-picker-anchor) {
   .form-control-color-picker-menu {
@@ -3291,17 +3350,12 @@ input[readonly=readonly][type=range]::-ms-thumb {
   box-shadow: 0 0.1rem 0.25rem rgba(0, 0, 0, 0.1);
   pointer-events: auto;
   cursor: pointer;
-  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: var(--reduced-motion-transition, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
   -webkit-appearance: none;
   appearance: none;
 }
 .range-slider > .range-slider-input::-webkit-slider-thumb:active {
   background-color: rgb(178.5, 215.4, 255);
-}
-@media (prefers-reduced-motion: reduce) {
-  .range-slider > .range-slider-input::-webkit-slider-thumb {
-    transition: none;
-  }
 }
 .range-slider > .range-slider-input:focus::-webkit-slider-thumb {
   box-shadow: 0 0 0 1px #fff, 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
@@ -3328,15 +3382,10 @@ input[readonly=readonly][type=range]::-ms-thumb {
   box-shadow: 0 0.1rem 0.25rem rgba(0, 0, 0, 0.1);
   pointer-events: auto;
   cursor: pointer;
-  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: var(--reduced-motion-transition, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out);
 }
 .range-slider > .range-slider-input::-moz-range-thumb:active {
   background-color: rgb(178.5, 215.4, 255);
-}
-@media (prefers-reduced-motion: reduce) {
-  .range-slider > .range-slider-input::-moz-range-thumb {
-    transition: none;
-  }
 }
 .range-slider > .range-slider-input:focus::-moz-range-thumb {
   box-shadow: 0 0 0 1px #fff, 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
@@ -3611,25 +3660,25 @@ li.list-group-item-action {
   display: block;
 }
 .modal.show .modal-dialog:not(.modal-dialog-centered) {
-  animation: modal-slidein var(--modal-animation-duration, 300ms) ease-out;
+  animation: modal-slidein var(--reduced-motion-duration, var(--modal-animation-duration, 300ms)) ease-out;
 }
 .modal.show .modal-dialog.modal-dialog-centered {
-  animation: modal-slidein, modal-slidein-centered var(--modal-animation-duration, 300ms) ease-out;
+  animation: modal-slidein, modal-slidein-centered var(--reduced-motion-duration, var(--modal-animation-duration, 300ms)) ease-out;
 }
 .modal:not(.show) {
   display: none;
-  animation: modal-slideaway var(--modal-animation-duration, 300ms) linear;
+  animation: modal-slideaway var(--reduced-motion-duration, var(--modal-animation-duration, 300ms)) linear;
 }
 .modal:not(.show) .modal-dialog:not(.modal-dialog-centered) {
-  animation: modal-slideaway var(--modal-animation-duration, 300ms) ease-out;
+  animation: modal-slideaway var(--reduced-motion-duration, var(--modal-animation-duration, 300ms)) ease-out;
 }
 .modal:not(.show) .modal-dialog.modal-dialog-centered {
-  animation: modal-slideaway, modal-slideaway-centered var(--modal-animation-duration, 300ms) ease-out;
+  animation: modal-slideaway, modal-slideaway-centered var(--reduced-motion-duration, var(--modal-animation-duration, 300ms)) ease-out;
 }
 
 .modal-backdrop.fade {
   transition-property: opacity;
-  transition-duration: var(--modal-animation-duration, 300ms);
+  transition-duration: var(--reduced-motion-duration, var(--modal-animation-duration, 300ms));
   transition-timing-function: linear;
 }
 
@@ -3708,7 +3757,7 @@ li.list-group-item-action {
     background-color: white;
     background-clip: padding-box;
     outline: 0;
-    transition: transform 0.3s ease-in-out;
+    transition: var(--reduced-motion-transition, transform 0.3s ease-in-out);
   }
   .offcanvas-sm.offcanvas-start {
     top: 0;
@@ -3779,7 +3828,7 @@ li.list-group-item-action {
     background-color: white;
     background-clip: padding-box;
     outline: 0;
-    transition: transform 0.3s ease-in-out;
+    transition: var(--reduced-motion-transition, transform 0.3s ease-in-out);
   }
   .offcanvas-md.offcanvas-start {
     top: 0;
@@ -3850,7 +3899,7 @@ li.list-group-item-action {
     background-color: white;
     background-clip: padding-box;
     outline: 0;
-    transition: transform 0.3s ease-in-out;
+    transition: var(--reduced-motion-transition, transform 0.3s ease-in-out);
   }
   .offcanvas-lg.offcanvas-start {
     top: 0;
@@ -3921,7 +3970,7 @@ li.list-group-item-action {
     background-color: white;
     background-clip: padding-box;
     outline: 0;
-    transition: transform 0.3s ease-in-out;
+    transition: var(--reduced-motion-transition, transform 0.3s ease-in-out);
   }
   .offcanvas-xl.offcanvas-start {
     top: 0;
@@ -3991,7 +4040,7 @@ li.list-group-item-action {
   background-color: white;
   background-clip: padding-box;
   outline: 0;
-  transition: transform 0.3s ease-in-out;
+  transition: var(--reduced-motion-transition, transform 0.3s ease-in-out);
 }
 .offcanvas-xxl.offcanvas-start {
   top: 0;
@@ -4060,7 +4109,7 @@ li.list-group-item-action {
   background-color: white;
   background-clip: padding-box;
   outline: 0;
-  transition: transform 0.3s ease-in-out;
+  transition: var(--reduced-motion-transition, transform 0.3s ease-in-out);
 }
 .offcanvas.offcanvas-start {
   top: 0;
@@ -4241,7 +4290,7 @@ li.list-group-item-action {
   min-height: 1.2em;
 }
 .placeholder-glow .placeholder {
-  animation: placeholder-glow 2s ease-in-out infinite;
+  animation: placeholder-glow var(--reduced-motion-duration, 2s) ease-in-out var(--reduced-motion-iterations, infinite);
 }
 
 @keyframes placeholder-glow {
@@ -4252,7 +4301,7 @@ li.list-group-item-action {
 .placeholder-wave {
   mask-image: linear-gradient(130deg, #000 55%, rgba(0, 0, 0, 0.8) 75%, #000 95%);
   mask-size: 200% 100%;
-  animation: placeholder-wave 2s linear infinite;
+  animation: placeholder-wave var(--reduced-motion-duration, 2s) linear var(--reduced-motion-iterations, infinite);
 }
 
 @keyframes placeholder-wave {
@@ -4415,19 +4464,21 @@ li.list-group-item-action {
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
+  left: var(--reduced-motion-progress-start, 0);
+  width: var(--reduced-motion-progress-width, auto);
   bottom: 0;
   background-color: inherit;
-  animation: animation-indeterminate 2s ease infinite;
+  animation: animation-indeterminate var(--reduced-motion-duration, 2s) ease var(--reduced-motion-iterations, infinite);
 }
 .progress-indeterminate .progress-bar:after, .progress-linear .progress-bar:after {
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
+  left: var(--reduced-motion-progress-start, 0);
+  width: var(--reduced-motion-progress-width, auto);
   bottom: 0;
   background-color: inherit;
-  animation: animation-indeterminate-short 2s ease 0.5s infinite;
+  animation: animation-indeterminate-short var(--reduced-motion-duration, 2s) ease var(--reduced-motion-duration, 0.5s) var(--reduced-motion-iterations, infinite);
 }
 
 @keyframes animation-indeterminate {
@@ -5425,8 +5476,8 @@ td:focus {
   visibility: var(--tooltip-state-visibility);
   pointer-events: none;
   transition-property: opacity, scale, translate, filter, visibility, display;
-  transition-duration: var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), 0ms, 0ms;
-  transition-delay: var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-visibility-delay), var(--tooltip-state-visibility-delay);
+  transition-duration: var(--reduced-motion-duration, var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), var(--tooltip-fade-duration, 0ms), 0ms, 0ms);
+  transition-delay: var(--reduced-motion-duration, var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-opacity-delay), var(--tooltip-state-visibility-delay), var(--tooltip-state-visibility-delay));
   transition-timing-function: linear, linear, linear, linear, linear, linear;
   transition-behavior: allow-discrete;
 }
@@ -5681,11 +5732,6 @@ td:focus {
     border-width: 0.4rem 0 0.4rem 0.4rem;
     border-right-color: transparent;
     border-left-color: var(--tooltip-bg, #000);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tooltip {
-    transition-duration: 0ms;
   }
 }
 .snackbar {

@@ -81,7 +81,7 @@
         line-height: var(--mui-progress-size);
         white-space: nowrap;
         overflow: hidden;
-        transition: width var(--mui-duration-normal) linear;
+        transition: motion-transition(width var(--mui-duration-normal) linear);
     }
 
     &-bar-has-value-indicator {
@@ -196,7 +196,7 @@
 .mui-progress {
     &-animated .mui-progress-bar,
     &-bar-animated {
-        animation: mui-progress-stripes 1s linear infinite;
+        animation: motion-animation(mui-progress-stripes 1s linear infinite);
     }
 }
 
@@ -205,16 +205,7 @@
     &-bar-indeterminate {
         width: 40%;
         max-width: 40%;
-        animation: mui-progress-indeterminate 1.5s ease-in-out infinite;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .mui-progress-animated .mui-progress-bar,
-    .mui-progress-bar-animated,
-    .mui-progress-indeterminate .mui-progress-bar,
-    .mui-progress-bar-indeterminate {
-        animation: none;
+        animation: motion-animation(mui-progress-indeterminate 1.5s ease-in-out infinite);
     }
 }
 
@@ -265,14 +256,14 @@
         width: 0;
         height: 100%;
         background-color: var(--mui-primary);
-        transition: width var(--mui-duration-normal) var(--mui-curve-decelerate-mid);
+        transition: motion-transition(width var(--mui-duration-normal) var(--mui-curve-decelerate-mid));
         will-change: width, transform;
     }
 
     &-progress-indicator-indeterminate {
         width: 30%;
         transition: none;
-        animation: mui-page-progress-indeterminate 1.5s var(--mui-curve-easy-ease) infinite;
+        animation: motion-animation(mui-page-progress-indeterminate 1.5s var(--mui-curve-easy-ease) infinite);
     }
 
     &-progress-indicator-primary {
@@ -318,16 +309,6 @@
 
     &-progress-indicator-link {
         background-color: var(--mui-primary);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .mui-page-progress-indicator {
-        transition: none;
-    }
-
-    .mui-page-progress-indicator-indeterminate {
-        animation: none;
     }
 }
 

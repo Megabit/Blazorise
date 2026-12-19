@@ -1,15 +1,14 @@
 ﻿.b-toast {
     &.b-toast-fade {
         &.flex {
-            animation: toast-slidein var(--toast-animation-duration, 300ms) linear;
+            animation: motion-animation(toast-slidein var(--toast-animation-duration, 300ms) linear);
         }
 
         &:not(.flex) {
-            animation: toast-slideaway var(--toast-animation-duration, 300ms) linear;
+            animation: motion-animation(toast-slideaway var(--toast-animation-duration, 300ms) linear);
         }
     }
 }
-
 
 @keyframes toast-slidein {
     0% {

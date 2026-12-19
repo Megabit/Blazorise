@@ -8,7 +8,7 @@
         visibility: hidden;
         opacity: 0;
         transform: translate(-50%, calc(-100% - var(--ant-margin-xs)));
-        transition: opacity var(--ant-motion-duration-fast) var(--ant-motion-ease-out), visibility var(--ant-motion-duration-fast) var(--ant-motion-ease-out);
+        transition: motion-transition(opacity var(--ant-motion-duration-fast) var(--ant-motion-ease-out), visibility var(--ant-motion-duration-fast) var(--ant-motion-ease-out));
         white-space: nowrap;
         pointer-events: none;
         z-index: 10;

@@ -77,14 +77,14 @@
         clip-path: inset(calc(100% - 2px) 0px 0px);
         transform: scaleX(0);
         transition-property: transform;
-        transition-duration: var(--durationUltraFast);
+        transition-duration: motion-duration(var(--durationUltraFast));
         transition-timing-function: var(--curveAccelerateMid);
     }
 
     &:focus-within::after {
         transform: scaleX(1);
         transition-property: transform;
-        transition-duration: var(--durationNormal);
+        transition-duration: motion-duration(var(--durationNormal));
         transition-timing-function: var(--curveDecelerateMid);
     }
 }
@@ -398,7 +398,6 @@
             border-top-width: var(--strokeWidthThin);
         }
     }
-
 
     .fui-Textarea__input {
         /*resize: none;*/

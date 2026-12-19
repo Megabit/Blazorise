@@ -23,7 +23,7 @@ $mui-figure-dimensions: 16, 24, 32, 48, 64, 96, 128, 256, 512 !default;
         object-position: center;
         line-height: 1;
         border-radius: 0;
-        transition: transform var(--mui-duration-slow), border-radius var(--mui-duration-slow);
+        transition: motion-transition(transform var(--mui-duration-slow), border-radius var(--mui-duration-slow));
     }
 
     &-image-rounded {

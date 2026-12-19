@@ -140,7 +140,7 @@ $carousel-overlay-z: 40 !default;
                 border: 1px solid $carousel-indicator-color;
                 background: $carousel-indicator-border;
                 outline: none;
-                transition: $speed-slow $easing;
+                transition: motion-transition($speed-slow $easing);
 
                 &.is-boxes {
                     height: 10px;
@@ -185,7 +185,7 @@ $carousel-overlay-z: 40 !default;
             width: 100%;
 
             &:not(.is-dragging) {
-                transition: all $speed-slower ease-out 0s;
+                transition: motion-transition(all $speed-slower ease-out 0s);
             }
 
             &.has-grayscale {
@@ -220,7 +220,7 @@ $carousel-overlay-z: 40 !default;
     }
 
     &-arrow {
-        transition: $speed-slow $easing;
+        transition: motion-transition($speed-slow $easing);
 
         &.is-hovered {
             opacity: 0;
@@ -260,6 +260,6 @@ $carousel-overlay-z: 40 !default;
 
 .carousel[data-animation-duration] {
     > .carousel-items > .carousel-item {
-        @include component-animation-duration(var(--bulma-carousel-animation-duration));
+        @include component-transition-duration(var(--bulma-carousel-animation-duration));
     }
 }
