@@ -14,14 +14,16 @@ public class TailwindClassProvider : ClassProvider
 {
     #region TextInput
 
-    public override string TextInput( bool plaintext ) => TextInput( plaintext, "b-input" );
+    public override string TextInput( bool plaintext ) => TextInput( plaintext, "tw-input" );
+
+    public override string TextInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
 
     // Keep the default width below explicit sizing utilities in the cascade.
     private static string TextInput( bool plaintext, string classNames, string display = "block" ) => plaintext
         ? $"{classNames} text-gray-900 border-none rounded-lg focus:ring-primary-500 focus:border-primary-500 {display} [:where(&)]:w-full dark:bg-gray-800 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 disabled:cursor-not-allowed disabled:opacity-75"
         : $"{classNames} bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-primary-500 focus:border-primary-500 {display} [:where(&)]:w-full dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 disabled:cursor-not-allowed disabled:opacity-75";
 
-    public override string TextInputSize( Size size ) => TextInputSize( size, "b-input" );
+    public override string TextInputSize( Size size ) => TextInputSize( size, "tw-input" );
 
     private static string TextInputSize( Size size, string classNames )
     {
@@ -37,7 +39,7 @@ public class TailwindClassProvider : ClassProvider
     }
 
     public override string TextInputColor( Color color ) => color.IsNotNullOrDefault()
-        ? "[&:not(:disabled,.border-none,.b-is-valid,.b-is-warning,.b-is-invalid)]:border-[color:var(--tw-input-color)] [&:not(:disabled,.border-none,.b-is-valid,.b-is-warning,.b-is-invalid):focus]:ring-[color:var(--tw-input-color)]"
+        ? "[&:not(:disabled,.border-none,.tw-is-valid,.tw-is-warning,.tw-is-invalid)]:border-[color:var(--tw-input-color)] [&:not(:disabled,.border-none,.tw-is-valid,.tw-is-warning,.tw-is-invalid):focus]:ring-[color:var(--tw-input-color)]"
         : null;
 
     public override string TextInputValidation( ValidationStatus validationStatus ) => ToValidationStatus( validationStatus );
@@ -47,8 +49,10 @@ public class TailwindClassProvider : ClassProvider
     #region MemoInput
 
     public override string MemoInput( bool plaintext ) => plaintext
-        ? "block w-full text-gray-900 border-none focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-        : "block w-full text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500";
+        ? "tw-input block w-full text-gray-900 border-none focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+        : "tw-input block w-full text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500";
+
+    public override string MemoInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
 
     public override string MemoInputSize( Size size )
     {
@@ -73,6 +77,8 @@ public class TailwindClassProvider : ClassProvider
 
     public override string Select() => TextInput( false );
 
+    public override string SelectAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+
     public override string SelectMultiple( bool multiple ) => null;
 
     public override string SelectSize( Size size ) => TextInputSize( size );
@@ -84,6 +90,8 @@ public class TailwindClassProvider : ClassProvider
     #region NumericInput
 
     public override string NumericInput( bool plaintext ) => TextInput( plaintext );
+
+    public override string NumericInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
 
     public override string NumericInputSize( Size size ) => TextInputSize( size );
 
@@ -97,6 +105,8 @@ public class TailwindClassProvider : ClassProvider
 
     public override string DateInput( bool plaintext ) => TextInput( plaintext );
 
+    public override string DateInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+
     public override string DateInputSize( Size size ) => TextInputSize( size );
 
     public override string DateInputColor( Color color ) => TextInputColor( color );
@@ -109,6 +119,8 @@ public class TailwindClassProvider : ClassProvider
 
     public override string TimeInput( bool plaintext ) => TextInput( plaintext );
 
+    public override string TimeInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+
     public override string TimeInputSize( Size size ) => TextInputSize( size );
 
     public override string TimeInputColor( Color color ) => TextInputColor( color );
@@ -120,6 +132,8 @@ public class TailwindClassProvider : ClassProvider
     #region ColorInput
 
     public override string ColorInput() => TextInput( false );
+
+    public override string ColorInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
 
     public override string ColorInputSize( Size size )
     {
@@ -139,6 +153,8 @@ public class TailwindClassProvider : ClassProvider
     #region DatePicker
 
     public override string DatePicker( bool plaintext ) => TextInput( plaintext );
+
+    public override string DatePickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
 
     public override string DatePickerSize( Size size ) => TextInputSize( size );
 
@@ -200,6 +216,8 @@ public class TailwindClassProvider : ClassProvider
 
     public override string TimePicker( bool plaintext ) => TextInput( plaintext );
 
+    public override string TimePickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+
     public override string TimePickerSize( Size size ) => TextInputSize( size );
 
     public override string TimePickerColor( Color color ) => TextInputColor( color );
@@ -229,7 +247,9 @@ public class TailwindClassProvider : ClassProvider
 
     #region ColorPicker
 
-    public override string ColorPicker() => TextInput( false, "b-input items-center gap-2 text-left", "inline-flex" );
+    public override string ColorPicker() => TextInput( false, "tw-input items-center gap-2 text-left", "inline-flex" );
+
+    public override string ColorPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
 
     public override string ColorPickerPreview()
         => "absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-secondary-400";
@@ -313,6 +333,8 @@ public class TailwindClassProvider : ClassProvider
 
     public override string NumericPicker( bool plaintext ) => TextInput( plaintext );
 
+    public override string NumericPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+
     public override string NumericPickerSize( Size size ) => TextInputSize( size );
 
     public override string NumericPickerColor( Color color ) => TextInputColor( color );
@@ -324,6 +346,8 @@ public class TailwindClassProvider : ClassProvider
     #region InputMask
 
     public override string InputMask( bool plaintext ) => TextInput( plaintext );
+
+    public override string InputMaskAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
 
     public override string InputMaskSize( Size size ) => TextInputSize( size );
 
@@ -425,6 +449,8 @@ public class TailwindClassProvider : ClassProvider
 
     public override string FileInput() => $"{TextInput( false, "tw-file-input" )} cursor-pointer";
 
+    public override string FileInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-file-input", appearance );
+
     public override string FileInputSize( Size size ) => TextInputSize( size, "tw-file-input" );
 
     public override string FileInputValidation( ValidationStatus validationStatus ) => validationStatus != ValidationStatus.None ? ToValidationStatus( validationStatus ) : null;
@@ -496,6 +522,8 @@ public class TailwindClassProvider : ClassProvider
     public override string ResizerTargetResizing( bool resizing ) => resizing ? "tw-resizer-target-resizing !transition-none" : null;
 
     #endregion
+
+    #region Slider helpers
 
     private static string BuildTailwindSliderInputClasses( bool rangeSlider )
     {
@@ -592,6 +620,8 @@ public class TailwindClassProvider : ClassProvider
         };
     }
 
+    #endregion
+
     #region Rating
 
     public override string Rating() => "flex items-center";
@@ -632,19 +662,19 @@ public class TailwindClassProvider : ClassProvider
 
     #region Validation
 
-    public override string ValidationSuccess() => "b-validation-success mt-2 text-sm text-success-600 dark:text-success-500";
+    public override string ValidationSuccess() => "tw-validation-success mt-2 text-sm text-success-600 dark:text-success-500";
 
     public override string ValidationSuccessTooltip() => "valid-tooltip";
 
-    public override string ValidationWarning() => "b-validation-warning mt-2 text-sm text-warning-600 dark:text-warning-500";
+    public override string ValidationWarning() => "tw-validation-warning mt-2 text-sm text-warning-600 dark:text-warning-500";
 
     public override string ValidationWarningTooltip() => "warning-tooltip";
 
-    public override string ValidationError() => "b-validation-error mt-2 text-sm text-danger-600 dark:text-danger-500";
+    public override string ValidationError() => "tw-validation-error mt-2 text-sm text-danger-600 dark:text-danger-500";
 
     public override string ValidationErrorTooltip() => "invalid-tooltip";
 
-    public override string ValidationNone() => "b-validation-none mt-2 text-sm text-gray-500 dark:text-gray-400";
+    public override string ValidationNone() => "tw-validation-none mt-2 text-sm text-gray-500 dark:text-gray-400";
 
     public override string ValidationSummary() => "text-danger";
 
@@ -771,7 +801,7 @@ public class TailwindClassProvider : ClassProvider
 
     #region Addons
 
-    public override string Addons() => "b-addons flex";
+    public override string Addons() => "tw-addons flex";
 
     public override string AddonsSize( Size size ) => null;
 
@@ -779,9 +809,9 @@ public class TailwindClassProvider : ClassProvider
 
     public override string AddonsValidation( ValidationStatus validationStatus ) => validationStatus switch
     {
-        ValidationStatus.Success => "b-is-valid",
-        ValidationStatus.Warning => "b-is-warning",
-        ValidationStatus.Error => "b-is-invalid",
+        ValidationStatus.Success => "tw-is-valid",
+        ValidationStatus.Warning => "tw-is-warning",
+        ValidationStatus.Error => "tw-is-invalid",
         _ => null,
     };
 
@@ -789,9 +819,9 @@ public class TailwindClassProvider : ClassProvider
     {
         return addonType switch
         {
-            AddonType.Start => "b-addon-start inline-flex items-center text-gray-900 bg-gray-200 border border-r-0 border-gray-300 rounded-l-md dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600",
-            AddonType.End => "b-addon-end inline-flex items-center text-gray-900 bg-gray-200 border border-l-0 border-gray-300 rounded-r-md dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600",
-            _ => "b-addon-body contents",
+            AddonType.Start => "tw-addon-start inline-flex items-center text-gray-900 bg-gray-200 border border-r-0 border-gray-300 rounded-l-md dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600",
+            AddonType.End => "tw-addon-end inline-flex items-center text-gray-900 bg-gray-200 border border-l-0 border-gray-300 rounded-r-md dark:bg-gray-600 dark:text-gray-400 dark:border-gray-600",
+            _ => "tw-addon-body contents",
         };
     }
 
@@ -808,7 +838,7 @@ public class TailwindClassProvider : ClassProvider
         };
     }
 
-    public override string AddonLabel() => "b-addon-label block px-3 font-medium text-gray-900 dark:text-white";
+    public override string AddonLabel() => "tw-addon-label block px-3 font-medium text-gray-900 dark:text-white";
 
     #endregion
 
@@ -1104,6 +1134,10 @@ public class TailwindClassProvider : ClassProvider
         Direction.Start => "dropleft",
         _ => null,
     };
+
+    #endregion
+
+    #region ContextMenu
 
     public override string ContextMenu() => "tw-context-menu";
 
@@ -2220,6 +2254,10 @@ public class TailwindClassProvider : ClassProvider
 
     public override string ProgressBarWidth( int width ) => null;
 
+    #endregion
+
+    #region PageProgress
+
     public override string PageProgress() => "b-page-progress";
 
     public override string PageProgressActive( bool visible ) => visible ? "b-page-progress-active" : null;
@@ -2785,7 +2823,7 @@ public class TailwindClassProvider : ClassProvider
 
     #endregion
 
-    #region Layout
+    #region Spacing
 
     public override string Spacing( Spacing spacing, SpacingSize spacingSize, Side side, Breakpoint breakpoint )
     {
@@ -3282,7 +3320,6 @@ public class TailwindClassProvider : ClassProvider
 
     #region Class merging
 
-    /// <inheritdoc/>
     public override string MergeClasses( string classNames ) => TailwindClassMerger.Merge( classNames );
 
     #endregion
@@ -3444,9 +3481,9 @@ public class TailwindClassProvider : ClassProvider
     {
         return validationStatus switch
         {
-            Blazorise.ValidationStatus.Success => "b-is-valid bg-green-50 border border-green-500 text-green-900 dark:text-green-400 placeholder-green-700 dark:placeholder-green-500 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:border-green-500",
-            Blazorise.ValidationStatus.Warning => "b-is-warning bg-warning-50 border border-warning-500 text-warning-900 placeholder-warning-700 focus:ring-warning-500 dark:bg-gray-700 focus:border-warning-500 dark:text-warning-500 dark:placeholder-warning-500 dark:border-warning-500",
-            Blazorise.ValidationStatus.Error => "b-is-invalid bg-red-50 border border-red-500 text-red-900 placeholder-red-700 focus:ring-red-500 dark:bg-gray-700 focus:border-red-500 dark:text-red-500 dark:placeholder-red-500 dark:border-red-500",
+            Blazorise.ValidationStatus.Success => "tw-is-valid bg-green-50 border border-green-500 text-green-900 dark:text-green-400 placeholder-green-700 dark:placeholder-green-500 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:border-green-500",
+            Blazorise.ValidationStatus.Warning => "tw-is-warning bg-warning-50 border border-warning-500 text-warning-900 placeholder-warning-700 focus:ring-warning-500 dark:bg-gray-700 focus:border-warning-500 dark:text-warning-500 dark:placeholder-warning-500 dark:border-warning-500",
+            Blazorise.ValidationStatus.Error => "tw-is-invalid bg-red-50 border border-red-500 text-red-900 placeholder-red-700 focus:ring-red-500 dark:bg-gray-700 focus:border-red-500 dark:text-red-500 dark:placeholder-red-500 dark:border-red-500",
             _ => null,
         };
     }
@@ -3559,7 +3596,11 @@ public class TailwindClassProvider : ClassProvider
 
     #endregion
 
+    #region Properties
+
     public override bool UseCustomInputStyles { get; set; } = true;
 
     public override string Provider => "Tailwind";
+
+    #endregion
 }

@@ -1,0 +1,67 @@
+@mixin bulma-input-appearance($prefix, $target: "") {
+    &.#{$prefix}-filled#{$target} {
+        background-color: var(--bulma-scheme-main-ter, #{$scheme-main-ter});
+    }
+
+    &.#{$prefix}-transparent#{$target} {
+        background-color: transparent;
+    }
+
+    &.#{$prefix}-borderless:not(:focus-within, .is-success, .is-warning, .is-danger)#{$target} {
+        border-color: transparent !important;
+        box-shadow: none;
+    }
+
+    &.#{$prefix}-underlined#{$target} {
+        border-block-start-color: transparent !important;
+        border-inline-color: transparent !important;
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+
+        &:not(:focus) {
+            box-shadow: none;
+        }
+    }
+
+    @each $shape, $radius in $bulma-input-shapes {
+        &.#{$prefix}-#{$shape}#{$target} {
+            border-radius: $radius;
+        }
+    }
+}
+
+.input {
+    @include bulma-input-appearance(input);
+}
+
+.textarea {
+    @include bulma-input-appearance(textarea);
+}
+
+.select {
+    @include bulma-input-appearance(select, " > select");
+}
+
+.textarea.textarea-pill,
+.select.select-pill > select:is([multiple], [size]:not([size="1"])) {
+    border-radius: calc(#{$control-height} * .5);
+}
+
+.file-input {
+    @include bulma-input-appearance(file-input, " ~ .file-cta");
+    @include bulma-input-appearance(file-input, " ~ .file-name");
+
+    @each $shape, $radius in $bulma-input-shapes {
+        &.file-input-#{$shape} {
+            ~ .file-cta {
+                border-start-end-radius: 0;
+                border-end-end-radius: 0;
+            }
+
+            ~ .file-name {
+                border-start-start-radius: 0;
+                border-end-start-radius: 0;
+            }
+        }
+    }
+}

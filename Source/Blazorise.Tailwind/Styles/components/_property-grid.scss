@@ -128,13 +128,13 @@
     }
 
     &-item[data-property-grid-editor="color"] {
-        .b-addon-body:first-child > select {
+        .tw-addon-body:first-child > select {
             flex: 1 1 0;
             width: auto;
             min-width: 0;
         }
 
-        .b-addon-body:nth-child(2) > .relative {
+        .tw-addon-body:nth-child(2) > .relative {
             box-sizing: border-box;
             flex: 0 0 calc(var(--spacing) * 8.5);
             width: calc(var(--spacing) * 8.5);
@@ -160,7 +160,7 @@
             }
         }
 
-        .b-addon-end {
+        .tw-addon-end {
             flex: 0 0 calc(var(--spacing) * 8.5);
             width: calc(var(--spacing) * 8.5);
 

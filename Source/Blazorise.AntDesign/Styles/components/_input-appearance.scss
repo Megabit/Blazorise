@@ -1,0 +1,77 @@
+// Ant's filled variant hides the outline. Surface and border are independent here.
+.ant-input-outlined.ant-input-filled,
+.ant-input-number-outlined.ant-input-number-filled,
+.ant-picker-outlined.ant-picker-filled,
+.ant-select-outlined.ant-select-filled {
+    &:where(:not(:hover, :focus-within, .ant-select-focused, .ant-input-number-focused, .ant-picker-focused, [class*="-status-"])) {
+        border-color: var(--ant-color-border);
+    }
+}
+
+.ant-select.ant-select-outlined.ant-select-filled:not(.ant-select-disabled):hover {
+    --ant-select-border-color: var(--ant-select-hover-border-color);
+}
+
+// Keep the control dimensions and focus border when Ant removes the side strokes.
+.ant-input,
+.ant-input-number,
+.ant-picker {
+    &-underlined,
+    &-borderless {
+        border-width: var(--ant-line-width);
+        border-style: var(--ant-line-type);
+    }
+}
+
+.ant-input-filled,
+.ant-input-number-filled,
+.ant-picker-filled,
+.ant-select-filled,
+.ant-color-input-filled,
+.ant-upload-input-filled + .ant-btn {
+    background-color: var(--ant-color-fill-tertiary) !important;
+}
+
+.ant-input-transparent,
+.ant-input-number-transparent,
+.ant-picker-transparent,
+.ant-select-transparent,
+.ant-color-input-transparent,
+.ant-upload-input-transparent + .ant-btn {
+    background-color: transparent !important;
+}
+
+.ant-input-underlined,
+.ant-input-number-underlined,
+.ant-picker-underlined,
+.ant-select-underlined,
+.ant-color-input-underlined,
+.ant-upload-input-underlined + .ant-btn {
+    --ant-input-underline-radius: 0;
+    border-block-start-color: transparent !important;
+    border-inline-color: transparent !important;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+}
+
+:is(.ant-input-borderless, .ant-input-number-borderless, .ant-picker-borderless, .ant-select-borderless, .ant-color-input-borderless):not(:focus-within, .ant-select-focused, .ant-picker-focused, .ant-input-number-focused, [class*="-status-"]),
+.ant-upload-input-borderless:not(:focus, [class*="-status-"]) + .ant-btn {
+    border-color: transparent !important;
+}
+
+@each $shape, $radius in $ant-input-shapes {
+    .ant-input.ant-input-#{$shape},
+    .ant-input-number.ant-input-number-#{$shape},
+    .ant-picker.ant-picker-#{$shape},
+    .ant-select.ant-select-#{$shape},
+    .ant-color-input.ant-color-input-#{$shape},
+    .ant-upload-input-#{$shape} + .ant-btn {
+        --ant-input-appearance-radius: #{$radius};
+        border-radius: var(--ant-input-appearance-radius);
+    }
+}
+
+textarea.ant-input.ant-input-pill,
+.ant-select.ant-select-multiple.ant-select-pill {
+    --ant-input-appearance-radius: calc(var(--ant-control-height) * .5);
+}

@@ -153,6 +153,11 @@ public partial class NumericPicker<TValue> : BaseBufferedTextInput<TValue, Numer
     {
         base.CaptureParameters( parameters );
 
+        if ( parameters.IsParameterChanged( Appearance ) || parameters.IsParameterChanged( Plaintext ) )
+        {
+            DirtyClasses();
+        }
+
         parameters.TryGetParameter( Decimals, out paramDecimals );
         parameters.TryGetParameter( DecimalSeparator, out paramDecimalSeparator );
         parameters.TryGetParameter( AlternativeDecimalSeparator, out paramAlternativeDecimalSeparator );
@@ -303,6 +308,11 @@ public partial class NumericPicker<TValue> : BaseBufferedTextInput<TValue, Numer
         builder.Append( ClassProvider.NumericPickerSize( ThemeSize ) );
         builder.Append( ClassProvider.NumericPickerColor( Color ) );
         builder.Append( ClassProvider.NumericPickerValidation( ValidationStatus ) );
+
+        if ( !Plaintext )
+        {
+            builder.Append( ClassProvider.NumericPickerAppearance( EffectiveAppearance ) );
+        }
 
         base.BuildClasses( builder );
     }
@@ -596,6 +606,16 @@ public partial class NumericPicker<TValue> : BaseBufferedTextInput<TValue, Numer
     /// Specifies the <see cref="IJSNumericPickerModule"/> instance.
     /// </summary>
     [Inject] public IJSNumericPickerModule JSModule { get; set; }
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// Specifies the interval between valid values.

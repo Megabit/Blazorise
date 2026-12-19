@@ -1,6 +1,8 @@
-.b-input,
+.tw-input,
 .tw-file-input {
-    height: calc(var(--spacing) * 10);
+    &:where(:not(textarea)) {
+        height: calc(var(--spacing) * 10);
+    }
 
     @each $name, $properties in $button-sizes {
         &-#{$name} {
@@ -9,7 +11,7 @@
     }
 }
 
-.b-input[multiple] {
+.tw-input[multiple] {
     height: auto;
 }
 

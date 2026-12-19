@@ -92,6 +92,11 @@ public partial class FileInput : BaseInputComponent<IFileEntry[], FileInputClass
     /// <inheritdoc/>
     public override async Task SetParametersAsync( ParameterView parameters )
     {
+        if ( parameters.IsParameterChanged( Appearance ) )
+        {
+            DirtyClasses();
+        }
+
         await base.SetParametersAsync( parameters );
 
         if ( ParentValidation is not null )
@@ -123,6 +128,7 @@ public partial class FileInput : BaseInputComponent<IFileEntry[], FileInputClass
     {
         builder.Append( ClassProvider.FileInput() );
         builder.Append( ClassProvider.FileInputValidation( ValidationStatus ) );
+        builder.Append( ClassProvider.FileInputAppearance( EffectiveAppearance ) );
 
         base.BuildClasses( builder );
     }
@@ -468,6 +474,16 @@ public partial class FileInput : BaseInputComponent<IFileEntry[], FileInputClass
         => Files is { Length: > 0 }
             ? string.Join( ", ", SelectedFileNames )
             : Placeholder ?? Localizer["No file selected"];
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// Enables the multiple file selection.

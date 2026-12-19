@@ -121,6 +121,11 @@ $mui-text-weights: (light: 300, normal: 400, semibold: 600, bold: 700) !default;
 $mui-border-color: var(--mui-outline-variant) !default;
 $mui-border-radius: 0.5rem !default;
 $mui-border-pill-radius: 50rem !default;
+$mui-input-shapes: (
+    square: 0,
+    rounded: $mui-border-radius * 2,
+    pill: $mui-border-pill-radius
+) !default;
 $mui-border-widths: (0: 0, 1: 1px, 2: 2px, 3: 3px, 4: 4px, 5: 5px) !default;
 $mui-border-sides: (
     top: (physical: top, logical: top),

@@ -284,3 +284,9 @@ $z-index-values: (
 $button-ghost-colors: map-merge($theme-colors, (
     custom: var(--bs-btn-bg),
 )) !default;
+
+$form-input-shapes: (
+    square: 0,
+    rounded: $border-radius-lg,
+    pill: $rounded-pill
+) !default;

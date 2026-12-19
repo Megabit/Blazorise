@@ -1,3 +1,9 @@
+$tw-input-shapes: (
+    square: 0,
+    rounded: var(--radius-2xl, 1rem),
+    pill: 9999px
+) !default;
+
 $figure-dimensions: 16 24 32 48 64 96 128 256 512 !default;
 
 $button-sizes: (

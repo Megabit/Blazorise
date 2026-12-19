@@ -77,6 +77,11 @@ public partial class ColorPicker : BaseInputComponent<string, ColorPickerClasses
     /// <inheritdoc/>
     public override async Task SetParametersAsync( ParameterView parameters )
     {
+        if ( parameters.IsParameterChanged( Appearance ) )
+        {
+            DirtyClasses();
+        }
+
         var valueChanged = !Rendered || parameters.IsParameterChanged( Value );
         var nextValue = parameters.TryGetValue<string>( nameof( Value ), out var paramValue ) ? paramValue : Value;
         var nextPalette = parameters.TryGetValue<string[]>( nameof( Palette ), out var paramPalette ) ? paramPalette : Palette;
@@ -196,6 +201,7 @@ public partial class ColorPicker : BaseInputComponent<string, ColorPickerClasses
     {
         builder.Append( ClassProvider.ColorPicker() );
         builder.Append( ClassProvider.ColorPickerSize( ThemeSize ) );
+        builder.Append( ClassProvider.ColorPickerAppearance( EffectiveAppearance ) );
 
         base.BuildClasses( builder );
     }
@@ -1052,6 +1058,16 @@ public partial class ColorPicker : BaseInputComponent<string, ColorPickerClasses
     /// Specifies the document observer used for outside interaction.
     /// </summary>
     [Inject] protected IDocumentObserver DocumentObserver { get; set; }
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// Enables the opening animation supplied by the CSS provider. Set to false to open immediately.

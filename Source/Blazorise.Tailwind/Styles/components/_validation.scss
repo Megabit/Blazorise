@@ -1,73 +1,73 @@
-.b-validation-success,
-.b-validation-warning,
-.b-validation-error {
+.tw-validation-success,
+.tw-validation-warning,
+.tw-validation-error {
     display: none;
 }
 
-.b-validation-none {
+.tw-validation-none {
     display: block;
 }
 
-.b-is-valid + .b-validation-none,
-.b-is-warning + .b-validation-none,
-.b-is-invalid + .b-validation-none,
-:is(div, label):has(.b-is-valid) + .b-validation-none,
-:is(div, label):has(.b-is-warning) + .b-validation-none,
-:is(div, label):has(.b-is-invalid) + .b-validation-none {
+.tw-is-valid + .tw-validation-none,
+.tw-is-warning + .tw-validation-none,
+.tw-is-invalid + .tw-validation-none,
+:is(div, label):has(.tw-is-valid) + .tw-validation-none,
+:is(div, label):has(.tw-is-warning) + .tw-validation-none,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-none {
     display: none;
 }
 
-.b-is-valid + .b-validation-success,
-.b-is-valid + .b-validation-none + .b-validation-success,
-:is(div, label):has(.b-is-valid) + .b-validation-success,
-:is(div, label):has(.b-is-valid) + .b-validation-none + .b-validation-success {
+.tw-is-valid + .tw-validation-success,
+.tw-is-valid + .tw-validation-none + .tw-validation-success,
+:is(div, label):has(.tw-is-valid) + .tw-validation-success,
+:is(div, label):has(.tw-is-valid) + .tw-validation-none + .tw-validation-success {
     display: block;
 }
 
-.b-is-warning + .b-validation-warning,
-.b-is-warning + .b-validation-none + .b-validation-warning,
-.b-is-warning + .b-validation-success + .b-validation-warning,
-.b-is-warning + .b-validation-none + .b-validation-success + .b-validation-warning,
-:is(div, label):has(.b-is-warning) + .b-validation-warning,
-:is(div, label):has(.b-is-warning) + .b-validation-none + .b-validation-warning,
-:is(div, label):has(.b-is-warning) + .b-validation-success + .b-validation-warning,
-:is(div, label):has(.b-is-warning) + .b-validation-none + .b-validation-success + .b-validation-warning {
+.tw-is-warning + .tw-validation-warning,
+.tw-is-warning + .tw-validation-none + .tw-validation-warning,
+.tw-is-warning + .tw-validation-success + .tw-validation-warning,
+.tw-is-warning + .tw-validation-none + .tw-validation-success + .tw-validation-warning,
+:is(div, label):has(.tw-is-warning) + .tw-validation-warning,
+:is(div, label):has(.tw-is-warning) + .tw-validation-none + .tw-validation-warning,
+:is(div, label):has(.tw-is-warning) + .tw-validation-success + .tw-validation-warning,
+:is(div, label):has(.tw-is-warning) + .tw-validation-none + .tw-validation-success + .tw-validation-warning {
     display: block;
 }
 
-.b-is-invalid + .b-validation-error,
-.b-is-invalid + .b-validation-none + .b-validation-error,
-.b-is-invalid + .b-validation-success + .b-validation-error,
-.b-is-invalid + .b-validation-none + .b-validation-success + .b-validation-error,
-.b-is-invalid + .b-validation-warning + .b-validation-error,
-.b-is-invalid + .b-validation-none + .b-validation-warning + .b-validation-error,
-.b-is-invalid + .b-validation-success + .b-validation-warning + .b-validation-error,
-.b-is-invalid + .b-validation-none + .b-validation-success + .b-validation-warning + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-none + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-success + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-none + .b-validation-success + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-warning + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-none + .b-validation-warning + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-success + .b-validation-warning + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-none + .b-validation-success + .b-validation-warning + .b-validation-error {
+.tw-is-invalid + .tw-validation-error,
+.tw-is-invalid + .tw-validation-none + .tw-validation-error,
+.tw-is-invalid + .tw-validation-success + .tw-validation-error,
+.tw-is-invalid + .tw-validation-none + .tw-validation-success + .tw-validation-error,
+.tw-is-invalid + .tw-validation-warning + .tw-validation-error,
+.tw-is-invalid + .tw-validation-none + .tw-validation-warning + .tw-validation-error,
+.tw-is-invalid + .tw-validation-success + .tw-validation-warning + .tw-validation-error,
+.tw-is-invalid + .tw-validation-none + .tw-validation-success + .tw-validation-warning + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-none + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-success + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-none + .tw-validation-success + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-warning + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-none + .tw-validation-warning + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-success + .tw-validation-warning + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-none + .tw-validation-success + .tw-validation-warning + .tw-validation-error {
     display: block;
 }
 
-.b-addons-validation-feedback {
+.tw-addons-validation-feedback {
     display: contents;
 
     > [data-validation-status] {
         display: contents;
 
-        > :is(.b-validation-success, .b-validation-warning, .b-validation-error),
-        &:not([data-validation-status='none']) > .b-validation-none {
+        > :is(.tw-validation-success, .tw-validation-warning, .tw-validation-error),
+        &:not([data-validation-status='none']) > .tw-validation-none {
             display: none;
         }
 
-        &[data-validation-status='success'] > .b-validation-success,
-        &[data-validation-status='warning'] > .b-validation-warning,
-        &[data-validation-status='error'] > .b-validation-error {
+        &[data-validation-status='success'] > .tw-validation-success,
+        &[data-validation-status='warning'] > .tw-validation-warning,
+        &[data-validation-status='error'] > .tw-validation-error {
             display: block;
         }
     }

@@ -1095,3 +1095,9 @@ $fui-button-ghost-variants: (
     link: (var(--colorBrandForegroundLink), var(--colorBrandForegroundLinkHover), var(--colorBrandForegroundLinkPressed), var(--colorBrandBackground2Hover), var(--colorBrandBackground2Pressed), var(--colorBrandForegroundLinkSelected), var(--colorBrandBackground2)),
     custom: (var(--colorBrandBackground), var(--colorBrandBackground), var(--colorBrandBackground), color-mix(in srgb, var(--colorBrandBackground) 10%, var(--colorSubtleBackgroundHover)), color-mix(in srgb, var(--colorBrandBackground) 20%, var(--colorSubtleBackgroundPressed)), var(--colorBrandBackground), color-mix(in srgb, var(--colorBrandBackground) 15%, var(--colorSubtleBackgroundSelected))),
 ) !default;
+
+$fui-input-shapes: (
+    square: var(--borderRadiusNone),
+    rounded: var(--borderRadiusXLarge),
+    pill: var(--borderRadiusPill)
+) !default;

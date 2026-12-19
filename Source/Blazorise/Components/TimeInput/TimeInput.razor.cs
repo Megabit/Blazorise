@@ -32,6 +32,17 @@ public partial class TimeInput<TValue> : BaseTextInput<TValue, TimeInputClasses,
     #region Methods
 
     /// <inheritdoc/>
+    protected override void CaptureParameters( ParameterView parameters )
+    {
+        base.CaptureParameters( parameters );
+
+        if ( parameters.IsParameterChanged( Appearance ) || parameters.IsParameterChanged( Plaintext ) )
+        {
+            DirtyClasses();
+        }
+    }
+
+    /// <inheritdoc/>
     protected override Task OnAfterSetParametersAsync( ParameterView parameters )
     {
         if ( paramValue.Defined && paramValue.Changed )
@@ -49,6 +60,11 @@ public partial class TimeInput<TValue> : BaseTextInput<TValue, TimeInputClasses,
         builder.Append( ClassProvider.TimeInputSize( ThemeSize ) );
         builder.Append( ClassProvider.TimeInputColor( Color ) );
         builder.Append( ClassProvider.TimeInputValidation( ValidationStatus ) );
+
+        if ( !Plaintext )
+        {
+            builder.Append( ClassProvider.TimeInputAppearance( EffectiveAppearance ) );
+        }
 
         base.BuildClasses( builder );
     }
@@ -206,6 +222,16 @@ public partial class TimeInput<TValue> : BaseTextInput<TValue, TimeInputClasses,
     /// Gets the native editing value without replacing incomplete input with the formatted time.
     /// </summary>
     protected string NativeInputValue => nativeInputValue ?? CurrentValueAsString ?? string.Empty;
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// The earliest time to accept.

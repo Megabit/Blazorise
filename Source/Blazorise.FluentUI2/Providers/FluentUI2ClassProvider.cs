@@ -13,6 +13,8 @@ public class FluentUI2ClassProvider : ClassProvider
 
     public override string TextInput( bool plaintext ) => plaintext ? "fui-Input__input-plaintext" : "fui-Input__input";
 
+    public override string TextInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Input__input", appearance );
+
     public override string TextInputSize( Size size ) => size != Size.Default ? $"fui-Input__input-{ToSize( size )}" : null;
 
     public override string TextInputColor( Color color ) => color?.IsCssValue == true ? "fui-Input-colored" : color.IsNotNullOrDefault() ? $"fui-Input-color-{ToColor( color )}" : null;
@@ -24,6 +26,8 @@ public class FluentUI2ClassProvider : ClassProvider
     #region MemoInput
 
     public override string MemoInput( bool plaintext ) => plaintext ? "fui-Textarea__input-plaintext" : "fui-Textarea__input";
+
+    public override string MemoInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Textarea__input", appearance );
 
     public override string MemoInputSize( Size size ) => size != Size.Default ? $"fui-Textarea__input-{ToSize( size )}" : null;
 
@@ -37,6 +41,8 @@ public class FluentUI2ClassProvider : ClassProvider
 
     public override string Select() => "fui-Select__select";
 
+    public override string SelectAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Select__select", appearance );
+
     public override string SelectMultiple( bool multiple ) => null;
 
     public override string SelectSize( Size size ) => size != Size.Default ? $"{Select()}-{ToSize( size )}" : null;
@@ -48,6 +54,8 @@ public class FluentUI2ClassProvider : ClassProvider
     #region NumericInput
 
     public override string NumericInput( bool plaintext ) => plaintext ? "fui-NumericInput fui-Input__input-plaintext" : "fui-NumericInput fui-Input__input";
+
+    public override string NumericInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Input__input", appearance );
 
     public override string NumericInputSize( Size size ) => size != Size.Default ? $"fui-Input__input-{ToSize( size )}" : null;
 
@@ -61,6 +69,8 @@ public class FluentUI2ClassProvider : ClassProvider
 
     public override string DateInput( bool plaintext ) => plaintext ? "fui-DateInput fui-Input__input-plaintext" : "fui-DateInput fui-Input__input";
 
+    public override string DateInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Input__input", appearance );
+
     public override string DateInputSize( Size size ) => size != Size.Default ? $"fui-Input__input-{ToSize( size )}" : null;
 
     public override string DateInputColor( Color color ) => TextInputColor( color );
@@ -72,6 +82,8 @@ public class FluentUI2ClassProvider : ClassProvider
     #region TimeInput
 
     public override string TimeInput( bool plaintext ) => plaintext ? "fui-TimeInput fui-Input__input-plaintext" : "fui-TimeInput fui-Input__input";
+
+    public override string TimeInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Input__input", appearance );
 
     public override string TimeInputSize( Size size ) => size != Size.Default ? $"fui-Input__input-{ToSize( size )}" : null;
 
@@ -85,6 +97,8 @@ public class FluentUI2ClassProvider : ClassProvider
 
     public override string ColorInput() => "fui-ColorInput fui-Input__input";
 
+    public override string ColorInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Input__input", appearance );
+
     public override string ColorInputSize( Size size ) => size != Size.Default ? $"fui-Input__input-{ToSize( size )}" : null;
 
     #endregion
@@ -92,6 +106,8 @@ public class FluentUI2ClassProvider : ClassProvider
     #region DatePicker
 
     public override string DatePicker( bool plaintext ) => plaintext ? "fui-DatePicker fui-Input__input-plaintext" : "fui-DatePicker fui-Input__input";
+
+    public override string DatePickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Input__input", appearance );
 
     public override string DatePickerSize( Size size ) => size != Size.Default ? $"fui-Input__input-{ToSize( size )}" : null;
 
@@ -153,6 +169,8 @@ public class FluentUI2ClassProvider : ClassProvider
 
     public override string TimePicker( bool plaintext ) => plaintext ? "fui-TimePicker fui-Input__input-plaintext" : "fui-TimePicker fui-Input__input";
 
+    public override string TimePickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Input__input", appearance );
+
     public override string TimePickerSize( Size size ) => size != Size.Default ? $"fui-Input__input-{ToSize( size )}" : null;
 
     public override string TimePickerColor( Color color ) => TextInputColor( color );
@@ -184,6 +202,8 @@ public class FluentUI2ClassProvider : ClassProvider
 
     public override string ColorPicker() => "fui-ColorPicker fui-Input__input fui-Input__input--colorPicker";
 
+    public override string ColorPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Input__input", appearance );
+
     public override string ColorPickerPreview() => "fui-ColorPicker__preview";
 
     public override string ColorPickerSwatch() => "fui-Input__colorPreview";
@@ -206,6 +226,8 @@ public class FluentUI2ClassProvider : ClassProvider
 
     public override string NumericPicker( bool plaintext ) => plaintext ? "fui-NumericPicker fui-SpinButton__input-plaintext" : "fui-NumericInput fui-SpinButton__input";
 
+    public override string NumericPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-SpinButton__input", appearance );
+
     public override string NumericPickerSize( Size size ) => size != Size.Default ? $"fui-SpinButton__input-{ToSize( size )}" : null;
 
     public override string NumericPickerColor( Color color ) => TextInputColor( color );
@@ -217,6 +239,8 @@ public class FluentUI2ClassProvider : ClassProvider
     #region InputMask
 
     public override string InputMask( bool plaintext ) => plaintext ? "fui-InputMask fui-Input__input-plaintext" : "fui-InputMask fui-Input__input";
+
+    public override string InputMaskAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Input__input", appearance );
 
     public override string InputMaskSize( Size size ) => size != Size.Default ? $"fui-Input__input-{ToSize( size )}" : null;
 
@@ -295,6 +319,8 @@ public class FluentUI2ClassProvider : ClassProvider
     #region FileInput
 
     public override string FileInput() => "fui-Input__input";
+
+    public override string FileInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "fui-Input__input", appearance );
 
     public override string FileInputSize( Size size ) => size != Size.Default ? $"{FileInput()}-{ToSize( size )}" : null;
 
@@ -678,6 +704,10 @@ public class FluentUI2ClassProvider : ClassProvider
         Direction.Start => "fui-Menu-start",
         _ => "fui-Menu-down",
     };
+
+    #endregion
+
+    #region ContextMenu
 
     public override string ContextMenu() => "fui-ContextMenu";
 
@@ -1514,6 +1544,10 @@ public class FluentUI2ClassProvider : ClassProvider
 
     public override string ProgressBarWidth( int width ) => null;
 
+    #endregion
+
+    #region PageProgress
+
     public override string PageProgress() => "fui-PageProgress";
 
     public override string PageProgressActive( bool visible ) => visible ? "fui-PageProgress--active" : null;
@@ -1860,6 +1894,10 @@ public class FluentUI2ClassProvider : ClassProvider
     public override string LayoutLoading() => "fui-Layout--loading";
 
     public override string LayoutRoot( bool root ) => root ? "fui-Layout--root" : null;
+
+    #endregion
+
+    #region Spacing
 
     public override string Spacing( Spacing spacing, SpacingSize spacingSize, Side side, Breakpoint breakpoint )
     {
@@ -2450,7 +2488,11 @@ public class FluentUI2ClassProvider : ClassProvider
 
     #endregion
 
+    #region Properties
+
     public override bool UseCustomInputStyles { get; set; } = false;
 
     public override string Provider => "FluentUI2";
+
+    #endregion
 }

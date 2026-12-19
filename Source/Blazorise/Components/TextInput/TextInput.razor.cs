@@ -17,6 +17,17 @@ public partial class TextInput : BaseBufferedTextInput<string, TextInputClasses,
     #region Methods
 
     /// <inheritdoc/>
+    protected override void CaptureParameters( ParameterView parameters )
+    {
+        base.CaptureParameters( parameters );
+
+        if ( parameters.IsParameterChanged( Appearance ) || parameters.IsParameterChanged( Plaintext ) )
+        {
+            DirtyClasses();
+        }
+    }
+
+    /// <inheritdoc/>
     protected async override Task OnFirstAfterRenderAsync()
     {
         await JSModule.Initialize( ElementRef, ElementId, MaskType.ToMaskTypeString(), EditMask );
@@ -42,6 +53,11 @@ public partial class TextInput : BaseBufferedTextInput<string, TextInputClasses,
         builder.Append( ClassProvider.TextInputColor( Color ) );
         builder.Append( ClassProvider.TextInputSize( ThemeSize ) );
         builder.Append( ClassProvider.TextInputValidation( ValidationStatus ) );
+
+        if ( !Plaintext )
+        {
+            builder.Append( ClassProvider.TextInputAppearance( EffectiveAppearance ) );
+        }
 
         base.BuildClasses( builder );
     }
@@ -98,6 +114,16 @@ public partial class TextInput : BaseBufferedTextInput<string, TextInputClasses,
     /// Specifies the <see cref="IJSTextInputModule"/> instance.
     /// </summary>
     [Inject] public IJSTextInputModule JSModule { get; set; }
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// Specifies the role of the input text.

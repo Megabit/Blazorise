@@ -137,15 +137,7 @@
 }
 
 .field.has-addons {
-    gap: 0;
-
     > .control {
-        align-self: stretch;
-
-        > .control {
-            height: 100%;
-        }
-
         > .button,
         > .control > .button {
             height: 100%;

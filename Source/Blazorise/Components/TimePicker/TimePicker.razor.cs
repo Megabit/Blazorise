@@ -153,6 +153,11 @@ public partial class TimePicker<TValue> : BaseTextInput<TValue, TimePickerClasse
     {
         base.CaptureParameters( parameters );
 
+        if ( parameters.IsParameterChanged( Appearance ) || parameters.IsParameterChanged( Plaintext ) )
+        {
+            DirtyClasses();
+        }
+
         parameters.TryGetParameter( Min, out paramMin );
         parameters.TryGetParameter( Max, out paramMax );
         parameters.TryGetParameter( DisplayFormat, out paramDisplayFormat );
@@ -257,6 +262,11 @@ public partial class TimePicker<TValue> : BaseTextInput<TValue, TimePickerClasse
         builder.Append( ClassProvider.TimePickerSize( ThemeSize ) );
         builder.Append( ClassProvider.TimePickerColor( Color ) );
         builder.Append( ClassProvider.TimePickerValidation( ValidationStatus ) );
+
+        if ( !Plaintext )
+        {
+            builder.Append( ClassProvider.TimePickerAppearance( EffectiveAppearance ) );
+        }
 
         base.BuildClasses( builder );
     }
@@ -1108,6 +1118,16 @@ public partial class TimePicker<TValue> : BaseTextInput<TValue, TimePickerClasse
     /// Gets or sets the document observer used to detect pointer interactions outside of the picker.
     /// </summary>
     [Inject] protected IDocumentObserver DocumentObserver { get; set; }
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// The earliest time to accept.

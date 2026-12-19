@@ -209,6 +209,36 @@ label.radio.button {
     }
 }
 
+.field.has-addons {
+    gap: 0;
+
+    > .control {
+        align-self: stretch;
+
+        > .control {
+            height: 100%;
+        }
+
+        :is(.input, .textarea, .select > select) {
+            background-clip: padding-box;
+        }
+
+        &:not(:first-child) {
+            :is(.control > .input, .control > .textarea, .datepicker > .input, .timepicker > .input, .color-picker-container > .input, .select > select, .file-cta) {
+                border-start-start-radius: 0;
+                border-end-start-radius: 0;
+            }
+        }
+
+        &:not(:last-child) {
+            :is(.control > .input, .control > .textarea, .datepicker > .input, .timepicker > .input, .color-picker-container > .input, .select > select, .file-name) {
+                border-start-end-radius: 0;
+                border-end-end-radius: 0;
+            }
+        }
+    }
+}
+
 .has-addons.is-extra-small,
 .input.is-extra-small,
 .select.is-extra-small,

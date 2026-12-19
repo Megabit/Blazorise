@@ -7541,7 +7541,6 @@ textarea.ant-input[data-autosize=true].ant-input-xl {
 .ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-group-addon:not(:first-child) {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
-  border-inline-start: 0;
 }
 .ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-group-addon:not(:first-child) > .control > .ant-btn,
 .ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-group-addon:not(:first-child) > .dropdown .ant-btn,
@@ -7599,7 +7598,11 @@ textarea.ant-input[data-autosize=true].ant-input-xl {
   text-align: start;
 }
 .ant-addons > .ant-input-wrapper.ant-input-group > .ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input,
+.ant-addons > .ant-input-wrapper.ant-input-group > .ant-color-input,
+.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker-container,
+.ant-addons > .ant-input-wrapper.ant-input-group > .ant-time-picker-container,
+.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-color-picker-container,
+.ant-addons > .ant-input-wrapper.ant-input-group > .ant-upload-wrapper,
 .ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root,
 .ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker,
 .ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number {
@@ -7618,6 +7621,7 @@ textarea.ant-input[data-autosize=true].ant-input-xl {
   min-width: 0;
 }
 .ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root .ant-select-selector {
+  border-radius: inherit;
   box-sizing: border-box;
   flex: 1 1 auto;
   min-width: 0;
@@ -7625,126 +7629,31 @@ textarea.ant-input[data-autosize=true].ant-input-xl {
 .ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root .ant-select-selection-wrap {
   min-width: 0;
 }
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-color-picker.ant-color-picker-trigger,
+.ant-addons > .ant-input-wrapper.ant-input-group > :not(:first-child) {
+  --ant-addons-start-radius: 0;
+  margin-inline-start: calc(-1 * var(--ant-line-width));
+}
+.ant-addons > .ant-input-wrapper.ant-input-group > :not(:last-child) {
+  --ant-addons-end-radius: 0;
+}
+.ant-addons > .ant-input-wrapper.ant-input-group > :is(.ant-input, .ant-picker, .ant-input-number, .ant-color-input),
 .ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root > .ant-select,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root > .ant-select .ant-select-selector {
-  border-radius: var(--ant-addons-border-radius);
+.ant-addons > .ant-input-wrapper.ant-input-group > :is(.ant-picker-container, .ant-time-picker-container) > .ant-picker,
+.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-color-picker-container > .ant-input-color-picker,
+.ant-addons > .ant-input-wrapper.ant-input-group > .ant-upload-wrapper .ant-upload-input + .ant-btn {
+  --ant-addons-control-radius: var(--ant-input-appearance-radius, var(--ant-addons-border-radius));
+  --ant-addons-bottom-radius: var(--ant-input-appearance-radius, var(--ant-input-underline-radius, var(--ant-addons-border-radius)));
+  background-clip: padding-box;
+  border-start-start-radius: var(--ant-addons-start-radius, var(--ant-addons-control-radius));
+  border-end-start-radius: var(--ant-addons-start-radius, var(--ant-addons-bottom-radius));
+  border-start-end-radius: var(--ant-addons-end-radius, var(--ant-addons-control-radius));
+  border-end-end-radius: var(--ant-addons-end-radius, var(--ant-addons-bottom-radius));
 }
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-group-addon + .ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-group-addon + textarea.ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-group-addon + .ant-picker,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-group-addon + .ant-input-number,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-group-addon + .ant-input-color-picker.ant-color-picker-trigger {
-  border-inline-start: 0;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-group-addon + .ant-select-root .ant-select-selector {
-  border-inline-start: 0;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input + .ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input + textarea.ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input + .ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input + textarea.ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input + .ant-picker,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input + .ant-input-number,
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input + .ant-picker,
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input + .ant-input-number,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker + .ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker + textarea.ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker + .ant-picker,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker + .ant-input-number,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number + .ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number + textarea.ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number + .ant-picker,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number + .ant-input-number,
-.ant-addons > .ant-input-wrapper.ant-input-group > :is(.ant-input, textarea.ant-input, .ant-picker, .ant-input-number, .ant-select-root, .ant-input-color-picker.ant-color-picker-trigger) + .ant-input-color-picker.ant-color-picker-trigger,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-color-picker.ant-color-picker-trigger + :is(.ant-input, textarea.ant-input, .ant-picker, .ant-input-number, .ant-input-color-picker.ant-color-picker-trigger) {
-  border-inline-start: 0;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input + .ant-select-root .ant-select-selector,
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input + .ant-select-root .ant-select-selector,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker + .ant-select-root .ant-select-selector,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number + .ant-select-root .ant-select-selector,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root + .ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root + textarea.ant-input,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root + .ant-picker,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root + .ant-input-number,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root + .ant-select-root .ant-select-selector,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-color-picker.ant-color-picker-trigger + .ant-select-root .ant-select-selector {
-  border-inline-start: 0;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input + .ant-input-group-addon,
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input + .ant-input-group-addon,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root + .ant-input-group-addon,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker + .ant-input-group-addon,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number + .ant-input-group-addon,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-color-picker.ant-color-picker-trigger + .ant-input-group-addon {
-  border-inline-start: 0;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input:not(:first-child):focus,
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input:not(:first-child):focus,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker:not(:first-child).ant-picker-focused,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker:not(:first-child):focus-within,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number:not(:first-child).ant-input-number-focused,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number:not(:first-child):focus-within,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-color-picker.ant-color-picker-trigger:not(:first-child):focus-within {
+.ant-addons > .ant-input-wrapper.ant-input-group > :is(.ant-input, .ant-picker, .ant-input-number, .ant-color-input, .ant-upload-wrapper):focus-within,
+.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker-focused,
+.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number-focused,
+.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root > .ant-select.ant-select-focused {
   z-index: 2;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root:not(:first-child) > .ant-select.ant-select-focused {
-  z-index: 2;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input:not(:first-child):focus,
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input:not(:first-child):focus {
-  box-shadow: inset var(--ant-line-width) 0 0 0 var(--ant-input-active-border-color), var(--ant-input-active-shadow);
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker:not(:first-child).ant-picker-focused,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker:not(:first-child):focus-within {
-  box-shadow: inset var(--ant-line-width) 0 0 0 var(--ant-picker-active-border-color), var(--ant-picker-active-shadow);
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number:not(:first-child).ant-input-number-focused,
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number:not(:first-child):focus-within {
-  box-shadow: inset var(--ant-line-width) 0 0 0 var(--ant-input-number-active-border-color), var(--ant-input-number-active-shadow);
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root:not(:first-child) > .ant-select.ant-select-focused .ant-select-selector {
-  border-color: var(--ant-select-active-border-color);
-  box-shadow: inset var(--ant-line-width) 0 0 0 var(--ant-select-active-border-color);
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root:not(:first-child) > .ant-select {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root:not(:last-child) > .ant-select {
-  margin-inline-end: -1px;
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input:not(:first-child),
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input:not(:first-child),
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker:not(:first-child),
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number:not(:first-child),
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-color-picker.ant-color-picker-trigger:not(:first-child) {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input:not(:last-child),
-.ant-addons > .ant-input-wrapper.ant-input-group > textarea.ant-input:not(:last-child),
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-picker:not(:last-child),
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-number:not(:last-child),
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-input-color-picker.ant-color-picker-trigger:not(:last-child) {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root:not(:first-child) > .ant-select .ant-select-selector {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-.ant-addons > .ant-input-wrapper.ant-input-group > .ant-select-root:not(:last-child) > .ant-select .ant-select-selector {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-  border-inline-end-color: var(--ant-color-border);
 }
 .ant-addons.ant-input-group-wrapper-status-error > .ant-input-wrapper.ant-input-group > .ant-input-group-addon {
   color: var(--ant-color-error-text);
@@ -12222,6 +12131,97 @@ code {
 }
 .ant-wave.ant-wave-quick.ant-wave-motion-appear {
   transition: box-shadow var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out), opacity var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out);
+}
+
+.ant-input-outlined.ant-input-filled:where(:not(:hover, :focus-within, .ant-select-focused, .ant-input-number-focused, .ant-picker-focused, [class*=-status-])),
+.ant-input-number-outlined.ant-input-number-filled:where(:not(:hover, :focus-within, .ant-select-focused, .ant-input-number-focused, .ant-picker-focused, [class*=-status-])),
+.ant-picker-outlined.ant-picker-filled:where(:not(:hover, :focus-within, .ant-select-focused, .ant-input-number-focused, .ant-picker-focused, [class*=-status-])),
+.ant-select-outlined.ant-select-filled:where(:not(:hover, :focus-within, .ant-select-focused, .ant-input-number-focused, .ant-picker-focused, [class*=-status-])) {
+  border-color: var(--ant-color-border);
+}
+
+.ant-select.ant-select-outlined.ant-select-filled:not(.ant-select-disabled):hover {
+  --ant-select-border-color: var(--ant-select-hover-border-color);
+}
+
+.ant-input-underlined, .ant-input-borderless,
+.ant-input-number-underlined,
+.ant-input-number-borderless,
+.ant-picker-underlined,
+.ant-picker-borderless {
+  border-width: var(--ant-line-width);
+  border-style: var(--ant-line-type);
+}
+
+.ant-input-filled,
+.ant-input-number-filled,
+.ant-picker-filled,
+.ant-select-filled,
+.ant-color-input-filled,
+.ant-upload-input-filled + .ant-btn {
+  background-color: var(--ant-color-fill-tertiary) !important;
+}
+
+.ant-input-transparent,
+.ant-input-number-transparent,
+.ant-picker-transparent,
+.ant-select-transparent,
+.ant-color-input-transparent,
+.ant-upload-input-transparent + .ant-btn {
+  background-color: transparent !important;
+}
+
+.ant-input-underlined,
+.ant-input-number-underlined,
+.ant-picker-underlined,
+.ant-select-underlined,
+.ant-color-input-underlined,
+.ant-upload-input-underlined + .ant-btn {
+  --ant-input-underline-radius: 0;
+  border-block-start-color: transparent !important;
+  border-inline-color: transparent !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+:is(.ant-input-borderless, .ant-input-number-borderless, .ant-picker-borderless, .ant-select-borderless, .ant-color-input-borderless):not(:focus-within, .ant-select-focused, .ant-picker-focused, .ant-input-number-focused, [class*=-status-]),
+.ant-upload-input-borderless:not(:focus, [class*=-status-]) + .ant-btn {
+  border-color: transparent !important;
+}
+
+.ant-input.ant-input-square,
+.ant-input-number.ant-input-number-square,
+.ant-picker.ant-picker-square,
+.ant-select.ant-select-square,
+.ant-color-input.ant-color-input-square,
+.ant-upload-input-square + .ant-btn {
+  --ant-input-appearance-radius: 0;
+  border-radius: var(--ant-input-appearance-radius);
+}
+
+.ant-input.ant-input-rounded,
+.ant-input-number.ant-input-number-rounded,
+.ant-picker.ant-picker-rounded,
+.ant-select.ant-select-rounded,
+.ant-color-input.ant-color-input-rounded,
+.ant-upload-input-rounded + .ant-btn {
+  --ant-input-appearance-radius: var(--ant-border-radius-lg);
+  border-radius: var(--ant-input-appearance-radius);
+}
+
+.ant-input.ant-input-pill,
+.ant-input-number.ant-input-number-pill,
+.ant-picker.ant-picker-pill,
+.ant-select.ant-select-pill,
+.ant-color-input.ant-color-input-pill,
+.ant-upload-input-pill + .ant-btn {
+  --ant-input-appearance-radius: var(--ant-control-height-lg);
+  border-radius: var(--ant-input-appearance-radius);
+}
+
+textarea.ant-input.ant-input-pill,
+.ant-select.ant-select-multiple.ant-select-pill {
+  --ant-input-appearance-radius: calc(var(--ant-control-height) * .5);
 }
 
 .snackbar-stack {

@@ -1,83 +1,78 @@
-.b-addons {
-    > .b-addon-body:not(:last-child) {
+.tw-addons {
+    > .tw-addon-body {
         > input,
-        > div.tw-datepicker > input,
-        > div.tw-file-control > input,
-        > div.tw-numeric > input,
-        > div.tw-numeric > .tw-numeric-buttons,
-        > div.tw-timepicker > input {
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-        }
-
-        > select {
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-        }
-    }
-
-    > .b-addon-body:not(:first-child):not(.b-dropdown-menu) {
-        > input,
-        > div.tw-datepicker > input,
-        > div.tw-file-control > input,
-        > div.tw-numeric > input,
-        > div.tw-timepicker > input,
-        > div.tw-color-picker-container > button {
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-        }
-
-        > select {
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-        }
-    }
-
-    > .b-addon-start {
-        button {
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-            height: 100%;
-        }
-    }
-
-    > .b-addon-end {
-        button {
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-            height: 100%;
-        }
-    }
-
-    > .b-addon-body {
-        > input,
-        > div.tw-datepicker,
-        > div.tw-file-control,
-        > div.tw-numeric,
-        > div.tw-timepicker,
-        > div.tw-color-picker-container {
+        > textarea,
+        > select,
+        > .tw-datepicker,
+        > .tw-file-control,
+        > .tw-numeric,
+        > .tw-timepicker,
+        > .tw-color-picker-container {
             position: relative;
             flex: 1 1 auto;
             width: 1%;
             min-width: 0;
         }
-    }
 
-    > .b-addon-body:not(:first-child):not(.b-dropdown-menu) + .b-addon-body:not(:first-child):not(.b-dropdown-menu) {
-        > input,
-        > div.tw-datepicker > input,
-        > div.tw-file-control > input,
-        > div.tw-numeric > input,
-        > div.tw-timepicker > input,
-        > div.tw-color-picker-container > button {
-            border-left: 0;
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
+        > :is(input, textarea, select),
+        > :is(.tw-datepicker, .tw-file-control, .tw-numeric, .tw-timepicker) > input,
+        > .tw-color-picker-container > button {
+            background-clip: padding-box;
+        }
+
+        &:not(:first-child) {
+            > :is(input, textarea, select),
+            > :is(.tw-datepicker, .tw-file-control, .tw-numeric, .tw-timepicker) > input,
+            > .tw-color-picker-container > button {
+                border-start-start-radius: 0;
+                border-end-start-radius: 0;
+            }
+        }
+
+        &:not(:last-child) {
+            > :is(input, textarea, select),
+            > :is(.tw-datepicker, .tw-file-control, .tw-numeric, .tw-timepicker) > input,
+            > .tw-numeric > .tw-numeric-buttons,
+            > .tw-color-picker-container > button {
+                border-start-end-radius: 0;
+                border-end-end-radius: 0;
+            }
         }
     }
 
-    > .b-addon-body + .b-addon-end:not(:last-child) {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
+    // Addon bodies use display: contents. Overlap the actual controls by one border.
+    > :is(.tw-addon-start, .tw-addon-body) + .tw-addon-body {
+        > :is(input, textarea, select, .tw-datepicker, .tw-file-control, .tw-numeric, .tw-timepicker, .tw-color-picker-container) {
+            margin-inline-start: -1px;
+        }
+    }
+
+    > .tw-addon-start {
+        border-inline-end-width: 1px;
+
+        button {
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
+            height: 100%;
+        }
+    }
+
+    > .tw-addon-end {
+        border-inline-start-width: 1px;
+
+        button {
+            border-start-start-radius: 0;
+            border-end-start-radius: 0;
+            height: 100%;
+        }
+    }
+
+    > .tw-addon-body + .tw-addon-end {
+        margin-inline-start: -1px;
+
+        &:not(:last-child) {
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
+        }
     }
 }

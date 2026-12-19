@@ -74,6 +74,11 @@ public partial class NumericInput<TValue> : BaseBufferedTextInput<TValue, Numeri
     {
         base.CaptureParameters( parameters );
 
+        if ( parameters.IsParameterChanged( Appearance ) || parameters.IsParameterChanged( Plaintext ) )
+        {
+            DirtyClasses();
+        }
+
         parameters.TryGetParameter( Min, out paramMin );
         parameters.TryGetParameter( Max, out paramMax );
         parameters.TryGetParameter( Culture, out paramCulture );
@@ -97,6 +102,11 @@ public partial class NumericInput<TValue> : BaseBufferedTextInput<TValue, Numeri
         builder.Append( ClassProvider.NumericInputSize( ThemeSize ) );
         builder.Append( ClassProvider.NumericInputColor( Color ) );
         builder.Append( ClassProvider.NumericInputValidation( ValidationStatus ) );
+
+        if ( !Plaintext )
+        {
+            builder.Append( ClassProvider.NumericInputAppearance( EffectiveAppearance ) );
+        }
 
         base.BuildClasses( builder );
     }
@@ -342,6 +352,16 @@ public partial class NumericInput<TValue> : BaseBufferedTextInput<TValue, Numeri
     /// Gets the native editing value without replacing incomplete input with the formatted number.
     /// </summary>
     protected string NativeInputValue => nativeInputValue ?? CurrentValueAsString ?? string.Empty;
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// Specifies the interval between valid values.

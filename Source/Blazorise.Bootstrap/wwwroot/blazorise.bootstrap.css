@@ -2455,24 +2455,9 @@ textarea.form-control-xl[data-autosize=true] {
   border-radius: 0.4rem;
 }
 
-.input-group > .b-numeric:not(:last-child) > input,
-.input-group > .datepicker:not(:last-child) > input,
-.input-group > .timepicker:not(:last-child) > input,
-.input-group > .input-group-prepend > .custom-select {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.input-group > .b-numeric:not(:first-child) > input,
-.input-group > .datepicker:not(:first-child) > input,
-.input-group > .timepicker:not(:first-child) > input,
-.input-group > .input-group-append > .custom-select {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
 .input-group-xs > .form-control:not(textarea),
 .input-group-xs > .custom-select,
-.input-group-xs > .b-numeric > input {
+.input-group-xs > .form-control-numeric-picker > input {
   height: calc(1.5em + 0.3rem + 2px);
 }
 
@@ -2482,18 +2467,18 @@ textarea.form-control-xl[data-autosize=true] {
 .input-group-xs > .input-group-append > .input-group-text,
 .input-group-xs > .input-group-prepend > .btn,
 .input-group-xs > .input-group-append > .btn,
-.input-group-xs > .b-numeric > input {
+.input-group-xs > .form-control-numeric-picker > input {
   padding: 0.15rem 0.5rem;
   font-size: 0.75rem;
   line-height: 1.5;
   border-radius: 0.15rem;
 }
 
-.input-group-sm > .b-numeric > input {
+.input-group-sm > .form-control-numeric-picker > input {
   height: calc(1.5em + 0.5rem + 2px);
 }
 
-.input-group-sm > .b-numeric > input {
+.input-group-sm > .form-control-numeric-picker > input {
   padding: 0.25rem 0.5rem;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -2502,7 +2487,7 @@ textarea.form-control-xl[data-autosize=true] {
 
 .input-group-md > .form-control:not(textarea),
 .input-group-md > .custom-select,
-.input-group-md > .b-numeric > input {
+.input-group-md > .form-control-numeric-picker > input {
   height: calc(1.5em + 0.94rem + 2px);
 }
 
@@ -2512,18 +2497,18 @@ textarea.form-control-xl[data-autosize=true] {
 .input-group-md > .input-group-append > .input-group-text,
 .input-group-md > .input-group-prepend > .btn,
 .input-group-md > .input-group-append > .btn,
-.input-group-md > .b-numeric > input {
+.input-group-md > .form-control-numeric-picker > input {
   padding: 0.47rem 1rem;
   font-size: 1.125rem;
   line-height: 1.5;
   border-radius: 0.25rem;
 }
 
-.input-group-lg > .b-numeric > input {
+.input-group-lg > .form-control-numeric-picker > input {
   height: calc(1.5em + 1rem + 2px);
 }
 
-.input-group-lg > .b-numeric > input {
+.input-group-lg > .form-control-numeric-picker > input {
   padding: 0.5rem 1rem;
   font-size: 1.25rem;
   line-height: 1.5;
@@ -2532,7 +2517,7 @@ textarea.form-control-xl[data-autosize=true] {
 
 .input-group-xl > .form-control:not(textarea),
 .input-group-xl > .custom-select,
-.input-group-xl > .b-numeric > input {
+.input-group-xl > .form-control-numeric-picker > input {
   height: calc(1.5em + 1rem + 2px);
 }
 
@@ -2542,7 +2527,7 @@ textarea.form-control-xl[data-autosize=true] {
 .input-group-xl > .input-group-append > .input-group-text,
 .input-group-xl > .input-group-prepend > .btn,
 .input-group-xl > .input-group-append > .btn,
-.input-group-xl > .b-numeric > input {
+.input-group-xl > .form-control-numeric-picker > input {
   padding: 0.5rem 1rem;
   font-size: 1.5rem;
   line-height: 1.5;
@@ -2578,6 +2563,33 @@ textarea.form-control-xl[data-autosize=true] {
   border-bottom-left-radius: 0;
 }
 
+.input-group > :is(.form-control, .custom-select),
+.input-group > :is(.form-control-numeric-picker, .datepicker, .timepicker) > .form-control {
+  background-clip: padding-box;
+}
+.input-group > :is(.form-control, .custom-select):not(:first-child),
+.input-group > :is(.form-control-numeric-picker, .datepicker, .timepicker):not(:first-child) > input,
+.input-group > .custom-file:not(:first-child) > .custom-file-label,
+.input-group > .form-group:not(:first-child) > .form-control-file,
+.input-group > .input-group-append > .custom-select {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.input-group > :is(.form-control, .custom-select):not(:last-child),
+.input-group > :is(.form-control-numeric-picker, .datepicker, .timepicker):not(:last-child) > :is(input, .form-control-numeric-picker-buttons),
+.input-group > .custom-file:not(:last-child) > .custom-file-label,
+.input-group > .form-group:not(:last-child) > .form-control-file,
+.input-group > .input-group-prepend > .custom-select {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.input-group > .form-control-numeric-picker:focus-within {
+  z-index: 3;
+}
+.input-group > :is(.form-control-numeric-picker, .datepicker, .timepicker, .form-control-color-picker-container):not(:first-child),
+.input-group > :is(.form-control-numeric-picker, .datepicker, .timepicker, .form-control-color-picker-container) + :is(.form-control, .custom-select, .custom-file) {
+  margin-inline-start: -1px;
+}
 .input-group > div.datepicker,
 .input-group > div.timepicker {
   display: flex;
@@ -2714,18 +2726,18 @@ select[readonly] optgroup {
   display: none;
 }
 
-.b-numeric {
+.form-control-numeric-picker {
   position: relative;
   width: 100%;
 }
-.b-numeric:hover > .b-numeric-handler-wrap {
+.form-control-numeric-picker:hover > .form-control-numeric-picker-buttons {
   opacity: 1;
 }
-.b-numeric input:disabled + .b-numeric-handler-wrap, .b-numeric input:read-only + .b-numeric-handler-wrap {
+.form-control-numeric-picker input:disabled + .form-control-numeric-picker-buttons, .form-control-numeric-picker input:read-only + .form-control-numeric-picker-buttons {
   display: none;
 }
 
-.b-numeric-handler-wrap {
+.form-control-numeric-picker-buttons {
   position: absolute;
   top: 0;
   right: 0;
@@ -2736,17 +2748,17 @@ select[readonly] optgroup {
   opacity: 0;
 }
 
-.input-group .b-numeric {
+.input-group .form-control-numeric-picker {
   -ms-flex: 1 1 auto;
   flex: 1 1 auto;
   width: 1%;
 }
 
-.b-numeric-handler-wrap .b-numeric-handler.b-numeric-handler-down {
+.form-control-numeric-picker-buttons .form-control-numeric-picker-button.form-control-numeric-picker-button-down {
   border-top: 1px solid #d9d9d9;
 }
 
-.b-numeric-handler {
+.form-control-numeric-picker-button {
   position: relative;
   display: flex;
   width: 100%;
@@ -2758,58 +2770,58 @@ select[readonly] optgroup {
   align-items: center;
   justify-content: center;
 }
-.b-numeric-handler.btn {
+.form-control-numeric-picker-button.btn {
   padding: 0;
 }
 
-.form-control + .b-numeric-handler-wrap {
+.form-control + .form-control-numeric-picker-buttons {
   font-size: 1rem;
   border-top-right-radius: 0.25rem;
   border-bottom-right-radius: 0.25rem;
 }
 
-.form-control-xs + .b-numeric-handler-wrap {
+.form-control-xs + .form-control-numeric-picker-buttons {
   font-size: 0.75rem;
   border-top-right-radius: 0.15rem;
   border-bottom-right-radius: 0.15rem;
 }
-.form-control-xs + .b-numeric-handler-wrap > .b-numeric-handler.btn {
+.form-control-xs + .form-control-numeric-picker-buttons > .form-control-numeric-picker-button.btn {
   font-size: 0.75rem;
 }
 
-.form-control-sm + .b-numeric-handler-wrap {
+.form-control-sm + .form-control-numeric-picker-buttons {
   font-size: 0.875rem;
   border-top-right-radius: 0.2rem;
   border-bottom-right-radius: 0.2rem;
 }
-.form-control-sm + .b-numeric-handler-wrap > .b-numeric-handler.btn {
+.form-control-sm + .form-control-numeric-picker-buttons > .form-control-numeric-picker-button.btn {
   font-size: 0.875rem;
 }
 
-.form-control-md + .b-numeric-handler-wrap {
+.form-control-md + .form-control-numeric-picker-buttons {
   font-size: 1.125rem;
   border-top-right-radius: 0.25rem;
   border-bottom-right-radius: 0.25rem;
 }
-.form-control-md + .b-numeric-handler-wrap > .b-numeric-handler.btn {
+.form-control-md + .form-control-numeric-picker-buttons > .form-control-numeric-picker-button.btn {
   font-size: 1.125rem;
 }
 
-.form-control-lg + .b-numeric-handler-wrap {
+.form-control-lg + .form-control-numeric-picker-buttons {
   font-size: 1.25rem;
   border-top-right-radius: 0.3rem;
   border-bottom-right-radius: 0.3rem;
 }
-.form-control-lg + .b-numeric-handler-wrap > .b-numeric-handler.btn {
+.form-control-lg + .form-control-numeric-picker-buttons > .form-control-numeric-picker-button.btn {
   font-size: 1.25rem;
 }
 
-.form-control-xl + .b-numeric-handler-wrap {
+.form-control-xl + .form-control-numeric-picker-buttons {
   font-size: 1.5rem;
   border-top-right-radius: 0.4rem;
   border-bottom-right-radius: 0.4rem;
 }
-.form-control-xl + .b-numeric-handler-wrap > .b-numeric-handler.btn {
+.form-control-xl + .form-control-numeric-picker-buttons > .form-control-numeric-picker-button.btn {
   font-size: 1.5rem;
 }
 
@@ -3220,13 +3232,16 @@ input[readonly=readonly][type=range]::-ms-thumb {
   flex: 1 1 auto;
   width: 1%;
 }
+.input-group > .form-control-color-picker-container > .form-control-color-picker {
+  background-clip: padding-box;
+}
 .input-group > .form-control-color-picker-container:not(:first-child) > .form-control-color-picker {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
 .input-group > .form-control-color-picker-container:not(:last-child) > .form-control-color-picker {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
 
 .form-control-range[aria-orientation=vertical] {
@@ -5688,6 +5703,115 @@ td:focus {
     transition-duration: 0ms;
   }
 }
+.form-control.form-control-filled,
+.custom-select.custom-select-filled,
+.form-control-file.form-control-file-filled,
+.custom-file-input-filled + .custom-file-label,
+.form-control-filled + .form-control-numeric-picker-buttons {
+  background-color: #f8f9fa;
+}
+
+.form-control.form-control-transparent,
+.custom-select.custom-select-transparent,
+.form-control-file.form-control-file-transparent,
+.custom-file-input-transparent + .custom-file-label,
+.form-control-transparent + .form-control-numeric-picker-buttons {
+  background-color: transparent;
+}
+
+.form-control-borderless:not(:focus, .is-valid, .is-warning, .is-invalid, .was-validated *),
+.custom-select-borderless:not(:focus, .is-valid, .is-warning, .is-invalid, .was-validated *),
+.form-control-file-borderless:not(:focus, .is-valid, .is-warning, .is-invalid, .was-validated *) {
+  border-color: transparent !important;
+}
+.form-control-underlined,
+.custom-select-underlined,
+.form-control-file-underlined {
+  border-block-start-color: transparent !important;
+  border-inline-color: transparent !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.custom-file-input-borderless:not(:focus, .is-valid, .is-warning, .is-invalid, .was-validated *) + .custom-file-label,
+.form-control-borderless:not(:focus, .is-valid, .is-warning, .is-invalid, .was-validated *) + .form-control-numeric-picker-buttons {
+  border-color: transparent;
+}
+
+.custom-file-input-underlined + .custom-file-label {
+  border-block-start-color: transparent;
+  border-inline-color: transparent;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.form-control-underlined + .form-control-numeric-picker-buttons {
+  border-block-start-color: transparent;
+  border-inline-end-color: transparent;
+  border-end-end-radius: 0;
+}
+
+.form-control-file-outlined,
+.form-control-file-underlined {
+  border: 1px solid #ced4da;
+}
+
+.form-control.form-control-square,
+.custom-select.custom-select-square,
+.form-control-file.form-control-file-square {
+  border-radius: 0;
+}
+
+.custom-file-input-square + .custom-file-label {
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.form-control-square + .form-control-numeric-picker-buttons {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  overflow: hidden;
+}
+
+.form-control.form-control-rounded,
+.custom-select.custom-select-rounded,
+.form-control-file.form-control-file-rounded {
+  border-radius: 0.3rem;
+}
+
+.custom-file-input-rounded + .custom-file-label {
+  border-radius: 0.3rem;
+  overflow: hidden;
+}
+
+.form-control-rounded + .form-control-numeric-picker-buttons {
+  border-start-end-radius: 0.3rem;
+  border-end-end-radius: 0.3rem;
+  overflow: hidden;
+}
+
+.form-control.form-control-pill,
+.custom-select.custom-select-pill,
+.form-control-file.form-control-file-pill {
+  border-radius: 50rem;
+}
+
+.custom-file-input-pill + .custom-file-label {
+  border-radius: 50rem;
+  overflow: hidden;
+}
+
+.form-control-pill + .form-control-numeric-picker-buttons {
+  border-start-end-radius: 50rem;
+  border-end-end-radius: 50rem;
+  overflow: hidden;
+}
+
+textarea.form-control.form-control-pill,
+select:is(.form-control-pill, .custom-select-pill):is([multiple], [size]:not(:where([size="1"]))) {
+  border-radius: calc(calc(1.5em + 0.75rem + 2px) * 0.5);
+}
+
 .snackbar {
   z-index: 1060 !important;
 }

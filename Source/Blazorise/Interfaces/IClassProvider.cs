@@ -10,6 +10,8 @@ public interface IClassProvider
 
     string TextInput( bool plaintext );
 
+    string TextInputAppearance( InputAppearanceOptions appearance );
+
     string TextInputSize( Size size );
 
     string TextInputColor( Color color );
@@ -22,9 +24,11 @@ public interface IClassProvider
 
     string MemoInput( bool plaintext );
 
+    string MemoInputAppearance( InputAppearanceOptions appearance );
+
     string MemoInputSize( Size size );
 
-    string MemoInputColor( Color color ) => null;
+    string MemoInputColor( Color color );
 
     string MemoInputValidation( ValidationStatus validationStatus );
 
@@ -33,6 +37,8 @@ public interface IClassProvider
     #region Select
 
     string Select();
+
+    string SelectAppearance( InputAppearanceOptions appearance );
 
     string SelectMultiple( bool multiple );
 
@@ -46,6 +52,8 @@ public interface IClassProvider
 
     string NumericInput( bool plaintext );
 
+    string NumericInputAppearance( InputAppearanceOptions appearance );
+
     string NumericInputSize( Size size );
 
     string NumericInputColor( Color color );
@@ -57,6 +65,8 @@ public interface IClassProvider
     #region DateInput
 
     string DateInput( bool plaintext );
+
+    string DateInputAppearance( InputAppearanceOptions appearance );
 
     string DateInputSize( Size size );
 
@@ -70,6 +80,8 @@ public interface IClassProvider
 
     string TimeInput( bool plaintext );
 
+    string TimeInputAppearance( InputAppearanceOptions appearance );
+
     string TimeInputSize( Size size );
 
     string TimeInputColor( Color color );
@@ -82,6 +94,8 @@ public interface IClassProvider
 
     string ColorInput();
 
+    string ColorInputAppearance( InputAppearanceOptions appearance );
+
     string ColorInputSize( Size size );
 
     #endregion
@@ -89,6 +103,8 @@ public interface IClassProvider
     #region DatePicker
 
     string DatePicker( bool plaintext );
+
+    string DatePickerAppearance( InputAppearanceOptions appearance );
 
     string DatePickerSize( Size size );
 
@@ -148,6 +164,8 @@ public interface IClassProvider
 
     string TimePicker( bool plaintext );
 
+    string TimePickerAppearance( InputAppearanceOptions appearance );
+
     string TimePickerSize( Size size );
 
     string TimePickerColor( Color color );
@@ -176,6 +194,8 @@ public interface IClassProvider
 
     string ColorPicker();
 
+    string ColorPickerAppearance( InputAppearanceOptions appearance );
+
     string ColorPickerPreview();
 
     string ColorPickerSwatch();
@@ -198,6 +218,8 @@ public interface IClassProvider
 
     string NumericPicker( bool plaintext );
 
+    string NumericPickerAppearance( InputAppearanceOptions appearance );
+
     string NumericPickerSize( Size size );
 
     string NumericPickerColor( Color color );
@@ -209,6 +231,8 @@ public interface IClassProvider
     #region InputMask
 
     string InputMask( bool plaintext );
+
+    string InputMaskAppearance( InputAppearanceOptions appearance );
 
     string InputMaskSize( Size size );
 
@@ -275,6 +299,8 @@ public interface IClassProvider
     #region FileInput
 
     string FileInput();
+
+    string FileInputAppearance( InputAppearanceOptions appearance );
 
     string FileInputSize( Size size );
 
@@ -602,6 +628,10 @@ public interface IClassProvider
 
     string DropdownDirection( Direction direction );
 
+    #endregion
+
+    #region ContextMenu
+
     string ContextMenu();
 
     string ContextMenuToggle();
@@ -682,7 +712,7 @@ public interface IClassProvider
 
     string PropertyGridItemSelected( bool selected );
 
-    string PropertyGridItemMultiline( bool multiline ) => null;
+    string PropertyGridItemMultiline( bool multiline );
 
     string PropertyGridItemLabel();
 
@@ -1288,6 +1318,10 @@ public interface IClassProvider
 
     string ProgressBarWidth( int width );
 
+    #endregion
+
+    #region PageProgress
+
     string PageProgress();
 
     string PageProgressActive( bool visible );
@@ -1574,7 +1608,7 @@ public interface IClassProvider
 
     #endregion
 
-    #region Layout
+    #region Spacing
 
     string Spacing( Spacing spacing, SpacingSize spacingSize, Side side, Breakpoint breakpoint );
 
@@ -1648,7 +1682,7 @@ public interface IClassProvider
 
     #region ZIndex
 
-    string ZIndex( ZIndex zIndex ) => null;
+    string ZIndex( ZIndex zIndex );
 
     #endregion
 
@@ -1842,6 +1876,8 @@ public interface IClassProvider
 
     #endregion
 
+    #region Properties
+
     /// <summary>
     /// Enables a custom css for select/check/radio/file inputs.
     /// </summary>
@@ -1851,5 +1887,7 @@ public interface IClassProvider
     /// Gets the provider implementation name.
     /// </summary>
     string Provider { get; }
+
+    #endregion
 }
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member

@@ -13,6 +13,8 @@ public class BulmaClassProvider : ClassProvider
 
     public override string TextInput( bool plaintext ) => plaintext ? "input is-static" : "input";
 
+    public override string TextInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "input", appearance );
+
     public override string TextInputSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
     public override string TextInputColor( Color color ) => color?.IsCssValue == true ? "is-colored" : color.IsNotNullOrDefault() ? $"is-color-{ToColor( color )}" : null;
@@ -24,6 +26,8 @@ public class BulmaClassProvider : ClassProvider
     #region MemoInput
 
     public override string MemoInput( bool plaintext ) => plaintext ? "textarea is-static" : "textarea";
+
+    public override string MemoInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "textarea", appearance );
 
     public override string MemoInputSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
@@ -37,6 +41,8 @@ public class BulmaClassProvider : ClassProvider
 
     public override string Select() => "select is-fullwidth";
 
+    public override string SelectAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "select", appearance );
+
     public override string SelectMultiple( bool multiple ) => multiple ? "is-multiple" : null;
 
     public override string SelectSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
@@ -48,6 +54,8 @@ public class BulmaClassProvider : ClassProvider
     #region NumericInput
 
     public override string NumericInput( bool plaintext ) => plaintext ? "input is-static" : "input";
+
+    public override string NumericInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "input", appearance );
 
     public override string NumericInputSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
@@ -61,6 +69,8 @@ public class BulmaClassProvider : ClassProvider
 
     public override string DateInput( bool plaintext ) => plaintext ? "input is-static" : "input";
 
+    public override string DateInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "input", appearance );
+
     public override string DateInputSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
     public override string DateInputColor( Color color ) => TextInputColor( color );
@@ -72,6 +82,8 @@ public class BulmaClassProvider : ClassProvider
     #region TimeInput
 
     public override string TimeInput( bool plaintext ) => plaintext ? "input is-static" : "input";
+
+    public override string TimeInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "input", appearance );
 
     public override string TimeInputSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
@@ -85,6 +97,8 @@ public class BulmaClassProvider : ClassProvider
 
     public override string ColorInput() => "input";
 
+    public override string ColorInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "input", appearance );
+
     public override string ColorInputSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
     #endregion
@@ -92,6 +106,8 @@ public class BulmaClassProvider : ClassProvider
     #region DatePicker
 
     public override string DatePicker( bool plaintext ) => plaintext ? "input is-static" : "input";
+
+    public override string DatePickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "input", appearance );
 
     public override string DatePickerSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
@@ -153,6 +169,8 @@ public class BulmaClassProvider : ClassProvider
 
     public override string TimePicker( bool plaintext ) => plaintext ? "input is-static" : "input";
 
+    public override string TimePickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "input", appearance );
+
     public override string TimePickerSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
     public override string TimePickerColor( Color color ) => TextInputColor( color );
@@ -184,6 +202,8 @@ public class BulmaClassProvider : ClassProvider
 
     public override string ColorPicker() => "input color-picker";
 
+    public override string ColorPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "input", appearance );
+
     public override string ColorPickerPreview() => "color-picker-preview";
 
     public override string ColorPickerSwatch() => "color-picker-swatch";
@@ -206,6 +226,8 @@ public class BulmaClassProvider : ClassProvider
 
     public override string NumericPicker( bool plaintext ) => plaintext ? "input is-static" : "input";
 
+    public override string NumericPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "input", appearance );
+
     public override string NumericPickerSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
     public override string NumericPickerColor( Color color ) => TextInputColor( color );
@@ -217,6 +239,8 @@ public class BulmaClassProvider : ClassProvider
     #region InputMask
 
     public override string InputMask( bool plaintext ) => plaintext ? "input is-static" : "input";
+
+    public override string InputMaskAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "input", appearance );
 
     public override string InputMaskSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
@@ -284,6 +308,8 @@ public class BulmaClassProvider : ClassProvider
     #region FileInput
 
     public override string FileInput() => "file-input";
+
+    public override string FileInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "file-input", appearance );
 
     public override string FileInputSize( Size size ) => size != Size.Default ? $"is-{ToSize( size )}" : null;
 
@@ -664,6 +690,10 @@ public class BulmaClassProvider : ClassProvider
         Direction.Start => "is-left",
         _ => null,
     };
+
+    #endregion
+
+    #region ContextMenu
 
     public override string ContextMenu() => "dropdown context-menu";
 
@@ -1399,6 +1429,10 @@ public class BulmaClassProvider : ClassProvider
 
     public override string ProgressBarWidth( int width ) => null;
 
+    #endregion
+
+    #region PageProgress
+
     public override string PageProgress() => "b-page-progress";
 
     public override string PageProgressActive( bool visible ) => visible ? "b-page-progress-active" : null;
@@ -1726,7 +1760,7 @@ public class BulmaClassProvider : ClassProvider
 
     #endregion
 
-    #region Layout
+    #region Spacing
 
     public override string Spacing( Spacing spacing, SpacingSize spacingSize, Side side, Breakpoint breakpoint )
     {
@@ -2367,7 +2401,11 @@ public class BulmaClassProvider : ClassProvider
 
     #endregion
 
+    #region Properties
+
     public override bool UseCustomInputStyles { get; set; } = false;
 
     public override string Provider => "Bulma";
+
+    #endregion
 }

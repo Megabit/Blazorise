@@ -13,6 +13,8 @@ public class AntDesignClassProvider : ClassProvider
 
     public override string TextInput( bool plaintext ) => plaintext ? "ant-form-text" : "ant-input ant-input-outlined";
 
+    public override string TextInputAppearance( InputAppearanceOptions appearance ) => BuildOutlinedInputAppearanceClasses( "ant-input", appearance );
+
     public override string TextInputSize( Size size ) => size != Size.Default ? $"ant-input-{ToSize( size )}" : null;
 
     public override string TextInputColor( Color color ) => color?.IsCssValue == true ? "ant-input-colored" : color.IsNotNullOrDefault() ? $"ant-input-color-{ToColor( color )}" : null;
@@ -24,6 +26,8 @@ public class AntDesignClassProvider : ClassProvider
     #region MemoInput
 
     public override string MemoInput( bool plaintext ) => plaintext ? "ant-form-text" : "ant-input ant-input-outlined";
+
+    public override string MemoInputAppearance( InputAppearanceOptions appearance ) => BuildOutlinedInputAppearanceClasses( "ant-input", appearance );
 
     public override string MemoInputSize( Size size ) => size != Size.Default ? $"ant-input-{ToSize( size )}" : null;
 
@@ -37,6 +41,8 @@ public class AntDesignClassProvider : ClassProvider
 
     public override string Select() => "ant-select ant-select-show-arrow ant-select-outlined";
 
+    public override string SelectAppearance( InputAppearanceOptions appearance ) => BuildOutlinedInputAppearanceClasses( "ant-select", appearance );
+
     public override string SelectMultiple( bool multiple ) => multiple ? "ant-select-multiple" : "ant-select-single";
 
     public override string SelectSize( Size size ) => size != Size.Default ? $"ant-select-{ToSize( size )}" : null;
@@ -48,6 +54,8 @@ public class AntDesignClassProvider : ClassProvider
     #region NumericInput
 
     public override string NumericInput( bool plaintext ) => plaintext ? "ant-form-text" : "ant-input-number ant-input-number-outlined";
+
+    public override string NumericInputAppearance( InputAppearanceOptions appearance ) => BuildOutlinedInputAppearanceClasses( "ant-input-number", appearance );
 
     public override string NumericInputSize( Size size ) => size != Size.Default ? $"ant-input-number-{ToSize( size )}" : null;
 
@@ -61,6 +69,8 @@ public class AntDesignClassProvider : ClassProvider
 
     public override string DateInput( bool plaintext ) => plaintext ? "ant-form-text" : "ant-picker ant-picker-outlined";
 
+    public override string DateInputAppearance( InputAppearanceOptions appearance ) => BuildOutlinedInputAppearanceClasses( "ant-picker", appearance );
+
     public override string DateInputSize( Size size ) => size != Size.Default ? $"ant-picker-{ToSize( size )}" : null;
 
     public override string DateInputColor( Color color ) => TextInputColor( color );
@@ -72,6 +82,8 @@ public class AntDesignClassProvider : ClassProvider
     #region TimeInput
 
     public override string TimeInput( bool plaintext ) => plaintext ? "ant-form-text" : "ant-picker ant-picker-outlined";
+
+    public override string TimeInputAppearance( InputAppearanceOptions appearance ) => BuildOutlinedInputAppearanceClasses( "ant-picker", appearance );
 
     public override string TimeInputSize( Size size ) => size != Size.Default ? $"ant-picker-{ToSize( size )}" : null;
 
@@ -85,6 +97,8 @@ public class AntDesignClassProvider : ClassProvider
 
     public override string ColorInput() => "ant-color-input";
 
+    public override string ColorInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "ant-color-input", appearance );
+
     public override string ColorInputSize( Size size ) => null;
 
     #endregion
@@ -92,6 +106,8 @@ public class AntDesignClassProvider : ClassProvider
     #region DatePicker
 
     public override string DatePicker( bool plaintext ) => plaintext ? "ant-form-text" : "ant-picker ant-picker-outlined";
+
+    public override string DatePickerAppearance( InputAppearanceOptions appearance ) => BuildOutlinedInputAppearanceClasses( "ant-picker", appearance );
 
     public override string DatePickerSize( Size size ) => size != Size.Default ? $"ant-picker-{ToSize( size )}" : null;
 
@@ -153,6 +169,8 @@ public class AntDesignClassProvider : ClassProvider
 
     public override string TimePicker( bool plaintext ) => plaintext ? "ant-form-text" : "ant-picker ant-picker-outlined";
 
+    public override string TimePickerAppearance( InputAppearanceOptions appearance ) => BuildOutlinedInputAppearanceClasses( "ant-picker", appearance );
+
     public override string TimePickerSize( Size size ) => size != Size.Default ? $"ant-picker-{ToSize( size )}" : null;
 
     public override string TimePickerColor( Color color ) => TextInputColor( color );
@@ -184,6 +202,8 @@ public class AntDesignClassProvider : ClassProvider
 
     public override string ColorPicker() => "ant-input ant-input-color-picker";
 
+    public override string ColorPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "ant-input", appearance );
+
     public override string ColorPickerPreview() => "ant-input-color-picker-preview";
 
     public override string ColorPickerSwatch() => "ant-input-color-picker-current-color";
@@ -206,6 +226,8 @@ public class AntDesignClassProvider : ClassProvider
 
     public override string NumericPicker( bool plaintext ) => plaintext ? "ant-form-text" : "ant-input-number ant-input-number-outlined";
 
+    public override string NumericPickerAppearance( InputAppearanceOptions appearance ) => BuildOutlinedInputAppearanceClasses( "ant-input-number", appearance );
+
     public override string NumericPickerSize( Size size ) => size != Size.Default ? $"ant-input-number-{ToSize( size )}" : null;
 
     public override string NumericPickerColor( Color color ) => TextInputColor( color );
@@ -217,6 +239,8 @@ public class AntDesignClassProvider : ClassProvider
     #region InputMask
 
     public override string InputMask( bool plaintext ) => plaintext ? "ant-form-text" : "ant-input ant-input-outlined";
+
+    public override string InputMaskAppearance( InputAppearanceOptions appearance ) => BuildOutlinedInputAppearanceClasses( "ant-input", appearance );
 
     public override string InputMaskSize( Size size ) => size != Size.Default ? $"ant-input-{ToSize( size )}" : null;
 
@@ -296,6 +320,8 @@ public class AntDesignClassProvider : ClassProvider
     #region FileInput
 
     public override string FileInput() => "ant-upload-input";
+
+    public override string FileInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "ant-upload-input", appearance );
 
     public override string FileInputSize( Size size ) => null;
 
@@ -678,6 +704,10 @@ public class AntDesignClassProvider : ClassProvider
     public override string DropdownToggleIcon( bool visible ) => null;
 
     public override string DropdownDirection( Direction direction ) => null;
+
+    #endregion
+
+    #region ContextMenu
 
     public override string ContextMenu() => "ant-context-menu";
 
@@ -1155,6 +1185,8 @@ public class AntDesignClassProvider : ClassProvider
 
     #endregion
 
+    #region Grid
+
     public override string Grid() => "ant-grid";
 
     public override string GridRows( GridRowsSize gridRows, GridRowsDefinition gridRowsDefinition )
@@ -1172,6 +1204,8 @@ public class AntDesignClassProvider : ClassProvider
 
         return $"ant-grid-cols-{ToGridColumnsSize( gridColumns )}";
     }
+
+    #endregion
 
     #region Display
 
@@ -1429,6 +1463,10 @@ public class AntDesignClassProvider : ClassProvider
     public override string ProgressBarIndeterminate( bool indeterminate ) => indeterminate ? "ant-progress-track-indeterminate" : null;
 
     public override string ProgressBarWidth( int width ) => null;
+
+    #endregion
+
+    #region PageProgress
 
     public override string PageProgress() => "ant-page-progress";
 
@@ -2375,9 +2413,11 @@ public class AntDesignClassProvider : ClassProvider
 
     #endregion
 
-    public override bool UseCustomInputStyles { get; set; } = true;
+    #region Helpers
 
-    public override string Provider => "AntDesign";
+    // The base class list already includes the outlined variant for these controls.
+    private static string BuildOutlinedInputAppearanceClasses( string prefix, InputAppearanceOptions appearance )
+        => BuildInputAppearanceClasses( prefix, appearance.Border == InputBorder.Outlined ? appearance with { Border = InputBorder.Default } : appearance );
 
     private string ToButtonColorClass( Color color, bool outline )
     {
@@ -2449,4 +2489,14 @@ public class AntDesignClassProvider : ClassProvider
 
         return $"ant-typography-{colorName}";
     }
+
+    #endregion
+
+    #region Properties
+
+    public override bool UseCustomInputStyles { get; set; } = true;
+
+    public override string Provider => "AntDesign";
+
+    #endregion
 }

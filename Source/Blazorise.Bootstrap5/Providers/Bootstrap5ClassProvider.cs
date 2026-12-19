@@ -13,6 +13,8 @@ public class Bootstrap5ClassProvider : ClassProvider
 
     public override string TextInput( bool plaintext ) => plaintext ? "form-control-plaintext" : "form-control";
 
+    public override string TextInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
+
     public override string TextInputSize( Size size ) => size != Size.Default ? $"form-control-{ToSize( size )}" : null;
 
     public override string TextInputColor( Color color ) => color?.IsCssValue == true ? "form-control-colored" : color.IsNotNullOrDefault() ? $"form-control-{ToColor( color )}" : null;
@@ -24,6 +26,8 @@ public class Bootstrap5ClassProvider : ClassProvider
     #region MemoInput
 
     public override string MemoInput( bool plaintext ) => plaintext ? "form-control-plaintext" : "form-control";
+
+    public override string MemoInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
 
     public override string MemoInputSize( Size size ) => size != Size.Default ? $"form-control-{ToSize( size )}" : null;
 
@@ -37,6 +41,8 @@ public class Bootstrap5ClassProvider : ClassProvider
 
     public override string Select() => "form-select";
 
+    public override string SelectAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-select", appearance );
+
     public override string SelectMultiple( bool multiple ) => null;
 
     public override string SelectSize( Size size ) => size != Size.Default ? $"{Select()}-{ToSize( size )}" : null;
@@ -48,6 +54,8 @@ public class Bootstrap5ClassProvider : ClassProvider
     #region NumericInput
 
     public override string NumericInput( bool plaintext ) => plaintext ? "form-control-plaintext" : "form-control";
+
+    public override string NumericInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
 
     public override string NumericInputSize( Size size ) => size != Size.Default ? $"form-control-{ToSize( size )}" : null;
 
@@ -61,6 +69,8 @@ public class Bootstrap5ClassProvider : ClassProvider
 
     public override string DateInput( bool plaintext ) => plaintext ? "form-control-plaintext" : "form-control";
 
+    public override string DateInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
+
     public override string DateInputSize( Size size ) => size != Size.Default ? $"form-control-{ToSize( size )}" : null;
 
     public override string DateInputColor( Color color ) => TextInputColor( color );
@@ -72,6 +82,8 @@ public class Bootstrap5ClassProvider : ClassProvider
     #region TimeInput
 
     public override string TimeInput( bool plaintext ) => plaintext ? "form-control-plaintext" : "form-control";
+
+    public override string TimeInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
 
     public override string TimeInputSize( Size size ) => size != Size.Default ? $"form-control-{ToSize( size )}" : null;
 
@@ -85,6 +97,8 @@ public class Bootstrap5ClassProvider : ClassProvider
 
     public override string ColorInput() => "form-control form-control-color";
 
+    public override string ColorInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
+
     public override string ColorInputSize( Size size ) => size != Size.Default ? $"form-control-{ToSize( size )}" : null;
 
     #endregion
@@ -92,6 +106,8 @@ public class Bootstrap5ClassProvider : ClassProvider
     #region DatePicker
 
     public override string DatePicker( bool plaintext ) => plaintext ? "form-control-plaintext" : "form-control";
+
+    public override string DatePickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
 
     public override string DatePickerSize( Size size ) => size != Size.Default ? $"form-control-{ToSize( size )}" : null;
 
@@ -153,6 +169,8 @@ public class Bootstrap5ClassProvider : ClassProvider
 
     public override string TimePicker( bool plaintext ) => plaintext ? "form-control-plaintext" : "form-control";
 
+    public override string TimePickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
+
     public override string TimePickerSize( Size size ) => size != Size.Default ? $"form-control-{ToSize( size )}" : null;
 
     public override string TimePickerColor( Color color ) => TextInputColor( color );
@@ -184,6 +202,8 @@ public class Bootstrap5ClassProvider : ClassProvider
 
     public override string ColorPicker() => "form-control form-control-color form-control-color-picker";
 
+    public override string ColorPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
+
     public override string ColorPickerPreview() => "form-control-color-preview";
 
     public override string ColorPickerSwatch() => "form-control-color-swatch";
@@ -207,6 +227,8 @@ public class Bootstrap5ClassProvider : ClassProvider
 
     public override string NumericPicker( bool plaintext ) => plaintext ? "form-control-plaintext" : "form-control";
 
+    public override string NumericPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
+
     public override string NumericPickerSize( Size size ) => size != Size.Default ? $"form-control-{ToSize( size )}" : null;
 
     public override string NumericPickerColor( Color color ) => TextInputColor( color );
@@ -218,6 +240,8 @@ public class Bootstrap5ClassProvider : ClassProvider
     #region InputMask
 
     public override string InputMask( bool plaintext ) => plaintext ? "form-control-plaintext" : "form-control";
+
+    public override string InputMaskAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
 
     public override string InputMaskSize( Size size ) => size != Size.Default ? $"form-control-{ToSize( size )}" : null;
 
@@ -296,6 +320,8 @@ public class Bootstrap5ClassProvider : ClassProvider
     #region FileInput
 
     public override string FileInput() => "form-control";
+
+    public override string FileInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "form-control", appearance );
 
     public override string FileInputSize( Size size ) => size != Size.Default ? $"{FileInput()}-{ToSize( size )}" : null;
 
@@ -679,6 +705,10 @@ public class Bootstrap5ClassProvider : ClassProvider
             _ => null,
         };
     }
+
+    #endregion
+
+    #region ContextMenu
 
     public override string ContextMenu() => "dropdown context-menu";
 
@@ -1396,6 +1426,10 @@ public class Bootstrap5ClassProvider : ClassProvider
 
     public override string ProgressBarWidth( int width ) => null;
 
+    #endregion
+
+    #region PageProgress
+
     public override string PageProgress() => "b-page-progress";
 
     public override string PageProgressActive( bool visible ) => visible ? "b-page-progress-active" : null;
@@ -1856,7 +1890,7 @@ public class Bootstrap5ClassProvider : ClassProvider
 
     #endregion
 
-    #region Layout
+    #region Spacing
 
     public override string Spacing( Spacing spacing, SpacingSize spacingSize, Side side, Breakpoint breakpoint )
     {
@@ -2256,7 +2290,11 @@ public class Bootstrap5ClassProvider : ClassProvider
 
     #endregion
 
+    #region Properties
+
     public override bool UseCustomInputStyles { get; set; } = true;
 
     public override string Provider => "Bootstrap5";
+
+    #endregion
 }
