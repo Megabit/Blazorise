@@ -285,20 +285,3 @@
         }
     }
 }
-
-.input-group {
-    > .form-control-color-picker-container {
-        flex: 1 1 auto;
-        width: 1%;
-
-        &:not(:first-child) > .form-control-color-picker {
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-        }
-
-        &:not(:last-child) > .form-control-color-picker {
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-        }
-    }
-}

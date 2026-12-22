@@ -46,25 +46,6 @@
     }
 }
 
-.input-group > .form-numeric {
-    flex: 1 1 auto;
-    width: 1%;
-
-    &:focus-within {
-        z-index: 5;
-    }
-
-    &:not(:last-child, :has(+ :is(.menu, .input-group-ignore):last-child)) > .form-control {
-        border-start-end-radius: 0;
-        border-end-end-radius: 0;
-    }
-
-    &:not(:first-child) > .form-control {
-        border-start-start-radius: 0;
-        border-end-start-radius: 0;
-    }
-}
-
 @media (hover: none) {
     .form-numeric-handlers {
         opacity: 1;

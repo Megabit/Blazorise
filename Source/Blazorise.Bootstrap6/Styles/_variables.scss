@@ -70,6 +70,12 @@ $card-deck-margin: $card-group-margin !default;
 $input-btn-padding-x: var(--bs-btn-input-padding-x) !default;
 $input-padding-x: $input-btn-padding-x !default;
 $input-border-radius: var(--bs-radius-5) !default;
+$input-group-wrappers: ".datepicker", ".timepicker", ".form-numeric", ".form-control-color-picker-container", ".form-file" !default;
+$form-input-shapes: (
+    square: 0,
+    rounded: var(--bs-radius-7),
+    pill: var(--bs-radius-pill),
+) !default;
 $zindex-popover: 1070 !default;
 $dropdown-min-width: 10rem !default;
 $dropdown-link-color: var(--bs-fg-body) !default;
