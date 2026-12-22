@@ -16,7 +16,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string TextInput( bool plaintext ) => TextInput( plaintext, "tw-input" );
 
-    public override string TextInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string TextInputAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     // Keep the default width below explicit sizing utilities in the cascade.
     private static string TextInput( bool plaintext, string classNames, string display = "block" ) => plaintext
@@ -52,7 +52,7 @@ public class TailwindClassProvider : ClassProvider
         ? "tw-input block w-full text-gray-900 border-none focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
         : "tw-input block w-full text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500";
 
-    public override string MemoInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string MemoInputAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string MemoInputSize( Size size )
     {
@@ -77,7 +77,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string Select() => TextInput( false );
 
-    public override string SelectAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string SelectAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string SelectMultiple( bool multiple ) => null;
 
@@ -91,7 +91,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string NumericInput( bool plaintext ) => TextInput( plaintext );
 
-    public override string NumericInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string NumericInputAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string NumericInputSize( Size size ) => TextInputSize( size );
 
@@ -105,7 +105,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string DateInput( bool plaintext ) => TextInput( plaintext );
 
-    public override string DateInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string DateInputAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string DateInputSize( Size size ) => TextInputSize( size );
 
@@ -119,7 +119,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string TimeInput( bool plaintext ) => TextInput( plaintext );
 
-    public override string TimeInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string TimeInputAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string TimeInputSize( Size size ) => TextInputSize( size );
 
@@ -133,7 +133,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string ColorInput() => TextInput( false );
 
-    public override string ColorInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string ColorInputAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string ColorInputSize( Size size )
     {
@@ -154,7 +154,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string DatePicker( bool plaintext ) => TextInput( plaintext );
 
-    public override string DatePickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string DatePickerAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string DatePickerSize( Size size ) => TextInputSize( size );
 
@@ -216,7 +216,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string TimePicker( bool plaintext ) => TextInput( plaintext );
 
-    public override string TimePickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string TimePickerAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string TimePickerSize( Size size ) => TextInputSize( size );
 
@@ -249,7 +249,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string ColorPicker() => TextInput( false, "tw-input items-center gap-2 text-left", "inline-flex" );
 
-    public override string ColorPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string ColorPickerAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string ColorPickerPreview()
         => "absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-secondary-400";
@@ -333,7 +333,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string NumericPicker( bool plaintext ) => TextInput( plaintext );
 
-    public override string NumericPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string NumericPickerAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string NumericPickerSize( Size size ) => TextInputSize( size );
 
@@ -347,7 +347,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string InputMask( bool plaintext ) => TextInput( plaintext );
 
-    public override string InputMaskAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-input", appearance );
+    public override string InputMaskAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-input", appearance );
 
     public override string InputMaskSize( Size size ) => TextInputSize( size );
 
@@ -449,7 +449,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string FileInput() => $"{TextInput( false, "tw-file-input" )} cursor-pointer";
 
-    public override string FileInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "tw-file-input", appearance );
+    public override string FileInputAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "tw-file-input", appearance );
 
     public override string FileInputSize( Size size ) => TextInputSize( size, "tw-file-input" );
 

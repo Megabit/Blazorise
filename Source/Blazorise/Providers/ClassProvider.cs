@@ -1758,7 +1758,7 @@ public abstract class ClassProvider : IClassProvider
 
     #region Helpers
 
-    protected static string BuildInputAppearanceClasses( string prefix, InputAppearanceOptions appearance )
+    protected static string ToInputAppearanceClasses( string prefix, InputAppearanceOptions appearance )
     {
         if ( appearance == default )
         {

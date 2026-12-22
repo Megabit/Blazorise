@@ -97,7 +97,7 @@ public class AntDesignClassProvider : ClassProvider
 
     public override string ColorInput() => "ant-color-input";
 
-    public override string ColorInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "ant-color-input", appearance );
+    public override string ColorInputAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "ant-color-input", appearance );
 
     public override string ColorInputSize( Size size ) => null;
 
@@ -202,7 +202,7 @@ public class AntDesignClassProvider : ClassProvider
 
     public override string ColorPicker() => "ant-input ant-input-color-picker";
 
-    public override string ColorPickerAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "ant-input", appearance );
+    public override string ColorPickerAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "ant-input", appearance );
 
     public override string ColorPickerPreview() => "ant-input-color-picker-preview";
 
@@ -321,7 +321,7 @@ public class AntDesignClassProvider : ClassProvider
 
     public override string FileInput() => "ant-upload-input";
 
-    public override string FileInputAppearance( InputAppearanceOptions appearance ) => BuildInputAppearanceClasses( "ant-upload-input", appearance );
+    public override string FileInputAppearance( InputAppearanceOptions appearance ) => ToInputAppearanceClasses( "ant-upload-input", appearance );
 
     public override string FileInputSize( Size size ) => null;
 
@@ -2417,7 +2417,7 @@ public class AntDesignClassProvider : ClassProvider
 
     // The base class list already includes the outlined variant for these controls.
     private static string BuildOutlinedInputAppearanceClasses( string prefix, InputAppearanceOptions appearance )
-        => BuildInputAppearanceClasses( prefix, appearance.Border == InputBorder.Outlined ? appearance with { Border = InputBorder.Default } : appearance );
+        => ToInputAppearanceClasses( prefix, appearance.Border == InputBorder.Outlined ? appearance with { Border = InputBorder.Default } : appearance );
 
     private string ToButtonColorClass( Color color, bool outline )
     {
