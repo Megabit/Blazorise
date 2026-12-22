@@ -67,6 +67,31 @@
     content: "*";
 }
 
+.input-group:not(.form-file) {
+    // Pickers and file inputs wrap the control that draws the border.
+    > :is(#{$input-group-wrappers}) {
+        flex: 1 1 auto;
+        width: 1%;
+        min-width: 0;
+    }
+
+    > :is(.form-numeric, .form-file):focus-within {
+        z-index: 5;
+    }
+
+    > .form-control:not(:first-child, .input-group-ignore:first-child + *),
+    > :is(#{$input-group-wrappers}):not(:first-child, .input-group-ignore:first-child + *) > .form-control {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
+
+    > .form-control:not(:last-child, :has(+ :is(.menu, .input-group-ignore):last-child)),
+    > :is(#{$input-group-wrappers}):not(:last-child, :has(+ :is(.menu, .input-group-ignore):last-child)) > :is(.form-control, .form-numeric-handlers) {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+    }
+}
+
 .input-group-validation-feedback {
     width: 100%;
 

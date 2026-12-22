@@ -11,6 +11,8 @@ public abstract class ClassProvider : IClassProvider
 
     public abstract string TextInput( bool plaintext );
 
+    public virtual string TextInputAppearance( InputAppearanceOptions appearance ) => null;
+
     public abstract string TextInputSize( Size size );
 
     public abstract string TextInputColor( Color color );
@@ -22,6 +24,8 @@ public abstract class ClassProvider : IClassProvider
     #region MemoInput
 
     public abstract string MemoInput( bool plaintext );
+
+    public virtual string MemoInputAppearance( InputAppearanceOptions appearance ) => null;
 
     public abstract string MemoInputSize( Size size );
 
@@ -35,6 +39,8 @@ public abstract class ClassProvider : IClassProvider
 
     public abstract string Select();
 
+    public virtual string SelectAppearance( InputAppearanceOptions appearance ) => null;
+
     public abstract string SelectMultiple( bool multiple );
 
     public abstract string SelectSize( Size size );
@@ -46,6 +52,8 @@ public abstract class ClassProvider : IClassProvider
     #region NumericInput
 
     public abstract string NumericInput( bool plaintext );
+
+    public virtual string NumericInputAppearance( InputAppearanceOptions appearance ) => null;
 
     public abstract string NumericInputSize( Size size );
 
@@ -59,6 +67,8 @@ public abstract class ClassProvider : IClassProvider
 
     public abstract string DateInput( bool plaintext );
 
+    public virtual string DateInputAppearance( InputAppearanceOptions appearance ) => null;
+
     public abstract string DateInputSize( Size size );
 
     public abstract string DateInputColor( Color color );
@@ -70,6 +80,8 @@ public abstract class ClassProvider : IClassProvider
     #region TimeInput
 
     public abstract string TimeInput( bool plaintext );
+
+    public virtual string TimeInputAppearance( InputAppearanceOptions appearance ) => null;
 
     public abstract string TimeInputSize( Size size );
 
@@ -83,6 +95,8 @@ public abstract class ClassProvider : IClassProvider
 
     public abstract string ColorInput();
 
+    public virtual string ColorInputAppearance( InputAppearanceOptions appearance ) => null;
+
     public abstract string ColorInputSize( Size size );
 
     #endregion
@@ -90,6 +104,8 @@ public abstract class ClassProvider : IClassProvider
     #region DatePicker
 
     public abstract string DatePicker( bool plaintext );
+
+    public virtual string DatePickerAppearance( InputAppearanceOptions appearance ) => null;
 
     public abstract string DatePickerSize( Size size );
 
@@ -149,6 +165,8 @@ public abstract class ClassProvider : IClassProvider
 
     public abstract string TimePicker( bool plaintext );
 
+    public virtual string TimePickerAppearance( InputAppearanceOptions appearance ) => null;
+
     public abstract string TimePickerSize( Size size );
 
     public abstract string TimePickerColor( Color color );
@@ -177,6 +195,8 @@ public abstract class ClassProvider : IClassProvider
 
     public abstract string ColorPicker();
 
+    public virtual string ColorPickerAppearance( InputAppearanceOptions appearance ) => null;
+
     public abstract string ColorPickerPreview();
 
     public abstract string ColorPickerSwatch();
@@ -199,6 +219,8 @@ public abstract class ClassProvider : IClassProvider
 
     public abstract string NumericPicker( bool plaintext );
 
+    public virtual string NumericPickerAppearance( InputAppearanceOptions appearance ) => null;
+
     public abstract string NumericPickerSize( Size size );
 
     public abstract string NumericPickerColor( Color color );
@@ -210,6 +232,8 @@ public abstract class ClassProvider : IClassProvider
     #region InputMask
 
     public abstract string InputMask( bool plaintext );
+
+    public virtual string InputMaskAppearance( InputAppearanceOptions appearance ) => null;
 
     public abstract string InputMaskSize( Size size );
 
@@ -276,6 +300,8 @@ public abstract class ClassProvider : IClassProvider
     #region FileInput
 
     public abstract string FileInput();
+
+    public virtual string FileInputAppearance( InputAppearanceOptions appearance ) => null;
 
     public abstract string FileInputSize( Size size );
 
@@ -603,6 +629,10 @@ public abstract class ClassProvider : IClassProvider
 
     public abstract string DropdownDirection( Direction direction );
 
+    #endregion
+
+    #region ContextMenu
+
     public virtual string ContextMenu() => null;
 
     public virtual string ContextMenuToggle() => null;
@@ -730,16 +760,6 @@ public abstract class ClassProvider : IClassProvider
     public virtual string StepsPosition( StepPosition stepPosition ) => null;
 
     public virtual string StepsLayout( StepPosition stepPosition, StepAlignment stepAlignment ) => StepsPosition( stepPosition );
-
-    protected static string ToStepAlignment( StepAlignment stepAlignment ) => stepAlignment switch
-    {
-        StepAlignment.Start => "start",
-        StepAlignment.Center => "center",
-        StepAlignment.End => "end",
-        StepAlignment.SpaceBetween => "space-between",
-        StepAlignment.Justified => "justified",
-        _ => null,
-    };
 
     public abstract string StepItem();
 
@@ -1072,13 +1092,6 @@ public abstract class ClassProvider : IClassProvider
 
     #endregion
 
-    #region Utilities
-
-    protected static string ToDropdownPositionStrategy( DropdownPositionStrategy positionStrategy )
-        => positionStrategy == DropdownPositionStrategy.Fixed ? "fixed" : "absolute";
-
-    #endregion
-
     #region Accordion
 
     public abstract string Accordion();
@@ -1315,6 +1328,10 @@ public abstract class ClassProvider : IClassProvider
     public abstract string ProgressBarIndeterminate( bool indeterminate );
 
     public abstract string ProgressBarWidth( int width );
+
+    #endregion
+
+    #region PageProgress
 
     public abstract string PageProgress();
 
@@ -1602,7 +1619,7 @@ public abstract class ClassProvider : IClassProvider
 
     #endregion
 
-    #region Layout
+    #region Spacing
 
     public abstract string Spacing( Spacing spacing, SpacingSize spacingSize, Side side, Breakpoint breakpoint );
 
@@ -1735,8 +1752,44 @@ public abstract class ClassProvider : IClassProvider
 
     #region Class merging
 
-    /// <inheritdoc/>
     public virtual string MergeClasses( string classNames ) => classNames;
+
+    #endregion
+
+    #region Helpers
+
+    protected static string ToInputAppearanceClasses( string prefix, InputAppearanceOptions appearance )
+    {
+        if ( appearance == default )
+        {
+            return null;
+        }
+
+        var border = appearance.Border switch
+        {
+            InputBorder.Outlined => $"{prefix}-outlined",
+            InputBorder.Underlined => $"{prefix}-underlined",
+            InputBorder.Borderless => $"{prefix}-borderless",
+            _ => null,
+        };
+
+        var surface = appearance.Surface switch
+        {
+            InputSurface.Filled => $"{prefix}-filled",
+            InputSurface.Transparent => $"{prefix}-transparent",
+            _ => null,
+        };
+
+        var shape = appearance.Shape switch
+        {
+            InputShape.Square => $"{prefix}-square",
+            InputShape.Rounded => $"{prefix}-rounded",
+            InputShape.Pill => $"{prefix}-pill",
+            _ => null,
+        };
+
+        return string.Join( ' ', new[] { border, surface, shape }.Where( x => x is not null ) );
+    }
 
     #endregion
 
@@ -2611,6 +2664,19 @@ public abstract class ClassProvider : IClassProvider
         };
     }
 
+    protected static string ToDropdownPositionStrategy( DropdownPositionStrategy positionStrategy )
+        => positionStrategy == DropdownPositionStrategy.Fixed ? "fixed" : "absolute";
+
+    protected static string ToStepAlignment( StepAlignment stepAlignment ) => stepAlignment switch
+    {
+        StepAlignment.Start => "start",
+        StepAlignment.Center => "center",
+        StepAlignment.End => "end",
+        StepAlignment.SpaceBetween => "space-between",
+        StepAlignment.Justified => "justified",
+        _ => null,
+    };
+
     #endregion
 
     #region Extensions
@@ -2623,8 +2689,12 @@ public abstract class ClassProvider : IClassProvider
 
     #endregion
 
+    #region Properties
+
     public abstract bool UseCustomInputStyles { get; set; }
 
     public abstract string Provider { get; }
+
+    #endregion
 }
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member

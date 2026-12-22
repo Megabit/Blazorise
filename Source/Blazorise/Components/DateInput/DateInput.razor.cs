@@ -41,6 +41,11 @@ public partial class DateInput<TValue> : BaseTextInput<TValue, DateInputClasses,
     {
         base.CaptureParameters( parameters );
 
+        if ( parameters.IsParameterChanged( Appearance ) || parameters.IsParameterChanged( Plaintext ) )
+        {
+            DirtyClasses();
+        }
+
         parameters.TryGetParameter( InputMode, out paramInputMode );
     }
 
@@ -62,6 +67,11 @@ public partial class DateInput<TValue> : BaseTextInput<TValue, DateInputClasses,
         builder.Append( ClassProvider.DateInputSize( ThemeSize ) );
         builder.Append( ClassProvider.DateInputColor( Color ) );
         builder.Append( ClassProvider.DateInputValidation( ValidationStatus ) );
+
+        if ( !Plaintext )
+        {
+            builder.Append( ClassProvider.DateInputAppearance( EffectiveAppearance ) );
+        }
 
         base.BuildClasses( builder );
     }
@@ -230,6 +240,16 @@ public partial class DateInput<TValue> : BaseTextInput<TValue, DateInputClasses,
     protected string InputMax => InputMode == DateInputMode.Week
         ? WeekDateFormat.FormatNativeValue( Max )
         : Max?.ToString( DateFormat );
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// Hints at the type of data that might be entered by the user while editing the element or its contents.

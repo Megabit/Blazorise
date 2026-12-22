@@ -248,6 +248,11 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     {
         base.CaptureParameters( parameters );
 
+        if ( parameters.IsParameterChanged( Appearance ) || parameters.IsParameterChanged( Plaintext ) )
+        {
+            DirtyClasses();
+        }
+
         parameters.TryGetParameter( Min, out paramMin );
         parameters.TryGetParameter( Max, out paramMax );
         parameters.TryGetParameter( FirstDayOfWeek, out paramFirstDayOfWeek );
@@ -389,6 +394,11 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
         builder.Append( ClassProvider.DatePickerSize( ThemeSize ) );
         builder.Append( ClassProvider.DatePickerColor( Color ) );
         builder.Append( ClassProvider.DatePickerValidation( ValidationStatus ) );
+
+        if ( !Plaintext )
+        {
+            builder.Append( ClassProvider.DatePickerAppearance( EffectiveAppearance ) );
+        }
 
         base.BuildClasses( builder );
     }
@@ -2066,6 +2076,16 @@ public partial class DatePicker<TValue> : BaseTextInput<TValue, DatePickerClasse
     /// Gets or sets the document observer used to detect pointer interactions outside of the picker.
     /// </summary>
     [Inject] protected IDocumentObserver DocumentObserver { get; set; }
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// Hints at the type of data that might be entered by the user while editing the element or its contents.

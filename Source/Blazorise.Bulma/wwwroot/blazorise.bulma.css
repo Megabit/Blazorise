@@ -445,15 +445,6 @@ body:before {
   --bulma-control-radius: var(--bulma-radius-medium);
 }
 
-.field.has-addons {
-  gap: 0;
-}
-.field.has-addons > .control {
-  align-self: stretch;
-}
-.field.has-addons > .control > .control {
-  height: 100%;
-}
 .field.has-addons > .control > .button,
 .field.has-addons > .control > .control > .button {
   height: 100%;
@@ -3871,6 +3862,27 @@ label.radio.button input[type=radio] {
   font-size: 1.375rem;
 }
 
+.field.has-addons {
+  gap: 0;
+}
+.field.has-addons > .control {
+  align-self: stretch;
+}
+.field.has-addons > .control > .control {
+  height: 100%;
+}
+.field.has-addons > .control :is(.input, .textarea, .select > select) {
+  background-clip: padding-box;
+}
+.field.has-addons > .control:not(:first-child) :is(.control > .input, .control > .textarea, .datepicker > .input, .timepicker > .input, .color-picker-container > .input, .select > select, .file-cta) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.field.has-addons > .control:not(:last-child) :is(.control > .input, .control > .textarea, .datepicker > .input, .timepicker > .input, .color-picker-container > .input, .select > select, .file-name) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
 .has-addons.is-extra-small, .field.has-addons.are-extra-small > .control > .has-addons.button,
 .field.is-grouped.are-extra-small > .control > .has-addons.button,
 .input.is-extra-small,
@@ -6911,6 +6923,179 @@ pre:not(:last-child),
 table:not(:last-child),
 ul:not(:last-child) {
   margin-bottom: var(--bulma-content-block-margin-bottom, 1em);
+}
+
+.input.input-filled {
+  background-color: var(--bulma-scheme-main-ter, hsl(221, 14%, 96%));
+}
+.input.input-transparent {
+  background-color: transparent;
+}
+.input.input-borderless:not(:focus-within, .is-success, .is-warning, .is-danger) {
+  border-color: transparent !important;
+  box-shadow: none;
+}
+.input.input-underlined {
+  border-block-start-color: transparent !important;
+  border-inline-color: transparent !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.input.input-underlined:not(:focus) {
+  box-shadow: none;
+}
+.input.input-square {
+  border-radius: 0;
+}
+.input.input-rounded {
+  border-radius: var(--bulma-radius-large, 0.75rem);
+}
+.input.input-pill {
+  border-radius: var(--bulma-radius-rounded, 9999px);
+}
+
+.textarea.textarea-filled {
+  background-color: var(--bulma-scheme-main-ter, hsl(221, 14%, 96%));
+}
+.textarea.textarea-transparent {
+  background-color: transparent;
+}
+.textarea.textarea-borderless:not(:focus-within, .is-success, .is-warning, .is-danger) {
+  border-color: transparent !important;
+  box-shadow: none;
+}
+.textarea.textarea-underlined {
+  border-block-start-color: transparent !important;
+  border-inline-color: transparent !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.textarea.textarea-underlined:not(:focus) {
+  box-shadow: none;
+}
+.textarea.textarea-square {
+  border-radius: 0;
+}
+.textarea.textarea-rounded {
+  border-radius: var(--bulma-radius-large, 0.75rem);
+}
+.textarea.textarea-pill {
+  border-radius: var(--bulma-radius-rounded, 9999px);
+}
+
+.select.select-filled > select {
+  background-color: var(--bulma-scheme-main-ter, hsl(221, 14%, 96%));
+}
+.select.select-transparent > select {
+  background-color: transparent;
+}
+.select.select-borderless:not(:focus-within, .is-success, .is-warning, .is-danger) > select {
+  border-color: transparent !important;
+  box-shadow: none;
+}
+.select.select-underlined > select {
+  border-block-start-color: transparent !important;
+  border-inline-color: transparent !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.select.select-underlined > select:not(:focus) {
+  box-shadow: none;
+}
+.select.select-square > select {
+  border-radius: 0;
+}
+.select.select-rounded > select {
+  border-radius: var(--bulma-radius-large, 0.75rem);
+}
+.select.select-pill > select {
+  border-radius: var(--bulma-radius-rounded, 9999px);
+}
+
+.textarea.textarea-pill,
+.select.select-pill > select:is([multiple], [size]:not([size="1"])) {
+  border-radius: calc(2.5em * 0.5);
+}
+
+.file-input.file-input-filled ~ .file-cta {
+  background-color: var(--bulma-scheme-main-ter, hsl(221, 14%, 96%));
+}
+.file-input.file-input-transparent ~ .file-cta {
+  background-color: transparent;
+}
+.file-input.file-input-borderless:not(:focus-within, .is-success, .is-warning, .is-danger) ~ .file-cta {
+  border-color: transparent !important;
+  box-shadow: none;
+}
+.file-input.file-input-underlined ~ .file-cta {
+  border-block-start-color: transparent !important;
+  border-inline-color: transparent !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.file-input.file-input-underlined ~ .file-cta:not(:focus) {
+  box-shadow: none;
+}
+.file-input.file-input-square ~ .file-cta {
+  border-radius: 0;
+}
+.file-input.file-input-rounded ~ .file-cta {
+  border-radius: var(--bulma-radius-large, 0.75rem);
+}
+.file-input.file-input-pill ~ .file-cta {
+  border-radius: var(--bulma-radius-rounded, 9999px);
+}
+.file-input.file-input-filled ~ .file-name {
+  background-color: var(--bulma-scheme-main-ter, hsl(221, 14%, 96%));
+}
+.file-input.file-input-transparent ~ .file-name {
+  background-color: transparent;
+}
+.file-input.file-input-borderless:not(:focus-within, .is-success, .is-warning, .is-danger) ~ .file-name {
+  border-color: transparent !important;
+  box-shadow: none;
+}
+.file-input.file-input-underlined ~ .file-name {
+  border-block-start-color: transparent !important;
+  border-inline-color: transparent !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.file-input.file-input-underlined ~ .file-name:not(:focus) {
+  box-shadow: none;
+}
+.file-input.file-input-square ~ .file-name {
+  border-radius: 0;
+}
+.file-input.file-input-rounded ~ .file-name {
+  border-radius: var(--bulma-radius-large, 0.75rem);
+}
+.file-input.file-input-pill ~ .file-name {
+  border-radius: var(--bulma-radius-rounded, 9999px);
+}
+.file-input.file-input-square ~ .file-cta {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.file-input.file-input-square ~ .file-name {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.file-input.file-input-rounded ~ .file-cta {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.file-input.file-input-rounded ~ .file-name {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.file-input.file-input-pill ~ .file-cta {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.file-input.file-input-pill ~ .file-name {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
 
 .b-richtextedit > .b-richtextedit-toolbar.ql-bubble,

@@ -131,27 +131,9 @@ textarea {
     }
 }
 
-.input-group {
-    > .b-numeric:not(:last-child) > input,
-    > .datepicker:not(:last-child) > input,
-    > .timepicker:not(:last-child) > input,
-    > .input-group-prepend > .custom-select {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
-    }
-
-    > .b-numeric:not(:first-child) > input,
-    > .datepicker:not(:first-child) > input,
-    > .timepicker:not(:first-child) > input,
-    > .input-group-append > .custom-select {
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
-    }
-}
-
 .input-group-xs > .form-control:not(textarea),
 .input-group-xs > .custom-select,
-.input-group-xs > .b-numeric > input {
+.input-group-xs > .form-control-numeric-picker > input {
     height: $input-height-xs;
 }
 
@@ -161,18 +143,18 @@ textarea {
 .input-group-xs > .input-group-append > .input-group-text,
 .input-group-xs > .input-group-prepend > .btn,
 .input-group-xs > .input-group-append > .btn,
-.input-group-xs > .b-numeric > input {
+.input-group-xs > .form-control-numeric-picker > input {
     padding: $input-padding-y-xs $input-padding-x-xs;
     font-size: $input-font-size-xs;
     line-height: $input-line-height-xs;
     border-radius: $input-border-radius-xs;
 }
 
-.input-group-sm > .b-numeric > input {
+.input-group-sm > .form-control-numeric-picker > input {
     height: $input-height-sm;
 }
 
-.input-group-sm > .b-numeric > input {
+.input-group-sm > .form-control-numeric-picker > input {
     padding: $input-padding-y-sm $input-padding-x-sm;
     font-size: $input-font-size-sm;
     line-height: $input-line-height-sm;
@@ -181,7 +163,7 @@ textarea {
 
 .input-group-md > .form-control:not(textarea),
 .input-group-md > .custom-select,
-.input-group-md > .b-numeric > input {
+.input-group-md > .form-control-numeric-picker > input {
     height: $input-height-md;
 }
 
@@ -191,18 +173,18 @@ textarea {
 .input-group-md > .input-group-append > .input-group-text,
 .input-group-md > .input-group-prepend > .btn,
 .input-group-md > .input-group-append > .btn,
-.input-group-md > .b-numeric > input {
+.input-group-md > .form-control-numeric-picker > input {
     padding: $input-padding-y-md $input-padding-x-md;
     font-size: $input-font-size-md;
     line-height: $input-line-height-md;
     border-radius: $input-border-radius-md;
 }
 
-.input-group-lg > .b-numeric > input {
+.input-group-lg > .form-control-numeric-picker > input {
     height: $input-height-lg;
 }
 
-.input-group-lg > .b-numeric > input {
+.input-group-lg > .form-control-numeric-picker > input {
     padding: $input-padding-y-lg $input-padding-x-lg;
     font-size: $input-font-size-lg;
     line-height: $input-line-height-lg;
@@ -211,7 +193,7 @@ textarea {
 
 .input-group-xl > .form-control:not(textarea),
 .input-group-xl > .custom-select,
-.input-group-xl > .b-numeric > input {
+.input-group-xl > .form-control-numeric-picker > input {
     height: $input-height-xl;
 }
 
@@ -221,7 +203,7 @@ textarea {
 .input-group-xl > .input-group-append > .input-group-text,
 .input-group-xl > .input-group-prepend > .btn,
 .input-group-xl > .input-group-append > .btn,
-.input-group-xl > .b-numeric > input {
+.input-group-xl > .form-control-numeric-picker > input {
     padding: $input-padding-y-xl $input-padding-x-xl;
     font-size: $input-font-size-xl;
     line-height: $input-line-height-xl;
@@ -266,6 +248,38 @@ textarea {
 }
 
 .input-group {
+    > :is(.form-control, .custom-select),
+    > :is(.form-control-numeric-picker, .datepicker, .timepicker) > .form-control {
+        background-clip: padding-box;
+    }
+
+    > :is(.form-control, .custom-select):not(:first-child),
+    > :is(.form-control-numeric-picker, .datepicker, .timepicker):not(:first-child) > input,
+    > .custom-file:not(:first-child) > .custom-file-label,
+    > .form-group:not(:first-child) > .form-control-file,
+    > .input-group-append > .custom-select {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
+
+    > :is(.form-control, .custom-select):not(:last-child),
+    > :is(.form-control-numeric-picker, .datepicker, .timepicker):not(:last-child) > :is(input, .form-control-numeric-picker-buttons),
+    > .custom-file:not(:last-child) > .custom-file-label,
+    > .form-group:not(:last-child) > .form-control-file,
+    > .input-group-prepend > .custom-select {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+    }
+
+    > .form-control-numeric-picker:focus-within {
+        z-index: 3;
+    }
+
+    > :is(.form-control-numeric-picker, .datepicker, .timepicker, .form-control-color-picker-container):not(:first-child),
+    > :is(.form-control-numeric-picker, .datepicker, .timepicker, .form-control-color-picker-container) + :is(.form-control, .custom-select, .custom-file) {
+        margin-inline-start: -$input-border-width;
+    }
+
     > div.datepicker,
     > div.timepicker {
         display: flex;
@@ -342,22 +356,22 @@ select[readonly] {
     }
 }
 
-.b-numeric {
+.form-control-numeric-picker {
     position: relative;
     width: 100%;
 
-    &:hover > .b-numeric-handler-wrap {
+    &:hover > .form-control-numeric-picker-buttons {
         opacity: 1;
     }
 
     input:disabled, input:read-only {
-        + .b-numeric-handler-wrap {
+        + .form-control-numeric-picker-buttons {
             display: none;
         }
     }
 }
 
-.b-numeric-handler-wrap {
+.form-control-numeric-picker-buttons {
     position: absolute;
     top: 0;
     right: 0;
@@ -368,19 +382,19 @@ select[readonly] {
     opacity: 0;
 }
 
-.input-group .b-numeric {
+.input-group .form-control-numeric-picker {
     -ms-flex: 1 1 auto;
     flex: 1 1 auto;
     width: 1%;
 }
 
-.b-numeric-handler-wrap {
-    .b-numeric-handler.b-numeric-handler-down {
+.form-control-numeric-picker-buttons {
+    .form-control-numeric-picker-button.form-control-numeric-picker-button-down {
         border-top: 1px solid #d9d9d9;
     }
 }
 
-.b-numeric-handler {
+.form-control-numeric-picker-button {
     position: relative;
     display: flex;
     width: 100%;
@@ -397,58 +411,58 @@ select[readonly] {
     }
 }
 
-.form-control + .b-numeric-handler-wrap {
+.form-control + .form-control-numeric-picker-buttons {
     font-size: $input-font-size;
     border-top-right-radius: $input-border-radius;
     border-bottom-right-radius: $input-border-radius;
 }
 
-.form-control-xs + .b-numeric-handler-wrap {
+.form-control-xs + .form-control-numeric-picker-buttons {
     font-size: $input-font-size-xs;
     border-top-right-radius: $input-border-radius-xs;
     border-bottom-right-radius: $input-border-radius-xs;
 
-    > .b-numeric-handler.btn {
+    > .form-control-numeric-picker-button.btn {
         font-size: $input-font-size-xs;
     }
 }
 
-.form-control-sm + .b-numeric-handler-wrap {
+.form-control-sm + .form-control-numeric-picker-buttons {
     font-size: $input-font-size-sm;
     border-top-right-radius: $input-border-radius-sm;
     border-bottom-right-radius: $input-border-radius-sm;
 
-    > .b-numeric-handler.btn {
+    > .form-control-numeric-picker-button.btn {
         font-size: $input-font-size-sm;
     }
 }
 
-.form-control-md + .b-numeric-handler-wrap {
+.form-control-md + .form-control-numeric-picker-buttons {
     font-size: $input-font-size-md;
     border-top-right-radius: $input-border-radius-md;
     border-bottom-right-radius: $input-border-radius-md;
 
-    > .b-numeric-handler.btn {
+    > .form-control-numeric-picker-button.btn {
         font-size: $input-font-size-md;
     }
 }
 
-.form-control-lg + .b-numeric-handler-wrap {
+.form-control-lg + .form-control-numeric-picker-buttons {
     font-size: $input-font-size-lg;
     border-top-right-radius: $input-border-radius-lg;
     border-bottom-right-radius: $input-border-radius-lg;
 
-    > .b-numeric-handler.btn {
+    > .form-control-numeric-picker-button.btn {
         font-size: $input-font-size-lg;
     }
 }
 
-.form-control-xl + .b-numeric-handler-wrap {
+.form-control-xl + .form-control-numeric-picker-buttons {
     font-size: $input-font-size-xl;
     border-top-right-radius: $input-border-radius-xl;
     border-bottom-right-radius: $input-border-radius-xl;
 
-    > .b-numeric-handler.btn {
+    > .form-control-numeric-picker-button.btn {
         font-size: $input-font-size-xl;
     }
 }

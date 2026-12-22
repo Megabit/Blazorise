@@ -29,7 +29,7 @@
 .mui-select {
     --mui-input-size: 2.5rem;
     --mui-input-font-size: 1rem;
-    --mui-input-border-radius: 0.5rem;
+    --mui-input-border-radius: #{$mui-border-radius};
     all: unset;
     position: relative;
     display: flex;
@@ -329,6 +329,45 @@ textarea.mui-input[data-autosize='true'] {
 
 :is(.mui-input, .mui-select, .mui-addons).is-invalid {
     border-color: var(--mui-error) !important;
+}
+
+.mui-input,
+.mui-select {
+    &-filled {
+        background-color: var(--mui-surface-container-highest);
+        background-clip: padding-box;
+    }
+
+    &-transparent {
+        background-color: transparent;
+    }
+
+    &-borderless:not(:focus-within):not(.is-valid, .is-warning, .is-invalid) {
+        border-color: transparent;
+    }
+
+    // Reserve the same space as an outline, including on focus. Validation colors only the visible edge.
+    &-underlined {
+        border-block-start-color: transparent !important;
+        border-inline-color: transparent !important;
+
+        &:not(.mui-input-square, .mui-input-rounded, .mui-input-pill, .mui-select-square, .mui-select-rounded, .mui-select-pill) {
+            border-end-start-radius: 0;
+            border-end-end-radius: 0;
+        }
+    }
+
+    @each $shape, $radius in $mui-input-shapes {
+        &-#{$shape} {
+            --mui-input-border-radius: #{$radius};
+        }
+    }
+}
+
+// Keep a pill's corners proportional to one line as a multiline control grows.
+textarea.mui-input-pill,
+.mui-select-pill:is([multiple], [size]:not([size="1"])) {
+    --mui-input-border-radius: calc(var(--mui-input-size) * 0.5);
 }
 
 .valid-feedback,

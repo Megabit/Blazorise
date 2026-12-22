@@ -1,0 +1,46 @@
+@use "../variables" as *;
+
+.form-control {
+    &-filled {
+        --bs-control-bg: var(--bs-bg-1);
+    }
+
+    &-transparent {
+        --bs-control-bg: transparent;
+        --bs-control-action-bg: transparent;
+    }
+
+    &-borderless:not(:focus-within, .is-valid, .is-warning, .is-invalid, [data-bs-validate] :user-invalid, [data-bs-validate~="valid"] :user-valid) {
+        border-color: transparent;
+    }
+}
+
+.form-control-underlined,
+.form-file > :is(input, label).form-control-underlined {
+    border-block-start-color: transparent;
+    border-inline-color: transparent;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+}
+
+@each $shape, $radius in $form-input-shapes {
+    :is(input, textarea, select, button).form-control.form-control-#{$shape} {
+        border-radius: $radius;
+    }
+
+    .form-file > .form-file-button.form-control-#{$shape} {
+        border-start-start-radius: $radius;
+        border-end-start-radius: $radius;
+    }
+
+    .form-control-#{$shape} + .form-numeric-handlers {
+        border-start-end-radius: $radius;
+        border-end-end-radius: $radius;
+        overflow: hidden;
+    }
+}
+
+textarea.form-control.form-control-pill,
+select.form-control.form-control-pill:is([multiple], [size]:not(:where([size="1"]))) {
+    border-radius: calc(var(--bs-control-min-height) / 2);
+}

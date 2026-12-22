@@ -28,6 +28,17 @@ public partial class InputMask : BaseBufferedTextInput<string>, IAsyncDisposable
     #region Methods
 
     /// <inheritdoc/>
+    protected override void CaptureParameters( ParameterView parameters )
+    {
+        base.CaptureParameters( parameters );
+
+        if ( parameters.IsParameterChanged( Appearance ) || parameters.IsParameterChanged( Plaintext ) )
+        {
+            DirtyClasses();
+        }
+    }
+
+    /// <inheritdoc/>
     protected override async Task OnFirstAfterRenderAsync()
     {
         dotNetObjectRef ??= CreateDotNetObjectRef( this );
@@ -80,6 +91,11 @@ public partial class InputMask : BaseBufferedTextInput<string>, IAsyncDisposable
         builder.Append( ClassProvider.InputMaskSize( ThemeSize ) );
         builder.Append( ClassProvider.InputMaskColor( Color ) );
         builder.Append( ClassProvider.InputMaskValidation( ValidationStatus ) );
+
+        if ( !Plaintext )
+        {
+            builder.Append( ClassProvider.InputMaskAppearance( EffectiveAppearance ) );
+        }
 
         base.BuildClasses( builder );
     }
@@ -164,6 +180,16 @@ public partial class InputMask : BaseBufferedTextInput<string>, IAsyncDisposable
     /// Specifies the <see cref="IJSInputMaskModule"/> instance.
     /// </summary>
     [Inject] public IJSInputMaskModule JSModule { get; set; }
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// The mask to use for the input.

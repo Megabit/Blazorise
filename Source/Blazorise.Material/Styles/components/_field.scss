@@ -60,23 +60,23 @@ fieldset.mui-row > legend.mui-field-label-horizontal {
     margin-inline: calc(var(--_gap, 1rem) * 0.5);
 }
 
-.mui-field:has(> :is(.mui-input-xs, .mui-select-xs, .mui-addons-xs), > .mui-field-body > :is(.mui-input-xs, .mui-select-xs, .mui-addons-xs), > :is(.mui-numeric, .b-numeric, .mui-file) .mui-input-xs, > .mui-field-body > :is(.mui-numeric, .b-numeric, .mui-file) .mui-input-xs) {
+.mui-field:has(> :is(.mui-input-xs, .mui-select-xs, .mui-addons-xs), > .mui-field-body > :is(.mui-input-xs, .mui-select-xs, .mui-addons-xs), > :is(.mui-numeric, .mui-file) .mui-input-xs, > .mui-field-body > :is(.mui-numeric, .mui-file) .mui-input-xs) {
     --mui-field-input-size: 1.5rem;
 }
 
-.mui-field:has(> :is(.mui-input-sm, .mui-select-sm, .mui-addons-sm), > .mui-field-body > :is(.mui-input-sm, .mui-select-sm, .mui-addons-sm), > :is(.mui-numeric, .b-numeric, .mui-file) .mui-input-sm, > .mui-field-body > :is(.mui-numeric, .b-numeric, .mui-file) .mui-input-sm) {
+.mui-field:has(> :is(.mui-input-sm, .mui-select-sm, .mui-addons-sm), > .mui-field-body > :is(.mui-input-sm, .mui-select-sm, .mui-addons-sm), > :is(.mui-numeric, .mui-file) .mui-input-sm, > .mui-field-body > :is(.mui-numeric, .mui-file) .mui-input-sm) {
     --mui-field-input-size: 2rem;
 }
 
-.mui-field:has(> :is(.mui-input-md, .mui-select-md, .mui-addons-md), > .mui-field-body > :is(.mui-input-md, .mui-select-md, .mui-addons-md), > :is(.mui-numeric, .b-numeric, .mui-file) .mui-input-md, > .mui-field-body > :is(.mui-numeric, .b-numeric, .mui-file) .mui-input-md) {
+.mui-field:has(> :is(.mui-input-md, .mui-select-md, .mui-addons-md), > .mui-field-body > :is(.mui-input-md, .mui-select-md, .mui-addons-md), > :is(.mui-numeric, .mui-file) .mui-input-md, > .mui-field-body > :is(.mui-numeric, .mui-file) .mui-input-md) {
     --mui-field-input-size: 2.75rem;
 }
 
-.mui-field:has(> :is(.mui-input-lg, .mui-select-lg, .mui-addons-lg), > .mui-field-body > :is(.mui-input-lg, .mui-select-lg, .mui-addons-lg), > :is(.mui-numeric, .b-numeric, .mui-file) .mui-input-lg, > .mui-field-body > :is(.mui-numeric, .b-numeric, .mui-file) .mui-input-lg) {
+.mui-field:has(> :is(.mui-input-lg, .mui-select-lg, .mui-addons-lg), > .mui-field-body > :is(.mui-input-lg, .mui-select-lg, .mui-addons-lg), > :is(.mui-numeric, .mui-file) .mui-input-lg, > .mui-field-body > :is(.mui-numeric, .mui-file) .mui-input-lg) {
     --mui-field-input-size: 3rem;
 }
 
-.mui-field:has(> :is(.mui-input-xl, .mui-select-xl, .mui-addons-xl), > .mui-field-body > :is(.mui-input-xl, .mui-select-xl, .mui-addons-xl), > :is(.mui-numeric, .b-numeric, .mui-file) .mui-input-xl, > .mui-field-body > :is(.mui-numeric, .b-numeric, .mui-file) .mui-input-xl) {
+.mui-field:has(> :is(.mui-input-xl, .mui-select-xl, .mui-addons-xl), > .mui-field-body > :is(.mui-input-xl, .mui-select-xl, .mui-addons-xl), > :is(.mui-numeric, .mui-file) .mui-input-xl, > .mui-field-body > :is(.mui-numeric, .mui-file) .mui-input-xl) {
     --mui-field-input-size: 3.5rem;
 }
 
@@ -137,8 +137,8 @@ fieldset.mui-row > legend.mui-field-label-horizontal {
                 margin-bottom: 0;
             }
 
-            > .mui-field > :is(.mui-input, .mui-input-plaintext, .mui-select, .mui-addons, .mui-numeric, .b-numeric),
-            > .mui-field > .mui-field-body > :is(.mui-input, .mui-input-plaintext, .mui-select, .mui-addons, .mui-numeric, .b-numeric) {
+            > .mui-field > :is(.mui-input, .mui-input-plaintext, .mui-select, .mui-addons, .mui-numeric),
+            > .mui-field > .mui-field-body > :is(.mui-input, .mui-input-plaintext, .mui-select, .mui-addons, .mui-numeric) {
                 inline-size: auto;
             }
         }

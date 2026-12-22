@@ -156,66 +156,62 @@ body:before {
   transition: none !important;
 }
 
-.b-addons > .b-addon-body:not(:last-child) > input,
-.b-addons > .b-addon-body:not(:last-child) > div.tw-datepicker > input,
-.b-addons > .b-addon-body:not(:last-child) > div.tw-file-control > input,
-.b-addons > .b-addon-body:not(:last-child) > div.tw-numeric > input,
-.b-addons > .b-addon-body:not(:last-child) > div.tw-numeric > .tw-numeric-buttons,
-.b-addons > .b-addon-body:not(:last-child) > div.tw-timepicker > input {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.b-addons > .b-addon-body:not(:last-child) > select {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) > input,
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) > div.tw-datepicker > input,
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) > div.tw-file-control > input,
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) > div.tw-numeric > input,
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) > div.tw-timepicker > input,
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) > div.tw-color-picker-container > button {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) > select {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-.b-addons > .b-addon-start button {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-  height: 100%;
-}
-.b-addons > .b-addon-end button {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  height: 100%;
-}
-.b-addons > .b-addon-body > input,
-.b-addons > .b-addon-body > div.tw-datepicker,
-.b-addons > .b-addon-body > div.tw-file-control,
-.b-addons > .b-addon-body > div.tw-numeric,
-.b-addons > .b-addon-body > div.tw-timepicker,
-.b-addons > .b-addon-body > div.tw-color-picker-container {
+.tw-addons > .tw-addon-body > input,
+.tw-addons > .tw-addon-body > textarea,
+.tw-addons > .tw-addon-body > select,
+.tw-addons > .tw-addon-body > .tw-datepicker,
+.tw-addons > .tw-addon-body > .tw-file-control,
+.tw-addons > .tw-addon-body > .tw-numeric,
+.tw-addons > .tw-addon-body > .tw-timepicker,
+.tw-addons > .tw-addon-body > .tw-color-picker-container {
   position: relative;
   flex: 1 1 auto;
   width: 1%;
   min-width: 0;
 }
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) + .b-addon-body:not(:first-child):not(.b-dropdown-menu) > input,
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) + .b-addon-body:not(:first-child):not(.b-dropdown-menu) > div.tw-datepicker > input,
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) + .b-addon-body:not(:first-child):not(.b-dropdown-menu) > div.tw-file-control > input,
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) + .b-addon-body:not(:first-child):not(.b-dropdown-menu) > div.tw-numeric > input,
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) + .b-addon-body:not(:first-child):not(.b-dropdown-menu) > div.tw-timepicker > input,
-.b-addons > .b-addon-body:not(:first-child):not(.b-dropdown-menu) + .b-addon-body:not(:first-child):not(.b-dropdown-menu) > div.tw-color-picker-container > button {
-  border-left: 0;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+.tw-addons > .tw-addon-body > :is(input, textarea, select),
+.tw-addons > .tw-addon-body > :is(.tw-datepicker, .tw-file-control, .tw-numeric, .tw-timepicker) > input,
+.tw-addons > .tw-addon-body > .tw-color-picker-container > button {
+  background-clip: padding-box;
 }
-.b-addons > .b-addon-body + .b-addon-end:not(:last-child) {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+.tw-addons > .tw-addon-body:not(:first-child) > :is(input, textarea, select),
+.tw-addons > .tw-addon-body:not(:first-child) > :is(.tw-datepicker, .tw-file-control, .tw-numeric, .tw-timepicker) > input,
+.tw-addons > .tw-addon-body:not(:first-child) > .tw-color-picker-container > button {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.tw-addons > .tw-addon-body:not(:last-child) > :is(input, textarea, select),
+.tw-addons > .tw-addon-body:not(:last-child) > :is(.tw-datepicker, .tw-file-control, .tw-numeric, .tw-timepicker) > input,
+.tw-addons > .tw-addon-body:not(:last-child) > .tw-numeric > .tw-numeric-buttons,
+.tw-addons > .tw-addon-body:not(:last-child) > .tw-color-picker-container > button {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.tw-addons > :is(.tw-addon-start, .tw-addon-body) + .tw-addon-body > :is(input, textarea, select, .tw-datepicker, .tw-file-control, .tw-numeric, .tw-timepicker, .tw-color-picker-container) {
+  margin-inline-start: -1px;
+}
+.tw-addons > .tw-addon-start {
+  border-inline-end-width: 1px;
+}
+.tw-addons > .tw-addon-start button {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  height: 100%;
+}
+.tw-addons > .tw-addon-end {
+  border-inline-start-width: 1px;
+}
+.tw-addons > .tw-addon-end button {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  height: 100%;
+}
+.tw-addons > .tw-addon-body + .tw-addon-end {
+  margin-inline-start: -1px;
+}
+.tw-addons > .tw-addon-body + .tw-addon-end:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
 
 @media (min-width: 48rem) {
@@ -1403,32 +1399,32 @@ body:before {
   transition-delay: var(--tw-reduced-motion-duration, 0s) !important;
 }
 
-.b-input,
-.tw-file-input {
+.tw-input:where(:not(textarea)),
+.tw-file-input:where(:not(textarea)) {
   height: calc(var(--spacing) * 10);
 }
-.b-input-xs,
+.tw-input-xs,
 .tw-file-input-xs {
   height: calc(var(--spacing) * 8);
 }
-.b-input-sm,
+.tw-input-sm,
 .tw-file-input-sm {
   height: calc(var(--spacing) * 9);
 }
-.b-input-md,
+.tw-input-md,
 .tw-file-input-md {
   height: calc(var(--spacing) * 12);
 }
-.b-input-lg,
+.tw-input-lg,
 .tw-file-input-lg {
   height: calc(var(--spacing) * 13);
 }
-.b-input-xl,
+.tw-input-xl,
 .tw-file-input-xl {
   height: calc(var(--spacing) * 14);
 }
 
-.b-input[multiple] {
+.tw-input[multiple] {
   height: auto;
 }
 
@@ -2198,38 +2194,38 @@ input.peer[type=checkbox] + .after\:transition-all::after {
   width: 100%;
   min-width: 0;
 }
-.tw-property-grid-item[data-property-grid-editor=color] .b-addon-body:first-child > select {
+.tw-property-grid-item[data-property-grid-editor=color] .tw-addon-body:first-child > select {
   flex: 1 1 0;
   width: auto;
   min-width: 0;
 }
-.tw-property-grid-item[data-property-grid-editor=color] .b-addon-body:nth-child(2) > .relative {
+.tw-property-grid-item[data-property-grid-editor=color] .tw-addon-body:nth-child(2) > .relative {
   box-sizing: border-box;
   flex: 0 0 calc(var(--spacing) * 8.5);
   width: calc(var(--spacing) * 8.5);
   min-width: calc(var(--spacing) * 8.5);
   height: calc(var(--spacing) * 8.5);
 }
-.tw-property-grid-item[data-property-grid-editor=color] .b-addon-body:nth-child(2) > .relative > .absolute {
+.tw-property-grid-item[data-property-grid-editor=color] .tw-addon-body:nth-child(2) > .relative > .absolute {
   inset: 0;
   padding: 0;
   justify-content: center;
 }
-.tw-property-grid-item[data-property-grid-editor=color] .b-addon-body:nth-child(2) > .relative > .absolute > span {
+.tw-property-grid-item[data-property-grid-editor=color] .tw-addon-body:nth-child(2) > .relative > .absolute > span {
   padding: 0;
 }
-.tw-property-grid-item[data-property-grid-editor=color] .b-addon-body:nth-child(2) > .relative > input {
+.tw-property-grid-item[data-property-grid-editor=color] .tw-addon-body:nth-child(2) > .relative > input {
   box-sizing: border-box;
   width: 100%;
   height: 100%;
   padding: 0;
   color: transparent;
 }
-.tw-property-grid-item[data-property-grid-editor=color] .b-addon-end {
+.tw-property-grid-item[data-property-grid-editor=color] .tw-addon-end {
   flex: 0 0 calc(var(--spacing) * 8.5);
   width: calc(var(--spacing) * 8.5);
 }
-.tw-property-grid-item[data-property-grid-editor=color] .b-addon-end > .b-button {
+.tw-property-grid-item[data-property-grid-editor=color] .tw-addon-end > .b-button {
   width: calc(var(--spacing) * 8.5);
   padding-inline: 0;
   justify-content: center;
@@ -2835,73 +2831,131 @@ td:focus {
   width: 512px;
 }
 
-.b-validation-success,
-.b-validation-warning,
-.b-validation-error {
+.tw-validation-success,
+.tw-validation-warning,
+.tw-validation-error {
   display: none;
 }
 
-.b-validation-none {
+.tw-validation-none {
   display: block;
 }
 
-.b-is-valid + .b-validation-none,
-.b-is-warning + .b-validation-none,
-.b-is-invalid + .b-validation-none,
-:is(div, label):has(.b-is-valid) + .b-validation-none,
-:is(div, label):has(.b-is-warning) + .b-validation-none,
-:is(div, label):has(.b-is-invalid) + .b-validation-none {
+.tw-is-valid + .tw-validation-none,
+.tw-is-warning + .tw-validation-none,
+.tw-is-invalid + .tw-validation-none,
+:is(div, label):has(.tw-is-valid) + .tw-validation-none,
+:is(div, label):has(.tw-is-warning) + .tw-validation-none,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-none {
   display: none;
 }
 
-.b-is-valid + .b-validation-success,
-.b-is-valid + .b-validation-none + .b-validation-success,
-:is(div, label):has(.b-is-valid) + .b-validation-success,
-:is(div, label):has(.b-is-valid) + .b-validation-none + .b-validation-success {
+.tw-is-valid + .tw-validation-success,
+.tw-is-valid + .tw-validation-none + .tw-validation-success,
+:is(div, label):has(.tw-is-valid) + .tw-validation-success,
+:is(div, label):has(.tw-is-valid) + .tw-validation-none + .tw-validation-success {
   display: block;
 }
 
-.b-is-warning + .b-validation-warning,
-.b-is-warning + .b-validation-none + .b-validation-warning,
-.b-is-warning + .b-validation-success + .b-validation-warning,
-.b-is-warning + .b-validation-none + .b-validation-success + .b-validation-warning,
-:is(div, label):has(.b-is-warning) + .b-validation-warning,
-:is(div, label):has(.b-is-warning) + .b-validation-none + .b-validation-warning,
-:is(div, label):has(.b-is-warning) + .b-validation-success + .b-validation-warning,
-:is(div, label):has(.b-is-warning) + .b-validation-none + .b-validation-success + .b-validation-warning {
+.tw-is-warning + .tw-validation-warning,
+.tw-is-warning + .tw-validation-none + .tw-validation-warning,
+.tw-is-warning + .tw-validation-success + .tw-validation-warning,
+.tw-is-warning + .tw-validation-none + .tw-validation-success + .tw-validation-warning,
+:is(div, label):has(.tw-is-warning) + .tw-validation-warning,
+:is(div, label):has(.tw-is-warning) + .tw-validation-none + .tw-validation-warning,
+:is(div, label):has(.tw-is-warning) + .tw-validation-success + .tw-validation-warning,
+:is(div, label):has(.tw-is-warning) + .tw-validation-none + .tw-validation-success + .tw-validation-warning {
   display: block;
 }
 
-.b-is-invalid + .b-validation-error,
-.b-is-invalid + .b-validation-none + .b-validation-error,
-.b-is-invalid + .b-validation-success + .b-validation-error,
-.b-is-invalid + .b-validation-none + .b-validation-success + .b-validation-error,
-.b-is-invalid + .b-validation-warning + .b-validation-error,
-.b-is-invalid + .b-validation-none + .b-validation-warning + .b-validation-error,
-.b-is-invalid + .b-validation-success + .b-validation-warning + .b-validation-error,
-.b-is-invalid + .b-validation-none + .b-validation-success + .b-validation-warning + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-none + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-success + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-none + .b-validation-success + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-warning + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-none + .b-validation-warning + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-success + .b-validation-warning + .b-validation-error,
-:is(div, label):has(.b-is-invalid) + .b-validation-none + .b-validation-success + .b-validation-warning + .b-validation-error {
+.tw-is-invalid + .tw-validation-error,
+.tw-is-invalid + .tw-validation-none + .tw-validation-error,
+.tw-is-invalid + .tw-validation-success + .tw-validation-error,
+.tw-is-invalid + .tw-validation-none + .tw-validation-success + .tw-validation-error,
+.tw-is-invalid + .tw-validation-warning + .tw-validation-error,
+.tw-is-invalid + .tw-validation-none + .tw-validation-warning + .tw-validation-error,
+.tw-is-invalid + .tw-validation-success + .tw-validation-warning + .tw-validation-error,
+.tw-is-invalid + .tw-validation-none + .tw-validation-success + .tw-validation-warning + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-none + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-success + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-none + .tw-validation-success + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-warning + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-none + .tw-validation-warning + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-success + .tw-validation-warning + .tw-validation-error,
+:is(div, label):has(.tw-is-invalid) + .tw-validation-none + .tw-validation-success + .tw-validation-warning + .tw-validation-error {
   display: block;
 }
 
-.b-addons-validation-feedback {
+.tw-addons-validation-feedback {
   display: contents;
 }
-.b-addons-validation-feedback > [data-validation-status] {
+.tw-addons-validation-feedback > [data-validation-status] {
   display: contents;
 }
-.b-addons-validation-feedback > [data-validation-status] > :is(.b-validation-success, .b-validation-warning, .b-validation-error), .b-addons-validation-feedback > [data-validation-status]:not([data-validation-status=none]) > .b-validation-none {
+.tw-addons-validation-feedback > [data-validation-status] > :is(.tw-validation-success, .tw-validation-warning, .tw-validation-error), .tw-addons-validation-feedback > [data-validation-status]:not([data-validation-status=none]) > .tw-validation-none {
   display: none;
 }
-.b-addons-validation-feedback > [data-validation-status][data-validation-status=success] > .b-validation-success, .b-addons-validation-feedback > [data-validation-status][data-validation-status=warning] > .b-validation-warning, .b-addons-validation-feedback > [data-validation-status][data-validation-status=error] > .b-validation-error {
+.tw-addons-validation-feedback > [data-validation-status][data-validation-status=success] > .tw-validation-success, .tw-addons-validation-feedback > [data-validation-status][data-validation-status=warning] > .tw-validation-warning, .tw-addons-validation-feedback > [data-validation-status][data-validation-status=error] > .tw-validation-error {
   display: block;
+}
+
+.tw-input-filled,
+.tw-file-input-filled {
+  background-color: var(--color-gray-100, var(--btw-color-gray-100));
+}
+.dark .tw-input-filled,
+.dark .tw-file-input-filled {
+  background-color: var(--color-gray-600, var(--btw-color-gray-600));
+}
+.tw-input-transparent, .dark .tw-input-transparent,
+.tw-file-input-transparent,
+.dark .tw-file-input-transparent {
+  background-color: transparent;
+}
+.tw-input-borderless:not(:focus, .tw-is-valid, .tw-is-warning, .tw-is-invalid),
+.tw-file-input-borderless:not(:focus, .tw-is-valid, .tw-is-warning, .tw-is-invalid) {
+  border-color: transparent !important;
+}
+.tw-input-underlined,
+.tw-file-input-underlined {
+  border-block-start-color: transparent !important;
+  border-inline-color: transparent !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.tw-input-square,
+.tw-file-input-square {
+  border-radius: 0;
+}
+.tw-input-rounded,
+.tw-file-input-rounded {
+  border-radius: var(--radius-2xl, 1rem);
+}
+.tw-input-pill,
+.tw-file-input-pill {
+  border-radius: 9999px;
+}
+
+textarea.tw-input-pill,
+select.tw-input-pill:is([multiple], [size]:not(:where([size="1"]))) {
+  border-radius: calc(var(--spacing, 0.25rem) * 5);
+}
+
+.tw-numeric > .tw-input-underlined + .tw-numeric-buttons {
+  border-end-end-radius: 0;
+}
+.tw-numeric > .tw-input-square + .tw-numeric-buttons {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.tw-numeric > .tw-input-rounded + .tw-numeric-buttons {
+  border-start-end-radius: var(--radius-2xl, 1rem);
+  border-end-end-radius: var(--radius-2xl, 1rem);
+}
+.tw-numeric > .tw-input-pill + .tw-numeric-buttons {
+  border-start-end-radius: 9999px;
+  border-end-end-radius: 9999px;
 }
 
 .EasyMDEContainer .editor-toolbar,

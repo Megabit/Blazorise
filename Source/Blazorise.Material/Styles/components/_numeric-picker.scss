@@ -20,6 +20,22 @@
     border-bottom-right-radius: var(--mui-numeric-input-border-radius-end);
     overflow: hidden;
 
+    // The clipping wrapper and step buttons share the input's corner geometry.
+    @each $shape, $radius in $mui-input-shapes {
+        &:has(> .mui-input-#{$shape}) {
+            --mui-numeric-input-border-radius: #{$radius};
+        }
+    }
+
+    &:has(> .mui-input-underlined:not(.mui-input-square, .mui-input-rounded, .mui-input-pill)) {
+        &,
+        > .mui-input,
+        > .mui-input + .mui-numeric-buttons {
+            border-end-start-radius: 0;
+            border-end-end-radius: 0;
+        }
+    }
+
     > .mui-input,
     > .mui-input-plaintext {
         --mui-input-size: var(--mui-numeric-input-size);

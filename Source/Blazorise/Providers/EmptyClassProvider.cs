@@ -13,6 +13,8 @@ class EmptyClassProvider : IClassProvider
 
     public string TextInput( bool plaintext ) => null;
 
+    public string TextInputAppearance( InputAppearanceOptions appearance ) => null;
+
     public string TextInputSize( Size size ) => null;
 
     public string TextInputColor( Color color ) => null;
@@ -24,6 +26,8 @@ class EmptyClassProvider : IClassProvider
     #region MemoInput
 
     public string MemoInput( bool plaintext ) => null;
+
+    public string MemoInputAppearance( InputAppearanceOptions appearance ) => null;
 
     public string MemoInputSize( Size size ) => null;
 
@@ -37,6 +41,8 @@ class EmptyClassProvider : IClassProvider
 
     public string Select() => null;
 
+    public string SelectAppearance( InputAppearanceOptions appearance ) => null;
+
     public string SelectMultiple( bool multiple ) => null;
 
     public string SelectSize( Size size ) => null;
@@ -48,6 +54,8 @@ class EmptyClassProvider : IClassProvider
     #region NumericInput
 
     public string NumericInput( bool plaintext ) => null;
+
+    public string NumericInputAppearance( InputAppearanceOptions appearance ) => null;
 
     public string NumericInputSize( Size size ) => null;
 
@@ -61,6 +69,8 @@ class EmptyClassProvider : IClassProvider
 
     public string DateInput( bool plaintext ) => null;
 
+    public string DateInputAppearance( InputAppearanceOptions appearance ) => null;
+
     public string DateInputSize( Size size ) => null;
 
     public string DateInputColor( Color color ) => null;
@@ -72,6 +82,8 @@ class EmptyClassProvider : IClassProvider
     #region TimeInput
 
     public string TimeInput( bool plaintext ) => null;
+
+    public string TimeInputAppearance( InputAppearanceOptions appearance ) => null;
 
     public string TimeInputSize( Size size ) => null;
 
@@ -85,6 +97,8 @@ class EmptyClassProvider : IClassProvider
 
     public string ColorInput() => null;
 
+    public string ColorInputAppearance( InputAppearanceOptions appearance ) => null;
+
     public string ColorInputSize( Size size ) => null;
 
     #endregion
@@ -92,6 +106,8 @@ class EmptyClassProvider : IClassProvider
     #region DatePicker
 
     public string DatePicker( bool plaintext ) => null;
+
+    public string DatePickerAppearance( InputAppearanceOptions appearance ) => null;
 
     public string DatePickerSize( Size size ) => null;
 
@@ -151,6 +167,8 @@ class EmptyClassProvider : IClassProvider
 
     public string TimePicker( bool plaintext ) => null;
 
+    public string TimePickerAppearance( InputAppearanceOptions appearance ) => null;
+
     public string TimePickerSize( Size size ) => null;
 
     public string TimePickerColor( Color color ) => null;
@@ -179,6 +197,8 @@ class EmptyClassProvider : IClassProvider
 
     public string ColorPicker() => null;
 
+    public string ColorPickerAppearance( InputAppearanceOptions appearance ) => null;
+
     public string ColorPickerPreview() => null;
 
     public string ColorPickerSwatch() => null;
@@ -201,6 +221,8 @@ class EmptyClassProvider : IClassProvider
 
     public string NumericPicker( bool plaintext ) => null;
 
+    public string NumericPickerAppearance( InputAppearanceOptions appearance ) => null;
+
     public string NumericPickerSize( Size size ) => null;
 
     public string NumericPickerColor( Color color ) => null;
@@ -212,6 +234,8 @@ class EmptyClassProvider : IClassProvider
     #region InputMask
 
     public string InputMask( bool plaintext ) => null;
+
+    public string InputMaskAppearance( InputAppearanceOptions appearance ) => null;
 
     public string InputMaskSize( Size size ) => null;
 
@@ -278,6 +302,8 @@ class EmptyClassProvider : IClassProvider
     #region FileInput
 
     public string FileInput() => null;
+
+    public string FileInputAppearance( InputAppearanceOptions appearance ) => null;
 
     public string FileInputSize( Size size ) => null;
 
@@ -604,6 +630,10 @@ class EmptyClassProvider : IClassProvider
     public string DropdownToggleGhost( bool ghost, Color color ) => null;
 
     public string DropdownDirection( Direction direction ) => null;
+
+    #endregion
+
+    #region ContextMenu
 
     public string ContextMenu() => null;
 
@@ -1293,6 +1323,10 @@ class EmptyClassProvider : IClassProvider
 
     public string ProgressBarWidth( int width ) => null;
 
+    #endregion
+
+    #region PageProgress
+
     public string PageProgress() => null;
 
     public string PageProgressActive( bool visible ) => null;
@@ -1579,7 +1613,7 @@ class EmptyClassProvider : IClassProvider
 
     #endregion
 
-    #region Layout
+    #region Spacing
 
     public string Spacing( Spacing spacing, SpacingSize spacingSize, Side side, Breakpoint breakpoint ) => null;
 

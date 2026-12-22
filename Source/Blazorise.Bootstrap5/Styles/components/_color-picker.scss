@@ -287,14 +287,18 @@
         flex: 1 1 auto;
         width: 1%;
 
-        &:not(:first-child) > .form-control-color-picker {
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
+        > .form-control-color-picker {
+            background-clip: padding-box;
         }
 
-        &:not(:last-child) > .form-control-color-picker {
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
+        &:not(:first-child) > .form-control-color-picker {
+            border-start-start-radius: 0;
+            border-end-start-radius: 0;
+        }
+
+        &:has(+ :not(.input-group-validation-feedback)) > .form-control-color-picker {
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
         }
     }
 }

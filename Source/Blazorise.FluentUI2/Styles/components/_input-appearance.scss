@@ -1,0 +1,70 @@
+// The editable element carries the modifier. The visible border can belong to its wrapper or a pseudo-element.
+@mixin fui-input-appearance($prefix, $border-target: "", $surface-target: "") {
+    &:has(> .#{$prefix}-filled)#{$surface-target} {
+        background-color: var(--colorNeutralBackground3);
+    }
+
+    &:has(> .#{$prefix}-transparent)#{$surface-target} {
+        background-color: var(--colorTransparentBackground);
+    }
+
+    &:has(> .#{$prefix}-borderless):not(:focus-within, [class*="-error"], [class*="-warning"], [class*="-success"], .fui-Input-error *, .fui-Input-warning *, .fui-Input-success *)#{$border-target} {
+        border-color: var(--colorTransparentStroke) !important;
+    }
+
+    &:has(> .#{$prefix}-underlined)#{$border-target} {
+        border-block-start-color: var(--colorTransparentStroke) !important;
+        border-inline-color: var(--colorTransparentStroke) !important;
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+    }
+
+    @each $shape, $radius in $fui-input-shapes {
+        &:has(> .#{$prefix}-#{$shape}) {
+            border-radius: $radius;
+        }
+
+        @if $border-target != "" {
+            &:has(> .#{$prefix}-#{$shape})#{$border-target} {
+                border-radius: $radius;
+            }
+        }
+    }
+}
+
+.fui-Input,
+.fui-Input__content {
+    @include fui-input-appearance(fui-Input__input);
+}
+
+.fui-Textarea,
+.fui-Input__content {
+    @include fui-input-appearance(fui-Textarea__input);
+}
+
+.fui-Input__content {
+    @include fui-input-appearance(fui-Select__select);
+}
+
+.fui-Input > .fui-SpinButton {
+    @include fui-input-appearance(fui-SpinButton__input);
+}
+
+.fui-Select {
+    @include fui-input-appearance(fui-Select__select, " > .fui-Select__select", " > .fui-Select__select");
+}
+
+.fui-SpinButton:not(.fui-Input .fui-SpinButton) {
+    &:has(> .fui-SpinButton__input-underlined) {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+    }
+
+    @include fui-input-appearance(fui-SpinButton__input, "::before");
+}
+
+.fui-Textarea:has(> textarea.fui-Textarea__input-pill),
+.fui-Input__content:has(> textarea.fui-Textarea__input-pill, > .fui-Select__select-pill:where([multiple], [size]:not([size="1"]))),
+.fui-Select > .fui-Select__select.fui-Select__select-pill:is([multiple], [size]:not([size="1"])) {
+    border-radius: var(--borderRadius3XLarge);
+}

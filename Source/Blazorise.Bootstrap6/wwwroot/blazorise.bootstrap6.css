@@ -1973,18 +1973,6 @@
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
     transform: none;
   }
-  .input-group > .form-control-color-picker-container {
-    flex: 1 1 auto;
-    width: 1%;
-  }
-  .input-group > .form-control-color-picker-container:not(:first-child) > .form-control-color-picker {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-  .input-group > .form-control-color-picker-container:not(:last-child) > .form-control-color-picker {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-  }
   .context-menu {
     display: contents;
   }
@@ -3298,6 +3286,24 @@
     color: var(--bs-danger-fg);
     content: "*";
   }
+  .input-group:not(.form-file) > :is(.datepicker, .timepicker, .form-numeric, .form-control-color-picker-container, .form-file) {
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+  }
+  .input-group:not(.form-file) > :is(.form-numeric, .form-file):focus-within {
+    z-index: 5;
+  }
+  .input-group:not(.form-file) > .form-control:not(:first-child, .input-group-ignore:first-child + *),
+  .input-group:not(.form-file) > :is(.datepicker, .timepicker, .form-numeric, .form-control-color-picker-container, .form-file):not(:first-child, .input-group-ignore:first-child + *) > .form-control {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .input-group:not(.form-file) > .form-control:not(:last-child, :has(+ :is(.menu, .input-group-ignore):last-child)),
+  .input-group:not(.form-file) > :is(.datepicker, .timepicker, .form-numeric, .form-control-color-picker-container, .form-file):not(:last-child, :has(+ :is(.menu, .input-group-ignore):last-child)) > :is(.form-control, .form-numeric-handlers) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
   .input-group-validation-feedback {
     width: 100%;
   }
@@ -3359,6 +3365,63 @@
   }
   .form-control-link {
     --bs-control-border-color: var(--bs-link-color);
+  }
+  .form-control-filled {
+    --bs-control-bg: var(--bs-bg-1);
+  }
+  .form-control-transparent {
+    --bs-control-bg: transparent;
+    --bs-control-action-bg: transparent;
+  }
+  .form-control-borderless:not(:focus-within, .is-valid, .is-warning, .is-invalid, [data-bs-validate] :user-invalid, [data-bs-validate~=valid] :user-valid) {
+    border-color: transparent;
+  }
+  .form-control-underlined,
+  .form-file > :is(input, label).form-control-underlined {
+    border-block-start-color: transparent;
+    border-inline-color: transparent;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  :is(input, textarea, select, button).form-control.form-control-square {
+    border-radius: 0;
+  }
+  .form-file > .form-file-button.form-control-square {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .form-control-square + .form-numeric-handlers {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+    overflow: hidden;
+  }
+  :is(input, textarea, select, button).form-control.form-control-rounded {
+    border-radius: var(--bs-radius-7);
+  }
+  .form-file > .form-file-button.form-control-rounded {
+    border-start-start-radius: var(--bs-radius-7);
+    border-end-start-radius: var(--bs-radius-7);
+  }
+  .form-control-rounded + .form-numeric-handlers {
+    border-start-end-radius: var(--bs-radius-7);
+    border-end-end-radius: var(--bs-radius-7);
+    overflow: hidden;
+  }
+  :is(input, textarea, select, button).form-control.form-control-pill {
+    border-radius: var(--bs-radius-pill);
+  }
+  .form-file > .form-file-button.form-control-pill {
+    border-start-start-radius: var(--bs-radius-pill);
+    border-end-start-radius: var(--bs-radius-pill);
+  }
+  .form-control-pill + .form-numeric-handlers {
+    border-start-end-radius: var(--bs-radius-pill);
+    border-end-end-radius: var(--bs-radius-pill);
+    overflow: hidden;
+  }
+  textarea.form-control.form-control-pill,
+  select.form-control.form-control-pill:is([multiple], [size]:not(:where([size="1"]))) {
+    border-radius: calc(var(--bs-control-min-height) / 2);
   }
   .jumbotron {
     padding: 2rem 1rem;
@@ -3563,21 +3626,6 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-  }
-  .input-group > .form-numeric {
-    flex: 1 1 auto;
-    width: 1%;
-  }
-  .input-group > .form-numeric:focus-within {
-    z-index: 5;
-  }
-  .input-group > .form-numeric:not(:last-child, :has(+ :is(.menu, .input-group-ignore):last-child)) > .form-control {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-  }
-  .input-group > .form-numeric:not(:first-child) > .form-control {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
   }
   @media (hover: none) {
     .form-numeric-handlers {

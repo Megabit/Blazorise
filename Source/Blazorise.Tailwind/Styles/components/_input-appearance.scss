@@ -1,0 +1,50 @@
+.tw-input,
+.tw-file-input {
+    &-filled {
+        background-color: var(--color-gray-100, var(--btw-color-gray-100));
+
+        .dark & {
+            background-color: var(--color-gray-600, var(--btw-color-gray-600));
+        }
+    }
+
+    &-transparent,
+    .dark &-transparent {
+        background-color: transparent;
+    }
+
+    &-borderless:not(:focus, .tw-is-valid, .tw-is-warning, .tw-is-invalid) {
+        border-color: transparent !important;
+    }
+
+    &-underlined {
+        border-block-start-color: transparent !important;
+        border-inline-color: transparent !important;
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+    }
+
+    @each $shape, $radius in $tw-input-shapes {
+        &-#{$shape} {
+            border-radius: $radius;
+        }
+    }
+}
+
+textarea.tw-input-pill,
+select.tw-input-pill:is([multiple], [size]:not(:where([size="1"]))) {
+    border-radius: calc(var(--spacing, .25rem) * 5);
+}
+
+.tw-numeric {
+    > .tw-input-underlined + .tw-numeric-buttons {
+        border-end-end-radius: 0;
+    }
+
+    @each $shape, $radius in $tw-input-shapes {
+        > .tw-input-#{$shape} + .tw-numeric-buttons {
+            border-start-end-radius: $radius;
+            border-end-end-radius: $radius;
+        }
+    }
+}

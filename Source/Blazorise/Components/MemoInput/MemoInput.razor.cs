@@ -62,6 +62,11 @@ public partial class MemoInput : BaseBufferedTextInput<string, MemoInputClasses,
     {
         base.CaptureParameters( parameters );
 
+        if ( parameters.IsParameterChanged( Appearance ) || parameters.IsParameterChanged( Plaintext ) )
+        {
+            DirtyClasses();
+        }
+
         parameters.TryGetParameter( ReplaceTab, out paramReplaceTab );
         parameters.TryGetParameter( TabSize, out paramTabSize );
         parameters.TryGetParameter( SoftTabs, out paramSoftTabs );
@@ -161,6 +166,11 @@ public partial class MemoInput : BaseBufferedTextInput<string, MemoInputClasses,
         builder.Append( ClassProvider.MemoInputColor( Color ) );
         builder.Append( ClassProvider.MemoInputSize( ThemeSize ) );
         builder.Append( ClassProvider.MemoInputValidation( ValidationStatus ) );
+
+        if ( !Plaintext )
+        {
+            builder.Append( ClassProvider.MemoInputAppearance( EffectiveAppearance ) );
+        }
 
         base.BuildClasses( builder );
     }
@@ -267,6 +277,16 @@ public partial class MemoInput : BaseBufferedTextInput<string, MemoInputClasses,
     /// Provides the reference to the parent <see cref="Modal"/> component.
     /// </summary>
     [CascadingParameter] protected Modal ParentModal { get; set; }
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     /// <summary>
     /// Specifies the maximum number of characters allowed in the input element.

@@ -1330,3 +1330,9 @@ $button-ghost-variants: (
     link: (var(--ant-color-link), var(--ant-color-link-hover), var(--ant-color-link-active), var(--ant-color-primary-bg), var(--ant-color-primary-border)),
     custom: (var(--ant-color-primary), color-mix(in srgb, var(--ant-color-primary) 85%, white), color-mix(in srgb, var(--ant-color-primary) 85%, black), color-mix(in srgb, var(--ant-color-primary) 15%, var(--ant-color-bg-container)), color-mix(in srgb, var(--ant-color-primary) 20%, var(--ant-color-bg-container))),
 ) !default;
+
+$ant-input-shapes: (
+    square: 0,
+    rounded: var(--ant-border-radius-lg),
+    pill: var(--ant-control-height-lg)
+) !default;

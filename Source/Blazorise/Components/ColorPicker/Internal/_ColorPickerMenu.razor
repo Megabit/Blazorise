@@ -53,13 +53,13 @@
                     @if ( Parent.ShowInputField )
                     {
                         <Div Flex="Flex.Row.AlignItems.Center" Gap="Gap.Is1">
-                            <Select Disabled="@Parent.IsInteractionDisabled" TValue="bool" ElementId="@Parent.FormatSelectElementId" Value="@Parent.IsRgbaFormat" ValueChanged="@Parent.OnFormatChangedHandler" Size="Size.Small" Width="Width.Auto" Flex="Flex.Shrink.Is0" form="" aria-label="@Parent.Localize( "aria:format" )">
+                            <Select Appearance="InputAppearance.Default" Disabled="@Parent.IsInteractionDisabled" TValue="bool" ElementId="@Parent.FormatSelectElementId" Value="@Parent.IsRgbaFormat" ValueChanged="@Parent.OnFormatChangedHandler" Size="Size.Small" Width="Width.Auto" Flex="Flex.Shrink.Is0" form="" aria-label="@Parent.Localize( "aria:format" )">
                                 <SelectItem TValue="bool" Value="false">HEXA</SelectItem>
                                 <SelectItem TValue="bool" Value="true">RGBA</SelectItem>
                             </Select>
                             <Addons Size="Size.Small" Width="Width.Px().Min( 0 )" Flex="Flex.Grow.Is1.Shrink.Is1">
                                 <Addon AddonType="AddonType.Body">
-                                    <TextInput Disabled="@Parent.IsInteractionDisabled" ElementId="@Parent.InputElementId" Value="@Parent.InputText" ValueChanged="@Parent.OnInputChangedHandler" Size="Size.Small" Immediate="false" form="" aria-label="@Parent.Localize( "aria:input" )" />
+                                    <TextInput Appearance="InputAppearance.Default" Disabled="@Parent.IsInteractionDisabled" ElementId="@Parent.InputElementId" Value="@Parent.InputText" ValueChanged="@Parent.OnInputChangedHandler" Size="Size.Small" Immediate="false" form="" aria-label="@Parent.Localize( "aria:input" )" />
                                 </Addon>
                                 <Addon AddonType="AddonType.End">
                                     <Button Disabled="@Parent.IsInteractionDisabled" ElementId="@Parent.CopyButtonElementId" Type="ButtonType.Button" Ghost Size="Size.Small" Clicked="@Parent.OnCopyClickHandler" aria-label="@Parent.Localize( "aria:btn:copy" )" title="@Parent.Localize( "aria:btn:copy" )">

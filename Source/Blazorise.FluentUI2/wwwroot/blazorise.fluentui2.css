@@ -1186,6 +1186,115 @@ html[data-theme=dark] .surface {
 .fui-Input {
   --fui-addon-icon-size: var(--fontSizeBase500);
 }
+.fui-Input:has(:is(.fui-Input__content, .fui-SpinButton) > :is([class*=__input-outlined], .fui-Select__select-outlined,
+[class*=__input-underlined], .fui-Select__select-underlined,
+[class*=__input-borderless], .fui-Select__select-borderless,
+[class*=__input-filled], .fui-Select__select-filled,
+[class*=__input-transparent], .fui-Select__select-transparent,
+[class*=__input-square], .fui-Select__select-square,
+[class*=__input-rounded], .fui-Select__select-rounded,
+[class*=__input-pill], .fui-Select__select-pill)) {
+  --fui-addon-border-width: var(--strokeWidthThin);
+  --fui-addon-border-radius: var(--borderRadiusMedium);
+  --fui-addon-padding: var(--spacingHorizontalMNudge);
+  gap: 0;
+  padding-inline: 0;
+  border-width: 0;
+  background-color: var(--colorTransparentBackground);
+}
+.fui-Input:has(:is(.fui-Input__content, .fui-SpinButton) > :is([class*=__input-outlined], .fui-Select__select-outlined,
+[class*=__input-underlined], .fui-Select__select-underlined,
+[class*=__input-borderless], .fui-Select__select-borderless,
+[class*=__input-filled], .fui-Select__select-filled,
+[class*=__input-transparent], .fui-Select__select-transparent,
+[class*=__input-square], .fui-Select__select-square,
+[class*=__input-rounded], .fui-Select__select-rounded,
+[class*=__input-pill], .fui-Select__select-pill)) > :not(:first-child) {
+  margin-inline-start: calc(-1 * var(--strokeWidthThin));
+}
+.fui-Input:has(:is(.fui-Input__content, .fui-SpinButton) > :is([class*=__input-outlined], .fui-Select__select-outlined,
+[class*=__input-underlined], .fui-Select__select-underlined,
+[class*=__input-borderless], .fui-Select__select-borderless,
+[class*=__input-filled], .fui-Select__select-filled,
+[class*=__input-transparent], .fui-Select__select-transparent,
+[class*=__input-square], .fui-Select__select-square,
+[class*=__input-rounded], .fui-Select__select-rounded,
+[class*=__input-pill], .fui-Select__select-pill)) > :not(:first-child),
+.fui-Input:has(:is(.fui-Input__content, .fui-SpinButton) > :is([class*=__input-outlined], .fui-Select__select-outlined,
+[class*=__input-underlined], .fui-Select__select-underlined,
+[class*=__input-borderless], .fui-Select__select-borderless,
+[class*=__input-filled], .fui-Select__select-filled,
+[class*=__input-transparent], .fui-Select__select-transparent,
+[class*=__input-square], .fui-Select__select-square,
+[class*=__input-rounded], .fui-Select__select-rounded,
+[class*=__input-pill], .fui-Select__select-pill)) > :not(:first-child) > .fui-Input__content {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.fui-Input:has(:is(.fui-Input__content, .fui-SpinButton) > :is([class*=__input-outlined], .fui-Select__select-outlined,
+[class*=__input-underlined], .fui-Select__select-underlined,
+[class*=__input-borderless], .fui-Select__select-borderless,
+[class*=__input-filled], .fui-Select__select-filled,
+[class*=__input-transparent], .fui-Select__select-transparent,
+[class*=__input-square], .fui-Select__select-square,
+[class*=__input-rounded], .fui-Select__select-rounded,
+[class*=__input-pill], .fui-Select__select-pill)) > :not(:last-child),
+.fui-Input:has(:is(.fui-Input__content, .fui-SpinButton) > :is([class*=__input-outlined], .fui-Select__select-outlined,
+[class*=__input-underlined], .fui-Select__select-underlined,
+[class*=__input-borderless], .fui-Select__select-borderless,
+[class*=__input-filled], .fui-Select__select-filled,
+[class*=__input-transparent], .fui-Select__select-transparent,
+[class*=__input-square], .fui-Select__select-square,
+[class*=__input-rounded], .fui-Select__select-rounded,
+[class*=__input-pill], .fui-Select__select-pill)) > :not(:last-child) > .fui-Input__content {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.fui-Input:has(:is(.fui-Input__content, .fui-SpinButton) > :is([class*=__input-outlined], .fui-Select__select-outlined,
+[class*=__input-underlined], .fui-Select__select-underlined,
+[class*=__input-borderless], .fui-Select__select-borderless,
+[class*=__input-filled], .fui-Select__select-filled,
+[class*=__input-transparent], .fui-Select__select-transparent,
+[class*=__input-square], .fui-Select__select-square,
+[class*=__input-rounded], .fui-Select__select-rounded,
+[class*=__input-pill], .fui-Select__select-pill)) > :is(.fui-Input__contentBefore, .fui-Input__contentAfter) {
+  background-color: var(--colorNeutralBackground1);
+}
+.fui-Input:has(:is(.fui-Input__content, .fui-SpinButton) > :is([class*=__input-outlined], .fui-Select__select-outlined,
+[class*=__input-underlined], .fui-Select__select-underlined,
+[class*=__input-borderless], .fui-Select__select-borderless,
+[class*=__input-filled], .fui-Select__select-filled,
+[class*=__input-transparent], .fui-Select__select-transparent,
+[class*=__input-square], .fui-Select__select-square,
+[class*=__input-rounded], .fui-Select__select-rounded,
+[class*=__input-pill], .fui-Select__select-pill))::after {
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.fui-Input > :is(.fui-DatePicker__container, .fui-TimePicker-container, .fui-ColorPicker__container) {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  border-color: inherit;
+}
+.fui-Input .fui-Input__content,
+.fui-Input .fui-Input__contentBefore,
+.fui-Input .fui-Input__contentAfter {
+  padding-inline: var(--fui-addon-padding, 0);
+  border-radius: var(--fui-addon-border-radius, 0);
+}
+.fui-Input > :is(.fui-Input__content, .fui-SpinButton, .fui-Input__contentBefore, .fui-Input__contentAfter),
+.fui-Input > :is(.fui-DatePicker__container, .fui-TimePicker-container, .fui-ColorPicker__container) > .fui-Input__content {
+  border-width: var(--fui-addon-border-width, 0);
+  border-style: solid;
+  border-color: inherit;
+  background-clip: padding-box;
+}
+.fui-Input > :is(.fui-Input__content, .fui-SpinButton):focus-within {
+  z-index: 1;
+}
 .fui-Input .fui-Input__contentBefore,
 .fui-Input .fui-Input__contentAfter {
   align-items: center;
@@ -1281,6 +1390,8 @@ html[data-theme=dark] .surface {
 .fui-Input .fui-Input__content .fui-Select__select {
   align-self: stretch;
   height: auto;
+  background-color: var(--colorTransparentBackground);
+  border-radius: inherit;
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
@@ -17869,6 +17980,198 @@ code {
 .fui-TimePicker__button:disabled {
   color: var(--colorNeutralForegroundDisabled);
   cursor: not-allowed;
+}
+
+.fui-Input:has(> .fui-Input__input-filled),
+.fui-Input__content:has(> .fui-Input__input-filled) {
+  background-color: var(--colorNeutralBackground3);
+}
+.fui-Input:has(> .fui-Input__input-transparent),
+.fui-Input__content:has(> .fui-Input__input-transparent) {
+  background-color: var(--colorTransparentBackground);
+}
+.fui-Input:has(> .fui-Input__input-borderless):not(:focus-within, [class*=-error], [class*=-warning], [class*=-success], .fui-Input-error *, .fui-Input-warning *, .fui-Input-success *),
+.fui-Input__content:has(> .fui-Input__input-borderless):not(:focus-within, [class*=-error], [class*=-warning], [class*=-success], .fui-Input-error *, .fui-Input-warning *, .fui-Input-success *) {
+  border-color: var(--colorTransparentStroke) !important;
+}
+.fui-Input:has(> .fui-Input__input-underlined),
+.fui-Input__content:has(> .fui-Input__input-underlined) {
+  border-block-start-color: var(--colorTransparentStroke) !important;
+  border-inline-color: var(--colorTransparentStroke) !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.fui-Input:has(> .fui-Input__input-square),
+.fui-Input__content:has(> .fui-Input__input-square) {
+  border-radius: var(--borderRadiusNone);
+}
+.fui-Input:has(> .fui-Input__input-rounded),
+.fui-Input__content:has(> .fui-Input__input-rounded) {
+  border-radius: var(--borderRadiusXLarge);
+}
+.fui-Input:has(> .fui-Input__input-pill),
+.fui-Input__content:has(> .fui-Input__input-pill) {
+  border-radius: var(--borderRadiusPill);
+}
+
+.fui-Textarea:has(> .fui-Textarea__input-filled),
+.fui-Input__content:has(> .fui-Textarea__input-filled) {
+  background-color: var(--colorNeutralBackground3);
+}
+.fui-Textarea:has(> .fui-Textarea__input-transparent),
+.fui-Input__content:has(> .fui-Textarea__input-transparent) {
+  background-color: var(--colorTransparentBackground);
+}
+.fui-Textarea:has(> .fui-Textarea__input-borderless):not(:focus-within, [class*=-error], [class*=-warning], [class*=-success], .fui-Input-error *, .fui-Input-warning *, .fui-Input-success *),
+.fui-Input__content:has(> .fui-Textarea__input-borderless):not(:focus-within, [class*=-error], [class*=-warning], [class*=-success], .fui-Input-error *, .fui-Input-warning *, .fui-Input-success *) {
+  border-color: var(--colorTransparentStroke) !important;
+}
+.fui-Textarea:has(> .fui-Textarea__input-underlined),
+.fui-Input__content:has(> .fui-Textarea__input-underlined) {
+  border-block-start-color: var(--colorTransparentStroke) !important;
+  border-inline-color: var(--colorTransparentStroke) !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.fui-Textarea:has(> .fui-Textarea__input-square),
+.fui-Input__content:has(> .fui-Textarea__input-square) {
+  border-radius: var(--borderRadiusNone);
+}
+.fui-Textarea:has(> .fui-Textarea__input-rounded),
+.fui-Input__content:has(> .fui-Textarea__input-rounded) {
+  border-radius: var(--borderRadiusXLarge);
+}
+.fui-Textarea:has(> .fui-Textarea__input-pill),
+.fui-Input__content:has(> .fui-Textarea__input-pill) {
+  border-radius: var(--borderRadiusPill);
+}
+
+.fui-Input__content:has(> .fui-Select__select-filled) {
+  background-color: var(--colorNeutralBackground3);
+}
+.fui-Input__content:has(> .fui-Select__select-transparent) {
+  background-color: var(--colorTransparentBackground);
+}
+.fui-Input__content:has(> .fui-Select__select-borderless):not(:focus-within, [class*=-error], [class*=-warning], [class*=-success], .fui-Input-error *, .fui-Input-warning *, .fui-Input-success *) {
+  border-color: var(--colorTransparentStroke) !important;
+}
+.fui-Input__content:has(> .fui-Select__select-underlined) {
+  border-block-start-color: var(--colorTransparentStroke) !important;
+  border-inline-color: var(--colorTransparentStroke) !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.fui-Input__content:has(> .fui-Select__select-square) {
+  border-radius: var(--borderRadiusNone);
+}
+.fui-Input__content:has(> .fui-Select__select-rounded) {
+  border-radius: var(--borderRadiusXLarge);
+}
+.fui-Input__content:has(> .fui-Select__select-pill) {
+  border-radius: var(--borderRadiusPill);
+}
+
+.fui-Input > .fui-SpinButton:has(> .fui-SpinButton__input-filled) {
+  background-color: var(--colorNeutralBackground3);
+}
+.fui-Input > .fui-SpinButton:has(> .fui-SpinButton__input-transparent) {
+  background-color: var(--colorTransparentBackground);
+}
+.fui-Input > .fui-SpinButton:has(> .fui-SpinButton__input-borderless):not(:focus-within, [class*=-error], [class*=-warning], [class*=-success], .fui-Input-error *, .fui-Input-warning *, .fui-Input-success *) {
+  border-color: var(--colorTransparentStroke) !important;
+}
+.fui-Input > .fui-SpinButton:has(> .fui-SpinButton__input-underlined) {
+  border-block-start-color: var(--colorTransparentStroke) !important;
+  border-inline-color: var(--colorTransparentStroke) !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.fui-Input > .fui-SpinButton:has(> .fui-SpinButton__input-square) {
+  border-radius: var(--borderRadiusNone);
+}
+.fui-Input > .fui-SpinButton:has(> .fui-SpinButton__input-rounded) {
+  border-radius: var(--borderRadiusXLarge);
+}
+.fui-Input > .fui-SpinButton:has(> .fui-SpinButton__input-pill) {
+  border-radius: var(--borderRadiusPill);
+}
+
+.fui-Select:has(> .fui-Select__select-filled) > .fui-Select__select {
+  background-color: var(--colorNeutralBackground3);
+}
+.fui-Select:has(> .fui-Select__select-transparent) > .fui-Select__select {
+  background-color: var(--colorTransparentBackground);
+}
+.fui-Select:has(> .fui-Select__select-borderless):not(:focus-within, [class*=-error], [class*=-warning], [class*=-success], .fui-Input-error *, .fui-Input-warning *, .fui-Input-success *) > .fui-Select__select {
+  border-color: var(--colorTransparentStroke) !important;
+}
+.fui-Select:has(> .fui-Select__select-underlined) > .fui-Select__select {
+  border-block-start-color: var(--colorTransparentStroke) !important;
+  border-inline-color: var(--colorTransparentStroke) !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.fui-Select:has(> .fui-Select__select-square) {
+  border-radius: var(--borderRadiusNone);
+}
+.fui-Select:has(> .fui-Select__select-square) > .fui-Select__select {
+  border-radius: var(--borderRadiusNone);
+}
+.fui-Select:has(> .fui-Select__select-rounded) {
+  border-radius: var(--borderRadiusXLarge);
+}
+.fui-Select:has(> .fui-Select__select-rounded) > .fui-Select__select {
+  border-radius: var(--borderRadiusXLarge);
+}
+.fui-Select:has(> .fui-Select__select-pill) {
+  border-radius: var(--borderRadiusPill);
+}
+.fui-Select:has(> .fui-Select__select-pill) > .fui-Select__select {
+  border-radius: var(--borderRadiusPill);
+}
+
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-underlined) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-filled) {
+  background-color: var(--colorNeutralBackground3);
+}
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-transparent) {
+  background-color: var(--colorTransparentBackground);
+}
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-borderless):not(:focus-within, [class*=-error], [class*=-warning], [class*=-success], .fui-Input-error *, .fui-Input-warning *, .fui-Input-success *)::before {
+  border-color: var(--colorTransparentStroke) !important;
+}
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-underlined)::before {
+  border-block-start-color: var(--colorTransparentStroke) !important;
+  border-inline-color: var(--colorTransparentStroke) !important;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-square) {
+  border-radius: var(--borderRadiusNone);
+}
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-square)::before {
+  border-radius: var(--borderRadiusNone);
+}
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-rounded) {
+  border-radius: var(--borderRadiusXLarge);
+}
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-rounded)::before {
+  border-radius: var(--borderRadiusXLarge);
+}
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-pill) {
+  border-radius: var(--borderRadiusPill);
+}
+.fui-SpinButton:not(.fui-Input .fui-SpinButton):has(> .fui-SpinButton__input-pill)::before {
+  border-radius: var(--borderRadiusPill);
+}
+
+.fui-Textarea:has(> textarea.fui-Textarea__input-pill),
+.fui-Input__content:has(> textarea.fui-Textarea__input-pill, > .fui-Select__select-pill:where([multiple], [size]:not([size="1"]))),
+.fui-Select > .fui-Select__select.fui-Select__select-pill:is([multiple], [size]:not([size="1"])) {
+  border-radius: var(--borderRadius3XLarge);
 }
 
 :where(.fui-Button,

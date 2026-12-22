@@ -1,0 +1,290 @@
+@page "/tests/forms/input-appearance"
+
+<Card Margin="Margin.Is4.OnY">
+    <CardHeader>
+        <CardTitle>Input Appearance</CardTitle>
+    </CardHeader>
+    <CardBody>
+        <Fields>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>Border</FieldLabel>
+                <Select @bind-Value="@border">
+                    @foreach ( var option in Enum.GetValues<InputBorder>() )
+                    {
+                        <SelectItem Value="@option">@option</SelectItem>
+                    }
+                </Select>
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>Surface</FieldLabel>
+                <Select @bind-Value="@surface">
+                    @foreach ( var option in Enum.GetValues<InputSurface>() )
+                    {
+                        <SelectItem Value="@option">@option</SelectItem>
+                    }
+                </Select>
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>Shape</FieldLabel>
+                <Select @bind-Value="@shape">
+                    @foreach ( var option in Enum.GetValues<InputShape>() )
+                    {
+                        <SelectItem Value="@option">@option</SelectItem>
+                    }
+                </Select>
+            </Field>
+        </Fields>
+        <Div Flex="Flex.Wrap.AlignItems.Center.JustifyContent.Between" Gap="Gap.Is3">
+            <Code>@FormatExample()</Code>
+            <Div Flex="Flex.Wrap.AlignItems.Center" Gap="Gap.Is3">
+                <Switch @bind-Value="@disabled">Disabled</Switch>
+                <Button Color="Color.Primary" Outline Clicked="@Reset">Reset to provider defaults</Button>
+            </Div>
+        </Div>
+    </CardBody>
+</Card>
+
+@{
+    var appearance = InputAppearance.From( new InputAppearanceOptions( border, surface, shape ) );
+    var secondAppearance = matchAppearance ? appearance : InputAppearance.From( new InputAppearanceOptions( secondBorder, secondSurface, secondShape ) );
+}
+<Card Margin="Margin.Is4.FromBottom">
+    <CardHeader>
+        <CardTitle>Preview</CardTitle>
+    </CardHeader>
+    <CardBody>
+        <Fields>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>TextInput</FieldLabel>
+                <TextInput Placeholder="Enter a name" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>Select</FieldLabel>
+                <Select @bind-Value="@status" Appearance="@appearance" Disabled="@disabled">
+                    <SelectItem Value="@("draft")">Draft</SelectItem>
+                    <SelectItem Value="@("review")">In review</SelectItem>
+                    <SelectItem Value="@("published")">Published</SelectItem>
+                </Select>
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>InputMask</FieldLabel>
+                <InputMask Mask="99-9999999" Placeholder="12-3456789" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+        </Fields>
+        <Fields>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>NumericInput</FieldLabel>
+                <NumericInput TValue="int?" Placeholder="Enter a quantity" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>DateInput</FieldLabel>
+                <DateInput TValue="DateTime?" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>TimeInput</FieldLabel>
+                <TimeInput TValue="TimeSpan?" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+        </Fields>
+        <Fields>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>NumericPicker</FieldLabel>
+                <NumericPicker TValue="decimal?" Placeholder="Choose an amount" ShowStepButtons="true" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>DatePicker</FieldLabel>
+                <DatePicker TValue="DateTime?" Placeholder="Choose a date" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>TimePicker</FieldLabel>
+                <TimePicker TValue="TimeSpan?" Placeholder="Choose a time" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+        </Fields>
+        <Fields>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>ColorInput</FieldLabel>
+                <ColorInput @bind-Value="@inputColor" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>ColorPicker</FieldLabel>
+                <ColorPicker @bind-Value="@pickerColor" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                <FieldLabel>FileInput</FieldLabel>
+                <FileInput Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+        </Fields>
+        <Fields>
+            <Field ColumnSize="ColumnSize.IsFull">
+                <FieldLabel>MemoInput</FieldLabel>
+                <MemoInput Rows="3" Placeholder="Enter notes" Appearance="@appearance" Disabled="@disabled" />
+            </Field>
+        </Fields>
+    </CardBody>
+</Card>
+
+<Card Margin="Margin.Is4.FromBottom">
+    <CardHeader>
+        <CardTitle>Grouped inputs</CardTitle>
+    </CardHeader>
+    <CardBody>
+        <Field>
+            <Switch @bind-Value="@matchAppearance">Use the settings above for both inputs</Switch>
+        </Field>
+        @if ( !matchAppearance )
+        {
+            <Fields>
+                <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                    <FieldLabel>Second input border</FieldLabel>
+                    <Select @bind-Value="@secondBorder">
+                        @foreach ( var option in Enum.GetValues<InputBorder>() )
+                        {
+                            <SelectItem Value="@option">@option</SelectItem>
+                        }
+                    </Select>
+                </Field>
+                <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                    <FieldLabel>Second input surface</FieldLabel>
+                    <Select @bind-Value="@secondSurface">
+                        @foreach ( var option in Enum.GetValues<InputSurface>() )
+                        {
+                            <SelectItem Value="@option">@option</SelectItem>
+                        }
+                    </Select>
+                </Field>
+                <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is4.OnTablet">
+                    <FieldLabel>Second input shape</FieldLabel>
+                    <Select @bind-Value="@secondShape">
+                        @foreach ( var option in Enum.GetValues<InputShape>() )
+                        {
+                            <SelectItem Value="@option">@option</SelectItem>
+                        }
+                    </Select>
+                </Field>
+            </Fields>
+        }
+        <Fields>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is6.OnDesktop">
+                <FieldLabel>Name</FieldLabel>
+                <Addons>
+                    <Addon AddonType="AddonType.Body">
+                        <TextInput Placeholder="First name" Appearance="@appearance" Disabled="@disabled" />
+                    </Addon>
+                    <Addon AddonType="AddonType.Body">
+                        <TextInput Placeholder="Last name" Appearance="@secondAppearance" Disabled="@disabled" />
+                    </Addon>
+                </Addons>
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is6.OnDesktop">
+                <FieldLabel>Price</FieldLabel>
+                <Addons>
+                    <Addon AddonType="AddonType.Body">
+                        <Select @bind-Value="@currency" Appearance="@appearance" Disabled="@disabled">
+                            <SelectItem Value="@("EUR")">EUR</SelectItem>
+                            <SelectItem Value="@("USD")">USD</SelectItem>
+                            <SelectItem Value="@("GBP")">GBP</SelectItem>
+                        </Select>
+                    </Addon>
+                    <Addon AddonType="AddonType.Body">
+                        <NumericPicker TValue="decimal?" Placeholder="Amount" ShowStepButtons="true" Appearance="@secondAppearance" Disabled="@disabled" />
+                    </Addon>
+                </Addons>
+            </Field>
+        </Fields>
+        <Fields>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is6.OnDesktop">
+                <FieldLabel>Appointment</FieldLabel>
+                <Addons>
+                    <Addon AddonType="AddonType.Body">
+                        <DatePicker TValue="DateTime?" Placeholder="Date" Appearance="@appearance" Disabled="@disabled" />
+                    </Addon>
+                    <Addon AddonType="AddonType.Body">
+                        <TimePicker TValue="TimeSpan?" Placeholder="Time" Appearance="@secondAppearance" Disabled="@disabled" />
+                    </Addon>
+                </Addons>
+            </Field>
+            <Field ColumnSize="ColumnSize.IsFull.OnMobile.Is6.OnDesktop">
+                <FieldLabel>Username</FieldLabel>
+                <Addons>
+                    <Addon AddonType="AddonType.Start">
+                        <AddonLabel>@@</AddonLabel>
+                    </Addon>
+                    <Addon AddonType="AddonType.Body">
+                        <TextInput @bind-Value="@username" Placeholder="Username" Appearance="@appearance" Disabled="@disabled" />
+                    </Addon>
+                    <Addon AddonType="AddonType.End">
+                        <Button Color="Color.Primary" Clicked="@ClearUsername" Disabled="@disabled">Clear</Button>
+                    </Addon>
+                </Addons>
+            </Field>
+        </Fields>
+    </CardBody>
+</Card>
+
+@code {
+    private InputBorder border = InputBorder.Underlined;
+
+    private InputSurface surface = InputSurface.Filled;
+
+    private InputShape shape;
+
+    private bool matchAppearance;
+
+    private InputBorder secondBorder = InputBorder.Outlined;
+
+    private InputSurface secondSurface = InputSurface.Transparent;
+
+    private InputShape secondShape = InputShape.Pill;
+
+    private string currency = "EUR";
+
+    private string username;
+
+    private bool disabled;
+
+    private string status = "draft";
+
+    private string inputColor = "#6750A4";
+
+    private string pickerColor = "#087F8C";
+
+    private string FormatExample()
+    {
+        var modifiers = new List<string>();
+
+        if ( border != InputBorder.Default )
+        {
+            modifiers.Add( border.ToString() );
+        }
+
+        if ( surface != InputSurface.Default )
+        {
+            modifiers.Add( surface.ToString() );
+        }
+
+        if ( shape != InputShape.Default )
+        {
+            modifiers.Add( shape.ToString() );
+        }
+
+        var chain = modifiers.Count == 0 ? nameof( InputAppearance.Default ) : string.Join( ".", modifiers );
+        var disabledAttribute = disabled ? " Disabled" : string.Empty;
+
+        return $"<TextInput Appearance=\"InputAppearance.{chain}\"{disabledAttribute} />";
+    }
+
+    private void ClearUsername()
+    {
+        username = string.Empty;
+    }
+
+    private void Reset()
+    {
+        border = InputBorder.Default;
+        surface = InputSurface.Default;
+        shape = InputShape.Default;
+        secondBorder = InputBorder.Default;
+        secondSurface = InputSurface.Default;
+        secondShape = InputShape.Default;
+        disabled = false;
+    }
+}

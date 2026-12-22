@@ -70,7 +70,7 @@ public partial class NumericPicker<TValue> : Blazorise.NumericPicker<TValue>
 
     private void BuildNumericWrapperClasses( ClassBuilder builder )
     {
-        builder.Append( "b-numeric" );
+        builder.Append( "form-control-numeric-picker" );
         builder.Append( ClassProvider.NumericPickerValidation( ValidationStatus ) );
         AppendWrapperUtilities( builder );
 
@@ -87,19 +87,19 @@ public partial class NumericPicker<TValue> : Blazorise.NumericPicker<TValue>
 
     private void BuildButtonsClasses( ClassBuilder builder )
     {
-        builder.Append( "b-numeric-handler-wrap" );
+        builder.Append( "form-control-numeric-picker-buttons" );
     }
 
     private void BuildButtonUpClasses( ClassBuilder builder )
     {
-        builder.Append( "b-numeric-handler" );
-        builder.Append( "b-numeric-handler-up" );
+        builder.Append( "form-control-numeric-picker-button" );
+        builder.Append( "form-control-numeric-picker-button-up" );
     }
 
     private void BuildButtonDownClasses( ClassBuilder builder )
     {
-        builder.Append( "b-numeric-handler" );
-        builder.Append( "b-numeric-handler-down" );
+        builder.Append( "form-control-numeric-picker-button" );
+        builder.Append( "form-control-numeric-picker-button-down" );
     }
 
     #endregion

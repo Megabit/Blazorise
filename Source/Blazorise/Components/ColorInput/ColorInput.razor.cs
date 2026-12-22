@@ -17,10 +17,22 @@ public partial class ColorInput : BaseInputComponent<string, ColorInputClasses, 
     #region Methods
 
     /// <inheritdoc/>
+    protected override void CaptureParameters( ParameterView parameters )
+    {
+        base.CaptureParameters( parameters );
+
+        if ( parameters.IsParameterChanged( Appearance ) )
+        {
+            DirtyClasses();
+        }
+    }
+
+    /// <inheritdoc/>
     protected override void BuildClasses( ClassBuilder builder )
     {
         builder.Append( ClassProvider.ColorInput() );
         builder.Append( ClassProvider.ColorInputSize( ThemeSize ) );
+        builder.Append( ClassProvider.ColorInputAppearance( EffectiveAppearance ) );
 
         base.BuildClasses( builder );
     }
@@ -60,6 +72,16 @@ public partial class ColorInput : BaseInputComponent<string, ColorInputClasses, 
     /// Gets the disabled state serialized for the aria-disabled attribute.
     /// </summary>
     protected string AriaDisabledString => IsDisabled ? "true" : "false";
+
+    /// <summary>
+    /// Gets the input appearance after applying the theme defaults.
+    /// </summary>
+    protected InputAppearanceOptions EffectiveAppearance => InputAppearanceOptions.ResolveAppearance( Appearance, ThemeOptions?.InputOptions?.Appearance );
+
+    /// <summary>
+    /// Overrides the theme's input border, surface, or shape. Use <see cref="InputAppearance.Default"/> to restore provider defaults.
+    /// </summary>
+    [Parameter] public IFluentInputAppearance Appearance { get; set; }
 
     #endregion
 }

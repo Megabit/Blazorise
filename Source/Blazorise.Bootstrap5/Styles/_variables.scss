@@ -988,3 +988,9 @@ $button-ghost-colors: map-merge($button-ghost-colors, (
     link: var(--bs-link-color),
     custom: var(--bs-btn-border-color),
 ));
+
+$form-input-shapes: (
+    square: 0,
+    rounded: var(--bs-border-radius-lg, #{$border-radius-lg}),
+    pill: var(--bs-border-radius-pill, #{$border-radius-pill})
+) !default;

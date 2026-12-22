@@ -2697,11 +2697,6 @@
   b-accordion-header
   b-accordion-item
   b-accordion-toggle-collapsed
-  b-addon-body
-  b-addon-end
-  b-addon-label
-  b-addon-start
-  b-addons
   b-alert
   b-badge
   b-badge-pill
@@ -4466,6 +4461,11 @@
   translate-x-0
   translate-x-full
   translate-y-full
+  tw-addon-body
+  tw-addon-end
+  tw-addon-label
+  tw-addon-start
+  tw-addons
   unordered-list
   uppercase
   valid-tooltip
