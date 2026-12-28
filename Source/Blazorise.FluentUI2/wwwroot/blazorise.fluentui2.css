@@ -16974,23 +16974,14 @@ td:focus {
 .fui-Tooltip__surface > .fui-Tooltip__arrow {
   position: absolute;
   z-index: -1;
+  box-sizing: border-box;
   width: 8.484px;
   height: 8.484px;
-  background-color: inherit;
-  visibility: hidden;
-}
-.fui-Tooltip__surface > .fui-Tooltip__arrow::before {
-  position: absolute;
-  box-sizing: border-box;
-  width: inherit;
-  height: inherit;
   border-right: 1px solid var(--colorTransparentStroke);
   border-bottom: 1px solid var(--colorTransparentStroke);
   border-bottom-right-radius: var(--borderRadiusSmall);
   background-color: inherit;
-  visibility: visible;
   transform: rotate(var(--fui-positioning-angle)) translate(0, 50%) rotate(45deg);
-  content: "";
 }
 [data-tooltip-placement^=top] > .fui-Tooltip__surface::before {
   top: 100%;
