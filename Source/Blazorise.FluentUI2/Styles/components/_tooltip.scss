@@ -215,24 +215,14 @@
     > .fui-Tooltip__arrow {
         position: absolute;
         z-index: -1;
+        box-sizing: border-box;
         width: 8.484px;
         height: 8.484px;
+        border-right: 1px solid var(--colorTransparentStroke);
+        border-bottom: 1px solid var(--colorTransparentStroke);
+        border-bottom-right-radius: var(--borderRadiusSmall);
         background-color: inherit;
-        visibility: hidden;
-
-        &::before {
-            position: absolute;
-            box-sizing: border-box;
-            width: inherit;
-            height: inherit;
-            border-right: 1px solid var(--colorTransparentStroke);
-            border-bottom: 1px solid var(--colorTransparentStroke);
-            border-bottom-right-radius: var(--borderRadiusSmall);
-            background-color: inherit;
-            visibility: visible;
-            transform: rotate(var(--fui-positioning-angle)) translate(0, 50%) rotate(45deg);
-            content: "";
-        }
+        transform: rotate(var(--fui-positioning-angle)) translate(0, 50%) rotate(45deg);
     }
 
     [data-tooltip-placement^='top'] > & {
