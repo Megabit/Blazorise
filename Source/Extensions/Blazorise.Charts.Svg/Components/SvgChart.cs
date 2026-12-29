@@ -229,9 +229,8 @@ public class SvgChart<TItem> : SvgChartBase
         var legend = ResolveLegend( options );
         var title = ResolveTitleOptions( options, titleComponents );
         var subtitle = ResolveSubtitleOptions( options, titleComponents );
-        var hasTopLegend = legend.Visible && legend.Position == SvgChartLegendPosition.Top;
-        var hasBottomLegend = legend.Visible && legend.Position == SvgChartLegendPosition.Bottom;
-        var plot = BuildPlotArea( options, title, subtitle, legend, model );
+        var legendLayout = SvgChartLegendRenderer.ResolveLayout( model, options, legend, title, subtitle, ToggleSeries, ToggleDataPoint, IsDataPointHidden );
+        var plot = BuildPlotArea( options, title, subtitle, legendLayout.ReservedSpace, model );
         var streamingAnimation = ResolveStreamingAnimation( model, plot );
         var chartAnimation = dataDragState is null ? ResolveAnimation( options, streamingAnimation.Enabled ) : new SvgChartResolvedAnimation();
         var currentAnimationPointBounds = new Dictionary<string, SvgChartPointBounds>();
@@ -322,9 +321,9 @@ public class SvgChart<TItem> : SvgChartBase
             builder.CloseElement();
         }
 
-        if ( hasTopLegend )
+        if ( legend.Position == SvgChartLegendPosition.Top )
         {
-            SvgChartLegendRenderer.Render( builder, ref sequence, model, options, legend, title, subtitle, this, ToggleSeries, ToggleDataPoint, IsDataPointHidden, legendComponents.LastOrDefault() );
+            SvgChartLegendRenderer.Render( builder, ref sequence, legendLayout, options, legend, this, legendComponents.LastOrDefault() );
         }
 
         if ( IsBarChart( model ) )
@@ -349,9 +348,9 @@ public class SvgChart<TItem> : SvgChartBase
         if ( !IsRadialChart( model ) )
             RenderCartesianSeries( builder, ref sequence, model, streamingAnimation, pluginContext, seriesRendererContext );
 
-        if ( hasBottomLegend )
+        if ( legend.Position is SvgChartLegendPosition.Bottom or SvgChartLegendPosition.Start or SvgChartLegendPosition.End )
         {
-            SvgChartLegendRenderer.Render( builder, ref sequence, model, options, legend, title, subtitle, this, ToggleSeries, ToggleDataPoint, IsDataPointHidden, legendComponents.LastOrDefault() );
+            SvgChartLegendRenderer.Render( builder, ref sequence, legendLayout, options, legend, this, legendComponents.LastOrDefault() );
         }
 
         RenderPlugins( builder, ref sequence, pluginContext, SvgChartRenderLayer.InteractionOverlay );
@@ -1714,8 +1713,9 @@ public class SvgChart<TItem> : SvgChartBase
         var legend = ResolveLegend( options );
         var title = ResolveTitleOptions( options, titleComponents );
         var subtitle = ResolveSubtitleOptions( options, titleComponents );
+        var legendLayout = SvgChartLegendRenderer.ResolveLayout( model, options, legend, title, subtitle, ToggleSeries, ToggleDataPoint, IsDataPointHidden );
 
-        return BuildPlotArea( options, title, subtitle, legend, model );
+        return BuildPlotArea( options, title, subtitle, legendLayout.ReservedSpace, model );
     }
 
     private static bool IsInsidePlot( double x, double y, SvgChartPlotArea plot )

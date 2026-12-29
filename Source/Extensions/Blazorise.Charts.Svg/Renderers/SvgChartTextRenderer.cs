@@ -52,7 +52,7 @@ internal static class SvgChartTextRenderer
         return resolved;
     }
 
-    public static SvgChartPlotArea BuildPlotArea( SvgChartOptions options, SvgChartTextOptions title, SvgChartTextOptions subtitle, SvgChartLegendOptions legend, SvgChartRenderModel model = null )
+    public static SvgChartPlotArea BuildPlotArea( SvgChartOptions options, SvgChartTextOptions title, SvgChartTextOptions subtitle, SvgChartSpacing legendSpace, SvgChartRenderModel model = null )
     {
         options ??= new();
 
@@ -80,15 +80,10 @@ internal static class SvgChartTextRenderer
                 .Sum()
             : 0;
 
-        var top = topPadding + GetTopTextHeight( title ) + GetTopTextHeight( subtitle );
+        var top = topPadding + GetTopTextHeight( title ) + GetTopTextHeight( subtitle ) + legendSpace.Top;
+        var left = startPadding + ( isBarChart ? categoryAxisTitleSize : valueAxisTitleSize ) + GetStartTextWidth( title ) + GetStartTextWidth( subtitle ) + legendSpace.Start;
+        var right = options.Width - endPadding - endAxisTitleSize - GetEndTextWidth( title ) - GetEndTextWidth( subtitle ) - legendSpace.End;
 
-        if ( legend?.Visible == true && legend.Position == SvgChartLegendPosition.Top )
-        {
-            top += SvgChartLegendRenderer.ResolveReservedHeight( model, options, legend );
-        }
-
-        var left = startPadding + ( isBarChart ? categoryAxisTitleSize : valueAxisTitleSize ) + GetStartTextWidth( title ) + GetStartTextWidth( subtitle );
-        var right = options.Width - endPadding - endAxisTitleSize - GetEndTextWidth( title ) - GetEndTextWidth( subtitle );
         var horizontalPlot = new SvgChartPlotArea
         {
             Left = left,
@@ -96,11 +91,7 @@ internal static class SvgChartTextRenderer
         };
 
         var bottomPadding = isRadialChart ? padding?.Bottom ?? 8d : ResolveBottomPadding( options, model, padding?.Bottom, horizontalPlot );
-        var legendHeight = legend?.Visible == true && legend.Position == SvgChartLegendPosition.Bottom
-            ? SvgChartLegendRenderer.ResolveReservedHeight( model, options, legend )
-            : 0;
-
-        var bottom = options.Height - bottomPadding - ( isBarChart ? valueAxisTitleSize : categoryAxisTitleSize ) - legendHeight - GetBottomTextHeight( title ) - GetBottomTextHeight( subtitle );
+        var bottom = options.Height - bottomPadding - ( isBarChart ? valueAxisTitleSize : categoryAxisTitleSize ) - legendSpace.Bottom - GetBottomTextHeight( title ) - GetBottomTextHeight( subtitle );
 
         return new()
         {
@@ -245,14 +236,14 @@ internal static class SvgChartTextRenderer
             : 0;
     }
 
-    private static double GetStartTextWidth( SvgChartTextOptions text )
+    internal static double GetStartTextWidth( SvgChartTextOptions text )
     {
         return IsTextVisible( text ) && text.Position == SvgChartTextPosition.Start
             ? GetTextBlockWidth( text )
             : 0;
     }
 
-    private static double GetEndTextWidth( SvgChartTextOptions text )
+    internal static double GetEndTextWidth( SvgChartTextOptions text )
     {
         return IsTextVisible( text ) && text.Position == SvgChartTextPosition.End
             ? GetTextBlockWidth( text )

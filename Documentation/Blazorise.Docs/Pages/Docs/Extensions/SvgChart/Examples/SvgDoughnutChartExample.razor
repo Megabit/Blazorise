@@ -4,6 +4,7 @@
                   Data="@data"
                   Options="@options">
     <SvgChartTitle Title='@("Traffic sources")' Subtitle='@("Doughnut chart with category legend")' />
+    <SvgChartLegend Position="SvgChartLegendPosition.End" Alignment="SvgChartLegendAlignment.Center" />
     <SvgChartTooltip Enabled />
 </SvgDoughnutChart>
 
@@ -11,7 +12,6 @@
     private readonly SvgChartOptions options = new()
     {
         Height = 320,
-        Legend = new() { Position = SvgChartLegendPosition.Bottom },
     };
 
     private readonly SvgChartData<double?> data = new()
