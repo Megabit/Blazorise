@@ -175,6 +175,72 @@ public class SvgChartLayoutComponentTest : BunitContext
     }
 
     [Theory]
+    [InlineData( SvgChartLegendPosition.Start, SvgChartLegendAlignment.Start, 8, 12, 12, 92.5 )]
+    [InlineData( SvgChartLegendPosition.End, SvgChartLegendAlignment.Center, 236, 19, 30, 0.5 )]
+    [InlineData( SvgChartLegendPosition.End, SvgChartLegendAlignment.End, 236, 26, 48, 0.5 )]
+    public void SideLegend_ReservesWidthAndAlignsWrappedColumns(
+        SvgChartLegendPosition position,
+        SvgChartLegendAlignment alignment,
+        double firstX,
+        double firstY,
+        double lastY,
+        double plotX )
+    {
+        var component = RenderLineChart( new()
+        {
+            Width = 320,
+            Height = 60,
+            PlotAreaPadding = new() { Start = 0, End = 0, Top = 0, Bottom = 0 },
+            TextMeasurement = new() { Measure = ( text, font ) => text == "Series 2" ? 20 : 10 },
+            Legend = new() { Position = position, Alignment = alignment },
+        }, legendComponent: true, seriesCount: 3 );
+
+        component.WaitForAssertion( () =>
+        {
+            var boxes = component.FindAll( ".svg-chart-legend-item rect" );
+            var labels = component.FindAll( ".svg-chart-legend-item text" );
+            var plot = component.Find( "clipPath rect" );
+
+            Assert.Equal( 3, boxes.Count );
+            Assert.Equal( firstX, GetNumericAttribute( boxes[0], "x" ), 3 );
+            Assert.Equal( firstX, GetNumericAttribute( boxes[1], "x" ), 3 );
+            Assert.Equal( firstX + 48, GetNumericAttribute( boxes[2], "x" ), 3 );
+            Assert.Equal( firstY, GetNumericAttribute( labels[0], "y" ), 3 );
+            Assert.Equal( firstY + 22, GetNumericAttribute( labels[1], "y" ), 3 );
+            Assert.Equal( lastY, GetNumericAttribute( labels[2], "y" ), 3 );
+            Assert.Equal( plotX, GetNumericAttribute( plot, "x" ), 3 );
+            Assert.Equal( 227.5, GetNumericAttribute( plot, "width" ), 3 );
+            Assert.Equal( 60, GetNumericAttribute( plot, "height" ), 3 );
+        } );
+    }
+
+    [Fact]
+    public void SideLegend_TruncatesLongLabelsToPreservePlotWidth()
+    {
+        var component = RenderLineChart( new()
+        {
+            Width = 160,
+            PlotAreaPadding = new() { Start = 0, End = 0 },
+            TextMeasurement = new() { Measure = ( text, font ) => text.Length * 10 },
+            Legend = new() { Position = SvgChartLegendPosition.End },
+        } );
+
+        Assert.Equal( "S...", component.Find( ".svg-chart-legend text" ).TextContent );
+        Assert.Equal( 79.5, GetNumericAttribute( component.Find( "clipPath rect" ), "width" ), 3 );
+    }
+
+    [Fact]
+    public void Legend_AlignmentParameterOverridesChartOptions()
+    {
+        var component = RenderLineChart( new()
+        {
+            Legend = new() { Alignment = SvgChartLegendAlignment.End },
+        }, legendComponent: true, legendAlignment: SvgChartLegendAlignment.Start );
+
+        component.WaitForAssertion( () => Assert.Equal( 8, GetNumericAttribute( component.Find( ".svg-chart-legend-item rect" ), "x" ), 3 ) );
+    }
+
+    [Theory]
     [InlineData( null, 7 )]
     [InlineData( 0d, 0 )]
     public void LegendLabels_InheritOptionsAndApplyPaddingToItemsAndRows( double? padding, double expectedPadding )
@@ -220,7 +286,12 @@ public class SvgChartLayoutComponentTest : BunitContext
         } );
     }
 
-    private IRenderedComponent<SvgLineChart<double?>> RenderLineChart( SvgChartOptions options, bool legendComponent = false, SvgChartLegendLabelsOptions legendLabels = null, int seriesCount = 1 )
+    private IRenderedComponent<SvgLineChart<double?>> RenderLineChart(
+        SvgChartOptions options,
+        bool legendComponent = false,
+        SvgChartLegendLabelsOptions legendLabels = null,
+        int seriesCount = 1,
+        SvgChartLegendAlignment? legendAlignment = null )
     {
         return Render<SvgLineChart<double?>>( parameters => parameters
             .Add( chart => chart.Options, options )
@@ -241,6 +312,11 @@ public class SvgChartLayoutComponentTest : BunitContext
                     if ( legendLabels is not null )
                     {
                         builder.AddAttribute( 4, nameof( SvgChartLegend.Labels ), legendLabels );
+                    }
+
+                    if ( legendAlignment.HasValue )
+                    {
+                        builder.AddAttribute( 5, nameof( SvgChartLegend.Alignment ), legendAlignment.Value );
                     }
 
                     builder.CloseComponent();

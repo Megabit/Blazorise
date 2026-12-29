@@ -18,6 +18,11 @@ public class SvgChartLegendOptions
     public SvgChartLegendPosition Position { get; set; } = SvgChartLegendPosition.Bottom;
 
     /// <summary>
+    /// Defines how items align within each legend row or column.
+    /// </summary>
+    public SvgChartLegendAlignment Alignment { get; set; } = SvgChartLegendAlignment.Center;
+
+    /// <summary>
     /// Defines legend label styling, color boxes, and item spacing.
     /// </summary>
     public SvgChartLegendLabelsOptions Labels { get; set; } = new();

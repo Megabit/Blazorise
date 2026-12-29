@@ -21,7 +21,7 @@ public class SvgChartLegendLabelsOptions
     public double? BoxHeight { get; set; }
 
     /// <summary>
-    /// Defines the spacing between legend items and rows, in SVG units. When null, inherits the parent setting or defaults to 10.
+    /// Defines the spacing between legend items, rows, and columns, in SVG units. When null, inherits the parent setting or defaults to 10.
     /// </summary>
     public double? Padding { get; set; }
 

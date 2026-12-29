@@ -20,7 +20,17 @@ public enum SvgChartLegendPosition
     /// <summary>
     /// Render the legend below the chart plot area.
     /// </summary>
-    Bottom
+    Bottom,
+
+    /// <summary>
+    /// Render the legend at the start of the chart plot area.
+    /// </summary>
+    Start,
+
+    /// <summary>
+    /// Render the legend at the end of the chart plot area.
+    /// </summary>
+    End
 
     #endregion
 }
