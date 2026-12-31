@@ -5123,10 +5123,6 @@ template {
   border-block-start-style: dotted;
 }
 
-.ant-table-fixed-header thead tr th.ant-dropdown-table-fixed-header-visible {
-  z-index: 2;
-}
-
 .ant-dropdown-position-strategy {
   width: max-content;
   top: 0;
@@ -11299,7 +11295,10 @@ a.ant-typography-disabled[aria-disabled=true] {
 .ant-table-container.ant-table-fixed-header thead tr th {
   border-top: none;
   position: sticky;
-  z-index: 1;
+  z-index: 11;
+}
+.ant-table-container.ant-table-fixed-header thead tr th.ant-dropdown-table-fixed-header-visible, .ant-table-container.ant-table-fixed-header thead tr th:has(.ant-dropdown-overlay:not(.ant-dropdown-hidden)) {
+  z-index: 13 !important;
 }
 .ant-table-container.ant-table-fixed-header thead tr:nth-child(1) th {
   top: 0;
@@ -11332,7 +11331,7 @@ a.ant-typography-disabled[aria-disabled=true] {
 .ant-table-container.ant-table-fixed-columns table .ant-table-cell-fix.ant-table-cell-fix-start {
   position: sticky;
   border-left: none;
-  z-index: 11;
+  z-index: 10;
   background-color: var(--ant-color-bg-container);
   border-inline-start-width: 0;
   left: 0;
@@ -11340,15 +11339,18 @@ a.ant-typography-disabled[aria-disabled=true] {
 .ant-table-container.ant-table-fixed-columns table .ant-table-cell-fix.ant-table-cell-fix-end {
   position: sticky;
   border-left: none;
-  z-index: 11;
+  z-index: 10;
   background-color: var(--ant-color-bg-container);
   border-inline-start-width: 0;
   right: 0;
 }
+.ant-table-container.ant-table-fixed-columns table .ant-table-cell-fix:has(.ant-dropdown-overlay:not(.ant-dropdown-hidden)) {
+  z-index: 13;
+}
 
 .ant-table-container.ant-table-fixed-header.ant-table-fixed-columns thead th.ant-table-cell-fix-start,
 .ant-table-container.ant-table-fixed-header.ant-table-fixed-columns thead th.ant-table-cell-fix-end {
-  z-index: 12 !important;
+  z-index: 12;
 }
 
 .ant-table td:focus,

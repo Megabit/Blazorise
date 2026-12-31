@@ -250,7 +250,12 @@
             thead tr th {
                 border-top: none;
                 position: sticky !important;
-                z-index: var(--zIndexITableFixed);
+                z-index: var(--zIndexITableFixed2);
+
+                &.dropdown-table-fixed-header-visible,
+                &:has(.fui-MenuPopover-show) {
+                    z-index: calc(var(--zIndexITableFixed2) + 2) !important;
+                }
             }
 
             thead tr:nth-child(1) th {
@@ -278,7 +283,7 @@
                 &-start {
                     position: sticky !important;
                     border-left: none;
-                    z-index: var(--zIndexITableFixed2);
+                    z-index: var(--zIndexITableFixed);
                     background-color: white;
                     border-inline-start-width: 0;
                     left: 0;
@@ -287,10 +292,15 @@
                 &-end {
                     position: sticky !important;
                     border-left: none;
-                    z-index: var(--zIndexITableFixed2);
+                    z-index: var(--zIndexITableFixed);
                     background-color: white;
                     border-inline-start-width: 0;
                     right: 0;
+                }
+
+                &-start:has(.fui-MenuPopover-show),
+                &-end:has(.fui-MenuPopover-show) {
+                    z-index: calc(var(--zIndexITableFixed2) + 2);
                 }
             }
 
@@ -329,7 +339,7 @@
     &-fixed-header.fui-Table-fixed-columns {
         .fui-Table {
             thead th[data-fixed-position] {
-                z-index: 12 !important;
+                z-index: calc(var(--zIndexITableFixed2) + 1);
             }
         }
     }

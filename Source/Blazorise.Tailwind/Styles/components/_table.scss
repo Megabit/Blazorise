@@ -34,7 +34,12 @@ tr.b-table-row {
         > thead > tr > th {
             border-top: none;
             position: sticky;
-            z-index: 10;
+            z-index: 7;
+
+            &.tw-dropdown-table-fixed-header-visible,
+            &:has(.b-dropdown-menu-show) {
+                z-index: 9 !important;
+            }
         }
 
         > thead > tr:nth-child(1) > th {
@@ -54,10 +59,18 @@ tr.b-table-row {
     }
 }
 
+.tw-table-cell-fixed {
+    z-index: 6;
+
+    &:has(.b-dropdown-menu-show) {
+        z-index: 9;
+    }
+}
+
 .b-table-fixed-header.b-table-fixed-columns {
     > .b-table {
         > thead > tr > th[data-fixed-position] {
-            z-index: 12 !important;
+            z-index: 8;
         }
     }
 }

@@ -1017,7 +1017,7 @@ public class TailwindClassProvider : ClassProvider
         => $"max-w-max top-0 left-0 {( dropdownPositionStrategy == DropdownPositionStrategy.Fixed ? "fixed" : "absolute" )}";
 
     public override string DropdownFixedHeaderVisible( bool visible )
-        => visible ? "!z-20" : null;
+        => visible ? "tw-dropdown-table-fixed-header-visible" : null;
 
     public override string DropdownMenuSelector() => "b-dropdown-menu>ul";
 
@@ -2303,15 +2303,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string TableHeaderCellCursor( Cursor cursor ) => cursor != Cursor.Default ? $"cursor-{ToCursor( cursor )}" : null;
 
-    public override string TableHeaderCellFixed( TableColumnFixedPosition fixedPosition )
-    {
-        return fixedPosition switch
-        {
-            TableColumnFixedPosition.Start => "sticky border-l-0 border-s-0 z-10 bg-white left-0",
-            TableColumnFixedPosition.End => "sticky border-l-0 border-s-0 z-10 bg-white right-0",
-            _ => null,
-        };
-    }
+    public override string TableHeaderCellFixed( TableColumnFixedPosition fixedPosition ) => ToTableCellFixedClasses( fixedPosition );
 
     public override string TableFooter() => "b-table-footer";
 
@@ -2369,15 +2361,7 @@ public class TailwindClassProvider : ClassProvider
 
     public override string TableRowHeader() => "group-[.b-table-sm]:py-2 group-[:not(.b-table-sm)]:py-4 px-4 font-medium text-gray-900 whitespace-nowrap dark:text-white";
 
-    public override string TableRowHeaderFixed( TableColumnFixedPosition fixedPosition )
-    {
-        return fixedPosition switch
-        {
-            TableColumnFixedPosition.Start => "sticky border-l-0 border-s-0 z-10 bg-white left-0",
-            TableColumnFixedPosition.End => "sticky border-l-0 border-s-0 z-10 bg-white right-0",
-            _ => null,
-        };
-    }
+    public override string TableRowHeaderFixed( TableColumnFixedPosition fixedPosition ) => ToTableCellFixedClasses( fixedPosition );
 
     public override string TableRowCell() => "group-[.b-table-sm]:py-2 group-[:not(.b-table-sm)]:py-4 px-4";
 
@@ -2387,15 +2371,15 @@ public class TailwindClassProvider : ClassProvider
             : TableRowColor( color )
         : null;
 
-    public override string TableRowCellFixed( TableColumnFixedPosition fixedPosition )
-    {
-        return fixedPosition switch
+    public override string TableRowCellFixed( TableColumnFixedPosition fixedPosition ) => ToTableCellFixedClasses( fixedPosition );
+
+    private static string ToTableCellFixedClasses( TableColumnFixedPosition fixedPosition )
+        => fixedPosition switch
         {
-            TableColumnFixedPosition.Start => "sticky border-l-0 border-s-0 z-10 bg-white left-0",
-            TableColumnFixedPosition.End => "sticky border-l-0 border-s-0 z-10 bg-white right-0",
+            TableColumnFixedPosition.Start => "tw-table-cell-fixed sticky border-l-0 border-s-0 bg-white left-0",
+            TableColumnFixedPosition.End => "tw-table-cell-fixed sticky border-l-0 border-s-0 bg-white right-0",
             _ => null,
         };
-    }
 
     public override string TableRowGroup( bool expanded ) => "b-table-group bg-gray-50 group-[:not(.border-0)]:border-b dark:bg-gray-800 group-[:not(.border-0)]:dark:border-gray-700 font-bold cursor-pointer";
 

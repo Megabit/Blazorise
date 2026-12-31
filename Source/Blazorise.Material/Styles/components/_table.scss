@@ -184,8 +184,13 @@
     position: sticky;
     top: 0;
     inset-block-start: 0;
-    z-index: var(--mui-zindex-tablefixed);
+    z-index: var(--mui-zindex-tablefixed2);
     background-color: var(--mui-table-cell-bg, var(--mui-surface-container-lowest));
+
+    &.mui-dropdown-table-fixed-header-visible,
+    &:has(.mui-dropdown-menu-active) {
+        z-index: calc(var(--mui-zindex-tablefixed2) + 2) !important;
+    }
 }
 
 .mui-table-fixed-header > .mui-table > :is(.mui-table-header, thead) > :is(.mui-table-row, tr):first-child > :is(.mui-table-header-cell, th) {
@@ -224,7 +229,7 @@
 .mui-table-fixed-columns > .mui-table :is(.mui-table-header-cell-fixed-start, .mui-table-row-header-fixed-start, .mui-table-row-cell-fixed-start) {
     position: sticky;
     left: 0;
-    z-index: var(--mui-zindex-tablefixed2);
+    z-index: var(--mui-zindex-tablefixed);
     background-color: var(--mui-table-cell-bg, var(--mui-surface-container-lowest));
     background-clip: padding-box;
     box-shadow: 1px 0 0 var(--mui-table-border-color);
@@ -233,7 +238,7 @@
 .mui-table-fixed-columns > .mui-table :is(.mui-table-header-cell-fixed-end, .mui-table-row-header-fixed-end, .mui-table-row-cell-fixed-end) {
     position: sticky;
     right: 0;
-    z-index: var(--mui-zindex-tablefixed2);
+    z-index: var(--mui-zindex-tablefixed);
     background-color: var(--mui-table-cell-bg, var(--mui-surface-container-lowest));
     background-clip: padding-box;
     box-shadow: -1px 0 0 var(--mui-table-border-color);
@@ -243,8 +248,12 @@
     z-index: calc(var(--mui-zindex-tablefixed2) + 1);
 }
 
+.mui-table-fixed-columns > .mui-table :is([data-fixed-position], .mui-table-row-header-fixed-start, .mui-table-row-header-fixed-end):has(.mui-dropdown-menu-active) {
+    z-index: calc(var(--mui-zindex-tablefixed2) + 2);
+}
+
 .mui-table-fixed-header.mui-table-fixed-columns > .mui-table > :is(.mui-table-header, thead) > :is(.mui-table-row, tr) > :is(.mui-table-header-cell, th)[data-fixed-position] {
-    z-index: 12 !important;
+    z-index: calc(var(--mui-zindex-tablefixed2) + 1);
 }
 
 .mui-table-borderless :is(.mui-table-header-cell-fixed-start, .mui-table-row-header-fixed-start, .mui-table-row-cell-fixed-start, .mui-table-header-cell-fixed-end, .mui-table-row-header-fixed-end, .mui-table-row-cell-fixed-end) {

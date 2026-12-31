@@ -16235,7 +16235,10 @@ input::file-selector-button {
 .fui-Table-fixed-header .fui-Table thead tr th {
   border-top: none;
   position: sticky !important;
-  z-index: var(--zIndexITableFixed);
+  z-index: var(--zIndexITableFixed2);
+}
+.fui-Table-fixed-header .fui-Table thead tr th.dropdown-table-fixed-header-visible, .fui-Table-fixed-header .fui-Table thead tr th:has(.fui-MenuPopover-show) {
+  z-index: calc(var(--zIndexITableFixed2) + 2) !important;
 }
 .fui-Table-fixed-header .fui-Table thead tr:nth-child(1) th {
   top: 0;
@@ -16258,7 +16261,7 @@ input::file-selector-button {
 .fui-Table-fixed-columns .fui-Table .fui-TableCell-fixed-start {
   position: sticky !important;
   border-left: none;
-  z-index: var(--zIndexITableFixed2);
+  z-index: var(--zIndexITableFixed);
   background-color: white;
   border-inline-start-width: 0;
   left: 0;
@@ -16268,10 +16271,17 @@ input::file-selector-button {
 .fui-Table-fixed-columns .fui-Table .fui-TableCell-fixed-end {
   position: sticky !important;
   border-left: none;
-  z-index: var(--zIndexITableFixed2);
+  z-index: var(--zIndexITableFixed);
   background-color: white;
   border-inline-start-width: 0;
   right: 0;
+}
+.fui-Table-fixed-columns .fui-Table .fui-TableHeaderCell-fixed-start:has(.fui-MenuPopover-show), .fui-Table-fixed-columns .fui-Table .fui-TableHeaderCell-fixed-end:has(.fui-MenuPopover-show),
+.fui-Table-fixed-columns .fui-Table .fui-TableRowHeader-fixed-start:has(.fui-MenuPopover-show),
+.fui-Table-fixed-columns .fui-Table .fui-TableRowHeader-fixed-end:has(.fui-MenuPopover-show),
+.fui-Table-fixed-columns .fui-Table .fui-TableCell-fixed-start:has(.fui-MenuPopover-show),
+.fui-Table-fixed-columns .fui-Table .fui-TableCell-fixed-end:has(.fui-MenuPopover-show) {
+  z-index: calc(var(--zIndexITableFixed2) + 2);
 }
 .fui-Table-fixed-columns .fui-Table .fui-TableRow-selectable:active .fui-TableHeaderCell-fixed-start, .fui-Table-fixed-columns .fui-Table .fui-TableRow-selectable:active .fui-TableHeaderCell-fixed-end,
 .fui-Table-fixed-columns .fui-Table .fui-TableRow-selectable:active .fui-TableRowHeader-fixed-start,
@@ -16299,7 +16309,7 @@ input::file-selector-button {
   border-top-color: var(--colorTransparentStrokeInteractive);
 }
 .fui-Table-fixed-header.fui-Table-fixed-columns .fui-Table thead th[data-fixed-position] {
-  z-index: 12 !important;
+  z-index: calc(var(--zIndexITableFixed2) + 1);
 }
 
 .b-table.fui-Table {

@@ -48,7 +48,12 @@ tr {
         thead tr th {
             border-top: none;
             position: sticky;
-            z-index: 10;
+            z-index: 11;
+
+            &.dropdown-table-fixed-header-visible,
+            &:has(.dropdown-menu.show) {
+                z-index: 13 !important;
+            }
         }
 
         thead tr:nth-child(1) th {
@@ -77,7 +82,7 @@ tr {
             &-start {
                 position: sticky;
                 border-left: none;
-                z-index: 11;
+                z-index: 10;
                 background-color: white;
                 border-inline-start-width: 0;
                 left: 0;
@@ -86,10 +91,15 @@ tr {
             &-end {
                 position: sticky;
                 border-left: none;
-                z-index: 11;
+                z-index: 10;
                 background-color: white;
                 border-inline-start-width: 0;
                 right: 0;
+            }
+
+            &-start:has(.dropdown-menu.show),
+            &-end:has(.dropdown-menu.show) {
+                z-index: 13;
             }
         }
     }
@@ -98,7 +108,7 @@ tr {
 .table-fixed-header.table-fixed-columns {
     .table {
         thead th[data-fixed-position] {
-            z-index: 12 !important;
+            z-index: 12;
         }
     }
 }

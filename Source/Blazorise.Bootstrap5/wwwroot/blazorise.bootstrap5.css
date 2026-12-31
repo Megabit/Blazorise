@@ -2692,10 +2692,6 @@ hr.divider.divider-text::before {
   height: 1rem;
 }
 
-.table-fixed-header .table thead tr th.dropdown-table-fixed-header-visible {
-  z-index: 11;
-}
-
 .dropdown-menu {
   transition-property: none;
 }
@@ -5353,7 +5349,10 @@ tr.table-row-selectable:focus[tabindex="0"] {
 .table-fixed-header > .table > thead > tr > th {
   border-top: none;
   position: sticky;
-  z-index: 10;
+  z-index: 11;
+}
+.table-fixed-header > .table > thead > tr > th.dropdown-table-fixed-header-visible, .table-fixed-header > .table > thead > tr > th:has(.dropdown-menu.show) {
+  z-index: 13 !important;
 }
 .table-fixed-header > .table > thead > tr:nth-child(1) > th {
   top: 0;
@@ -5380,7 +5379,7 @@ tr.table-row-selectable:focus[tabindex="0"] {
 .table-fixed-columns .table .table-row-cell-fixed-start {
   position: sticky;
   border-left: none;
-  z-index: 11;
+  z-index: 10;
   background-color: var(--bs-table-bg, white);
   border-inline-start-width: 0;
   left: 0;
@@ -5390,10 +5389,17 @@ tr.table-row-selectable:focus[tabindex="0"] {
 .table-fixed-columns .table .table-row-cell-fixed-end {
   position: sticky;
   border-left: none;
-  z-index: 11;
+  z-index: 10;
   background-color: var(--bs-table-bg, white);
   border-inline-start-width: 0;
   right: 0;
+}
+.table-fixed-columns .table .table-header-cell-fixed-start:has(.dropdown-menu.show), .table-fixed-columns .table .table-header-cell-fixed-end:has(.dropdown-menu.show),
+.table-fixed-columns .table .table-row-header-fixed-start:has(.dropdown-menu.show),
+.table-fixed-columns .table .table-row-header-fixed-end:has(.dropdown-menu.show),
+.table-fixed-columns .table .table-row-cell-fixed-start:has(.dropdown-menu.show),
+.table-fixed-columns .table .table-row-cell-fixed-end:has(.dropdown-menu.show) {
+  z-index: 13;
 }
 .table-fixed-columns .table.table-bordered td:not(.table-header-cell-fixed-start):not(.table-row-header-fixed-start):not(.table-row-cell-fixed-start),
 .table-fixed-columns .table.table-bordered th:not(.table-header-cell-fixed-start):not(.table-row-header-fixed-start):not(.table-row-cell-fixed-start) {
@@ -5402,7 +5408,7 @@ tr.table-row-selectable:focus[tabindex="0"] {
 }
 
 .table-fixed-header.table-fixed-columns > .table > thead > tr > th[data-fixed-position] {
-  z-index: 12 !important;
+  z-index: 12;
 }
 
 td:focus {
