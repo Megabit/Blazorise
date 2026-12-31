@@ -2880,10 +2880,6 @@ label.button.is-custom:has(input:focus-visible) {
   cursor: not-allowed;
 }
 
-.table-container-fixed-header .table thead tr th.dropdown-table-fixed-header-visible {
-  z-index: 11;
-}
-
 .dropdown-menu-position-strategy {
   width: max-content;
   top: 0;
@@ -6354,7 +6350,10 @@ tr.table-row-selectable:focus[tabindex="0"] {
 .table-container-fixed-header .table thead tr th {
   border-top: none;
   position: sticky;
-  z-index: 10;
+  z-index: 11;
+}
+.table-container-fixed-header .table thead tr th.dropdown-table-fixed-header-visible, .table-container-fixed-header .table thead tr th:has(.dropdown.is-active) {
+  z-index: 13 !important;
 }
 .table-container-fixed-header .table thead tr:nth-child(1) th {
   top: 0;
@@ -6379,7 +6378,7 @@ tr.table-row-selectable:focus[tabindex="0"] {
 .table-container-fixed-columns .table .is-row-cell-fixed-start {
   position: sticky;
   border-left: none;
-  z-index: 11;
+  z-index: 10;
   background-color: white;
   border-inline-start-width: 0;
   left: 0;
@@ -6389,14 +6388,21 @@ tr.table-row-selectable:focus[tabindex="0"] {
 .table-container-fixed-columns .table .is-row-cell-fixed-end {
   position: sticky;
   border-left: none;
-  z-index: 11;
+  z-index: 10;
   background-color: white;
   border-inline-start-width: 0;
   right: 0;
 }
+.table-container-fixed-columns .table .is-header-cell-fixed-start:has(.dropdown.is-active), .table-container-fixed-columns .table .is-header-cell-fixed-end:has(.dropdown.is-active),
+.table-container-fixed-columns .table .is-row-header-fixed-start:has(.dropdown.is-active),
+.table-container-fixed-columns .table .is-row-header-fixed-end:has(.dropdown.is-active),
+.table-container-fixed-columns .table .is-row-cell-fixed-start:has(.dropdown.is-active),
+.table-container-fixed-columns .table .is-row-cell-fixed-end:has(.dropdown.is-active) {
+  z-index: 13;
+}
 
 .table-container-fixed-header.table-container-fixed-columns .table thead th[data-fixed-position] {
-  z-index: 12 !important;
+  z-index: 12;
 }
 
 td:focus {
