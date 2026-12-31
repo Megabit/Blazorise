@@ -2708,16 +2708,7 @@ td:focus {
   width: 8px;
   height: 8px;
   background-color: inherit;
-  visibility: hidden;
-}
-.tw-tooltip-surface > .tw-tooltip-arrow::before {
-  position: absolute;
-  width: inherit;
-  height: inherit;
-  background-color: inherit;
-  visibility: visible;
   transform: rotate(45deg);
-  content: "";
 }
 [data-tooltip-placement^=top] > .tw-tooltip-surface::before {
   top: 100%;

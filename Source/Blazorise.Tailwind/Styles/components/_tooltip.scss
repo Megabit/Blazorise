@@ -220,17 +220,7 @@
         width: 8px;
         height: 8px;
         background-color: inherit;
-        visibility: hidden;
-
-        &::before {
-            position: absolute;
-            width: inherit;
-            height: inherit;
-            background-color: inherit;
-            visibility: visible;
-            transform: rotate(45deg);
-            content: "";
-        }
+        transform: rotate(45deg);
     }
 
     [data-tooltip-placement^='top'] > & {
