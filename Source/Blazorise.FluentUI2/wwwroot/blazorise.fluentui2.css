@@ -7250,6 +7250,14 @@ label.fui-Button.fui-Button-custom:has(input:focus-visible) {
   row-gap: var(--fui-Card--size);
   column-gap: var(--fui-Card--size);
 }
+.fui-Card > :is(.fui-CardBody, .fui-CardActions):first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.fui-Card > :is(.fui-CardBody, .fui-CardActions):last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
 .fui-Card .fui-CardHeader {
   flex-shrink: 0;
   display: grid;

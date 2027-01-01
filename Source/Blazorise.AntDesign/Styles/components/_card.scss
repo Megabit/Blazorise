@@ -28,6 +28,11 @@
 .ant-card {
     border-radius: var(--ant-border-radius-lg);
 
+    > :is(.ant-card-body, .ant-card-actions):first-child {
+        border-start-start-radius: inherit;
+        border-start-end-radius: inherit;
+    }
+
     &-group {
         > .ant-card {
             margin-bottom: var(--ant-margin-xxs);

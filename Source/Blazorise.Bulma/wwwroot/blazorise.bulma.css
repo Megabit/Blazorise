@@ -798,6 +798,14 @@ label.button.is-custom:has(input:focus-visible) {
 .card {
   overflow: initial;
 }
+.card > .card-actions:first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.card > .card-actions:last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
 .card .card-content .card-text {
   margin-bottom: 1rem;
 }

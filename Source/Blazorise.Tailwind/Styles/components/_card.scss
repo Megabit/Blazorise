@@ -1,4 +1,18 @@
 ﻿.b-card {
+    @layer components {
+        > :is(.b-card-header, .b-card-body, .b-card-footer, .b-card-actions) {
+            &:first-child {
+                border-start-start-radius: inherit;
+                border-start-end-radius: inherit;
+            }
+
+            &:last-child {
+                border-end-start-radius: inherit;
+                border-end-end-radius: inherit;
+            }
+        }
+    }
+
     &-group {
         > .b-card {
             flex: 1 0 0%;
@@ -13,14 +27,8 @@
                 border-bottom-right-radius: 0;
 
                 .b-card-image,
-                .b-card-image > img,
-                .b-card-header {
+                .b-card-image > img {
                     border-top-right-radius: 0;
-                }
-
-                .b-card-image,
-                .b-card-image > img,
-                .b-card-footer {
                     border-bottom-right-radius: 0;
                 }
             }
@@ -29,13 +37,9 @@
                 border-top-left-radius: 0;
                 border-bottom-left-radius: 0;
 
-                .b-card-image, .b-card-image > img,
-                .b-card-header {
+                .b-card-image,
+                .b-card-image > img {
                     border-top-left-radius: 0;
-                }
-
-                .b-card-image, .b-card-image > img,
-                .b-card-footer {
                     border-bottom-left-radius: 0;
                 }
             }

@@ -3850,6 +3850,10 @@ template {
 .ant-card {
   border-radius: var(--ant-border-radius-lg);
 }
+.ant-card > :is(.ant-card-body, .ant-card-actions):first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
 .ant-card-group > .ant-card {
   margin-bottom: var(--ant-margin-xxs);
 }

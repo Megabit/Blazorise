@@ -321,6 +321,16 @@ body:before {
   line-height: var(--text-base--line-height);
 }
 
+@layer components {
+  .b-card > :is(.b-card-header, .b-card-body, .b-card-footer, .b-card-actions):first-child {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  .b-card > :is(.b-card-header, .b-card-body, .b-card-footer, .b-card-actions):last-child {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+}
 .b-card-group > .b-card {
   flex: 1 0 0%;
 }
@@ -333,25 +343,17 @@ body:before {
   border-bottom-right-radius: 0;
 }
 .b-card-group > .b-card:not(:last-child) .b-card-image,
-.b-card-group > .b-card:not(:last-child) .b-card-image > img,
-.b-card-group > .b-card:not(:last-child) .b-card-header {
+.b-card-group > .b-card:not(:last-child) .b-card-image > img {
   border-top-right-radius: 0;
-}
-.b-card-group > .b-card:not(:last-child) .b-card-image,
-.b-card-group > .b-card:not(:last-child) .b-card-image > img,
-.b-card-group > .b-card:not(:last-child) .b-card-footer {
   border-bottom-right-radius: 0;
 }
 .b-card-group > .b-card:not(:first-child) {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
-.b-card-group > .b-card:not(:first-child) .b-card-image, .b-card-group > .b-card:not(:first-child) .b-card-image > img,
-.b-card-group > .b-card:not(:first-child) .b-card-header {
+.b-card-group > .b-card:not(:first-child) .b-card-image,
+.b-card-group > .b-card:not(:first-child) .b-card-image > img {
   border-top-left-radius: 0;
-}
-.b-card-group > .b-card:not(:first-child) .b-card-image, .b-card-group > .b-card:not(:first-child) .b-card-image > img,
-.b-card-group > .b-card:not(:first-child) .b-card-footer {
   border-bottom-left-radius: 0;
 }
 .b-card-deck > .b-card {
