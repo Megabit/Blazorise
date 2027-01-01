@@ -854,6 +854,15 @@ label.btn.btn-custom:has(input:focus-visible) {
   opacity: 0.65;
 }
 
+.card > :is(.card-body, .card-actions):first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.card > :is(.card-body, .card-actions):last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
 .context-menu {
   display: contents;
 }

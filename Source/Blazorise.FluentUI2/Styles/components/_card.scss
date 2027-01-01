@@ -14,6 +14,18 @@
     row-gap: var(--fui-Card--size);
     column-gap: var(--fui-Card--size);
 
+    > :is(.fui-CardBody, .fui-CardActions) {
+        &:first-child {
+            border-start-start-radius: inherit;
+            border-start-end-radius: inherit;
+        }
+
+        &:last-child {
+            border-end-start-radius: inherit;
+            border-end-end-radius: inherit;
+        }
+    }
+
     .fui-CardHeader {
         flex-shrink: 0;
         display: grid;

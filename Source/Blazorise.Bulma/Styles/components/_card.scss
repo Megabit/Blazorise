@@ -1,6 +1,18 @@
 ﻿.card {
     overflow: initial;
 
+    > .card-actions {
+        &:first-child {
+            border-start-start-radius: inherit;
+            border-start-end-radius: inherit;
+        }
+
+        &:last-child {
+            border-end-start-radius: inherit;
+            border-end-end-radius: inherit;
+        }
+    }
+
     .card-content {
         .card-text {
             margin-bottom: 1rem;
